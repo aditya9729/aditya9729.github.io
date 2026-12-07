@@ -1,0 +1,27 @@
+name: Refresh trade market data
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 1,14,17,21 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: trade-market-data
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh completed candles and timestamped snapshots
+        run: python3 trade/refresh.py
+      - name: Publish changed data
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- trade/data.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Refresh Signal Desk market data"
+          git pull --rebase origin main
+          git push origin HEAD:main
