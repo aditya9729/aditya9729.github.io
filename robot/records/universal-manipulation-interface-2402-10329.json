@@ -1,0 +1,33 @@
+{
+  "slug": "universal-manipulation-interface-2402-10329",
+  "title": "Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots",
+  "authors": [
+    "Chi, Cheng",
+    "Xu, Zhenjia",
+    "Pan, Chuer",
+    "Cousineau, Eric",
+    "Burchfiel, Benjamin",
+    "Feng, Siyuan",
+    "Tedrake, Russ",
+    "Song, Shuran"
+  ],
+  "arxiv": "2402.10329",
+  "published": "2024-02-15",
+  "revised": "2024-03-06",
+  "version": "v3",
+  "source": "https://arxiv.org/abs/2402.10329v3",
+  "sha256": "a9452cbaf9f5d2a77d5f8b631632fa7f45ae4bbc32400be1cc939b91a36e1609",
+  "topics": [
+    "UMI & retargeting",
+    "Policy learning",
+    "Tracking & reconstruction"
+  ],
+  "embodiments": [
+    "Fixed-base arms",
+    "Human demonstration"
+  ],
+  "summary": "The original UMI study shows why a bimanual wrist policy needs a shared coordinate frame and a shared clock.",
+  "versions": [],
+  "kind": "paper",
+  "changed": "First reviewed notebook lesson for arXiv v3, revised March 6, 2024."
+}
