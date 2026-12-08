@@ -8,7 +8,7 @@ Work from an up-to-date checkout of main in aditya9729/aditya9729.github.io. Use
 
 Each record in robot/records/<slug>.json identifies a page at robot/papers/<slug>/index.html. See far.json for an example. Record original publication, substantive revision and editorial dates separately. Store superseded complete pages with their relative assets at papers/<slug>/versions/<version>/. A material revision needs a concrete change note. Manual library additions may remain outside every edition.
 
-Use a JSON edition file containing date, reason, items and method. Optional label and note explain an archival excerpt or commissioning edition. Each ordered item contains slug, problem, result, limitation and open. An optional change field describes what is new when an item repeats. Use earlier editions as examples, omitting the generated paper snapshot inside each item.
+Use a JSON edition file containing date, reason, items and method. Optional label and note explain an archival excerpt or commissioning edition. Each ordered item contains slug, problem, result, limitation and open. An optional change field describes what is new when an item repeats. If no paper qualifies after verification, use an empty items array, quiet set to true, and an explicit note. An incomplete lesson or failed search does not qualify as a verified quiet day. Use earlier editions as examples, omitting the generated paper snapshot inside each item.
 
 From the repository root:
 

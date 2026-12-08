@@ -29,9 +29,10 @@ function show(s){
     const m=s.metadata; const [tl,title]=entry('Title',m.title);const [al,authors]=entry('Authors · one per line',(m.authors||[]).join('\n'),true);
     panel.append(make('h2',m.kind==='note'?'Research note · no paper identified':'Confirm paper'),tl,al,make('p','Version: '+m.version+' · First published: '+(m.published||'unverified')+(m.revised?' · Revised: '+m.revised:'')));
     panel.append(m.source?anchor('Primary source',m.source):make('p','Source: private PDF on this computer.'));
-    if(s.existing){panel.append(make('p',s.existing.duplicate?'This version already has a reviewed lesson.':'An earlier version has a reviewed lesson.'),anchor('Open existing lesson',publicOrigin+'/robot/papers/'+s.existing.slug+'/'));}
+    if(s.existing){panel.append(make('p',s.existing.duplicate?'This version already has a reviewed lesson.':'An earlier version has a reviewed lesson.'),anchor('Open existing lesson',s.existing.url||publicOrigin+'/robot/papers/'+s.existing.slug+'/'));}
+    let related;if(s.possible){const l=make('label');related=make('input');related.type='checkbox';l.append(related,document.createTextNode(' Link as a revision of the similarly titled lesson: '+s.possible));panel.append(l,make('p','Leave unchecked to keep separate papers.'));}
     let note;if(m.kind==='note'){panel.append(make('p',m.excerpt));const field=entry('Your public note','','textarea');panel.append(field[0]);note=field[1];}
-    panel.append(action(m.kind==='note'?'Preview research note':'Confirm and process full paper',()=>send('confirm',{title:title.value,authors:authors.value.split('\n'),note:note?.value})));return;
+    panel.append(action(m.kind==='note'?'Preview research note':'Confirm and process full paper',()=>send('confirm',{title:title.value,authors:authors.value.split('\n'),note:note?.value,related:!!related?.checked})));return;
   }
   if(s.status==='ready' || s.status==='error' && s.failed==='generating' || s.status==='review' && s.metadata.kind==='paper'){
     panel.append(anchor('Download private evidence packet','/api/'+job+'/packet'),make('p','The packet contains the original PDF, extracted text, visual page sheets, and a writing assignment. Generating with Codex sends paper content to your configured model provider. Only the reviewed lesson is published.'));

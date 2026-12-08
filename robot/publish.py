@@ -51,7 +51,8 @@ def records():
         identity = record.get("arxiv")
         if identity and identity in ids:
             raise ValueError(f"Duplicate arXiv identifier: {identity}")
-        ids.add(identity)
+        if identity:
+            ids.add(identity)
         found[slug] = record
     return found
 
@@ -71,8 +72,12 @@ def validate(edition, catalog):
     if dt.date.fromisoformat(day).isoformat() != day:
         raise ValueError("Edition needs an ISO calendar date.")
     items = edition["items"]
-    if not 1 <= len(items) <= 5 or len({e["slug"] for e in items}) != len(items):
-        raise ValueError("An edition needs one to five distinct lessons.")
+    if not isinstance(items,list) or len(items) > 5 or len({e["slug"] for e in items}) != len(items):
+        raise ValueError("An edition may contain up to five distinct lessons.")
+    if not items:
+        if not edition.get("quiet") or not edition.get("note"):
+            raise ValueError("An empty edition requires an explicit verified quiet-day note.")
+        return
     if not edition.get("method") or not edition.get("reason"):
         raise ValueError("Explain the lead selection and method to test.")
     for item in items:
@@ -93,7 +98,7 @@ def snapshot(edition, catalog):
 def lesson_link(item,catalog):
     slug = item["slug"]
     version = item["paper"].get("version")
-    if version and version != catalog[slug].get("version") and re.fullmatch(r'v[0-9]+',version):
+    if version and version != catalog[slug].get("version") and SLUG.fullmatch(version):
         archived = ROOT / "papers" / slug / "versions" / version / "index.html"
         if archived.is_file():
             return f"/robot/papers/{slug}/versions/{version}/"
@@ -101,6 +106,13 @@ def lesson_link(item,catalog):
 
 def brief(edition,catalog,home=False):
     day = edition["date"]
+    if not edition["items"]:
+        url=f"/robot/editions/{day}/"
+        method=edition.get("method","")
+        follow=f'<aside class="try"><h3>One method worth testing</h3><p>{esc(method)}</p></aside>' if method else ""
+        return (f'<div class="mastline"><p class="stamp">Robotics Daily Brief</p><time datetime="{day}">{esc(datename(day))} · New York</time></div>'
+                f'<section class="sectionline"><h1>Quiet research day</h1><p class="lede">{esc(edition["note"])}</p>'
+                f'<p><a href="/robot/#library">Browse the paper library</a> · <a href="{url}">Permanent edition link ↗</a></p></section>{follow}')
     lead = edition["items"][0]
     paper = lead["paper"]
     url = lesson_link(lead,catalog)

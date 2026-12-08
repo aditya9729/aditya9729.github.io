@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
-from intake import LIMIT, already, clean, matching, pdf_meta, prepare, resolve, write
+from intake import LIMIT, already, clean, matching, possible_match, pdf_meta, prepare, resolve, write, check_resources
 from lesson import GUIDE, note_html, render, validate
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -56,33 +56,80 @@ def spawn(j, step, fn):
             with LOCK: ACTIVE.discard(j)
     threading.Thread(target=work,daemon=True).start()
     return state(j)
+def reviewed_location(record,m):
+    slug=record['slug']
+    rel='papers/'+slug+'/'
+    for old in record.get('versions',[]):
+        if isinstance(old,dict) and already(old,m) and old.get('version')!=record.get('version'):
+            archive=rel+'versions/'+slugify(old['version'])+'/'
+            if (ROOT/archive/'index.html').is_file(): return archive
+    return rel
+
 def resolve_one(j,source='',binary=None):
     if binary is not None: m=pdf_meta(j,binary)
     else: m=resolve(j,source)
     if 'choices' in m: setstate(j,status='choose',**m); return
     r=matching(ROOT,m)
-    setstate(j,status='confirm',metadata=m,existing=({'slug':r['slug'],'version':r.get('version'),'duplicate':already(r,m)} if r else None))
+    potential=possible_match(ROOT,m) if not r else None
+    setstate(j,status='confirm',metadata=m,possible=potential['slug'] if potential else '',existing=({'slug':r['slug'],'version':r.get('version'),'duplicate':already(r,m),'url':BASE+reviewed_location(r,m)} if r else None))
 def packet(j):
     if (j/'packet.zip').exists(): (j/'packet.zip').unlink()
     with zipfile.ZipFile(j/'packet.zip','w',zipfile.ZIP_DEFLATED) as z:
         for f in sorted(j.iterdir()):
-            if f.name in ('source.txt','figures.json','assignment.txt','metadata.json','earlier.json','source.pdf') or re.fullmatch(r'pages-\d+\.jpg',f.name): z.write(f, f.name)
+            if f.name in ('source.txt','figures.json','assignment.txt','metadata.json','earlier.json','earlier-lesson.html','earlier-source.txt','resources.json','source.pdf') or re.fullmatch(r'pages-\d+\.jpg',f.name): z.write(f, f.name)
 
 def stage(j,m):
     prepare(j,m)
     old=matching(ROOT,m)
-    if old: write(j/'earlier.json',old)
+    if old:
+        write(j/'earlier.json',old)
+        former=ROOT/'papers'/old['slug']/'index.html'
+        if former.is_file(): shutil.copyfile(former,j/'earlier-lesson.html')
+        for prev in PRIVATE.glob('*/metadata.json'):
+            earlier=json.loads(prev.read_text())
+            if earlier.get('arxiv')==m.get('arxiv') and earlier.get('title')==m.get('title') and earlier.get('version')==old.get('version') and (prev.parent/'source.txt').exists():
+                shutil.copyfile(prev.parent/'source.txt',j/'earlier-source.txt'); break
+    write(j/'resources.json',check_resources(j/'source.pdf'))
     write(j/'metadata.json',m)
     (j/'assignment.txt').write_text(GUIDE)
     packet(j)
     setstate(j,status='ready',metadata=m,message='Full text and figure sheets are ready for review.')
+def resource_list(j,reviewed=False):
+    filename='reviewed-resources.json' if reviewed and (j/'reviewed-resources.json').exists() else 'resources.json'
+    path=j/filename
+    return json.loads(path.read_text()) if path.is_file() else []
+
 def draft(j,data):
     m=state(j)['metadata']
     import fitz
     with fitz.open(j/'source.pdf') as doc: validate(data,len(doc),m.get('source'))
     if matching(ROOT,m) and not clean(data.get('changed')): raise ValueError('Describe exactly what changed in this revision.')
+    # Preserve every reviewed link. For repository URLs, recheck a concrete public file.
+    known={r['url']:r for r in resource_list(j)}
+    manual=data.get('resources',[])
+    if not isinstance(manual,list) or len(manual)>16: raise ValueError('Include up to 16 official resource links.')
+    from intake import http_url
+    for item in manual:
+        if not isinstance(item,dict) or not item.get('label'): raise ValueError('Each resource needs a label and public URL.')
+        url=http_url(item['url'])
+        if url not in known:
+            found=check_resources(links=[url])
+            info=next(iter(found),None)
+            detail=info['label']+' · '+info['status'] if info else 'owner-linked resource; release files unverified'
+            if not info and item.get('kind') in ('venue','project','paper'):
+                from intake import fetch
+                try:
+                    content,_,_=fetch(url)
+                    detail='public primary page verified' if content else 'public page content unverified'
+                except ValueError: detail='public page unavailable during verification'
+            known[url]={'url':url,'label':clean(item['label']),'status':detail}
+    write(j/'reviewed-resources.json',list(known.values()))
     write(j/'draft.json',data)
-    (j/'preview.html').write_text(render(m,data))
+    old=matching(ROOT,m)
+    display_history=list(old.get('versions',[])) if old else []
+    if old and old.get('version')!=m.get('version'):
+        display_history.append({'version':old['version'],'url':BASE+'papers/'+old['slug']+'/','changed':old.get('changed','Earlier lesson')})
+    (j/'preview.html').write_text(render(m,data,display_history,resources=list(known.values())))
     setstate(j,status='review',error='',message='Review the lesson, evidence and release links before publishing.')
 def generate(j):
     binary=shutil.which('codex')
@@ -92,17 +139,22 @@ def generate(j):
     answer=(j/'reply.txt').read_text().strip()
     answer=re.sub(r'^\x60\x60\x60(?:json)?\s*|\s*\x60\x60\x60$','',answer)
     draft(j,json.loads(answer))
-def slugify(s): return re.sub('[^a-z0-9]+','-',s.lower()).strip('-')[:68] or 'paper'
+def slugify(s): return re.sub('[^a-z0-9]+','-',s.lower()).strip('-')[:68].rstrip('-') or 'paper'
 def publish(j,push=True):
     s=state(j); m=s['metadata']; doc=json.loads((j/'draft.json').read_text()) if m['kind']=='paper' else None
     with LOCK:
         old=matching(ROOT,m)
-        slug=old['slug'] if old else slugify(m['title'])+'-'+(slugify(m.get('arxiv','')) or m.get('sha256','')[:8] or slugify(m['version']))
+        slug=old['slug'] if old else slugify(m['title'].split(':',1)[0] if ':' in m['title'] and len(m['title'].split(':',1)[0])>=10 else m['title'])+'-'+(slugify(m.get('arxiv','')) or m.get('sha256','')[:8] or slugify(m['version']))
+        if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',slug): raise ValueError('The selected title generated an invalid lesson identifier. Check the confirmed title before retrying.')
         folder=ROOT/'papers'/slug
         rec=ROOT/'records'/f'{slug}.json'
         link=BASE+'papers/'+slug+'/'
         if already(old,m) and not s.get('pending_push'):
-            setstate(j,status='done',url=link,message='This source version already has a reviewed lesson.'); return
+            # An existing local record can also be a reviewed but unpushed change.
+            rel=reviewed_location(old,m); link=BASE+rel
+            expected=hashlib.sha256((ROOT/rel/'index.html').read_bytes()).hexdigest()
+            setstate(j,status='awaiting',slug=slug,public_hash=expected,url=link,message='This version is already in the local checkout. Check its live publication before considering it published.')
+            check_live(j); return
         if old and re.fullmatch(r'v\d+',m['version']) and re.fullmatch(r'v\d+',old['version']) and int(m['version'][1:]) < int(old['version'][1:]) and not already(old,m):
             raise ValueError('The current lesson covers a newer version. Import the latest paper, or open the current lesson.')
         if not s.get('pending_push'):
@@ -119,8 +171,8 @@ def publish(j,push=True):
                         else: shutil.copy2(f,previous/f.name)
                 history.append({'version':old['version'],'sha256':old.get('sha256',''),'changed':old.get('changed','Earlier reviewed lesson'),'url':link+'versions/'+slugify(old['version'])+'/'})
             record={k:m.get(k) for k in ('slug','title','authors','arxiv','published','revised','version','source','sha256')}
-            record.update(slug=slug,topics=doc['topics'] if doc else ['Research note'],embodiments=doc['embodiments'] if doc else [],summary=doc['summary'] if doc else m['summary'],versions=history,kind=m['kind'],changed=doc.get('changed','First reviewed version') if doc else 'Owner note')
-            page=render(m,doc,history) if doc else note_html(m)
+            record.update(slug=slug,topics=doc['topics'] if doc else ['Research note'],embodiments=doc['embodiments'] if doc else [],summary=doc['summary'] if doc else m['summary'],versions=history,kind=m['kind'],changed=(doc['changed'] if doc and old else 'First reviewed version' if doc else 'Owner note'))
+            page=render(m,doc,history,resources=resource_list(j,True)) if doc else note_html(m)
             (folder/'index.html').write_text(page)
             write(rec,record)
             setstate(j,pending_push=True)
@@ -132,7 +184,17 @@ def publish(j,push=True):
         if OUTBOX:
             setstate(j,status='awaiting',pending_push=False,url=link,slug=slug,public_hash=hashlib.sha256((folder/'index.html').read_bytes()).hexdigest(),message='Public files are ready in the private connector outbox. Have the authenticated publisher apply the bundle, then check the live page.')
         else:
-            setstate(j,status='done',pending_push=False,url=link,message='Publication command succeeded. GitHub Pages may still be deploying.')
+            setstate(j,status='awaiting',pending_push=False,url=link,slug=slug,public_hash=hashlib.sha256((folder/'index.html').read_bytes()).hexdigest(),message='Git push succeeded. Check live publication after GitHub Pages builds.')
+
+def check_live(j):
+    from intake import fetch
+    s=state(j)
+    try:
+        data,_,_=fetch(s['url']+'?v='+s['public_hash'][:12])
+        if hmac.compare_digest(hashlib.sha256(data).hexdigest(),s['public_hash']):
+            return setstate(j,status='done',message='The permanent live URL serves the reviewed lesson.')
+    except ValueError: pass
+    return setstate(j,status='awaiting',message='The matching page has not deployed yet. Publish the reviewed changes if needed, then retry after the GitHub Pages build.')
 
 class Handler(BaseHTTPRequestHandler):
     server_version='NotebookOwner'
@@ -162,7 +224,12 @@ class Handler(BaseHTTPRequestHandler):
             bits=p.strip('/').split('/')
             if len(bits)!=3 or bits[0]!='api': raise ValueError('Unknown route.')
             j=job(bits[1])
-            if bits[2]=='state': return self.send(state(j))
+            if bits[2]=='state':
+                s=state(j); busy={'resolving','extracting','generating','publishing'}
+                with LOCK:
+                    if s['status'] in busy and j not in ACTIVE:
+                        s=setstate(j,status='error',failed=s['status'],error='The owner desk restarted. Retry this step or resubmit the source.')
+                return self.send(s)
             if bits[2]=='preview': return self.send((j/'preview.html').read_bytes(),'text/html; charset=utf-8')
             if bits[2]=='packet': return self.send((j/'packet.zip').read_bytes(),'application/zip',headers=[('Content-Disposition','attachment; filename="private-research-packet.zip"')])
             raise ValueError('Unknown resource.')
@@ -190,6 +257,7 @@ class Handler(BaseHTTPRequestHandler):
                 source=clean(d.get('source')); return self.send(spawn(j,'resolving',lambda:resolve_one(j,source)))
             if op=='/api/confirm' and s['status'] in ('confirm','error'):
                 m=s.get('metadata') or {}
+                if s.get('possible') and d.get('related') is True: m['confirmed_related_slug']=s['possible']
                 if d.get('title'): m['title']=clean(d['title'])[:500]
                 if d.get('authors'): m['authors']=[clean(x) for x in d['authors'] if clean(x)]
                 if not m.get('title') or not m.get('authors'): raise ValueError('Confirm the title and authors first.')
@@ -201,14 +269,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(spawn(j,'extracting',lambda:stage(j,m)))
             if op=='/api/generate' and (j/'packet.zip').exists(): return self.send(spawn(j,'generating',lambda:generate(j)))
             if op=='/api/draft' and (j/'packet.zip').exists(): draft(j,d['draft']); return self.send(state(j))
-            if op=='/api/check' and s['status']=='awaiting':
-                from intake import fetch
-                try:
-                    data,_,_=fetch(s['url']+'?v='+s['public_hash'][:12])
-                    if hmac.compare_digest(hashlib.sha256(data).hexdigest(),s['public_hash']):
-                        return self.send(setstate(j,status='done',message='The permanent live URL serves the reviewed lesson.'))
-                except ValueError: pass
-                return self.send(setstate(j,message='The matching page has not deployed yet. Retry after the GitHub Pages build.'))
+            if op=='/api/check' and s['status']=='awaiting': return self.send(check_live(j))
             if op=='/api/publish' and ((j/'preview.html').exists() or s.get('pending_push')) and d.get('confirmed') is True:
                 return self.send(spawn(j,'publishing',lambda:publish(j)))
             raise ValueError('This step is unavailable. Reopen the current import or start over.')

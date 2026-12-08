@@ -151,11 +151,12 @@ def normalize_links(raw, base):
     ids=[]; docs=[]; projects=[]
     for val in m.meta.get('citation_pdf_url',[]): docs.append(urljoin(base,val))
     for href, label in m.anchors:
+        if href.startswith('#') or label.strip().lower().startswith('pic.twitter.com/'): continue
         u=urljoin(base, href); p=urlsplit(u)
         if p.scheme not in ('http','https'): continue
         if arxiv_id(u): ids.append('https://arxiv.org/abs/'+arxiv_id(u))
         elif p.path.lower().endswith('.pdf'): docs.append(u)
-        elif p.hostname=='t.co' or (p.hostname not in SOCIAL and re.search(r'(?i)paper|project|publication|code|github',label)):
+        elif p.hostname=='t.co' or (p.hostname not in SOCIAL and (re.search(r'(?i)paper|project|publication|code|github',label) or (p.hostname==urlsplit(base).hostname and len(clean(label))>55))):
             projects.append(u)
     for ident in DIRECT.findall(clean(' '.join(m.parts))):
         ids.append('https://arxiv.org/abs/'+ident)
@@ -188,6 +189,17 @@ def resolve(j, source):
     if urlsplit(url).hostname in SOCIAL: return xsource(j,url)
     data,final,kind=fetch(url)
     if arxiv_id(final): return arxiv(j,arxiv_id(final))
+    host=urlsplit(final).hostname
+    repo_path=urlsplit(final).path.strip('/')
+    if host=='github.com' and re.fullmatch(r'[\w.-]+/[\w.-]+',repo_path):
+        import base64
+        try:
+            raw,_,_=fetch('https://api.github.com/repos/'+repo_path+'/readme')
+            text=base64.b64decode(json.loads(raw)['content']).decode(errors='replace')
+            ids=list(dict.fromkeys('https://arxiv.org/abs/'+x for x in DIRECT.findall(text)))
+            pdfs=re.findall(r'https?://[^\s)>]+?\.pdf(?=[\s)>]|$)',text,re.I)
+            if ids or pdfs: return {'choices':ids or pdfs,'message':'Choose a paper linked from the repository README.'}
+        except (ValueError,KeyError): pass
     if data.startswith(b'%PDF-') or kind=='application/pdf': return pdf_meta(j,data,final)
     if kind not in ('text/html','application/xhtml+xml'): raise ValueError('This source did not return a paper or a project page. Upload the full-text PDF.')
     links,m=normalize_links(data.decode(errors='replace'),final)
@@ -236,10 +248,24 @@ def records(root):
     return [json.loads(p.read_text()) for p in (root/'records').glob('*.json')]
 
 def matching(root,m):
-    def titlekey(t): return re.sub(r'[^\w]','',t.casefold())
-    return next((r for r in records(root) if (m.get('arxiv') and m['arxiv']==r.get('arxiv')) or
-        (m.get('sha256') and m['sha256']==r.get('sha256')) or
-        (m.get('source') and m['source']==r.get('source')) or (len(titlekey(m['title']))>12 and titlekey(m['title'])==titlekey(r['title']))),None)
+    for r in records(root):
+        if m.get('arxiv') and r.get('arxiv') and m['arxiv']!=r['arxiv']: continue
+        if m.get('arxiv') and m['arxiv']==r.get('arxiv'): return r
+        if m.get('sha256') and any(x.get('sha256')==m['sha256'] for x in [r]+r.get('versions',[]) if isinstance(x,dict)): return r
+        if m.get('source') and m['source']==r.get('source'): return r
+        if m.get('confirmed_related_slug') and m['confirmed_related_slug']==r['slug']: return r
+    return None
+
+def possible_match(root,m):
+    def normalized(x): return re.sub(r'[^\w]','',x.casefold())
+    title=normalized(m['title'])
+    def names(values):
+        return {normalized(part) for a in values for part in re.split(r'[\s,;]+',a) if len(part)>3}
+    if len(title)<12: return None
+    for r in records(root):
+        if m.get('arxiv') and r.get('arxiv') and m['arxiv']!=r['arxiv']: continue
+        if normalized(r['title'])==title and names(m.get('authors',[])) & names(r.get('authors',[])): return r
+    return None
 
 def already(r,m):
     if not r: return False
@@ -270,3 +296,40 @@ def inspect_thread(url):
         return list(dict.fromkeys(u for u in urls if u and urlsplit(u).hostname not in SOCIAL)),f'Inspected {len(posts)} accessible posts by the thread author.'
     except Exception:
         return [],'X conversation search is unavailable for this token. Paste additional thread-post URLs to include their citations.'
+
+def check_resources(pdf_path=None, links=()):
+    """Report concrete files in officially linked repositories. Limit work per import."""
+    import concurrent.futures
+    if pdf_path:
+        with fitz.open(pdf_path) as doc:
+            links=[l.get('uri','') for page in list(doc)[:6] for l in page.get_links()]
+    repos={}
+    for url in links:
+        loc=urlsplit(url); parts=loc.path.strip('/').split('/')
+        if loc.hostname=='github.com' and len(parts)>=2:
+            name='/'.join(parts[:2]).removesuffix('.git')
+            if re.fullmatch(r'[\w.-]+/[\w.-]+',name): repos['https://github.com/'+name]=('github',name)
+        if loc.hostname=='huggingface.co' and len(parts)>=2:
+            dataset=parts[0]=='datasets'
+            name='/'.join(parts[1:3] if dataset else parts[:2])
+            if re.fullmatch(r'[\w.-]+/[\w.-]+',name): repos['https://huggingface.co/'+('datasets/' if dataset else '')+name]=('dataset' if dataset else 'model',name)
+    def inspect(item):
+        url,(kind,name)=item
+        try:
+            if kind=='github':
+                raw,_,_=fetch('https://api.github.com/repos/'+name)
+                repo=json.loads(raw); branch=repo['default_branch']
+                raw,_,_=fetch('https://api.github.com/repos/'+name+'/git/trees/'+branch+'?recursive=1')
+                files=[f['path'] for f in json.loads(raw).get('tree',[]) if f['type']=='blob']
+                samples=[f for f in files if re.search(r'\.(py|cpp|cu|rs|jl)$',f) and not re.search(r'(?i)node_modules|site-packages|conf\.py$',f)]
+                label='Code tree'
+            else:
+                raw,_,_=fetch('https://huggingface.co/api/'+('datasets' if kind=='dataset' else 'models')+'/'+name)
+                model=json.loads(raw)
+                samples=[f['rfilename'] for f in model.get('siblings',[]) if re.search(r'\.(safetensors|pth|ckpt|bin|parquet|arrow|hdf5|h5|npz|tar|zip)$',f['rfilename'],re.I)]
+                label='Dataset files' if kind=='dataset' else 'Weight files'
+            if samples: return {'url':url,'label':label+' · '+samples[0],'status':'file listed; execution/download untested'}
+        except Exception: pass
+        return {'url':url,'label':'Repository · implementation or data files unverified','status':'unverified'}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+        return list(pool.map(inspect,list(repos.items())[:6]))
