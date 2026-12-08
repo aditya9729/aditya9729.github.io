@@ -1,0 +1,27 @@
+{
+  "slug": "learning-fine-grained-bimanual-manipulation-with-low-cost-hardware-2304-13705",
+  "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+  "authors": [
+    "Zhao, Tony Z.",
+    "Kumar, Vikash",
+    "Levine, Sergey",
+    "Finn, Chelsea"
+  ],
+  "arxiv": "2304.13705",
+  "published": "2023-04-23",
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2304.13705v1",
+  "sha256": "2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a",
+  "topics": [
+    "Imitation learning",
+    "Bimanual manipulation"
+  ],
+  "embodiments": [
+    "Fixed-base bimanual"
+  ],
+  "summary": "Measure how predicting overlapping chunks of joint targets changes fine bimanual manipulation.",
+  "versions": [],
+  "kind": "paper",
+  "changed": "First reviewed version"
+}
