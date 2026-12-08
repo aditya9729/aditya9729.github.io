@@ -1,54 +1,95 @@
 {
-  "asOf": "2026-12-07T08:41:00-05:00",
-  "headline": "Wait for the Fed and inflation data",
-  "summary": "SPY closed Friday at $728.08, down 1.5%. Wednesday’s Fed decision and Thursday’s inflation report could move prices in either direction. For a new trade, wait to see which levels hold after both releases.",
+  "asOf": "2026-12-08T08:22:04-05:00",
+  "headline": "Breadth worsens; Bitcoin demand improves, but wait for confirmation",
+  "summary": "SPY closed Dec 7 at $721.14 (4 p.m. ET), down 0.95%; Tuesday’s 8 a.m. premarket quote was $724.16. Monday’s selloff extended beyond chips. The Fed decision on Dec 9 and CPI on Dec 10 make waiting preferable to chasing a bounce.",
   "ideas": [
     {
       "symbol": "SPY",
       "action": "Wait",
-      "why": "Friday’s selloff closed near the bottom of the session. A recovery above Friday’s high after both economic releases would show buyers regained that ground.",
-      "trigger": "Reassess after the Dec 10 inflation release if SPY finishes a regular session above $736.20, Friday’s high. Check the next entry price before buying.",
-      "exit": "Cancel this recovery idea if SPY closes below $725.67, Friday’s low. Reassess after Dec 11 if neither condition holds.",
-      "risk": "Thursday’s inflation reading could reverse Wednesday’s reaction to the Fed before the market opens.",
+      "why": "Monday’s $721.14 close fell below the previous public recovery idea’s $725.67 cancellation threshold. A premarket rebound does not repair that breakdown.",
+      "trigger": "After Dec 10 CPI, look for a regular-session close above $736.20 and a successful higher-low retest before reassessing a new trade.",
+      "exit": "The Dec 7 recovery idea is canceled; abandon any fresh recovery candidate if it closes below the Dec 7 low of $718.92 before entry.",
+      "risk": "Policy, inflation and earnings may produce gaps; no active entry or target.",
       "sources": [
-        {"label": "SPY daily prices", "url": "https://stockanalysis.com/etf/spy/history/"},
-        {"label": "Fed meeting calendar", "url": "https://www.federalreserve.gov/newsevents/2026-December.htm"},
-        {"label": "Inflation release calendar", "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"}
+        {
+          "label": "SPY daily prices",
+          "url": "https://stockanalysis.com/etf/spy/history/"
+        },
+        {
+          "label": "Federal Reserve calendar",
+          "url": "https://www.federalreserve.gov/newsevents/2026-December.htm"
+        },
+        {
+          "label": "BLS release calendar",
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+        }
       ]
     },
     {
       "symbol": "NVDA",
       "action": "Avoid new entries",
-      "why": "NVIDIA reported 103% annual revenue growth for its latest quarter. On Dec 4 it disclosed weaknesses in its financial controls and delayed its quarterly filing. The full report matters more to this trade than one rebound.",
-      "trigger": "Reconsider after the full quarterly filing explains the review and NVDA closes above $141.18, the Dec 4 high. Recheck the filing and price together.",
-      "exit": "Drop the rebound idea if the filing revises reported results materially lower or the stock closes below Friday’s $136.51 low.",
-      "risk": "A further delay or new disclosure could move shares sharply overnight. NVIDIA said the identified weaknesses had caused no misstatement in previously issued statements.",
+      "why": "Monday’s regular close of $130.87 broke Friday’s $136.51 low. The Dec 4 filing identifies material control weaknesses but says previously issued statements were not misstated.",
+      "trigger": "Read the full quarterly filing and reassess only after a credible remediation update and a regular-session recovery above $141.18.",
+      "exit": "The prior rebound idea is canceled. Abandon a fresh recovery thesis if financial disclosures worsen or the stock makes another closing breakdown.",
+      "risk": "A delayed or adverse filing could cause another gap; a low earnings multiple cannot resolve reporting uncertainty.",
       "sources": [
-        {"label": "SEC late-filing notice", "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"},
-        {"label": "NVIDIA quarterly results", "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/"},
-        {"label": "NVDA daily prices", "url": "https://finabase.io/symbol/nvda/history"}
+        {
+          "label": "NVIDIA SEC late-filing notice",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm?trk=public_post_comment-text"
+        },
+        {
+          "label": "NVDA daily prices",
+          "url": "https://stockanalysis.com/stocks/nvda/history/?period=daily"
+        }
       ]
     },
     {
       "symbol": "BTC",
-      "action": "Watch the rebound",
-      "why": "Bitcoin gained about 8% on Coinbase’s Dec 6 UTC candle. U.S. spot bitcoin funds still saw $535.7 million in net outflows on Friday, the most recent completed U.S. session.",
-      "trigger": "Watch for a Coinbase daily close above Sunday’s high of $47,405.75 and a completed U.S. ETF session with net inflows. Reassess the entry only after both occur.",
-      "exit": "Abandon the rebound idea on a Coinbase daily close below $42,883.56, Sunday’s low. Review after Dec 11 if it has yet to trigger.",
-      "risk": "ETF flows arrive after the U.S. session. BTC trades around the clock and can move substantially before the figures arrive.",
+      "action": "Wait",
+      "why": "Coinbase spot via ChartExchange was $47,440.27 at 8:16:14 a.m. ET Dec 8. Its Dec 7 UTC close was $47,399.07, just below the prior public $47,405.75 trigger. Monday ETF flows turned provisionally positive; totals remain subject to revision.",
+      "trigger": "Require a completed Coinbase UTC daily close above the Dec 7 high of $48,736.65, a higher low and sustained spot demand; reassess rather than buy automatically.",
+      "exit": "Retain the original $42,883.56 closing cancellation rule for the Dec 7 rebound watch and review by Dec 11.",
+      "risk": "ETF flow reports are incomplete and price swings remain large; no validated numerical entry.",
       "sources": [
-        {"label": "Coinbase BTC/USD daily candles", "url": "https://chartexchange.com/symbol/crypto-btcusd/historical/?exchange=coinbase"},
-        {"label": "Farside ETF flows", "url": "https://farside.co.uk/btc/"}
+        {
+          "label": "Coinbase BTC/USD prices via ChartExchange",
+          "url": "https://chartexchange.com/symbol/crypto-btcusd/historical/?exchange=coinbase"
+        },
+        {
+          "label": "Farside ETF flows",
+          "url": "https://farside.co.uk/btc/"
+        }
       ]
     }
   ],
   "sources": [
-    {"label": "Dec 9 · Fed decision, 2 p.m. ET", "url": "https://www.federalreserve.gov/newsevents/2026-December.htm"},
-    {"label": "Dec 10 · U.S. inflation, 8:30 a.m. ET", "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"},
-    {"label": "SPY daily prices", "url": "https://stockanalysis.com/etf/spy/history/"}
+    {
+      "label": "Federal Reserve calendar",
+      "url": "https://www.federalreserve.gov/newsevents/2026-December.htm"
+    },
+    {
+      "label": "BLS release calendar",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "label": "Broadcom Dec 9 earnings announcement",
+      "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announce-fourth-quarter-and-fiscal-year-2026"
+    },
+    {
+      "label": "SPY daily prices",
+      "url": "https://stockanalysis.com/etf/spy/history/"
+    }
   ],
   "community": [
-    {"label": "Reddit · BitcoinMarkets, Dec 6", "note": "Some traders saw a buying opportunity after the weekend drop. Others wanted a recovery that lasted through a daily close. These views come from one discussion.", "url": "https://www.reddit.com/r/BitcoinMarkets/comments/1ye1ndp/daily_discussion_sunday_december_06_2026/"},
-    {"label": "X · Rohan Goswami, Dec 4", "note": "Semafor’s financial reporter flagged NVIDIA’s filing delay before the company confirmed it. An indexed copy of the post was available. The SEC filing supplies the company’s explanation.", "url": "https://x.com/rogoswami/status/2128851526462349652"}
+    {
+      "label": "Reddit · BitcoinMarkets Dec 8",
+      "note": "A participant is watching whether the overnight opening area holds. This is one opinion, not measured demand.",
+      "url": "https://www.reddit.com/r/BitcoinMarkets/comments/1yfoqvl/daily_discussion_tuesday_december_08_2026/"
+    },
+    {
+      "label": "Reddit · wallstreetbets Dec 8",
+      "note": "Participants disagree on whether the early rebound will last. Speculation about filing delays is not a verified disclosure.",
+      "url": "https://www.reddit.com/r/wallstreetbets/comments/1yfuoi3/daily_discussion_thread_for_december_8_2026/"
+    }
   ]
 }
