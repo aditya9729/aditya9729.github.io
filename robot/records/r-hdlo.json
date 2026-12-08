@@ -1,0 +1,34 @@
+{
+  "slug": "r-hdlo",
+  "title": "R-HDLO: Routing Hoses and Tubing Using Learned Predictive Dynamics for Hollow Deformable Linear Objects",
+  "short": "R-HDLO",
+  "authors": [
+    "Uksang Yoo",
+    "Shamak Gowda",
+    "Nikhil Jain",
+    "Daehwa Kim",
+    "Shutong Jin",
+    "Ziyang Chen",
+    "Holly Dinkel",
+    "Yuki Shirai",
+    "Devesh Jha",
+    "Kris Hauser",
+    "Ken Goldberg"
+  ],
+  "affiliation": "UC Berkeley · Carnegie Mellon · Samsung Research America",
+  "arxiv": "2612.11634",
+  "published": "2026-12-07",
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.11634",
+  "topics": [
+    "Deformable simulation",
+    "Sim2real",
+    "Bimanual manipulation"
+  ],
+  "embodiments": [
+    "Fixed-base bimanual",
+    "Parallel-jaw gripper"
+  ],
+  "summary": "Train across four physics backends, then identify mechanics from actual hose interactions."
+}

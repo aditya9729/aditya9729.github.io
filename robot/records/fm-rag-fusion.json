@@ -1,0 +1,26 @@
+{
+  "slug": "fm-rag-fusion",
+  "title": "FM-RAG Fusion: Globally Consistent Open-Vocabulary Hierarchical Spatial Memory for Online Robots",
+  "short": "FM-RAG Fusion",
+  "authors": [
+    "Zhenhao Chen",
+    "Shuo Yang",
+    "Dawei Li",
+    "Hao Xu"
+  ],
+  "affiliation": "Beihang University · Mondo Robotics · Nanjing University",
+  "arxiv": "2612.11304",
+  "published": "2026-12-07",
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.11304",
+  "topics": [
+    "Navigation",
+    "Scene graphs",
+    "Tracking & reconstruction"
+  ],
+  "embodiments": [
+    "Mobile robot"
+  ],
+  "summary": "Keep object identity, geometry and room hierarchy consistent after pose-graph correction."
+}

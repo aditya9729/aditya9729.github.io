@@ -1,0 +1,35 @@
+{
+  "slug": "spavla",
+  "title": "SpaVLA: From Explicit 3D Spatial Understanding to Robotic Manipulation",
+  "short": "SpaVLA",
+  "authors": [
+    "Bin Wang",
+    "Xinyi Chen",
+    "Mengchen Ma",
+    "Pingrui Zhang",
+    "Weipeng Zhong",
+    "Xiaoxu Xu",
+    "Jingli Lin",
+    "Shuai Yang",
+    "Jiafei Cao",
+    "Jingbo Wang",
+    "Kailin Li",
+    "Weinan Zhang"
+  ],
+  "affiliation": "Shanghai AI Laboratory · Zhejiang · Fudan · Southeast · SJTU · HKUST",
+  "arxiv": "2612.11628",
+  "published": "2026-12-07",
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.11628",
+  "topics": [
+    "Policy learning",
+    "Scene graphs",
+    "Tracking & reconstruction"
+  ],
+  "embodiments": [
+    "Fixed-base arm",
+    "Parallel-jaw gripper"
+  ],
+  "summary": "Use metric scene annotations and explicit spatial answers to condition action generation."
+}

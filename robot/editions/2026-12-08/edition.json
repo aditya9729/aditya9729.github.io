@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-08",
+  "reason": "R-HDLO directly tests whether learning across different physical approximations is more useful than betting on one digital twin.",
+  "items": [
+    {
+      "slug": "r-hdlo",
+      "problem": "A hose's apparent shape does not uniquely determine its response to a grasp.",
+      "result": "81.3% simulated routing success versus 25.0% for the best single-source learned model; 62.5% physical success versus 50.0%.",
+      "limitation": "Six initial probes, settled-state RGB-D tracking and only two physical goals; no high-frequency force control established.",
+      "open": "the shared simulation-to-real state/action interface and latent mechanics adaptation.",
+      "paper": {
+        "title": "R-HDLO: Routing Hoses and Tubing Using Learned Predictive Dynamics for Hollow Deformable Linear Objects",
+        "short": "R-HDLO",
+        "affiliation": "UC Berkeley · Carnegie Mellon · Samsung Research America",
+        "version": "v1",
+        "published": "2026-12-07",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.11634",
+        "topics": [
+          "Deformable simulation",
+          "Sim2real",
+          "Bimanual manipulation"
+        ]
+      }
+    },
+    {
+      "slug": "spavla",
+      "problem": "Recognizing a named object is not enough to choose the correct one across views.",
+      "result": "65.6% on SimplerEnv-Spatial versus 37.3% for InternVLA-M1; 68.8% physical placement success after >20 cm destination shifts versus 0% for both baselines.",
+      "limitation": "Single fixed-base physical arm; the generated answer can remain wrong for an entire episode. Artifacts are not released.",
+      "open": "the trajectory-aligned 3D QA supervision and answer-conditioning ablation.",
+      "paper": {
+        "title": "SpaVLA: From Explicit 3D Spatial Understanding to Robotic Manipulation",
+        "short": "SpaVLA",
+        "affiliation": "Shanghai AI Laboratory · Zhejiang · Fudan · Southeast · SJTU · HKUST",
+        "version": "v1",
+        "published": "2026-12-07",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.11628",
+        "topics": [
+          "Policy learning",
+          "Scene graphs",
+          "Tracking & reconstruction"
+        ]
+      }
+    },
+    {
+      "slug": "fm-rag-fusion",
+      "problem": "Pose drift makes a persistent semantic map inconsistent with its own object and room records.",
+      "result": "Mean trajectory ATE 0.659 → 0.134 m under synthetic drift; top-1 object retrieval 30.0 → 45.45% after backend optimization.",
+      "limitation": "RGB-D dataset playback, not a dynamic deployment; object retrieval remains imperfect, code forthcoming.",
+      "open": "the separation of semantic confirmation, map correction and memory revisions.",
+      "paper": {
+        "title": "FM-RAG Fusion: Globally Consistent Open-Vocabulary Hierarchical Spatial Memory for Online Robots",
+        "short": "FM-RAG Fusion",
+        "affiliation": "Beihang University · Mondo Robotics · Nanjing University",
+        "version": "v1",
+        "published": "2026-12-07",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.11304",
+        "topics": [
+          "Navigation",
+          "Scene graphs",
+          "Tracking & reconstruction"
+        ]
+      }
+    }
+  ],
+  "method": "Run identical hose routing goals with the best single-solver model and a four-solver model at matched interaction count. Calibrate the camera and retain the same MPPI budget, then test whether six physical probes improve both shape prediction and completed routes."
+}
