@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-07",
+  "label": "Robotics Daily Brief · notebook launch edition",
+  "note": "Two full lessons selected for the notebook launch. FAR appeared in the December 7 chat brief. Pixel-UMI is an earlier paper revisited for its environment-aware retargeting.",
+  "reason": "Pixel-UMI shows how a human grasp that looks right on camera can put a robot elbow through the table, and how to turn that demonstration into a feasible whole-body target.",
+  "items": [
+    {
+      "slug": "pixel-umi",
+      "problem": "Matching a human’s wrist pose leaves the robot’s longer links free to collide. Pixel-UMI reconstructs the scene and solves for a coordinated robot trajectory.",
+      "result": "The authors report 87.0% mean difficulty-weighted task progress on five physical tasks. Each condition had 20 trials across four randomized initial configurations.",
+      "limitation": "Two of the five tasks used robot correction data. The progress score credits completed stages, including partial completion.",
+      "open": "an obstacle and reachability test that keeps the camera evidence fixed while you move the robot base.",
+      "change": "Earlier work worth reading · original method",
+      "paper": {
+        "title": "Pixel-UMI: Learning Environment-Aware Whole-Body Manipulation from Sensorized Human Demonstrations",
+        "short": "Pixel-UMI",
+        "affiliation": "Carnegie Mellon University",
+        "version": "v1",
+        "published": "2026-11-02",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2611.03647",
+        "topics": [
+          "UMI & retargeting",
+          "Whole-body control"
+        ]
+      }
+    },
+    {
+      "slug": "far",
+      "problem": "A moving object keeps traveling while a policy computes. FAR uses a frozen vision encoder and a one-pass action regressor.",
+      "result": "At 6 cm/s on the physical conveyor, FAR grasped the cup in 12/20 trials. FastWAM and π₀.₅ each succeeded in 0/20.",
+      "limitation": "The optimized 5.70 ms figure is a separate H100 inference benchmark that excludes external I/O. The conveyor comparison changes the policy as well as its latency.",
+      "open": "an adjustable timing budget that expresses every extra millisecond as distance traveled.",
+      "paper": {
+        "title": "A Simple World Action Model",
+        "short": "FAR",
+        "affiliation": "UC San Diego and Adobe Research",
+        "version": "v1",
+        "published": "2026-12-04",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.07966",
+        "topics": [
+          "Policy learning",
+          "Inference latency"
+        ]
+      }
+    }
+  ],
+  "method": "Start with one demonstrated reach around a rigid obstacle. Compare wrist-only tracking with scene-aware retargeting. Hold camera and target poses fixed, sweep base placement, and record wrist error, minimum link clearance and feasible trajectory fraction."
+}
