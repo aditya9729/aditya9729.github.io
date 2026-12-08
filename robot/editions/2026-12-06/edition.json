@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-06",
+  "label": "December 6 brief · archive selection",
+  "note": "One reading restored from the December 6 chat brief. Replay and Reinforce ranked second in the original five-paper edition.",
+  "reason": "A recorded motion can fail completely on a stiffer object and still teach a robot which actions to try.",
+  "items": [
+    {
+      "slug": "replay-and-reinforce",
+      "problem": "The wrist motion for opening one lid can produce excessive force on another. The method keeps a source demonstration available at every training step.",
+      "result": "On a physical UR5e, the learned policies completed OpenBox and PlugIn in 10 of 10 trials each. Replaying the original demonstration completed neither in 10 trials each.",
+      "limitation": "Each episode lasts at most five seconds and assumes comparable task frames and contact timing. The policy observes the measured wrist wrench.",
+      "open": "the measured comparison between replay, demonstration-guided RL and the authors’ value gate.",
+      "paper": {
+        "title": "Replay and Reinforce: Reusing One Demonstration to Learn Cross-Object Contact-Rich Manipulation",
+        "short": "Replay and Reinforce",
+        "affiliation": "University of Southern Denmark",
+        "version": "v1",
+        "published": "2026-12-01",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.02847",
+        "topics": [
+          "RL post-training",
+          "Contact learning"
+        ]
+      }
+    }
+  ],
+  "method": "Run direct replay and a learned action-selection gate on two lid variants with a common task frame. Match the real interaction budget and count complete openings and force-triggered resets."
+}

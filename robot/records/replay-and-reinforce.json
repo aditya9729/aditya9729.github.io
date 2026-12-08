@@ -1,0 +1,25 @@
+{
+  "slug": "replay-and-reinforce",
+  "title": "Replay and Reinforce: Reusing One Demonstration to Learn Cross-Object Contact-Rich Manipulation",
+  "short": "Replay and Reinforce",
+  "authors": [
+    "Chengyandan Shen",
+    "Wilbert Peter Empleo",
+    "Iñigo Iturrate"
+  ],
+  "affiliation": "University of Southern Denmark",
+  "arxiv": "2612.02847",
+  "published": "2026-12-01",
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.02847",
+  "topics": [
+    "RL post-training",
+    "Contact learning"
+  ],
+  "embodiments": [
+    "Fixed-base arm",
+    "Parallel-jaw gripper"
+  ],
+  "summary": "Choose between replay and a learned action when a new object changes the contact forces."
+}

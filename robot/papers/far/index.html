@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Simple World Action Model (FAR) · Robot Notebook</title>
+<meta name="description" content="Follow one camera frame through FAR and test how much a moving grasp shifts during inference.">
+<link rel="canonical" href="https://aditya9729.github.io/robot/papers/far/">
+<link rel="stylesheet" href="/robot/assets/site.css"><link rel="stylesheet" href="./far.css">
+<script defer src="./conveyor.js"></script>
+</head><body>
+<a class="far-skip" href="#main">Skip to lesson</a>
+<header class="topbar"><div class="barinner"><a class="brand" href="/robot/">Robot Notebook</a><nav aria-label="Notebook"><a href="/robot/">Daily brief</a><a href="/robot/#archive">Archive</a></nav></div></header>
+<main class="lesson shell far" id="main">
+<header class="far-head">
+<p class="eyebrow">Policy learning / Inference latency</p>
+<h1>A Simple World Action Model</h1>
+<p class="lede">A moving cup keeps traveling while a robot plans its grasp. FAR freezes a visual encoder and trains a small action network to turn the current camera views into a sequence of commands in one pass. On a physical conveyor at 6 cm/s, the best FAR variant lifted the cup in 12 of 20 trials, while each comparison policy succeeded in 0 of 20.</p>
+<p class="far-meta">Haodong Li and colleagues · UC San Diego and Adobe · arXiv preprint · First published December 4, 2026 · Version 1</p>
+<p class="far-resources"><a href="https://arxiv.org/abs/2612.07966v1">Paper &amp; version history ↗</a><a href="https://github.com/adobe-research/ASimpleWAM/tree/main/FAR">Implementation ↗</a><a href="https://huggingface.co/haodongli/FAR/tree/main">Checkpoints ↗</a></p>
+</header>
+
+<nav class="far-jumps" aria-label="Lesson sections"><a href="#basics">Basics</a><a href="#workbench">Conveyor lab</a><a href="#method">Method</a><a href="#experiments">Evidence</a><a href="#transfer">Robot test</a></nav>
+
+<section id="basics"><p class="eyebrow">Basics</p><h2>Where will the cup be when the command lands?</h2>
+<p>At exposure, the wrist camera gives you the cup's position at one instant. By the time the first command reaches the arm, that position is old. On a belt moving at constant speed, displacement in millimeters is <strong>speed (cm/s) × delay (ms) ÷ 100</strong>. At 3 cm/s, 100 ms adds 3 mm of travel. A grasp can still succeed if the policy leads the target or the fingers tolerate that offset.</p>
+<p>An <strong>action chunk</strong> is an ordered group of future commands. Predicting several commands together saves computation. Executing more of them before looking again also leaves more time for the scene to change. FAR predicts a whole chunk, executes a prefix, and uses fresh images to replan. <a href="https://arxiv.org/html/2612.07966v1#S1">§1, deployment loop ↗</a></p></section>
+
+<section id="workbench" class="far-workbench" aria-labelledby="workbench-title"><p class="eyebrow">Interactive experiment · Illustrative kinematics</p>
+<h2 id="workbench-title">Measure the cost of a late command</h2>
+<p>Predict the extra distance the cup will travel if you add 50 ms at 6 cm/s. Leave the policy unchanged, add the delay, and compare the two positions.</p>
+<figure class="far-instrument"><div class="far-instrument-head"><span>Conveyor · top view</span><span>Position along belt</span></div>
+<svg viewBox="0 0 540 200" role="img" aria-labelledby="conveyor-title conveyor-desc">
+<title id="conveyor-title">Cup displacement on a conveyor</title><desc id="conveyor-desc">At 6 centimeters per second and 50 milliseconds of total delay, the cup center moves 3 millimeters.</desc>
+<defs><pattern id="belt-lines" width="22" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><path d="M0 0V18" stroke="#34444c" stroke-width="1.5"/></pattern></defs>
+<rect x="14" y="42" width="512" height="82" rx="18" fill="#18252d" stroke="#5d787d" stroke-width="1.5"/><rect x="20" y="48" width="500" height="70" rx="15" fill="url(#belt-lines)"/>
+<g fill="none" stroke="currentColor" opacity=".64"><path d="M35 33h27m-7-5 7 5-7 5"/></g>
+<g id="ghost" fill="none" stroke="#bec9cd" stroke-dasharray="4 4" stroke-width="2"><circle cx="72" cy="83" r="20"/><path d="M72 48v70M36 83h72" opacity=".7"/></g>
+<g id="cup" transform="translate(195.6 0)"><circle cx="0" cy="83" r="20" fill="#ed9d66" stroke="#ffdcaa" stroke-width="2"/><circle cx="0" cy="83" r="12" fill="#22313a" stroke="#ffdcaa"/><circle cx="0" cy="83" r="2" fill="#ffdcaa"/></g>
+<path id="measure" d="M72 132v7m0-3h123.6m0-3v7" fill="none" stroke="#f7b37d" stroke-width="2"/>
+<g stroke="#88989c" stroke-width="1"><path d="M72 159H484M72 155v8m103-8v8m103-8v8m103-8v8m103-8v8"/></g>
+<g fill="#c7d1d3" font-size="14" font-family="ui-monospace, monospace" text-anchor="middle">
+<text x="72" y="184">0</text><text id="tick1" x="175" y="184">2.5</text><text id="tick2" x="278" y="184">5</text><text id="tick3" x="381" y="184">7.5</text><text id="tick4" x="484" y="184">10 mm</text></g>
+</svg>
+<figcaption><span class="far-key ghost-key"></span> At exposure <span class="far-key cup-key"></span> At command arrival. The axis shows distance traveled; the cup symbol is enlarged.</figcaption></figure>
+<div class="far-lab-controls">
+<div><label for="belt-speed">Object speed <output id="speed-label" for="belt-speed">6 cm/s</output></label><input id="belt-speed" type="range" min="0" max="12" step=".5" value="6" disabled></div>
+<div><label for="model-latency">Model latency <output id="model-label" for="model-latency">20 ms</output></label><input id="model-latency" type="range" min="0" max="600" step="1" value="20" disabled></div>
+<div><label for="io-delay">Sensing / command delay <output id="io-label" for="io-delay">30 ms</output></label><input id="io-delay" type="range" min="0" max="300" step="1" value="30" disabled></div>
+</div>
+<div class="far-buttons"><button type="button" id="extra" disabled>Add 50 ms of delay</button><button type="button" id="replay" disabled>Replay in slow motion</button><button type="button" id="reset" disabled>Reset</button></div>
+<p id="readout" class="far-result" aria-live="polite" aria-atomic="true"><strong>3.00 mm</strong> of cup travel in 50 ms.</p>
+<p class="far-small">The model assumes constant belt speed and adds the two delays. It estimates cup travel only. Finger closure, servo dynamics, target prediction and grasp success are outside the calculation.</p>
+<noscript><p>The example starts at 6 cm/s with 20 ms of model time and 30 ms of other delay. An extra 50 ms moves the cup another 3 mm. Enable JavaScript to vary the controls.</p></noscript>
+</section>
+
+<section id="method"><p class="eyebrow">Method</p><h2>From three RGB images to an arm command</h2>
+<p>Consider one exposure on the Unitree G1. The head camera sees the approaching cup and both wrist cameras see the work area. The task ID tells the policy which trained behavior to execute. In this experiment the model receives current RGB images without a history window or joint-state input. Select a block to inspect the signal. <a href="https://arxiv.org/html/2612.07966v1#S4.SS1">§4.1, physical setup ↗</a></p>
+<figure class="far-arch"><figcaption>One policy evaluation · original schematic</figcaption>
+<div class="far-chain">
+<details open><summary>RGB views → frozen encoder</summary><p><b>In</b> Current camera frames. <b>Out</b> Features from several encoder layers that still carry spatial structure. The pretrained visual weights stay fixed. <a href="https://arxiv.org/html/2612.07966v1#S3.SS1">§3.1 ↗</a></p></details>
+<details><summary>Layer features → visual tokens</summary><p><b>In</b> Encoder features at multiple depths. <b>Out</b> A sequence of visual tokens with a common feature width. This fusion module learns from the robot's demonstrated actions. A separate learned embedding represents the task ID. <a href="https://arxiv.org/html/2612.07966v1#S1.F2">Fig. 2 ↗</a></p></details>
+<details><summary>Task ID + tokens → action slots</summary><p><b>In</b> Visual tokens followed by one blank slot per prediction step. <b>Out</b> Each slot receives a feature vector. In every learned transformer block, all tokens share self-attention and the task embedding modulates the block through adaptive layer normalization. <a href="https://arxiv.org/html/2612.07966v1#S3.E2">Eq. 2 ↗</a></p></details>
+<details><summary>Action slots → joint and gripper targets</summary><p><b>In</b> The last 32 output tokens on the G1. <b>Out</b> A learned head reads each into 16 absolute action values, covering 14 arm joints and two grippers. All 32 rows are produced in one pass. <a href="https://arxiv.org/html/2612.07966v1#S3.E3">Eq. 3 ↗</a> · <a href="https://arxiv.org/html/2612.07966v1#S4.SS1">§4.1 ↗</a></p></details></div>
+<div class="far-fork">
+<details><summary>Training branch · compare to demonstrations</summary><p><b>In</b> Predicted and recorded action chunks. <b>Out</b> The mean absolute error over time and action dimensions. Gradients update the fuser, task embedding, transformer and output head. For one normalized action coordinate with demonstrated value 0.2 and prediction 0.5, the absolute error is 0.3. <a href="https://arxiv.org/html/2612.07966v1#S3.E4">Eq. 4 ↗</a></p></details>
+<details><summary>Deployment branch · execute and reobserve</summary><p><b>In</b> Joint and gripper targets. <b>Out</b> A command prefix is executed before replanning. FAR itself already predicts joint-space actions on the G1. The paper leaves the G1 servo rate, real-world prefix length and controller internals unspecified. In simulation it executes 10 actions on LIBERO and 24 on RoboTwin between replans. <a href="https://arxiv.org/html/2612.07966v1#S4.SS1">§4.1 ↗</a></p></details>
+</div></figure></section>
+
+<section id="experiments"><p class="eyebrow">Author-reported experiments</p><h2>Which part of the claim survives comparison?</h2>
+<h3>Can the robot still lift the cup as the belt speeds up?</h3>
+<p>Each method started from its own RoboTwin checkpoint and adapted on the same set of 50 physical demonstrations. FastWAM supplies a world-action baseline and π₀.₅ a generalist policy baseline. At each of three belt speeds, each policy attempted 20 grasps with the G1. The counts are successful trials; the table gives no confidence intervals. <a href="https://arxiv.org/html/2612.07966v1#S4.T4">Table 4 ↗</a> · <a href="https://arxiv.org/html/2612.07966v1#S3.F3">Fig. 3 ↗</a></p>
+<div class="far-table"><table><caption>Physical G1 · successful grasps / 20 trials</caption><thead><tr><th scope="col">Policy</th><th scope="col">3 cm/s</th><th scope="col">4.5 cm/s</th><th scope="col">6 cm/s</th></tr></thead>
+<tbody><tr class="far-highlight"><th scope="row">FAR · I-JEPA-H</th><td>16/20</td><td>14/20</td><td>12/20</td></tr><tr><th scope="row">FAR · DINOv3-H+</th><td>15/20</td><td>11/20</td><td>8/20</td></tr><tr><th scope="row">FastWAM</th><td>15/20</td><td>6/20</td><td>0/20</td></tr><tr><th scope="row">π₀.₅</th><td>3/20</td><td>0/20</td><td>0/20</td></tr></tbody></table></div>
+<p><strong>Our reading.</strong> The fastest belt separates policies that look similar on the slow belt. The models also differ in architecture, pretraining and adaptation. Delaying the <em>same</em> FAR checkpoint would help isolate the contribution of response time.</p>
+
+<h3>How much task performance survives a single regression pass?</h3>
+<p>NowWAM also drops future prediction and iterative denoising but adapts its visual encoder during training. FAR freezes that encoder too. On LIBERO, both averaged 98.5% success over the same 2,000 episodes. LaWAM reached 98% on the Long suite against 96% for FAR I-JEPA-H. The comparison supports a lean baseline on tasks represented in training; it does not identify the independent benefit of freezing weights. <a href="https://arxiv.org/html/2612.07966v1#S1.T1">Table 1 ↗</a> · <a href="https://arxiv.org/html/2612.07966v1#S4.T2">Table 2 ↗</a></p>
+<p>RoboTwin tests bimanual skills from a head view and two wrist views. Across 50 tasks, two conditions and 100 cases per task and condition, FAR DINOv3-H+ scored 93.00% against ImageWAM's 93.45%. Success criteria and starts matched across methods, while deployment prefixes followed each method's defaults. Changing the frozen encoder also mattered: FAR I-JEPA-H scored 91.51% on the same benchmark. <a href="https://arxiv.org/html/2612.07966v1#S4.T3">Table 3 ↗</a> · <a href="https://arxiv.org/html/2612.07966v1#S4.SS1">§4.1 ↗</a></p>
+
+<h3>Where does the 5.70 ms result come from?</h3>
+<p>These medians time one LIBERO chunk on a single <strong>NVIDIA H100 80 GB HBM3, batch size 1</strong>. The model is I-JEPA-H throughout. The accelerated version preserves the exact native action outputs. <a href="https://arxiv.org/html/2612.07966v1#S4.T5">Table 5 ↗</a></p>
+<div class="far-table"><table><caption>One action chunk · median latency</caption><thead><tr><th>Timing configuration</th><th>Clock boundary</th><th>P50</th></tr></thead><tbody>
+<tr><td>Native eager</td><td>CPU observations → CPU actions</td><td>46.74 ms</td></tr>
+<tr><td>CUDA Graphs + compilation + cached task</td><td>Same CPU → CPU boundary</td><td>7.81 ms</td></tr>
+<tr class="far-highlight"><td>Same optimized network</td><td>External input/output processing excluded</td><td>5.70 ms</td></tr></tbody></table></div>
+<p>A physical camera exposure precedes the first CPU observation. Actuator response follows the last CPU action. Neither delay appears in the CPU-to-CPU times. The reported 5.70 ms therefore cannot establish a physical servo frequency.</p>
+</section>
+
+<section id="transfer"><p class="eyebrow">Conclusion &amp; follow-up</p><h2>Try the smallest experiment that separates speed from policy quality</h2>
+<p><strong>Authors' conclusion.</strong> Frozen perception plus direct action regression is sufficient for strong next-chunk prediction on their familiar tasks. Their largest scope limitation is the closed set of task IDs. They propose pairing the fast executor with a slower agent that interprets language and handles longer-horizon choices. <a href="https://arxiv.org/html/2612.07966v1#S5">§5 ↗</a></p>
+<p><strong>Our proposed test.</strong> Park the wheeled base and try one tabletop moving-cup grasp. Use synchronized head and wrist views and a controller that already accepts the chosen command representation. UMI wrist poses do not directly supply FAR's absolute robot-joint labels. Train a Cartesian action head on retargeted UMI trajectories and run both test conditions through the same IK and gripper adapter. Fisheye projection and hand–eye offsets can change how a small image shift maps to the fingers.</p>
+<p>Use one trained checkpoint. Randomize nominal versus an added 50 ms of command delay at 0 and 6 cm/s. Start with 20 trials per condition, keeping the release sequence, chunk prefix and servo unchanged. Log image timestamps, command application time, cup-to-gripper offset at closure and successful lifts. An offset change confined to the moving condition would support a timing explanation. If the added delay is measured but lowering it yields neither a smaller closure error nor more lifts across repeated blocks, stop prioritizing inference acceleration for this task.</p>
+<details class="far-reproduce"><summary>Reproduce a released simulation baseline</summary>
+<p>With Linux, Python 3.10+, CUDA and EGL, use the authors' installation recipe for FAR, its simulator and checkpoints. The project's evaluation script supports a two-episode smoke test before the full fixed-case benchmark. Run this from the repository's <code>FAR/</code> directory after completing setup. <a href="https://github.com/adobe-research/ASimpleWAM/blob/main/FAR/README.md">Installation and evaluation ↗</a></p>
+<pre><code>MUJOCO_GL=egl python eval.py \
+  --benchmark LIBERO --backbone I-JEPA-H \
+  --simulator "$LIBERO_ROOT" --limit 2 \
+  --output results/far_smoke</code></pre>
+<p>The release includes inference and training code, dataset preparation scripts and fixed simulator cases. Public action checkpoints are listed for LIBERO and RoboTwin. A G1 conveyor dataset or conveyor-specific policy checkpoint was not verified in these releases. <a href="https://huggingface.co/haodongli/FAR/tree/main">Checkpoint files ↗</a> · <a href="https://github.com/adobe-research/ASimpleWAM/tree/main/assets">Evaluation assets ↗</a></p></details>
+</section>
+<footer class="far-footer"><a href="/robot/">← Robotics Daily Brief</a><a href="https://haodong2000.github.io/FAR/">Authors' project and videos ↗</a></footer>
+</main></body></html>

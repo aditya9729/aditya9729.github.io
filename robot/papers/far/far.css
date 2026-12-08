@@ -1,0 +1,48 @@
+.far-skip{position:absolute;left:8px;top:8px;transform:translateY(-200%);background:white;color:#193530;padding:9px;z-index:10}.far-skip:focus{transform:none}
+.far{--far-ink:#153c36;--far-muted:#485e58;--far-line:#c4cfc3;--far-paper:#f7f8ef;--far-accent:#a34920;}
+.far .far-meta,.far .far-small,.far figcaption,.far .far-resources,.far .far-jumps{font-size:.9rem;line-height:1.55}
+.far .far-meta{color:var(--far-muted);margin:1.4rem 0 .6rem}
+.far .far-resources,.far .far-jumps,.far .far-buttons,.far .far-footer{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem}
+.far .far-resources a,.far .far-jumps a,.far .far-footer a{display:inline-flex;align-items:center;min-height:44px}
+.far .far-jumps{border-block:1px solid var(--far-line);margin:1.3rem 0 0;padding:.35rem 0}
+.far section{scroll-margin-top:1rem}
+.far section p{max-width:72ch}
+.far .far-instrument,.far .far-arch{padding:0;margin:1.25rem 0;border-radius:8px;overflow:hidden}
+.far .far-instrument{background:#17252b;color:#e8eddf;border:1px solid #263b42}
+.far-instrument-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font:600 .77rem/1.4 ui-monospace,monospace;padding:.9rem 1rem;border-bottom:1px solid #41545a;}
+.far .far-instrument svg{max-height:260px;width:100%;height:auto;display:block;color:#e8eddf}
+.far .far-instrument figcaption{border-top:1px solid #41545a;padding:.8rem 1rem;color:#d7dfdb;font-size:.81rem;line-height:1.6;background:transparent;margin:0}
+.far-key{display:inline-block;width:.82rem;height:.82rem;border-radius:100%;vertical-align:-.08rem;margin:0 .15rem}
+.ghost-key{border:1px dashed #c2d0ce}.cup-key{background:#f9b17c;margin-left:.7rem}
+.far-lab-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem 1.3rem;padding:.35rem 0;margin:1.1rem 0 .6rem}
+.far-lab-controls label{font-size:.84rem;font-weight:650;line-height:1.45;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.2rem .4rem}
+.far-lab-controls output{font:600 .91rem ui-monospace,monospace;color:var(--far-accent)}
+.far-lab-controls input[type=range]{width:100%;margin:0;min-height:44px;accent-color:var(--far-ink)}
+.far-buttons button{border:1px solid var(--far-line);background:transparent;color:var(--far-ink);padding:.5rem .8rem;min-height:44px;font:600 .84rem/1.3 inherit;font-family:inherit;border-radius:5px;cursor:pointer}
+.far-buttons button:first-child{background:var(--far-ink);color:#faf8ee;border-color:var(--far-ink)}
+.far-buttons button:disabled{opacity:.5;cursor:default}
+.far .far-result{background:var(--far-paper);border-left:3px solid #bc754b;max-width:none;padding:.9rem 1rem;margin:1rem 0 .5rem;color:var(--far-ink)}
+.far-result strong{font:700 1.3rem/1.1 ui-monospace,monospace}
+.far .far-small{margin-top:.55rem;color:var(--far-muted)}
+.far-arch{border:1px solid var(--far-line);background:var(--far-paper)}
+.far .far-arch>figcaption{font-family:ui-monospace,monospace;background:#e8eddf;color:var(--far-ink);border-bottom:1px solid var(--far-line);padding:.8rem 1rem;margin:0}
+.far-chain{padding:1rem clamp(.7rem,3%,2rem) .3rem;display:grid;gap:.6rem}
+.far-arch details{position:relative;background:#fffdf5;border:1px solid var(--far-line);border-radius:4px}
+.far-chain details:not(:last-child)::after{content:"";position:absolute;height:.61rem;left:1.3rem;bottom:-.61rem;border-left:2px solid #779086}
+.far details summary{cursor:pointer;min-height:44px;align-content:center;padding:.7rem .85rem;font-weight:650;font-size:1rem;color:var(--far-ink)}
+.far-arch details p,.far-reproduce p{padding:0 .85rem .8rem;margin:0;font-size:.94rem;line-height:1.6}
+.far-fork{padding:1rem clamp(.7rem,3%,2rem);display:grid;grid-template-columns:1fr 1fr;gap:.7rem;align-items:start}
+.far-fork details{border-top:3px solid #859b83}
+.far .far-table{overflow-x:auto}
+.far .far-table table{border-collapse:collapse;width:100%;min-width:0;font-size:.92rem;line-height:1.45}
+.far-table caption{text-align:left;margin-bottom:.6rem;font-weight:650}
+.far-table :is(td,th){padding:.55rem .5rem;text-align:left;border-bottom:1px solid var(--far-line)}
+.far-table th{font-weight:650}.far-highlight{background:#e9efde}
+.far-reproduce{background:var(--far-paper);border:1px solid var(--far-line);border-radius:5px}
+.far-reproduce summary{padding:.9rem}
+.far pre{background:#17252b;color:#e8eddf;padding:1rem;overflow:auto;margin:.2rem .8rem 1rem;font-size:.84rem;line-height:1.6}
+.far .far-footer{justify-content:space-between;padding:1rem 0 2rem;margin-top:2rem;border-top:1px solid var(--far-line)}
+.far :is(a,button,input,summary):focus-visible{outline:3px solid #a55621;outline-offset:3px}
+@media(max-width:620px){.far-lab-controls,.far-fork{grid-template-columns:1fr}.far-lab-controls{gap:.1rem}.far-lab-controls label{font-size:.95rem}.far-table :is(th,td){padding:.5rem .3rem}.far .far-table table{font-size:.79rem}.far .far-jumps{gap:0 .8rem}.far-buttons{gap:.5rem}.far-instrument-head{font-size:.71rem}.far .far-footer{display:grid}.far .far-instrument figcaption{font-size:.76rem}}
+.far .far-arch details,.far .far-reproduce{margin:0;padding:0}
+.far pre code{font-size:inherit;white-space:pre}

@@ -1,0 +1,35 @@
+{
+  "slug": "far",
+  "title": "A Simple World Action Model",
+  "short": "FAR",
+  "authors": [
+    "Haodong Li",
+    "Shaoteng Liu",
+    "Wei Huang",
+    "Tianyu Wang",
+    "Chongjian Ge",
+    "Shuai Yang",
+    "Chenzhi Liu",
+    "Zanyi Wang",
+    "Xi Chen",
+    "Xiaojuan Qi",
+    "Yukang Chen",
+    "Zhe Lin",
+    "Manmohan Chandraker"
+  ],
+  "affiliation": "UC San Diego and Adobe Research",
+  "arxiv": "2612.07966",
+  "published": "2026-12-04",
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.07966",
+  "topics": [
+    "Policy learning",
+    "Inference latency"
+  ],
+  "embodiments": [
+    "Bimanual",
+    "Stationary humanoid"
+  ],
+  "summary": "Predict an action chunk from frozen visual features. The conveyor experiment asks what faster inference buys in millimeters."
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "pixel-umi",
+  "title": "Pixel-UMI: Learning Environment-Aware Whole-Body Manipulation from Sensorized Human Demonstrations",
+  "short": "Pixel-UMI",
+  "authors": [
+    "Jason Jingzhou Liu",
+    "Tony Tao",
+    "Deepak Pathak",
+    "Ruslan Salakhutdinov"
+  ],
+  "affiliation": "Carnegie Mellon University",
+  "arxiv": "2611.03647",
+  "published": "2026-11-02",
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2611.03647",
+  "topics": [
+    "UMI & retargeting",
+    "Whole-body control"
+  ],
+  "embodiments": [
+    "Wheeled bimanual",
+    "Human demonstration"
+  ],
+  "summary": "Retarget a demonstrated wrist path while accounting for the robot’s links, obstacles and controller delay."
+}

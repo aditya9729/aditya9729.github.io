@@ -1,0 +1,28 @@
+.replay .resources,.r2-nav{font-size:.9rem}
+.r2-nav{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;border-block:1px solid #cbd2c7;margin:1.2rem 0 0}
+.r2-nav a{display:inline-flex;align-items:center;min-height:44px}
+.r2-arch,.r2-work{background:#eef1e7;border:1px solid #bfcdbf;border-radius:5px;padding:clamp(.9rem,3vw,1.75rem)}
+.replay .r2-arch>figcaption{font-family:ui-monospace,monospace;margin:0 0 1rem;color:#305549}
+.r2-pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+.replay .r2-arch details{background:#fffdf5;border:1px solid #a9b9ad;margin:0}
+.replay .r2-arch .r2-gate{border-left:4px solid #ad4a29}
+.r2-stem{height:18px;width:50%;border-right:2px solid #778f7e}
+.replay summary{cursor:pointer;min-height:40px;align-content:center}
+.r2-controls{display:flex;gap:.8rem;flex-wrap:wrap}
+.r2-controls label{font-size:.9rem;display:grid;gap:3px;font-weight:600}
+.r2-controls select{background:#fffdf7;border:1px solid #8d9e91;padding:.4rem .7rem;border-radius:3px;min-height:44px}
+#r2-bars{background:#1d3932;color:#f1f4e4;border-radius:4px;margin:1.4rem 0 .8rem;padding:1.1rem clamp(.8rem,3vw,1.5rem)}
+#r2-bars h3{font-size:clamp(1.25rem,3vw,1.65rem);margin:0 0 1rem;color:#f1f4e4}
+#r2-bars dl{display:grid;grid-template-columns:auto 1fr;gap:.8rem 1rem;margin:0}
+#r2-bars :is(dt,dd){display:flex;align-items:center;font:600 .91rem/1.5 ui-monospace,monospace;margin:0}
+#r2-bars dd{justify-content:space-between;gap:1rem}
+.r2-segments{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;flex:1}
+.r2-segments i{border:1px solid #889e8f;height:14px;border-radius:1px}
+.r2-segments i.filled{background:#dbe89a;border-color:#dbe89a}
+#r2-bars .r2-missing{font-size:.8rem;color:#cfdbcf;font-weight:400}
+.r2-work .note{font-size:.85rem;color:#43594f}
+.r2-table{overflow:auto;max-width:100%}
+.r2-table table{min-width:360px}
+.r2-table caption{text-align:left;line-height:1.45;padding:6px 0}
+.replay section :is(h2,h3){max-width:27em}
+@media(max-width:560px){.r2-pair{grid-template-columns:1fr;gap:.4rem}.r2-work{padding:.75rem}.r2-work details{padding:.35rem .5rem}.r2-controls label{flex:1 1 155px}.r2-nav{gap:0 .85rem}#r2-bars dd{gap:.4rem}#r2-bars dl{gap:.7rem .5rem}.r2-segments{gap:2px}}
