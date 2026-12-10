@@ -1,59 +1,63 @@
 {
-  "asOf": "2026-12-09T08:45:40-05:00",
-  "headline": "Fed day: Bitcoin demand improves, but confirmation is still pending",
-  "summary": "SPY finished Dec 8 at $724.36 (4 p.m. ET), then traded at $722.89 at 8:13 a.m. Dec 9. Tuesday's index recovery masked weak participation. Bitcoin ETF inflows rose to $418.2 million on Dec 8, but the Fed decision today at 2 p.m. ET, Broadcom results after the close and CPI tomorrow at 8:30 a.m. ET favor waiting over chasing prices.",
+  "asOf": "2026-12-10T08:11:01-05:00",
+  "headline": "Higher-for-longer Fed outlook; Bitcoin breakout meets a difficult retest",
+  "summary": "Pre-CPI edition. The Fed raised its target to 4.00–4.25% on Dec 9 and its median end-2027 rate projection rose to 4.6% from 4.1%. SPY closed Dec 9 at $724.75 (4 p.m. ET) and was $720.74 at 7:49 a.m. ET Dec 10. Bitcoin closed its Dec 9 UTC session at $50,438.99 but slipped back to $48,221.50 at 7:54:12 a.m. ET. Wait for the 8:30 a.m. CPI release and subsequent price confirmation.",
   "ideas": [
     {
       "symbol": "SPY",
       "action": "Wait",
-      "why": "Tuesday's $724.36 regular close remains below the old $725.67 cancellation threshold. The previous recovery trade is canceled.",
-      "trigger": "After Dec 10 CPI, require a regular-session close above $736.20 and an orderly higher-low retest before reassessing a new trade.",
-      "exit": "Abandon the fresh recovery watch if the regular-session close breaks below $718.92 before entry; review Dec 11.",
-      "risk": "Fed and inflation surprises may cause gaps. No active entry or target.",
+      "why": "Dec 9 regular close $724.75; the session reversed from a $714.55 low but remained below the old recovery threshold.",
+      "trigger": "After CPI, require a regular-session close above $736.20 and a successful higher-low retest before considering a new setup.",
+      "exit": "The previous recovery watch's $718.92 closing cancellation remains in force; review Dec 11. The old trade remains canceled.",
+      "risk": "Inflation surprises and narrow participation may cause gaps; no confirmed entry.",
       "sources": [
         {
           "label": "SPY daily prices",
           "url": "https://stockanalysis.com/etf/spy/history/"
         },
         {
-          "label": "Federal Reserve December calendar",
-          "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+          "label": "Federal Reserve decision",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm?v=2"
         },
         {
-          "label": "BLS release schedule",
-          "url": "https://www.bls.gov/schedule/2026/"
+          "label": "Fed projections",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
+        },
+        {
+          "label": "BLS CPI calendar",
+          "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
         }
       ]
     },
     {
       "symbol": "NVDA",
       "action": "Avoid new entries",
-      "why": "The Dec 8 regular close was $129.86. The Dec 4 SEC late-filing notice identifies material financial control weaknesses, without identified misstatements of previously issued statements.",
-      "trigger": "Review the actual quarterly filing and remediation disclosures, then require a regular-session close above $141.18 before reconsidering.",
-      "exit": "The earlier recovery idea remains canceled. Abandon a new recovery thesis if reporting deteriorates or the stock closes below $126.54, the Dec 7 low.",
-      "risk": "The expected filing deadline and Broadcom earnings today add substantial event risk. No new entry.",
+      "why": "Dec 9 regular close $132.82. The quarterly filing is now available; material control weaknesses remain, and maximum gross guarantee exposure is $118B, not an actual loss or currently payable debt.",
+      "trigger": "Require evidence of effective remediation and a regular-session close above $141.18 before reconsidering.",
+      "exit": "Abandon the recovery watch if the stock closes below $126.54 or reporting risks worsen.",
+      "risk": "Financing, project completion and control risks can persist despite strong revenue growth. Broadcom's earnings do not eliminate these risks.",
       "sources": [
         {
-          "label": "NVIDIA SEC filing",
-          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
+          "label": "NVIDIA quarterly filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
         },
         {
-          "label": "NVDA daily prices",
+          "label": "NVDA prices",
           "url": "https://stockanalysis.com/stocks/nvda/history/"
         },
         {
-          "label": "Broadcom earnings announcement",
-          "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announce-fourth-quarter-and-fiscal-year-2026"
+          "label": "Broadcom results filed with SEC",
+          "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm"
         }
       ]
     },
     {
       "symbol": "BTC",
-      "action": "Wait for daily confirmation",
-      "why": "Coinbase BTC/USD was $49,805.95 at 8:41:58 a.m. ET on Dec 9, above the $48,736.65 Dec 7 high intraday. The completed Dec 8 UTC close was only $47,283.62. Farside reports $214.0M and $418.2M net inflows on Dec 7 and 8.",
-      "trigger": "Require a completed Coinbase UTC daily close above $48,736.65, followed by a higher low and sustained spot demand. Reassess after CPI; do not chase the current incomplete candle.",
-      "exit": "The original Dec 7 rebound watch is canceled on a daily close below $42,883.56; review by Dec 11.",
-      "risk": "A large rebound does not establish a durable trend; ETF flows may be revised and are not a price forecast.",
+      "action": "Wait for retest",
+      "why": "Coinbase Dec 9 UTC close $50,438.99 cleared $48,736.65; Dec 10 7:54:12 a.m. ET spot $48,221.50 is back below it. Farside reports $177.1M Dec 9 ETF net inflows, the third positive session.",
+      "trigger": "After CPI, look for a completed UTC close reclaiming $48,736.65 and a sustained higher-low retest; do not treat the partial candle as confirmation.",
+      "exit": "Original rebound watch canceled on a completed UTC close below $42,883.56; review Dec 11.",
+      "risk": "The retest is unresolved and ETF inflows do not guarantee a price increase.",
       "sources": [
         {
           "label": "Coinbase BTC/USD via ChartExchange",
@@ -64,24 +68,36 @@
           "url": "https://farside.co.uk/btc/"
         },
         {
-          "label": "Federal Reserve December calendar",
-          "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+          "label": "Federal Reserve decision",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm?v=2"
+        },
+        {
+          "label": "BLS CPI calendar",
+          "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
         }
       ]
     }
   ],
   "sources": [
     {
-      "label": "Federal Reserve December calendar",
-      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+      "label": "Federal Reserve decision",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm?v=2"
     },
     {
-      "label": "BLS release schedule",
-      "url": "https://www.bls.gov/schedule/2026/"
+      "label": "Fed projections",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
     },
     {
-      "label": "Broadcom earnings announcement",
-      "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announce-fourth-quarter-and-fiscal-year-2026"
+      "label": "BLS CPI calendar",
+      "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+    },
+    {
+      "label": "Broadcom results filed with SEC",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm"
+    },
+    {
+      "label": "NVIDIA quarterly filing",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
     },
     {
       "label": "SPY daily prices",
@@ -94,14 +110,14 @@
   ],
   "community": [
     {
-      "label": "Reddit · BitcoinMarkets Dec 9",
-      "note": "Participants debate whether renewed ETF buying can support a recovery; historical-cycle analogies and price targets remain speculative. Individual comment times were not consistently available.",
-      "url": "https://www.reddit.com/r/BitcoinMarkets/comments/1yghwyh/daily_discussion_wednesday_december_09_2026/"
+      "label": "Reddit · Bitcoin Dec 10",
+      "note": "Some participants favor long-term accumulation after the decline, while others expect another test of lower prices. Historical recoveries do not guarantee future returns; comment times are not synchronized.",
+      "url": "https://www.reddit.com/r/Bitcoin/comments/1yhchxd/daily_discussion_december_10_2026/"
     },
     {
-      "label": "Reddit · wallstreetbets Dec 9",
-      "note": "The daily thread includes conflicting dip-buying and recession views, not evidence of market-wide sentiment.",
-      "url": "https://www.reddit.com/r/wallstreetbets/comments/1ygnf4v/daily_discussion_thread_for_december_9_2026/"
+      "label": "Reddit · wallstreetbets Dec 10",
+      "note": "Participants disagree about whether NVIDIA's strong results outweigh reporting concerns and about the CPI reaction. The small sample is not market-wide sentiment.",
+      "url": "https://www.reddit.com/r/wallstreetbets/comments/1yhg2xk/daily_discussion_thread_for_december_10_2026/"
     }
   ]
 }
