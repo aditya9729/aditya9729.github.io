@@ -1,123 +1,138 @@
 {
-  "asOf": "2026-12-10T08:11:01-05:00",
-  "headline": "Higher-for-longer Fed outlook; Bitcoin breakout meets a difficult retest",
-  "summary": "Pre-CPI edition. The Fed raised its target to 4.00–4.25% on Dec 9 and its median end-2027 rate projection rose to 4.6% from 4.1%. SPY closed Dec 9 at $724.75 (4 p.m. ET) and was $720.74 at 7:49 a.m. ET Dec 10. Bitcoin closed its Dec 9 UTC session at $50,438.99 but slipped back to $48,221.50 at 7:54:12 a.m. ET. Wait for the 8:30 a.m. CPI release and subsequent price confirmation.",
+  "asOf": "2026-12-11T08:10:57-05:00",
+  "headline": "Broad selloff and failed Bitcoin retest favor patience",
+  "summary": "December 10 regular-session SPY close $703.50, down 2.93%. November CPI was 3.7% year over year and core CPI 2.9%. Bitcoin's December 10 UTC close was $46,882.95, down 7.05%, reversing the previous breakout. U.S. spot Bitcoin ETFs recorded $40.8 million in net withdrawals. Defensive liquidity and confirmed recovery setups are preferable to chasing an early bounce. Prices are not live.",
   "ideas": [
     {
-      "symbol": "SPY",
-      "action": "Wait",
-      "why": "Dec 9 regular close $724.75; the session reversed from a $714.55 low but remained below the old recovery threshold.",
-      "trigger": "After CPI, require a regular-session close above $736.20 and a successful higher-low retest before considering a new setup.",
-      "exit": "The previous recovery watch's $718.92 closing cancellation remains in force; review Dec 11. The old trade remains canceled.",
-      "risk": "Inflation surprises and narrow participation may cause gaps; no confirmed entry.",
+      "symbol": "SGOV",
+      "action": "Defensive cash alternative",
+      "why": "December 10 close $100.50, 4 p.m. NAV $100.51; issuer's December 9 30-day SEC yield 3.97%.",
+      "trigger": "Compare current bid/ask with current NAV and other cash alternatives.",
+      "exit": "Reassess when liquidity is needed or yield or premium becomes unattractive.",
+      "risk": "Yield changes; ETF not FDIC-insured.",
       "sources": [
         {
-          "label": "SPY daily prices",
-          "url": "https://stockanalysis.com/etf/spy/history/"
+          "label": "iShares fund data",
+          "url": "https://www.ishares.com/us/products/314116/ishares-03-month-treasury-bond-etf"
         },
         {
-          "label": "Federal Reserve decision",
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm?v=2"
+          "label": "U.S. Treasury daily yields",
+          "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?page=28&type=daily_treasury_yield_curve"
+        }
+      ]
+    },
+    {
+      "symbol": "DG",
+      "action": "Watch",
+      "why": "December 10 close $134.83, up 0.12% against the market selloff; reported quarterly comparable sales grew 3.1%.",
+      "trigger": "Wait for a completed regular-session recovery above $136.05 and a stable retest before designing a new public trade plan.",
+      "exit": "Abandon this watch on a completed daily close below $130 or materially weaker guidance; review December 18.",
+      "risk": "Cash conversion and execution risks; no confirmed trade entry.",
+      "sources": [
+        {
+          "label": "Dollar General earnings",
+          "url": "https://investor.dollargeneral.com/news-detail/dollar-general-corporation-reports-third-quarter-2026-results/7c1a8c7e-01ff-48d3-ad86-95c0b7c1198c"
         },
         {
-          "label": "Fed projections",
-          "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
+          "label": "DG historical prices",
+          "url": "https://stockanalysis.com/stocks/dg/history/"
+        }
+      ]
+    },
+    {
+      "symbol": "AVGO",
+      "action": "Wait",
+      "why": "December 10 close $322.66 (+1.99%) after earnings, but intraday high $345.70 was not sustained.",
+      "trigger": "Require a regular-session close above $328.92 followed by a higher-low retest.",
+      "exit": "Abandon watch on close below $300.75 or weaker demand guidance; review December 18.",
+      "risk": "AI customer concentration, financing and valuation risk.",
+      "sources": [
+        {
+          "label": "Broadcom SEC earnings release",
+          "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm"
         },
         {
-          "label": "BLS CPI calendar",
-          "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+          "label": "AVGO historical prices",
+          "url": "https://chartexchange.com/symbol/nasdaq-avgo/historical/"
         }
       ]
     },
     {
       "symbol": "NVDA",
-      "action": "Avoid new entries",
-      "why": "Dec 9 regular close $132.82. The quarterly filing is now available; material control weaknesses remain, and maximum gross guarantee exposure is $118B, not an actual loss or currently payable debt.",
-      "trigger": "Require evidence of effective remediation and a regular-session close above $141.18 before reconsidering.",
-      "exit": "Abandon the recovery watch if the stock closes below $126.54 or reporting risks worsen.",
-      "risk": "Financing, project completion and control risks can persist despite strong revenue growth. Broadcom's earnings do not eliminate these risks.",
+      "action": "Avoid new speculative entries",
+      "why": "December 10 close $125.57, down 5.46%, below prior $126.54 cancellation level; quarterly filing describes customer-infrastructure financing guarantees.",
+      "trigger": "Only reassess after credible financial control remediation and repaired price structure.",
+      "exit": "Previous recovery watch canceled; no automatic re-entry.",
+      "risk": "Contingent guarantees and project-financing risk; not evidence of realized losses.",
       "sources": [
         {
-          "label": "NVIDIA quarterly filing",
+          "label": "NVIDIA quarterly SEC filing",
           "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
         },
         {
-          "label": "NVDA prices",
-          "url": "https://stockanalysis.com/stocks/nvda/history/"
-        },
-        {
-          "label": "Broadcom results filed with SEC",
-          "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm"
+          "label": "NVDA historical prices",
+          "url": "https://stockanalysis.com/stocks/nvda/history/?period=daily"
         }
       ]
     },
     {
       "symbol": "BTC",
-      "action": "Wait for retest",
-      "why": "Coinbase Dec 9 UTC close $50,438.99 cleared $48,736.65; Dec 10 7:54:12 a.m. ET spot $48,221.50 is back below it. Farside reports $177.1M Dec 9 ETF net inflows, the third positive session.",
-      "trigger": "After CPI, look for a completed UTC close reclaiming $48,736.65 and a sustained higher-low retest; do not treat the partial candle as confirmation.",
-      "exit": "Original rebound watch canceled on a completed UTC close below $42,883.56; review Dec 11.",
-      "risk": "The retest is unresolved and ETF inflows do not guarantee a price increase.",
+      "action": "Wait; failed breakout",
+      "why": "Coinbase December 10 UTC close $46,882.95; December 11 5:31:08 a.m. ET spot $46,749.56. ETF flows turned negative.",
+      "trigger": "Old recovery watch expires December 11; a new watch would require a UTC close above $48,736.65 and successful retest.",
+      "exit": "No confirmed entry; old watch expires rather than being extended automatically.",
+      "risk": "High volatility and discontinuous moves; ETF flows are not a standalone signal.",
       "sources": [
         {
-          "label": "Coinbase BTC/USD via ChartExchange",
+          "label": "Coinbase BTC/USD historical prices via ChartExchange",
           "url": "https://chartexchange.com/symbol/crypto-btcusd/historical?exchange=coinbase"
         },
         {
           "label": "Farside Bitcoin ETF flows",
-          "url": "https://farside.co.uk/btc/"
-        },
-        {
-          "label": "Federal Reserve decision",
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm?v=2"
-        },
-        {
-          "label": "BLS CPI calendar",
-          "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+          "url": "https://farside.co.uk/btc/?from=article-links"
         }
       ]
     }
   ],
   "sources": [
     {
-      "label": "Federal Reserve decision",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm?v=2"
+      "label": "BLS November CPI",
+      "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm"
     },
     {
-      "label": "Fed projections",
-      "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
-    },
-    {
-      "label": "BLS CPI calendar",
-      "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
-    },
-    {
-      "label": "Broadcom results filed with SEC",
-      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm"
-    },
-    {
-      "label": "NVIDIA quarterly filing",
-      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
+      "label": "U.S. Treasury daily yields",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?page=28&type=daily_treasury_yield_curve"
     },
     {
       "label": "SPY daily prices",
-      "url": "https://stockanalysis.com/etf/spy/history/"
+      "url": "https://finance.yahoo.com/quote/SPY/history/?p=spy"
+    },
+    {
+      "label": "December 10 market breadth",
+      "url": "https://golong.si/market/2026-12-10/"
+    },
+    {
+      "label": "iShares fund data",
+      "url": "https://www.ishares.com/us/products/314116/ishares-03-month-treasury-bond-etf"
+    },
+    {
+      "label": "Broadcom SEC earnings release",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm"
+    },
+    {
+      "label": "NVIDIA quarterly SEC filing",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
     },
     {
       "label": "Farside Bitcoin ETF flows",
-      "url": "https://farside.co.uk/btc/"
+      "url": "https://farside.co.uk/btc/?from=article-links"
     }
   ],
   "community": [
     {
-      "label": "Reddit · Bitcoin Dec 10",
-      "note": "Some participants favor long-term accumulation after the decline, while others expect another test of lower prices. Historical recoveries do not guarantee future returns; comment times are not synchronized.",
-      "url": "https://www.reddit.com/r/Bitcoin/comments/1yhchxd/daily_discussion_december_10_2026/"
-    },
-    {
-      "label": "Reddit · wallstreetbets Dec 10",
-      "note": "Participants disagree about whether NVIDIA's strong results outweigh reporting concerns and about the CPI reaction. The small sample is not market-wide sentiment.",
-      "url": "https://www.reddit.com/r/wallstreetbets/comments/1yhg2xk/daily_discussion_thread_for_december_10_2026/"
+      "label": "Reddit BitcoinMarkets December 11",
+      "note": "Participants disagree whether the rejection near $50,000 is a failed relief rally or relative resilience; small qualitative sample, comment times not synchronized.",
+      "url": "https://www.reddit.com/r/BitcoinMarkets/comments/1yi3899/daily_discussion_friday_december_11_2026/"
     }
   ]
 }
