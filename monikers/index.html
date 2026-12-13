@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#6c45e8">
+  <title>NAME DROP — Big clues. Bad acting.</title>
+  <meta name="description" content="Your group chat has a game night. A free, open Monikers-style party game: one deck, two teams, three ridiculous rounds. Create a room and play with friends.">
+  <meta property="og:title" content="NAME DROP — Big clues. Bad acting.">
+  <meta property="og:description" content="One deck. Three rounds. Absolutely no dignity required. A free online Monikers-style party game for 4–20 friends.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Lilita+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to game</a>
+  <div class="page-ribbon" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="wordmark" href="./" aria-label="NAME DROP home"><span class="brand-spark" aria-hidden="true">✳</span><span>NAME<br>DROP<span class="brand-dot">.</span></span></a>
+    <div class="header-actions">
+      <button class="text-button" data-action="rules"><span aria-hidden="true">?</span> How to play</button>
+      <button id="sound-toggle" class="icon-button" data-action="sound" aria-label="Turn on sound effects" aria-pressed="false" title="Sound effects"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path id="sound-waves" d="m16 9 6 6m0-6-6 6"/></svg></button>
+    </div>
+  </header>
+  <div id="connection-banner" class="connection-banner" hidden role="status"></div>
+  <main id="main" tabindex="-1"><div class="boot"><span class="loader"></span><p>Shuffling the good stuff…</p></div></main>
+  <footer class="site-footer"><span>Made for your favorite people.</span><span><a href="https://github.com/aditya9729/aditya9729.github.io/tree/main/monikers" target="_blank" rel="noopener noreferrer">Open source</a><span class="footer-dot">•</span><button data-action="rules">Rules</button><span class="footer-dot">•</span><span class="unofficial">Unofficial Monikers-style game</span></span></footer>
+  <dialog id="rules-dialog" class="modal rules-modal" aria-labelledby="rules-title">
+    <div class="modal-header"><span class="eyebrow">EVERYONE CAN PLAY</span><button class="icon-button close-modal" data-action="close-rules" aria-label="Close rules">×</button></div>
+    <div class="modal-body">
+      <h2 id="rules-title">Same cards.<br><span class="violet-text">Less and less sense.</span></h2>
+      <p class="intro-copy">A game of descriptions, one-word clues, and deeply questionable acting. Here's everything you need.</p>
+      <div class="rules-setup"><span class="rule-bubble">1</span><div><h3>Gather your people</h3><p>4–20 players, split into two teams with at least two people each. Everyone joins the room on their own phone. Play in person, or use your favorite voice/video call. The game doesn't include a call.</p></div></div>
+      <div class="rules-setup"><span class="rule-bubble">2</span><div><h3>Build one shared deck</h3><p>Pick card packs, add your own inside jokes, and let the host start. Quick start builds the deck for you. Choose-your-cards mode lets everyone select their favorites first. The <strong>same deck is used in all three rounds.</strong></p></div></div>
+      <div class="round-rules">
+        <article class="round-rule describe"><div class="round-rule-top"><span class="round-glyph" aria-hidden="true">✳</span><span>ROUND 01</span></div><h3>Describe it.</h3><p>Say almost anything to help your team guess the name. Describe the card, read its description, do an impression.</p><p class="rule-no">Don't say any part of the name on the card.</p><div class="rule-example"><small>THE CARD: SANTA CLAUS</small>“Red suit. Reindeer. Very busy in December.”</div></article>
+        <article class="round-rule one-word"><div class="round-rule-top"><span class="round-glyph" aria-hidden="true">…</span><span>ROUND 02</span></div><h3>One word.</h3><p>Say exactly one word. You can repeat that word, but you can't change it. Everyone has seen these cards before!</p><p class="rule-no">No gestures, sound effects, or part of the name.</p><div class="rule-example"><small>SAME CARD: SANTA CLAUS</small>“Chimney.”</div></article>
+        <article class="round-rule charades"><div class="round-rule-top"><span class="round-glyph" aria-hidden="true">☺</span><span>ROUND 03</span></div><h3>Act it out.</h3><p>Use gestures and your finest acting to bring the card to life. Let your team do the talking.</p><p class="rule-no">No words. Sound effects only if the host enables them.</p><div class="rule-example"><small>YOU KNOW THIS ONE BY NOW</small>Mime a big belly and hauling a sack.</div></article>
+      </div>
+      <div class="rules-bottom"><div><h3>On your turn</h3><p>One person gives clues; their teammates guess out loud. Only the clue giver sees the card. Tap <strong>Got it!</strong> for a correct answer, or <strong>Skip</strong> to move on for free. Skipped cards wait until the next turn. Teams alternate; the clue giver rotates.</p></div><div><h3>Beat the clock</h3><p>The default turn is 60 seconds. A turn ends when time runs out or there are no cards left to try. A round ends when every card has been guessed. The host can pause, and the clue giver can undo a mistaken tap during their turn.</p></div><div><h3>Take the glory</h3><p>Classic scoring awards 1–4 points per card, based on difficulty. Simple scoring gives one point per card. Scores carry across all three rounds. The team with the most points wins. Ties share the glory!</p></div></div>
+      <div class="rules-note"><strong>The best clue is an inside joke.</strong><span>Remember what happened in round one. That's where the magic comes from.</span></div>
+      <button class="button primary rules-done" data-action="close-rules">Got it. Let's play!</button>
+    </div>
+  </dialog>
+  <dialog id="small-dialog" class="modal small-modal" aria-labelledby="small-dialog-title"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+  <noscript><div class="noscript">NAME DROP needs JavaScript to keep your room in sync. Enable it in your browser, then refresh.</div></noscript>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
