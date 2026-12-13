@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "api_version": "1.0.1",
+  "player_count": 6,
+  "checks": [
+    {
+      "name": "deployed API reports healthy version 1.0.1",
+      "passed": true
+    },
+    {
+      "name": "five simultaneous joins return five valid independent sessions",
+      "passed": true
+    },
+    {
+      "name": "all six sessions authenticate and see six unique players balanced 3\u20133",
+      "passed": true
+    },
+    {
+      "name": "five simultaneous ready actions and host start succeed",
+      "passed": true
+    },
+    {
+      "name": "all six test players left; test room closed",
+      "passed": true
+    }
+  ],
+  "http_requests": 25,
+  "http_status_counts": {
+    "200": 19,
+    "201": 6
+  },
+  "max_concurrent_requests": 6,
+  "errors": [],
+  "cleanup_failures": [],
+  "elapsed_seconds": 42.01,
+  "scope": "Targeted post-deployment verification of session-first join ordering; no full-game repetition."
+}

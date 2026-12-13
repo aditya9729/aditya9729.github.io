@@ -1,0 +1,87 @@
+{
+  "status": "passed",
+  "player_count": 6,
+  "checks": [
+    {
+      "name": "five simultaneous joins: six unique players, teams balanced 3\u20133",
+      "passed": true
+    },
+    {
+      "name": "six concurrent settings/readiness mutations preserve players and start correctly",
+      "passed": true
+    },
+    {
+      "name": "six simultaneous identical action retries score exactly once",
+      "passed": true
+    },
+    {
+      "name": "six racing fresh action IDs: one score, five stale-card rejections",
+      "passed": true
+    },
+    {
+      "name": "six-player polling soak with concurrent score/undo/skip",
+      "passed": true,
+      "duration_seconds": 67.06,
+      "requests": 111,
+      "score_undo_skip_cycles": 6,
+      "poll_failures": 0
+    },
+    {
+      "name": "round 1: all 20 distinct cards scored",
+      "passed": true
+    },
+    {
+      "name": "round 2: all 20 distinct cards scored",
+      "passed": true
+    },
+    {
+      "name": "complete six-player game: same deck in three rounds, scores preserved on six reconnects",
+      "passed": true,
+      "correct_answers": 60,
+      "unique_givers": 6,
+      "total_points": 114,
+      "final_team_scores": [
+        62,
+        52
+      ]
+    }
+  ],
+  "errors": [],
+  "http_requests": 259,
+  "http_status_counts": {
+    "200": 248,
+    "201": 6,
+    "409": 5
+  },
+  "request_kind_counts": {
+    "health": 1,
+    "create": 1,
+    "join": 5,
+    "poll": 5,
+    "settings": 1,
+    "ready": 10,
+    "start": 1,
+    "begin-turn": 14,
+    "got-it": 78,
+    "undo": 8,
+    "end-turn": 11,
+    "next-turn": 11,
+    "soak-poll": 93,
+    "skip": 6,
+    "next-round": 2,
+    "reconnect": 6,
+    "leave": 6
+  },
+  "max_concurrent_requests": 6,
+  "cleanup_failures": [],
+  "poll_failures": [],
+  "latency_scope": "Measured through the execution environment network; not a browser performance benchmark.",
+  "latency_ms": {
+    "min": 2300.6,
+    "median": 3092.2,
+    "p95": 3643.7,
+    "max": 5331.8
+  },
+  "elapsed_seconds": 457.79,
+  "requests_completed": 259
+}

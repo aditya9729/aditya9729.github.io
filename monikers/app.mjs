@@ -135,11 +135,14 @@ function schedulePoll(delay) {
 async function poll() {
   if (!room) return;
   if (pollBusy || actionBusy) { schedulePoll(450); return; }
-  pollBusy = true; const code = room.code; const mutation = lastMutation;
+  pollBusy = true; const session = room; const code = session.code; const mutation = lastMutation;
   try {
     const payload = await request(`/api/rooms/${code}`);
-    if (room?.code === code && mutation === lastMutation) adopt(payload);
+    if (room === session && mutation === lastMutation) adopt(payload);
   } catch (error) {
+    // A delayed response belongs to the seat that requested it, even when a
+    // player has already rejoined the same room code with a different token.
+    if (room !== session || mutation !== lastMutation) return;
     if ([401,403,404,410].includes(error.status)) {
       forgetRoom(); toast(error.status === 403 ? 'You’re no longer in that room. Join or create another one.' : 'That room has closed or expired. Let’s start a new one.', true);
     } else { connectionFailures++; banner('Connection interrupted. Your seat is saved—we’re reconnecting.', true); }
@@ -226,7 +229,7 @@ function finished() {
 }
 function draftView() {
   const draft = view.draft;
-  return `${roomTopbar('Pick your chaos.')}<div class="draft-intro"><span class="eyebrow">THE SAME CARDS RETURN IN ALL THREE ROUNDS</span><h2>${draft.submitted?'Excellent taste.':'Which ones make you laugh?'}</h2><p>Choose <strong>${draft.required} cards</strong> to add to the shared deck. Pick names you know—or a description you can make work.</p></div>${draft.submitted?`<section class="draft-wait"><div class="big-check" aria-hidden="true">✓</div><h3>Your cards are in.</h3><p>${draft.completed}/${draft.total} players have chosen. The game starts when everyone is done.</p></section>`:`<div class="draft-grid">${draft.hand.map(card=>`<button class="draft-card ${draftSelected.has(card.id)?'selected':''}" data-action="draft-card" data-card="${escape(card.id)}" aria-pressed="${draftSelected.has(card.id)}"><span class="draft-check" aria-hidden="true">${draftSelected.has(card.id)?'✓':''}</span><span class="point-pip">${view.settings.scoring==='simple'?1:card.points} pt</span><h3>${escape(card.title)}</h3><p>${escape(card.description)}</p></button>`).join('')}</div><div class="draft-bottom"><p><strong>${draftSelected.size}/${draft.required}</strong> selected<br>${draft.completed}/${draft.total} players ready</p>${button('These are my cards', 'draft-submit', 'primary', draftSelected.size===draft.required?'':'disabled')}</div>`}${rosterStrip()}${hostClaim()}`;
+  return `${roomTopbar('Pick your chaos.')}<div class="draft-intro"><span class="eyebrow">THE SAME CARDS RETURN IN ALL THREE ROUNDS</span><h2>${draft.submitted?'Excellent taste.':'Which ones make you laugh?'}</h2><p>Choose <strong>${draft.required} cards</strong> to add to the shared deck. Pick names you know—or a description you can make work.</p></div>${draft.submitted?`<section class="draft-wait"><div class="big-check" aria-hidden="true">✓</div><h3>Your cards are in.</h3><p>${draft.completed}/${draft.total} players have chosen. The game starts when everyone is done.</p></section>`:`<div class="draft-grid">${draft.hand.map(card=>`<button id="draft-card-${escape(card.id)}" class="draft-card ${draftSelected.has(card.id)?'selected':''}" data-action="draft-card" data-card="${escape(card.id)}" aria-pressed="${draftSelected.has(card.id)}"><span class="draft-check" aria-hidden="true">${draftSelected.has(card.id)?'✓':''}</span><span class="point-pip">${view.settings.scoring==='simple'?1:card.points} pt</span><h3>${escape(card.title)}</h3><p>${escape(card.description)}</p></button>`).join('')}</div><div class="draft-bottom"><p><strong>${draftSelected.size}/${draft.required}</strong> selected<br>${draft.completed}/${draft.total} players ready</p>${button('These are my cards', 'draft-submit', 'primary', draftSelected.size===draft.required?'':'disabled')}</div>`}${rosterStrip()}${hostClaim()}`;
 }
 function roomSignature() {
   if (!view) return '';

@@ -138,7 +138,7 @@ export async function handleRequest(request, db) {
     const path = new URL(request.url).pathname.replace(/\/+$/, '');
     if (request.method === 'GET' && path === '/api/health') {
       await db.prepare('SELECT 1 FROM rooms LIMIT 1').first();
-      return response(request, { ok: true, game: 'NAME DROP', version: '1.0.0', serverNow: Date.now() });
+      return response(request, { ok: true, game: 'NAME DROP', version: '1.0.1', serverNow: Date.now() });
     }
     if (request.method === 'POST' && path === '/api/rooms') {
       await rateLimit(db, request, 'create', 25, 60 * 60 * 1000);
@@ -168,8 +168,25 @@ export async function handleRequest(request, db) {
       await rateLimit(db, request, 'join', 120, 10 * 60 * 1000);
       const body = await readBody(request);
       const token = randomToken(), playerId = crypto.randomUUID();
-      const result = await updateRoom(db, code, playerId, (state, now) => joinGame(state, { id: playerId, name: body.name, now }), { allowMissing: true });
-      await db.prepare('INSERT INTO sessions (token_hash, room_code, player_id, created_at) VALUES (?1, ?2, ?3, ?4)').bind(await hash(token), code, playerId, Date.now()).run();
+      // Provision the capability before making the seat visible. If this write
+      // fails, no player/name is stranded in the lobby without a usable token.
+      await loadRoom(db, code, Date.now());
+      const tokenHash = await hash(token);
+      await db.prepare('INSERT INTO sessions (token_hash, room_code, player_id, created_at) VALUES (?1, ?2, ?3, ?4)').bind(tokenHash, code, playerId, Date.now()).run();
+      let result;
+      try {
+        result = await updateRoom(db, code, playerId, (state, now) => joinGame(state, { id: playerId, name: body.name, now }), { allowMissing: true });
+      } catch (error) {
+        // A full/started room or invalid nickname must not retain an unused
+        // credential. A cleanup failure cannot grant access: membership is
+        // checked on every authenticated request.
+        try {
+          await db.prepare('DELETE FROM sessions WHERE token_hash = ?1').bind(tokenHash).run();
+        } catch (cleanupError) {
+          console.error('Room join credential cleanup error', cleanupError?.name, cleanupError?.message);
+        }
+        throw error;
+      }
       return response(request, { token, playerId, ...result }, 201);
     }
     const playerId = await playerFor(db, request, code);

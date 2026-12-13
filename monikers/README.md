@@ -62,10 +62,12 @@ Open `http://localhost:8080/monikers/`. The checked-in public service allows loc
 Node.js 24 is recommended; the integration tests use its built-in SQLite module.
 
 ```bash
-node --test monikers/engine.test.mjs monikers/server/server.test.mjs
+node --test monikers/engine.test.mjs monikers/server/server.test.mjs monikers/tests/*.test.mjs
 ```
 
-The tests cover the three-round lifecycle, exact deck reuse, skips, card privacy, roles, malformed actions, stale/double submissions, concurrent joins, server deadlines, custom cards, drafting, reconnecting, and host changes.
+The 60 tests cover the three-round lifecycle, exact deck reuse, skips, card privacy, roles, malformed actions, stale/double submissions, concurrent joins, server deadlines, custom cards, drafting, reconnecting, and host changes. The stress suite simulates 250 six-player games and includes delayed-response and storage-failure regression tests.
+
+See [the six-player stress-test report](./STRESS-TEST.md) for live concurrency results, browser checks, fixes, and the bounded production-test harness.
 
 ## Host your own room service
 

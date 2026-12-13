@@ -12,3 +12,17 @@ Verified on December 12, 2026 (Eastern time).
 A player session originally collided with the hosting gateway's standard Authorization header. The released app uses its own X-Room-Token header; both production and browser tests verified this fix.
 
 This verifies the listed flows, not a guarantee of universal browser/device coverage or unlimited concurrency. The configured room limit is 20 players; the largest concurrent integration test used eight joins.
+
+## Six-player stress verification — December 13, 2026
+
+- 60 automated tests passed, including 250 simulated six-player games, 750 rounds, 59,438 transitions, and 20,766 rejected adversarial actions.
+- The bounded production run completed 259 HTTP requests with a maximum of six in flight: 254 successes and five expected stale-card rejections; no unexpected errors or cleanup failures.
+- A 67.06-second mixed-action/polling soak completed 111 requests without lost cards, score drift, leaked current answers, or polling failures.
+- All six players took clue-giver turns; the same 20 cards appeared in all three rounds. The final 114 points matched independent scoring, and six simultaneous reconnects restored the results.
+- A separate six-player browser room passed simultaneous joins and draft submissions, a matching countdown, hidden answers, refresh while paused, host/giver departure, host transfer, and continued play.
+- Regression checks reproduced and fixed delayed polling responses crossing room sessions, an unreachable player after a failed credential write, keyboard focus loss when selecting draft cards, and mobile overflow with long custom text or enlarged fonts.
+- Narrow-layout retests checked a 320px frame (305px usable width with scrollbar), including 200% root text in the lobby and draft. Long custom text no longer expanded the page; keyboard selection retained focus.
+- All created test participants left their rooms successfully.
+- After publishing backend v1.0.1, a focused six-session production retest passed all 25 requests, including simultaneous joins, authenticated reads, readiness, game start, and room cleanup.
+
+See [STRESS-TEST.md](./STRESS-TEST.md) and its linked machine-readable results for exact scope and reproduction commands. The HTTP run measures one six-player room; it is not a maximum-capacity, geographic-latency, or device-compatibility certification.
