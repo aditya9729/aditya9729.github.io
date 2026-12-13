@@ -26,3 +26,15 @@ This verifies the listed flows, not a guarantee of universal browser/device cove
 - After publishing backend v1.0.1, a focused six-session production retest passed all 25 requests, including simultaneous joins, authenticated reads, readiness, game start, and room cleanup.
 
 See [STRESS-TEST.md](./STRESS-TEST.md) and its linked machine-readable results for exact scope and reproduction commands. The HTTP run measures one six-player room; it is not a maximum-capacity, geographic-latency, or device-compatibility certification.
+
+## GitHub support update — December 13, 2026
+
+- Added direct repository star links in the header and footer, with an optional, dismissible support card below the final game scores.
+- Verified the displayed count against the actual public GitHub repository count. The separate enhancement module validates responses, caches verified counts for 15 minutes, and hides unavailable counts without blocking play.
+- Focused module checks covered real zero and positive counts, multiple badges, fresh and expired caches, blocked browser storage, malformed responses, the wrong repository, API rejection, offline failures, and the five-second timeout.
+- The four existing asynchronous frontend regression tests passed after integration; both JavaScript modules passed syntax checks.
+- Browser checks covered 320px and 390px phone frames and a 1440px desktop frame. The home screen had no horizontal overflow at the checked widths, including 200% root text at 320px. Testing also identified and fixed pre-existing home-screen overflow from enlarged headings and round labels.
+- A local final-score fixture exercised the real finished-screen renderer and click handler. The support card stayed within the narrow frame, **Maybe later** removed it, focus returned to **Run it back**, and dismissal persisted after refresh in that tab.
+- The links open the existing repository in a new tab. GitHub handles sign-in and starring; the game does not automatically star the repository, change counts on clicks, or require a star to play.
+
+This frontend-only update does not change room storage, game rules, or the multiplayer service. The end-of-game visual fixture was local QA data and is not included in the published files.

@@ -2,6 +2,8 @@
 
 A free, open-source, unofficial Monikers-style game for **4–20 friends**, hosted at **https://aditya9729.github.io/monikers/**.
 
+Enjoyed the game? **[Star the project on GitHub](https://github.com/aditya9729/aditya9729.github.io)** to support it and help people discover it. Stars belong to the existing repository; playing never requires a GitHub account or a star.
+
 One shared deck. Two teams. Three increasingly ridiculous rounds: **Describe → One word → Charades**. The names, descriptions, artwork, and interface in this project are original. This is not affiliated with or endorsed by the publishers of Monikers.
 
 ## Play
@@ -36,6 +38,9 @@ The default turn is 60 seconds. Skipped cards stay aside until that turn ends, t
 - Timed turns, scoring, free skips, undo, host pause/resume, player removal, and rematches.
 - Refresh recovery in the same tab; host transfer when leaving and host takeover after 90 seconds without host activity.
 - Responsive phone controls, keyboard shortcuts for the clue giver, optional sound, and reduced-motion support.
+- Optional GitHub support links, a real repository star count, and a dismissible card after the final scores.
+
+The star count comes from GitHub's public repository API, with a 15-minute browser cache. If the API is unavailable, the button still works and the count stays hidden. Following the link opens GitHub, where the player can sign in and press **Star**; clicks in the game do not increment the count. The after-game card's **Maybe later** choice is remembered for the current tab session.
 
 ## Architecture
 

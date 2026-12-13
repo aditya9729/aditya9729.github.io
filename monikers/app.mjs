@@ -30,10 +30,11 @@ let formDrafts = {};
 let dialogReturnFocus;
 let pendingConfirm;
 let lastMutation = 0;
+let supportDismissed = safeRead(sessionStorage, 'namedrop:support-dismissed') === 'true';
 const roundTitles = ['Describe it.', 'One word.', 'Act it out.'];
 const roundDescriptions = ['Use all the words, impressions, and gestures you need. Your team guesses the name on the card.', 'Same deck. Exactly one word per card. Your team can make as many guesses as they like.', 'Same deck, zero words. Your dramatic moment has arrived. Make your team guess by acting it out.'];
 const roundConstraints = settings => ['Don’t say any part of the name on the card.', 'One word only. You can repeat it. No gestures or sound effects.', settings?.soundEffects ? 'No words. Gestures and nonverbal sound effects are allowed.' : 'No words or sound effects. Let your gestures do the talking.'];
-const pendingControlSelector = 'select[data-setting], input[data-setting], input[name="pack"], #custom-form button[type="submit"], [data-action]:not([data-action="rules"]):not([data-action="share"]):not([data-action="copy-code"]):not([data-action="leave"]):not([data-action="draft-card"])';
+const pendingControlSelector = 'select[data-setting], input[data-setting], input[name="pack"], #custom-form button[type="submit"], [data-action]:not([data-action="rules"]):not([data-action="share"]):not([data-action="copy-code"]):not([data-action="leave"]):not([data-action="draft-card"]):not([data-action="dismiss-support"])';
 
 function setPendingControls(pending) {
   for (const element of $$(pendingControlSelector, main)) {
@@ -222,10 +223,14 @@ function recapStage() {
   const reasons = { 'time':'The clock had other plans.', 'timeout':'The clock had other plans.', 'manual':'A little breather before the next team.', 'all-skipped':'Every remaining card was skipped. They’ll return next turn.', 'no-cards':'Every remaining card was skipped. They’ll return next turn.', 'giver-left':'The clue giver left. Your points are saved.' };
   return `${progress()}<div class="turn-recap"><span class="eyebrow">${isRoundEnd?'THE WHOLE DECK. DONE.':escape(view.teams[last?.team??0].name)}</span><h2>${isRoundEnd?'Round complete!':'Time to switch.'}</h2><p>${isRoundEnd?'Same cards next round. A whole new kind of chaos.':escape(reasons[last?.reason]||'Nice work. Let the next team have their moment.')}</p>${isRoundEnd?`<div class="round-scores">${view.teams.map(team=>`<div class="round-score-card"><strong>+${team.roundScores[view.round-1]}</strong><p>${escape(team.name)}</p><small>${team.score} total points</small></div>`).join('')}</div>`:`<div class="recap-points"><strong>+${last?.points||0}</strong><span>points this turn</span></div>`}${last?.cards?.length?`<div class="recap-cards">${last.cards.map(card=>`<span class="recap-card">${escape(card.title)}<b>+${card.points}</b></span>`).join('')}</div>`:'<p class="recap-empty">No cards this time. The comeback will be spectacular.</p>'}<div class="recap-actions">${amHost()?button(isRoundEnd?`Next: ${roundTitles[view.round]}`:'Next team’s turn',isRoundEnd?'next-round':'next-turn','primary'):`<p>Waiting for ${escape(playerName(view.hostId))} to start ${isRoundEnd?'the next round':'the next turn'}.</p>`}</div>${isRoundEnd?'<p class="hint" style="color:#fff9;margin:15px 0 0">The team with fewer total points starts the next round.</p>':''}</div>`;
 }
+function supportCard() {
+  if (supportDismissed) return '';
+  return `<aside class="support-card" aria-labelledby="support-title"><div class="support-spark" aria-hidden="true">★</div><div class="support-copy"><span class="eyebrow">GOOD TIMES. FREE GAME.</span><h2 id="support-title">Enjoyed the chaos?</h2><p>A GitHub star helps more people find NAME DROP. It’s a little way to support the game.</p><div class="support-actions"><a class="button primary" href="https://github.com/aditya9729/aditya9729.github.io" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">★</span> Star on GitHub<span class="sr-only"> (opens in a new tab)</span></a><button type="button" class="support-dismiss" data-action="dismiss-support">Maybe later</button></div><p class="support-note">Opens GitHub. Sign in there and tap Star. Playing here is always free.</p></div></aside>`;
+}
 function finished() {
   const winnerIds = view.winner?.teamIds || [];
   const title = view.winner?.tied ? 'Shared glory.<br><span>Double the legends.</span>' : `${escape(view.teams[winnerIds[0]??0].name)}<br><span>take the glory.</span>`;
-  return `${roomTopbar('Absolute scenes.')}<section class="game-stage finished-stage"><div class="stage-inner"><div class="winner-kicker">THREE ROUNDS. ZERO DIGNITY. ALL LEGENDS.</div><h2 class="winner-title">${title}</h2><p>We’ll be talking about that charades round for a while.</p><div class="winner-scores"><div class="winner-row header"><span>TEAM</span><span>DESCRIBE</span><span>ONE WORD</span><span>CHARADES</span><span>TOTAL</span></div>${view.teams.map(team=>`<div class="winner-row"><span>${escape(team.name)}</span>${team.roundScores.map(score=>`<span>${score}</span>`).join('')}<strong>${team.score}</strong></div>`).join('')}</div><div class="winner-actions">${amHost()?button('Run it back', 'rematch', 'violet'):'<p>Ready for a rematch? Your host can start another game.</p>'}${button('Copy room invite','share','subtle')}</div><p class="winner-footnote">Same friends, fresh deck. A rematch returns everyone to the lobby.</p></div></section>${rosterStrip()}${hostClaim()}<div class="mobile-leave-container">${button('Leave room','leave','small subtle')}</div>`;
+  return `${roomTopbar('Absolute scenes.')}<section class="game-stage finished-stage"><div class="stage-inner"><div class="winner-kicker">THREE ROUNDS. ZERO DIGNITY. ALL LEGENDS.</div><h2 class="winner-title">${title}</h2><p>We’ll be talking about that charades round for a while.</p><div class="winner-scores"><div class="winner-row header"><span>TEAM</span><span>DESCRIBE</span><span>ONE WORD</span><span>CHARADES</span><span>TOTAL</span></div>${view.teams.map(team=>`<div class="winner-row"><span>${escape(team.name)}</span>${team.roundScores.map(score=>`<span>${score}</span>`).join('')}<strong>${team.score}</strong></div>`).join('')}</div><div class="winner-actions">${amHost()?button('Run it back', 'rematch', 'violet'):'<p>Ready for a rematch? Your host can start another game.</p>'}${button('Copy room invite','share','subtle')}</div><p class="winner-footnote">Same friends, fresh deck. A rematch returns everyone to the lobby.</p></div></section>${supportCard()}${rosterStrip()}${hostClaim()}<div class="mobile-leave-container">${button('Leave room','leave','small subtle')}</div>`;
 }
 function draftView() {
   const draft = view.draft;
@@ -303,6 +308,12 @@ document.addEventListener('click', async event => {
   if (type==='rules') { openRules(); return; }
   if (type==='close-rules') { closeRules(); return; }
   if (type==='sound') { soundOn=!soundOn; safeWrite(localStorage,'namedrop:sound',String(soundOn)); syncSoundButton(); if(soundOn) sound(740,.12); return; }
+  if (type==='dismiss-support') {
+    supportDismissed = true; safeWrite(sessionStorage, 'namedrop:support-dismissed', 'true');
+    element.closest('.support-card')?.remove();
+    ($('[data-action="rematch"]', main) || $('.winner-actions [data-action="share"]', main))?.focus({ preventScroll:true });
+    return;
+  }
   if (type==='close-small') { smallDialog.close(); dialogReturnFocus?.focus?.(); return; }
   if (type==='confirm-action') { smallDialog.close(); const action=pendingConfirm; pendingConfirm=null; if(action) await act(action); return; }
   if (!view) return;
