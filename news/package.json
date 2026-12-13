@@ -1,0 +1,8 @@
+{
+  "name": "context-news",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A free static news reader with context and optional recall.",
+  "scripts": {"test": "node --test tests/learning.test.mjs"}
+}
