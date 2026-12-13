@@ -16,6 +16,7 @@ let lastRender = '';
 let pollTimer;
 let pollBusy = false;
 let actionBusy = false;
+let pendingAction = null;
 let connectionFailures = 0;
 let toastTimer;
 let offsetMs = 0;
@@ -32,6 +33,20 @@ let lastMutation = 0;
 const roundTitles = ['Describe it.', 'One word.', 'Act it out.'];
 const roundDescriptions = ['Use all the words, impressions, and gestures you need. Your team guesses the name on the card.', 'Same deck. Exactly one word per card. Your team can make as many guesses as they like.', 'Same deck, zero words. Your dramatic moment has arrived. Make your team guess by acting it out.'];
 const roundConstraints = settings => ['Don’t say any part of the name on the card.', 'One word only. You can repeat it. No gestures or sound effects.', settings?.soundEffects ? 'No words. Gestures and nonverbal sound effects are allowed.' : 'No words or sound effects. Let your gestures do the talking.'];
+const pendingControlSelector = 'select[data-setting], input[data-setting], input[name="pack"], #custom-form button[type="submit"], [data-action]:not([data-action="rules"]):not([data-action="share"]):not([data-action="copy-code"]):not([data-action="leave"]):not([data-action="draft-card"])';
+
+function setPendingControls(pending) {
+  for (const element of $$(pendingControlSelector, main)) {
+    if (pending) {
+      if (!element.hasAttribute('data-busy-disabled')) element.dataset.busyDisabled = String(element.disabled);
+      element.disabled = true;
+    } else if (element.hasAttribute('data-busy-disabled')) {
+      element.disabled = element.dataset.busyDisabled === 'true';
+      delete element.dataset.busyDisabled;
+    }
+  }
+  main.setAttribute('aria-busy', String(pending));
+}
 
 function toast(message, error = false) {
   const element = $('#toast');
@@ -132,7 +147,8 @@ async function poll() {
 }
 async function act(action, source) {
   if (actionBusy || !room) return false;
-  actionBusy = true; lastMutation++; if (source) { source.disabled = true; source.classList.add('is-loading'); }
+  actionBusy = true; pendingAction = action.type; lastMutation++; setPendingControls(true);
+  if (source) { source.disabled = true; source.classList.add('is-loading'); }
   const requestId = crypto.randomUUID();
   if (['begin-turn','got-it','skip','undo','pause','resume','end-turn'].includes(action.type)) action.turnId = view?.turn?.id;
   try {
@@ -144,7 +160,8 @@ async function act(action, source) {
     if ([401,403,404,410].includes(error.status) && ['not_in_room','invalid_token','room_not_found','room_expired'].includes(error.code)) forgetRoom();
     return false;
   } finally {
-    actionBusy = false; if (source?.isConnected) { source.disabled = false; source.classList.remove('is-loading'); }
+    actionBusy = false; pendingAction = null; setPendingControls(false);
+    if (source?.isConnected) { source.disabled = false; source.classList.remove('is-loading'); }
     schedulePoll(350);
   }
 }
@@ -157,7 +174,7 @@ function renderHome() {
   if (joinCode) { setTimeout(() => { $('#join-name')?.focus({ preventScroll:true }); $('#join-form')?.scrollIntoView({ behavior:'smooth', block:'center' }); }, 100); }
 }
 function roomTopbar(title = 'The green room.') {
-  return `<div class="room-topbar"><div class="room-title"><div class="eyebrow">${view.phase === 'lobby' ? 'MAKE YOURSELF AT HOME' : 'NAME DROP / GAME NIGHT'}</div><h1>${title}</h1></div><div class="room-tools"><button class="code-tag" data-action="copy-code" title="Copy room code"><small>ROOM CODE</small>${escape(view.code)}</button>${button('Copy invite', 'share', 'small')}<button class="leave-button" data-action="leave">Leave room</button></div></div>${view.notice ? `<div class="notice" role="status">${escape(view.notice)}</div>` : ''}`;
+  return `<div class="room-topbar"><div class="room-title"><div class="eyebrow">${view.phase === 'lobby' ? 'MAKE YOURSELF AT HOME' : 'NAME DROP / GAME NIGHT'}</div><h1>${title}</h1></div><div class="room-tools"><button class="code-tag" data-action="copy-code" title="Copy room code"><small>ROOM CODE</small>${escape(view.code)}</button>${button('Copy invite', 'share', 'small')}${amHost()&&view.phase!=='lobby'?button('Manage players','manage-players','small subtle manage-players-button','id="manage-players-trigger"'):''}<button class="leave-button" data-action="leave">Leave room</button></div></div>${view.notice ? `<div class="notice" role="status">${escape(view.notice)}</div>` : ''}`;
 }
 function teamRoster(team) {
   const players = view.players.filter(player => player.team === team.id);
@@ -227,6 +244,7 @@ function renderRoom(force = false) {
   else if (view.phase === 'draft') main.innerHTML = draftView();
   else if (view.phase === 'finished') main.innerHTML = finished();
   else main.innerHTML = `${roomTopbar(view.phase==='ready'?'You’re up.':view.phase==='playing'?'Make it a good one.':'Good stuff.')} ${scores()}<section class="game-stage"><div class="stage-inner">${view.phase==='ready'?readyStage():view.phase==='playing'?playingStage():recapStage()}</div></section>${rosterStrip()}${hostClaim()}<div class="mobile-leave-container">${button('Leave room','leave','small subtle mobile-leave','style="display:none"')}</div>`;
+  if (pendingAction) setPendingControls(true);
   if (focused && document.getElementById(focused)) {
     const element = document.getElementById(focused); element.focus({ preventScroll:true });
     if (selection && typeof element.setSelectionRange==='function') { try { element.setSelectionRange(...selection); } catch { /* Non-text inputs have no range. */ } }
@@ -249,10 +267,27 @@ setInterval(updateTimer, 100);
 
 function openRules() { dialogReturnFocus=document.activeElement; if (!rulesDialog.open) rulesDialog.showModal(); }
 function closeRules() { rulesDialog.close(); dialogReturnFocus?.focus?.(); }
+function openPlayerManager() {
+  if (!amHost()) return;
+  dialogReturnFocus=document.activeElement;
+  smallDialog.innerHTML=`<div class="manage-header"><h2 id="small-dialog-title">Your people.</h2>${button('×','close-small','icon-button manage-close','aria-label="Close player management"')}</div><p>Someone stepped out? Remove them here so the game can keep going.</p><ul class="manage-roster">${view.players.map(player=>`<li class="manage-player"><span class="avatar" aria-hidden="true">${initial(player.name)}</span><span class="manage-player-copy"><strong>${escape(player.name)}</strong><span>${escape(view.teams[player.team].name)} · ${player.isHost?'Host':player.online?'Online':'Away / reconnecting'}</span></span>${player.id===myId()?'<span class="badge">YOU</span>':button('Remove','kick','small subtle',`data-player="${escape(player.id)}" aria-label="Remove ${escape(player.name)}"`)}</li>`).join('')}</ul><div class="manage-note">Removing a player during card selection restarts the lobby. During a game, removing the last person on a team also returns everyone to the lobby.</div>${button('Done','close-small','primary full')}`;
+  if (!smallDialog.open) smallDialog.showModal();
+  $('.manage-close',smallDialog)?.focus();
+}
+function removalDescription(playerId) {
+  const player=view.players.find(player=>player.id===playerId);
+  let description=`${player?.name||'This player'} will leave the room.`;
+  if(view.phase==='draft') description+=' Card selection will be cancelled and everyone will return to the lobby to deal new hands.';
+  else if(!['lobby','finished'].includes(view.phase)&&player&&view.players.filter(member=>member.team===player.team).length===1) description+=' They are the last person on their team, so everyone will return to the lobby and scores will reset.';
+  else if(view.turn?.giverId===playerId&&view.phase==='ready') description+=' The next teammate will become the clue giver.';
+  else if(view.turn?.giverId===playerId&&view.phase==='playing') description+=' Their turn will end. Points already earned will stay.';
+  return description;
+}
 function confirmAction(title, description, label, action) {
   pendingConfirm=action; dialogReturnFocus=document.activeElement;
   smallDialog.innerHTML=`<h2 id="small-dialog-title">${escape(title)}</h2><p>${escape(description)}</p><div class="modal-actions">${button('Stay here','close-small','subtle')}${button(escape(label),'confirm-action','primary')}</div>`;
-  smallDialog.showModal();
+  if (!smallDialog.open) smallDialog.showModal();
+  $('[data-action="close-small"]',smallDialog)?.focus();
 }
 async function copy(text, success) {
   try { await navigator.clipboard.writeText(text); }
@@ -268,10 +303,11 @@ document.addEventListener('click', async event => {
   if (type==='close-small') { smallDialog.close(); dialogReturnFocus?.focus?.(); return; }
   if (type==='confirm-action') { smallDialog.close(); const action=pendingConfirm; pendingConfirm=null; if(action) await act(action); return; }
   if (!view) return;
+  if (type==='manage-players') { openPlayerManager(); return; }
   if (type==='copy-code') { await copy(view.code,'Room code copied. Round up your people.'); return; }
   if (type==='share') { const url=new URL(location.href); url.search=''; url.searchParams.set('room',view.code); await copy(url.href,'Invite link copied. Send it to your group.'); return; }
   if (type==='leave') { confirmAction('Heading out?','You’ll leave this room. Your friends can keep playing.','Leave room',{type:'leave'}); return; }
-  if (type==='kick') { confirmAction('Remove this player?',`${playerName(element.dataset.player)} will leave the room.`,'Remove player',{type:'kick',playerId:element.dataset.player}); return; }
+  if (type==='kick') { confirmAction('Remove this player?',removalDescription(element.dataset.player),'Remove player',{type:'kick',playerId:element.dataset.player}); return; }
   if (type==='end-turn') { confirmAction('Call it a turn?','Your points stay. The remaining cards go to the next team.','End turn',{type:'end-turn'}); return; }
   if (type==='rename-team') {
     const team=view.teams[Number(element.dataset.team)]; dialogReturnFocus=element;
@@ -330,6 +366,10 @@ document.addEventListener('submit', async event => {
 for (const dialog of [rulesDialog,smallDialog]) dialog.addEventListener('click', event => {
   if(event.target!==dialog) return; const rect=dialog.getBoundingClientRect();
   if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom){dialog.close();dialogReturnFocus?.focus?.();}
+});
+smallDialog.addEventListener('close', () => {
+  const target=dialogReturnFocus?.isConnected?dialogReturnFocus:$('#manage-players-trigger')||$('.header-actions [data-action="rules"]');
+  target?.focus?.({preventScroll:true});
 });
 document.addEventListener('keydown', event => {
   if(event.repeat||event.ctrlKey||event.metaKey||event.altKey||rulesDialog.open||smallDialog.open||/INPUT|TEXTAREA|SELECT/.test(event.target.tagName)||event.target.isContentEditable||event.target.closest('button,a')) return;
