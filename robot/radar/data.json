@@ -1,6 +1,52 @@
 {
-  "checked_at": "2026-12-14T19:58:17Z",
+  "checked_at": "2026-12-14T21:04:33Z",
   "entries": [
+    {
+      "arxiv_id": "2612.18396",
+      "date_note": "Original arXiv v1 submission December 11; newly discovered in the December 14 listing. Author-reported physical G1 results, not a wheeled deployment.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T21:04:33Z",
+      "id": "sigma-0-2026-12-11",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T21:04:33Z",
+      "organization": "Shanghai Jiao Tong University · Beihang University · University of Michigan · Beijing Zhongguancun Academy",
+      "related_source": "https://shengyin1224.github.io/sigma0-humanoid/",
+      "source_date": "2026-12-11",
+      "summary": "Sigma-0 pools human and robot demonstrations through measured root, head, wrist and fingertip geometry, coupling scene-space contact targets with progress-aware chunk stitching; on three physical G1 tasks, adding heterogeneous data raised held-out object success from 8.3% to 61.7%. The interface suggests separating achieved trajectories from controller commands, but its legged balance and independently articulated fingertips need replacement for wheels and low-DOF grippers.",
+      "title": "Sigma-0: learn achieved geometry instead of controller-specific commands",
+      "topics": [
+        "action chunks",
+        "data mixtures",
+        "human demonstrations",
+        "retargeting",
+        "whole-body control"
+      ],
+      "updated_at": "2026-12-14T21:04:33Z",
+      "url": "https://arxiv.org/abs/2612.18396v1"
+    },
+    {
+      "arxiv_id": "2612.17745",
+      "date_note": "Earlier useful reference: original v1 submission December 10, discovered during this review. Simulation results; no physical deployment claim.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T21:04:33Z",
+      "id": "laxe-2026-12-10",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T21:04:33Z",
+      "organization": "Meta · University of California, Irvine",
+      "related_source": "https://facebookresearch.github.io/laxe/",
+      "source_date": "2026-12-10",
+      "summary": "A video encoder compresses 17 frames into one latent, and a Cosmos3-Nano world-action decoder reconstructs video and embodiment-specific controls; the latent policy reaches 49.7% success on simulated RoboLab-120 versus 40.3% for matched-data Xiaomi-Robotics-1. This motivates shared pretraining across robot and human footage, although scene-layout mismatch still causes transfer failures and wheeled bimanual contact performance remains unverified.",
+      "title": "LAXE: share one latent action head across robot and human video",
+      "topics": [
+        "data mixtures",
+        "human demonstrations",
+        "latent actions",
+        "pretraining",
+        "WAM inference"
+      ],
+      "updated_at": "2026-12-14T21:04:33Z",
+      "url": "https://arxiv.org/abs/2612.17745v1"
+    },
     {
       "arxiv_id": "2612.18627",
       "date_note": "Preprint v1 submitted December 11; paper dated December 14. Quantitative latency measured on eight H100 GPUs; author-reported results.",
