@@ -7,6 +7,27 @@
   const unreadButton = document.getElementById('unread-filter');
   const storageStatus = document.getElementById('storage-status');
   const key = 'robot-notebook-reading-v1';
+  // Older cached Pages documents can receive the current script before their HTML refreshes.
+  if (!savedButton || !unreadButton) {
+    const legacyFilter = () => {
+      const query = form.elements.q.value.trim().toLowerCase();
+      const topic = form.elements.topic.value;
+      const embodiment = form.elements.embodiment.value;
+      let count = 0;
+      cards.forEach(card => {
+        const matches = (card.dataset.search || card.textContent.toLowerCase()).includes(query)
+          && (!topic || JSON.parse(card.dataset.topics || '[]').includes(topic))
+          && (!embodiment || JSON.parse(card.dataset.embodiments || '[]').includes(embodiment));
+        card.hidden = !matches;
+        if (matches) count += 1;
+      });
+      if (status) status.textContent = count + ' of ' + cards.length + ' papers';
+    };
+    form.addEventListener('input', legacyFilter);
+    form.addEventListener('submit', event => { event.preventDefault(); legacyFilter(); });
+    legacyFilter();
+    return;
+  }
   let reading = {};
   let storageAvailable = true;
   try {

@@ -139,6 +139,8 @@ a.concept-card:hover { border-color: #8aa68f; background: #edf1e7; }
 .editionlist li { padding: .75rem 0; border-bottom: 1px solid var(--line); }
 .editionlist a { display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; }
 .footer { margin-top: 4rem; padding-block: 1.7rem; color: var(--sub); font-size: .81rem; }
+.footer > .shell { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.8rem; }
+.footer > .shell > a { display: inline-flex; align-items: center; min-height: 44px; }
 /* Shared reader furniture; custom Pixel-UMI and FAR labs are left intact. */
 .lesson, .imported { max-width: 1080px; padding: clamp(2rem, 5vw, 4rem) clamp(20px, 5vw, 64px) 4rem; margin-inline: auto; }
 .lesson.pixel-paper { max-width: 980px; }

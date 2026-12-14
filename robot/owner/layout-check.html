@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Layout check · developer tool</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;color:#172b35;background:#f1f4f5}
+*{box-sizing:border-box}body{margin:0}main{max-width:1200px;margin:auto;padding:20px}
+h1{font-size:1.3rem;margin:0 0 10px}p{line-height:1.5}a{color:#175f78}
+.controls{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin:18px 0}
+label{display:grid;gap:6px;font-size:.9rem;font-weight:600}
+select{font:inherit;max-width:100%;padding:10px;background:white;color:inherit;border:1px solid #899ba2;border-radius:5px}
+select:focus-visible,a:focus-visible{outline:3px solid #dc8c25;outline-offset:3px}
+output{display:block;min-height:3.5em;line-height:1.5;margin:12px 0;font-family:ui-monospace,monospace;white-space:pre-wrap}
+.stage{overflow:auto;padding:5px;margin:0 -5px 20px}iframe{display:block;width:390px;height:760px;border:0;outline:1px solid #899ba2;background:white}
+.note{font-size:.9rem;color:#455d68;margin:8px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Layout check · developer tool</h1>
+<p class="note">Render a notebook page at an actual CSS-pixel width. Metrics only read the same-origin frame. <a href="/robot/">Return to notebook</a></p>
+<div class="controls">
+<label for="route">Page
+<select id="route">
+<option value="/robot/">Daily front page</option>
+<option value="/robot/papers/atlas/">Atlas lesson</option>
+<option value="/robot/papers/pixel-umi/">Pixel-UMI lesson</option>
+<option value="/robot/papers/far/">FAR lesson</option>
+<option value="/robot/concepts/latency/">Latency concept</option>
+<option value="/robot/add/">Add paper</option>
+</select>
+</label>
+<label for="width">Frame width
+<select id="width">
+<option value="320">320 px</option>
+<option value="390" selected>390 px</option>
+<option value="768">768 px</option>
+<option value="1024">1024 px</option>
+</select>
+</label>
+</div>
+<output id="metrics" aria-live="polite">Loading /robot/ at 390 px…</output>
+<div class="stage"><iframe id="preview" title="Notebook layout preview" src="/robot/" width="390" height="760"></iframe></div>
+<p class="note">A horizontal scrollbar outside the frame lets a narrow developer window display wider tests. Inside the frame, document scroll width should match the viewport unless the page intentionally scrolls horizontally.</p>
+</main>
+<script>
+'use strict';
+const frame=document.getElementById('preview');
+const route=document.getElementById('route');
+const width=document.getElementById('width');
+const metrics=document.getElementById('metrics');
+function measure(){
+  try{
+    const view=frame.contentWindow;
+    const doc=frame.contentDocument;
+    if(!doc||!doc.documentElement)throw new Error('unavailable');
+    const viewport=view.innerWidth;
+    const scroll=doc.documentElement.scrollWidth;
+    metrics.textContent='Route: '+view.location.pathname+' · requested width: '+width.value+' px\ninnerWidth: '+viewport+' px · documentElement.scrollWidth: '+scroll+' px · '+(scroll>viewport?'horizontal overflow: '+(scroll-viewport)+' px':'no document overflow');
+  }catch(error){
+    metrics.textContent='Metrics unavailable. The frame must finish loading a same-origin page.';
+  }
+}
+function afterLayout(){requestAnimationFrame(()=>requestAnimationFrame(measure));}
+frame.addEventListener('load',()=>{
+  afterLayout();
+  try{const fonts=frame.contentDocument.fonts;if(fonts)fonts.ready.then(afterLayout);}catch(error){}
+});
+route.addEventListener('change',()=>{
+  metrics.textContent='Loading '+route.value+' at '+width.value+' px…';
+  frame.src=route.value;
+});
+width.addEventListener('change',()=>{
+  frame.style.width=width.value+'px';
+  frame.width=width.value;
+  afterLayout();
+});
+window.addEventListener('resize',afterLayout);
+</script>
+</body>
+</html>
