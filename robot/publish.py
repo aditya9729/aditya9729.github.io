@@ -59,7 +59,7 @@ def records():
 def shell(title, route, body, script=""):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f6f1"><meta name="description" content="A robotics engineering notebook. Understand the method, inspect the evidence, and leave with an experiment."><title>{esc(title)} · Robot Notebook</title><link rel="canonical" href="{PUBLIC}{route}"><link rel="icon" href="/robot/assets/mark.svg"><link rel="stylesheet" href="/robot/assets/site.css">{script}<link rel="stylesheet" href="/robot/assets/notebook.css?v=20261213"></head>
-<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><div class="barinner"><a class="brand" href="/robot/">Robot Notebook</a><nav aria-label="Notebook"><a href="/robot/">Today</a><a href="/robot/#library">Papers</a><a href="/robot/concepts/">Concepts</a><a href="/robot/add/">Add paper +</a></nav></div></header>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><div class="barinner"><a class="brand" href="/robot/">Robot Notebook</a><nav aria-label="Notebook"><a href="/robot/">Today</a><a href="/robot/#library">Papers</a><a href="/robot/concepts/">Concepts</a><a href="/robot/radar/">Radar</a><a href="/robot/add/">Add paper +</a></nav></div></header>
 <main class="shell" id="main">{body}</main><footer class="footer"><div class="shell"><span>Read the method. Check the evidence. Try an experiment.</span><a href="/notebook.html">Aditya Gudal’s research portfolio ↗</a></div></footer></body></html>
 """
 
@@ -168,6 +168,11 @@ def library(catalog, editions):
 <p class="meta" id="storage-status">Saved papers and reading progress stay on this browser.</p></section>
 <section class="sectionline" id="editions"><div class="section-heading"><h2>Past editions</h2><p class="muted">Every selection keeps its original publication dates and permanent link.</p></div><ul class="editionlist">{links}</ul></section>'''
 
+def research_focus():
+    focus = load(ROOT / 'research-focus.json')
+    groups = ''.join('<article><h3>'+esc(group['title'])+'</h3><p class="focus-topics">'+esc(' · '.join(group['topics']))+'</p><p>'+esc(group['detail'])+'</p></article>' for group in focus['groups'])
+    return '<section class="research-focus" id="research-focus"><div class="focus-heading"><div><p class="eyebrow">The research focus</p><h2>'+esc(focus['platform'])+'</h2></div><a class="radar-link" href="/robot/radar/">Open the hourly radar ↗</a></div><p>'+esc(focus['description'])+'</p><details><summary>Coverage across the whole system</summary><div class="focus-grid">'+groups+'</div></details><p class="meta">Daily: selected papers and complete lessons. Hourly radar: source links, short summaries, competitor developments and ideas. Publication dates stay separate from discovery dates.</p></section>'
+
 def learning_paths():
     return '''<section class="sectionline" id="learning"><div class="section-heading"><h2>Find your way into a paper</h2><a href="/robot/concepts/">All concepts ↗</a></div><div class="learning-paths">
 <article class="path-card"><h3>From a human demo to robot motion</h3><p>Start with camera frames, then retarget a grasp and account for the robot’s whole body.</p><a href="/robot/concepts/camera-frames/">Camera frames</a> · <a href="/robot/papers/universal-manipulation-interface-2402-10329/">UMI</a> · <a href="/robot/papers/pixel-umi/">Pixel-UMI</a></article>
@@ -234,7 +239,7 @@ def build(edition=None):
         edition_dir=editions_folder/day
         output[edition_dir/'edition.json']=encode(ed)
         output[edition_dir/'index.html']=shell(datename(day),f"/robot/editions/{day}/",brief(ed,catalog))
-    home=brief(editions[-1],catalog,True)+library(catalog,editions)
+    home=brief(editions[-1],catalog,True)+research_focus()+library(catalog,editions)
     output[ROOT/'index.html']=shell("Daily robotics research","/robot/",home,'<script defer src="/robot/assets/library.js?v=20261213"></script>')
     output.update(concept_pages(catalog))
     for path,content in output.items(): save(path,content)

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "platform": "Wheeled bimanual mobile manipulation",
+  "description": "Research that connects demonstrations, usable worlds, policies, and reliable physical execution.",
+  "groups": [
+    {
+      "title": "Build data and worlds",
+      "topics": ["Real2sim", "Sim2real", "Real2real", "Goal, task and subtask annotations"],
+      "detail": "Rigid, articulated, cloth, rope, soft, granular and fluid assets; twins and cousins; human and UMI demonstrations; stage boundaries, success and recovery labels."
+    },
+    {
+      "title": "Learn robot behavior",
+      "topics": ["Pretraining", "Post-training", "Reinforcement learning"],
+      "detail": "Data mixtures, action and world representations, imitation, offline-to-online learning, interventions and sample-efficient policy improvement."
+    },
+    {
+      "title": "Understand and move",
+      "topics": ["Splatting and 3D reconstruction", "Exploration and navigation", "Tracking and scene memory"],
+      "detail": "Metric geometry, object poses, persistent scene state, active observation, localization and manipulation-ready base positioning."
+    },
+    {
+      "title": "Execute and improve",
+      "topics": ["WAM and VLA inference", "Deployment and recovery"],
+      "detail": "Action chunks, timing, coordinated base and arm control, contact, failure detection and learning from deployment data."
+    }
+  ],
+  "editorial_policy": {
+    "daily": "Rank up to five verified papers by practical relevance, technical contribution and actionable evidence. Maintain balanced coverage across successive editions; do not force one paper per topic or fresh papers to meet a quota.",
+    "library": "Retain manually added papers and earlier lessons. Update a lesson for a substantive revision, result, implementation, weights or data release; preserve its prior version and explain the change.",
+    "hourly": "Check primary sources for useful research, releases, deployment evidence and competitor developments. Publish only substantive new or materially changed signals; retain the source date separately from the check time. Label our experimental ideas as proposals."
+  }
+}

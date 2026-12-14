@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f6f1">
+  <meta name="description" content="A source-led watch on research, releases, deployments, and experiment ideas for wheeled bimanual robotics.">
+  <title>Robotics Radar · Robot Notebook</title>
+  <link rel="canonical" href="https://aditya9729.github.io/robot/radar/">
+  <link rel="icon" href="/robot/assets/mark.svg">
+  <link rel="stylesheet" href="/robot/assets/site.css">
+  <link rel="stylesheet" href="/robot/assets/notebook.css?v=radar-1">
+  <link rel="stylesheet" href="/robot/radar/radar.css?v=1">
+  <script src="/robot/radar/radar.js?v=1" defer></script>
+</head>
+<body class="radar-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="barinner">
+      <a class="brand" href="/robot/">Robot Notebook</a>
+      <nav aria-label="Notebook">
+        <a href="/robot/">Today</a>
+        <a href="/robot/#library">Papers</a>
+        <a href="/robot/concepts/">Concepts</a>
+        <a href="/robot/radar/" aria-current="page">Radar</a>
+        <a href="/robot/add/">Add paper +</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell radar-shell" id="main">
+    <header class="radar-masthead">
+      <p class="eyebrow">A working watchlist</p>
+      <h1>Robotics Radar</h1>
+      <p class="radar-intro">Research, releases, and deployment evidence for wheeled bimanual robots. Short notes, primary sources, and ideas to test.</p>
+      <dl class="radar-freshness">
+        <div>
+          <dt>Last checked</dt>
+          <dd id="radar-checked">{{RADAR_CHECKED_AT}}</dd>
+        </div>
+        <div>
+          <dt>Latest dated source</dt>
+          <dd>{{RADAR_LATEST_ENTRY}}</dd>
+        </div>
+      </dl>
+      <p class="radar-age" id="radar-age" hidden></p>
+      <p class="radar-quiet">A check can find nothing new. Earlier verified entries remain visible.</p>
+    </header>
+
+    <nav class="radar-sections" aria-label="Radar sections">
+      <a href="#signals">Signals <span class="section-count">{{RADAR_COUNT}}</span></a>
+      <a href="#landscape">Company &amp; platform landscape <span aria-hidden="true">↓</span></a>
+    </nav>
+
+    <section class="signal-section" id="signals" aria-labelledby="signals-title">
+      <div class="radar-heading">
+        <h2 id="signals-title">Signals</h2>
+        <p>“Our idea” marks an experiment proposal.</p>
+      </div>
+
+      <form class="radar-filters" id="radar-filters" role="search" aria-label="Filter robotics signals">
+        <fieldset class="kind-filter">
+          <legend>Signal type</legend>
+          <div class="kind-buttons" id="radar-kinds">
+            <button type="button" data-kind="all" aria-pressed="true" aria-controls="radar-entries" disabled>All</button>
+            <button type="button" data-kind="research" aria-pressed="false" aria-controls="radar-entries" disabled>Research</button>
+            <button type="button" data-kind="release" aria-pressed="false" aria-controls="radar-entries" disabled>Releases</button>
+            <button type="button" data-kind="deployment" aria-pressed="false" aria-controls="radar-entries" disabled>Deployments</button>
+            <button type="button" data-kind="idea" aria-pressed="false" aria-controls="radar-entries" disabled>Our ideas</button>
+          </div>
+        </fieldset>
+        <div class="radar-filter-fields">
+          <label for="radar-search">Search signals
+            <input id="radar-search" type="search" name="q" maxlength="200" placeholder="Paper, company, or method…" autocomplete="off" aria-controls="radar-entries" disabled>
+          </label>
+          <label for="radar-topic">Topic
+            <select id="radar-topic" name="topic" aria-controls="radar-entries" disabled>
+              <option value="all">All topics</option>
+              {{RADAR_TOPIC_OPTIONS}}
+            </select>
+          </label>
+        </div>
+        <div class="radar-filter-status">
+          <p id="radar-result-count" role="status" aria-live="polite" aria-atomic="true">{{RADAR_COUNT}} signals</p>
+          <button id="radar-reset" type="reset" disabled>Clear filters</button>
+        </div>
+      </form>
+
+      <noscript><p class="radar-noscript">All source links and entries are available below. Turn on JavaScript to filter them.</p></noscript>
+      <div class="signal-list" id="radar-entries">{{RADAR_ENTRIES}}</div>
+      <div class="radar-empty" id="radar-empty" hidden>
+        <h3>No matching signals.</h3>
+        <p>Try another topic or a broader search.</p>
+        <button id="radar-empty-reset" type="button">Clear filters</button>
+      </div>
+    </section>
+
+    <section class="landscape-section" id="landscape" aria-labelledby="landscape-title">
+      <div class="radar-heading">
+        <h2 id="landscape-title">The landscape</h2>
+        <p>Roles, evidence, and what to watch.</p>
+      </div>
+      <p class="landscape-intro">Hardware platforms, learned policies, and simulation or perception tools address different parts of a robot. Each note identifies the relevant role and links its evidence.</p>
+      <details class="landscape-disclosure">
+        <summary><span>Company &amp; platform notes</span><span class="landscape-count" id="landscape-count"></span></summary>
+        <ul class="landscape-list">{{RADAR_LANDSCAPE}}</ul>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer radar-footer">
+    <div class="shell">
+      <span>Follow the source. Keep the transfer gap visible.</span>
+      <a href="/robot/">Read the daily brief</a>
+      <a href="/robot/#library">Open a complete lesson</a>
+    </div>
+  </footer>
+  <script type="application/json" id="radar-data">{{RADAR_DATA_JSON}}</script>
+</body>
+</html>

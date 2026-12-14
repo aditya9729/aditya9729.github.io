@@ -115,7 +115,7 @@ def render(m,d,history=(),resources=()):
              '<title>'+h(m['title'])+' · Robot Notebook</title><meta name="description" content="'+h(d['summary'])+'">',
              '<link rel="canonical" href="'+h(canonical)+'"><link rel="icon" href="/robot/assets/mark.svg">',
              '<link rel="stylesheet" href="/robot/assets/site.css"><link rel="stylesheet" href="/robot/owner/reading.css"><link rel="stylesheet" href="/robot/assets/notebook.css?v=20261213"><script src="/robot/assets/reader.js?v=20261213" defer></script></head>',
-             '<body><a class="skip" href="#main">Skip to lesson</a><header class="topbar"><div class="barinner"><a class="brand" href="/robot/">Robot Notebook</a><nav aria-label="Notebook"><a href="/robot/">Today</a><a href="/robot/#library">Papers</a><a href="/robot/concepts/">Concepts</a><a href="/robot/add/">Add paper +</a></nav></div></header><main class="imported" id="main">',
+             '<body><a class="skip" href="#main">Skip to lesson</a><header class="topbar"><div class="barinner"><a class="brand" href="/robot/">Robot Notebook</a><nav aria-label="Notebook"><a href="/robot/">Today</a><a href="/robot/#library">Papers</a><a href="/robot/concepts/">Concepts</a><a href="/robot/radar/">Radar</a><a href="/robot/add/">Add paper +</a></nav></div></header><main class="imported" id="main">',
              '<header class="lesson-header"><p class="eyebrow">'+h(' / '.join(d['topics'][:2]))+'</p><h1>'+h(m['title'])+'</h1>',
              '<p class="meta">'+h(' · '.join(m['authors']))+'</p>',
              '<p class="meta">'+h(m.get('affiliation',''))+' · '+h(m.get('venue','Research paper'))+'</p>',
