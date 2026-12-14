@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {leadStoryIds,readingOrder} from '../assets/learning.js';
+import {leadStoryIds,readingOrder,readingDepth,setReadingDepth,isStoryComplete,routeProgress,resumeStory} from '../assets/learning.js';
 import {initialState,readState,writeState,markOpened,finishStory,setSavedStory,recordAnswer,saveConcept,reconcileVersions,dueConcepts,reviewConcept,editionProgress,questionKey,storyKey} from '../assets/learning.js';
 
 const day0=new Date('2026-12-13T12:00:00Z');
@@ -123,4 +123,107 @@ test('a known newer correction blocks marking stale content finished',()=>{
   assert.equal(record.needsUpdate,true);
   assert.equal(record.finishedAt,undefined);
   assert.equal(editionProgress(s,edition).full,0);
+});
+
+test('switching from overview to full makes overview reads resumable again',()=>{
+  const next={...story,id:'next-story',region:'us'};
+  const e={...edition,stories:[story,next]};const s=initialState();s.mode='overview';
+  finishStory(s,e,story,'overview',day0);
+  assert.equal(isStoryComplete(s,e,story),true);
+  assert.equal(resumeStory(s,e),next);
+  s.mode='full';
+  assert.equal(isStoryComplete(s,e,story),false);
+  assert.equal(resumeStory(s,e),story);
+  assert.deepEqual(routeProgress(s,e),{complete:0,total:2,opened:1,full:0,overview:1});
+  finishStory(s,e,story,'full',day0);
+  assert.equal(resumeStory(s,e),next);
+  assert.deepEqual(routeProgress(s,e),{complete:1,total:2,opened:1,full:1,overview:0});
+});
+
+test('corrections are incomplete and resumable even while their old finishedAt remains',()=>{
+  const next={...story,id:'next-story',region:'us'};
+  const e={...edition,stories:[story,next]};const s=initialState();
+  finishStory(s,e,story,'full',day0);finishStory(s,e,next,'full',day0);
+  reconcileVersions(s,[{date:e.date,story_versions:{capacity:2,'next-story':1}}]);
+  assert.equal(s.stories[storyKey(e.date,story.id)].finishedAt,day0.toISOString());
+  assert.equal(isStoryComplete(s,e,story),false);
+  assert.equal(resumeStory(s,e),story);
+  const revised={...story,version:2};const revisedEdition={...e,stories:[revised,next]};
+  assert.equal(isStoryComplete(s,revisedEdition,revised),false);
+  assert.deepEqual(routeProgress(s,revisedEdition),{complete:1,total:2,opened:2,full:1,overview:0});
+  finishStory(s,revisedEdition,revised,'full',day0);
+  assert.equal(isStoryComplete(s,revisedEdition,revised),true);
+  assert.equal(routeProgress(s,revisedEdition).complete,2);
+});
+
+test('manual reading depth persists without recording a visit or changing completion history',()=>{
+  const s=initialState();assert.equal(readingDepth(s,edition,story),'full');
+  const record=setReadingDepth(s,edition,story,'overview');
+  assert.equal(record.openedAt,undefined);assert.equal(record.finishedAt,undefined);
+  assert.equal(record.readingDepthVersion,story.version);
+  let serialized;const storage={setItem(_key,value){serialized=value;},getItem(){return serialized;}};
+  assert.equal(writeState(storage,s),true);const restored=readState(storage);
+  assert.equal(readingDepth(restored,edition,story),'overview');
+  finishStory(restored,edition,story,'overview',day0);
+  assert.equal(isStoryComplete(restored,edition,story),true);
+  setReadingDepth(restored,edition,story,'full');
+  assert.equal(restored.stories[storyKey(edition.date,story.id)].finishedAt,day0.toISOString());
+  assert.equal(isStoryComplete(restored,edition,story),false);
+  assert.equal(resumeStory(restored,edition),story);
+  const unchanged=JSON.stringify(restored);
+  assert.equal(setReadingDepth(restored,edition,story,'guided'),null);
+  assert.equal(JSON.stringify(restored),unchanged);
+  // Explicit global mode changes clear these fields in the app; ordinary
+  // initialization preserves them.
+  delete restored.stories[storyKey(edition.date,story.id)].readingDepth;
+  delete restored.stories[storyKey(edition.date,story.id)].readingDepthVersion;
+  restored.mode='overview';assert.equal(readingDepth(restored,edition,story),'overview');
+});
+
+test('guided progress requires full regional leads and overview supporting stories',()=>{
+  const support={...story,id:'world-support'};
+  const us={...story,id:'us-lead',region:'us'};
+  const india={...story,id:'india-lead',region:'india'};
+  const e={...edition,stories:[story,support,us,india]};const s=initialState();
+  assert.deepEqual(e.stories.map(item=>readingDepth(s,e,item)),['full','overview','full','full']);
+  finishStory(s,e,story,'full',day0);finishStory(s,e,support,'overview',day0);
+  finishStory(s,e,us,'overview',day0);markOpened(s,e,india,day0);
+  assert.deepEqual(routeProgress(s,e),{complete:2,total:4,opened:4,full:1,overview:2});
+  assert.equal(resumeStory(s,e),india);
+  finishStory(s,e,india,'full',day0);
+  assert.equal(resumeStory(s,e),us);
+  finishStory(s,e,us,'full',day0);
+  assert.deepEqual(routeProgress(s,e),{complete:4,total:4,opened:4,full:3,overview:1});
+  assert.equal(resumeStory(s,e),story);
+});
+
+test('corrections clear obsolete depth preferences without erasing a newer preference',()=>{
+  const s=initialState();setReadingDepth(s,edition,story,'overview');
+  finishStory(s,edition,story,'overview',day0);
+  reconcileVersions(s,[{date:edition.date,story_versions:{capacity:2}}]);
+  const old=s.stories[storyKey(edition.date,story.id)];
+  assert.equal(old.readingDepth,undefined);assert.equal(old.readingDepthVersion,undefined);
+  assert.equal(readingDepth(s,edition,story),'full');
+  const revised={...story,version:2};const e={...edition,stories:[revised]};
+  setReadingDepth(s,e,revised,'overview');
+  assert.equal(s.stories[storyKey(e.date,story.id)].version,1);
+  assert.equal(isStoryComplete(s,e,revised),false);
+  markOpened(s,e,revised,day0);
+  assert.equal(readingDepth(s,e,revised),'overview');
+  assert.equal(setReadingDepth(s,edition,story,'full'),null);
+  assert.equal(reconcileVersions(s,[{date:e.date,story_versions:{capacity:1}}]),false);
+  assert.equal(readingDepth(s,e,revised),'overview');
+  // An updated edition also invalidates a stale preference before archive fetch.
+  const newer={...revised,version:3};setSavedStory(s,{...e,stories:[newer]},newer,true);
+  assert.equal(s.stories[storyKey(e.date,story.id)].readingDepth,undefined);
+});
+
+test('depth ignores a different version and resume ignores a different edition',()=>{
+  const s=initialState();setReadingDepth(s,edition,story,'overview');
+  const revised={...story,version:2};const e={...edition,stories:[revised]};
+  assert.equal(readingDepth(s,e,revised),'full');
+  s.lastStory={date:'2026-12-12',id:story.id};
+  assert.equal(resumeStory(s,e),revised);
+  assert.equal(resumeStory(s,{...e,stories:[]}),null);
+  assert.deepEqual(routeProgress(s,{...e,stories:[]}),{complete:0,total:0,opened:0,full:0,overview:0});
 });

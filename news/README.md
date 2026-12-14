@@ -12,12 +12,13 @@ If Context helps you make sense of the day, **[star the repository](https://gith
 
 ## The experience
 
-- **Choose your depth.** Overview, a guided route through the major stories, or the full edition.
+- **Start with the news.** Regional lead stories come first. Filter World, U.S. or India, or search the whole edition from Browse.
+- **Choose your depth.** Overview, a guided route through the major stories, or the full edition. Switch an individual story between its brief and full explanation; the reader remembers that choice when you return.
 - **Understand the mechanism.** Timelines, useful terms, and explanations of how a development can affect people.
 - **Follow the evidence.** Sources, event dates, publication cutoffs, uncertainty and corrections belong in the reading experience.
-- **Check an idea.** Optional questions explain the answer and take you back to the relevant passage.
-- **Bring an idea back.** Save durable concepts and revisit them after a day and then a week. Missing a day creates no penalty.
-- **Keep your place.** Reading position, saved stories and review progress stay in your browser. Export or clear them from About.
+- **Practice immediately.** Practice opens an optional question from the current edition, one at a time. Every answer includes an explanation, source links and a route back to the relevant passage. Retry, move on, or save a useful concept. Round totals describe first choices, including unanswered questions.
+- **Bring an idea back.** Saved review keeps durable concepts in a separate queue, ready to revisit after a day and then a week. You can also review a scheduled idea early. Missing a day creates no penalty.
+- **Keep your place.** Resume your reading route and return to Browse, Practice or Saved after opening a story. Reading position, saved stories and review progress stay in your browser. Export or clear them from About; removed saves have a brief Undo option.
 
 The interface distinguishes a story being opened, marked read, and recalled. It does not claim that scrolling or answering one question establishes mastery. Review cards tied to corrected story versions are withdrawn.
 
@@ -33,7 +34,7 @@ news/
   templates/              HTML shell
   render.py               escaped, accessible HTML renderer
   publish.py              validation, build and scoped publication bundle
-  tests/                  publishing invariants and learning-state tests
+  tests/                  publishing, learning-state and practice-rendering tests
   SCHEMA.md               edition data contract
   PUBLISHING.md           daily generation and publication procedure
 ```
@@ -47,7 +48,7 @@ Requires Python 3.11+ and a modern Node.js for the dependency-free learning test
 ```bash
 python3 news/publish.py build
 python3 -m unittest discover -s news/tests -p 'test_*.py'
-node --test news/tests/learning.test.mjs
+node --test news/tests/*.test.mjs
 python3 -m http.server 8000
 ```
 

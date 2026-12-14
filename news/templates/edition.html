@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f8fa">
+  <meta name="theme-color" content="#123c40">
   <title>$title</title>
   <meta name="description" content="$description">
   <link rel="canonical" href="$canonical">
@@ -15,23 +15,22 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/news/assets/mark.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Context editions" href="/news/feed.xml">
-  <link rel="stylesheet" href="/news/assets/news.css?v=1">
-  <script type="module" src="/news/assets/app.js?v=1"></script>
+  <link rel="stylesheet" href="/news/assets/news.css?v=2">
+  <script type="module" src="/news/assets/app.js?v=2"></script>
 </head>
 <body class="news-app" data-page-kind="$page_kind">
   <a class="skip-link" href="#main">Skip to the edition</a>
   <div class="site-shell">
-    <div class="personal-bar"><a href="/">ADITYA GUDAL</a><nav aria-label="Aditya's projects"><a href="/notebook.html">Portfolio</a><a href="/robot/">Robot</a><a href="/trade/">Trade</a><a href="/news/" aria-current="page">News</a></nav></div>
     <header class="masthead">
       <a class="brand" href="/news/" aria-label="Context, latest edition">Context<span class="brand-dot">.</span></a>
       <p class="brand-note">Understand the day.<br>Remember what matters.</p>
-      <nav class="primary-nav" aria-label="Context"><a href="#today" data-nav="today">Today</a><a href="#topics" data-nav="topics">Topics</a><a href="#review" data-nav="review">Review <span data-review-count class="nav-count" hidden>0</span></a><a href="/news/archive/" data-nav="archive">Archive</a><a href="#saved" data-nav="saved">Saved</a></nav>
+      <nav class="primary-nav" aria-label="Context"><a href="#today" data-nav="today">Edition</a><a href="#topics" data-nav="topics">Browse</a><a href="#review" data-nav="review" data-action="open-practice">Practice <span data-review-count class="nav-count" hidden>0</span></a><a href="#saved" data-nav="saved">Saved</a></nav>
       <a class="star-link" href="https://github.com/aditya9729/aditya9729.github.io" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☆</span> Star on GitHub</a>
     </header>
     <main id="main" tabindex="-1">$body</main>
-    <footer class="site-footer"><div><a class="footer-brand" href="/news/">Context.</a><p>A free daily edition for a more informed life.<br>World, U.S. and India. Read at your pace.</p></div><nav aria-label="About Context"><a href="#about">About &amp; editorial approach</a><a href="/news/archive/">Edition archive</a><a href="/news/feed.xml">RSS feed</a><a href="https://github.com/aditya9729/aditya9729.github.io/tree/main/news" target="_blank" rel="noopener noreferrer">Source &amp; contribute</a></nav><p class="footer-small">Made by <a href="/notebook.html">Aditya Gudal</a>.<br>Reading progress stays in this browser.<br>AI-assisted synthesis. Follow the sources.</p></footer>
+    <footer class="site-footer"><div><a class="footer-brand" href="/news/">Context.</a><p>A free daily edition for a more informed life.<br>World, U.S. and India. Read at your pace.</p></div><nav aria-label="About Context"><a href="#about">About &amp; editorial approach</a><a href="/news/archive/">Edition archive</a><a href="/news/feed.xml">RSS feed</a><a href="https://github.com/aditya9729/aditya9729.github.io/tree/main/news" target="_blank" rel="noopener noreferrer">Source &amp; contribute</a></nav><div class="footer-small"><p>Made by <a href="/notebook.html">Aditya Gudal</a>.<br>Reading progress stays in this browser.<br>AI-assisted synthesis. Follow the sources.</p><nav class="footer-projects" aria-label="More from Aditya"><a href="/">Portfolio</a><a href="/robot/">Robot</a><a href="/trade/">Trade</a></nav></div></footer>
   </div>
-  <nav class="mobile-nav" aria-label="Context mobile"><a href="#today" data-nav="today"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3Z"/></svg>Today</a><a href="#topics" data-nav="topics"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 7 9-4 9 4-9 4Z M3 12l9 4 9-4M3 17l9 4 9-4"/></svg>Topics</a><a href="#review" data-nav="review"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5v16M12 7C9 4 5 4 2 5v14c3-1 7-1 10 2 3-3 7-3 10-2V5c-3-1-7-1-10 2Z"/></svg>Review</a><a href="#saved" data-nav="saved"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3h14v19l-7-5-7 5Z"/></svg>Saved</a></nav>
+  <nav class="mobile-nav" aria-label="Context mobile"><a href="#today" data-nav="today"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3Z"/></svg>Edition</a><a href="#topics" data-nav="topics"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>Browse</a><a href="#review" data-nav="review" data-action="open-practice"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5v16M12 7C9 4 5 4 2 5v14c3-1 7-1 10 2 3-3 7-3 10-2V5c-3-1-7-1-10 2Z"/></svg>Practice<span data-review-count class="nav-count" hidden>0</span></a><a href="#saved" data-nav="saved"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3h14v19l-7-5-7 5Z"/></svg>Saved</a></nav>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <script id="edition-data" type="application/json">$edition_json</script>
   <script id="archive-data" type="application/json">$archive_json</script>

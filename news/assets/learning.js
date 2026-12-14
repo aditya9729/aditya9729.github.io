@@ -42,6 +42,62 @@ export function readingOrder(edition,mode) {
   return ids.map(id=>edition.stories.find(s=>s.id===id)).concat(edition.stories.filter(s=>!ids.includes(s.id)));
 }
 
+export function readingDepth(state,edition,story) {
+  const record=state.stories[storyKey(edition.date,story.id)];
+  if(record?.readingDepthVersion===story.version && ['overview','full'].includes(record.readingDepth))return record.readingDepth;
+  if(state.mode==='overview')return 'overview';
+  if(state.mode==='full')return 'full';
+  return leadStoryIds(edition).includes(story.id) ? 'full' : 'overview';
+}
+
+function clearObsoleteReadingDepth(record,currentVersion) {
+  const hasPreference=record.readingDepth!==undefined || record.readingDepthVersion!==undefined;
+  if(!hasPreference || (Number.isInteger(record.readingDepthVersion) && record.readingDepthVersion>=currentVersion))return false;
+  delete record.readingDepth;
+  delete record.readingDepthVersion;
+  return true;
+}
+
+export function setReadingDepth(state,edition,story,depth) {
+  if(!['overview','full'].includes(depth))return null;
+  const old=state.stories[storyKey(edition.date,story.id)] || {};
+  // A cached page cannot replace a newer version's preference or read record.
+  if(old.version>story.version || old.readingDepthVersion>story.version)return null;
+  const record=setSavedStory(state,edition,story,Boolean(old.saved));
+  record.readingDepth=depth;
+  record.readingDepthVersion=story.version;
+  return record;
+}
+
+export function isStoryComplete(state,edition,story) {
+  const record=state.stories[storyKey(edition.date,story.id)];
+  if(!record || record.version!==story.version || record.needsUpdate || !record.finishedAt)return false;
+  return record.depth==='full' || (record.depth==='overview' && readingDepth(state,edition,story)==='overview');
+}
+
+export function routeProgress(state,edition) {
+  const progress={complete:0,total:edition.stories.length,opened:0,full:0,overview:0};
+  for(const story of edition.stories) {
+    const record=state.stories[storyKey(edition.date,story.id)];
+    // Opened records remain a history of visits; completion counts require the
+    // displayed revision, while complete also respects the selected depth.
+    if(record?.openedAt)progress.opened++;
+    if(record?.version===story.version && !record.needsUpdate && record.finishedAt) {
+      if(record.depth==='full')progress.full++;
+      if(record.depth==='overview')progress.overview++;
+    }
+    if(isStoryComplete(state,edition,story))progress.complete++;
+  }
+  return progress;
+}
+
+export function resumeStory(state,edition) {
+  const route=readingOrder(edition,state.mode);
+  const last=state.lastStory?.date===edition.date ? route.find(story=>story.id===state.lastStory.id) : null;
+  if(last && !isStoryComplete(state,edition,last))return last;
+  return route.find(story=>!isStoryComplete(state,edition,story)) || route[0] || null;
+}
+
 export function markOpened(state,edition,story,now=new Date()) {
   const key=storyKey(edition.date,story.id);
   const old=state.stories[key] || {};
@@ -51,6 +107,7 @@ export function markOpened(state,edition,story,now=new Date()) {
     return old;
   }
   state.stories[key]={...old,id:story.id,date:edition.date,title:story.headline,region:story.region,version:story.version,openedAt:old.openedAt || now.toISOString(),lastOpenedAt:now.toISOString()};
+  clearObsoleteReadingDepth(state.stories[key],story.version);
   if (old.version && old.version < story.version) {
     state.stories[key].finishedAt=null;
     state.stories[key].depth=null;
@@ -66,6 +123,7 @@ export function setSavedStory(state,edition,story,saved) {
   const version=Number.isInteger(old.version) && old.version>0 ? old.version : story.version;
   const olderPage=story.version<version;
   const record={...old,id:story.id,date:edition.date,title:olderPage ? old.title || story.headline : story.headline,region:olderPage ? old.region || story.region : story.region,version,saved:typeof saved==='boolean' ? saved : !old.saved};
+  clearObsoleteReadingDepth(record,story.version);
   // Saving is not reading. Keep the actual read version and retire completion
   // from the old revision without creating an openedAt timestamp.
   if (story.version>version) {
@@ -113,6 +171,7 @@ export function reconcileVersions(state,archive) {
   for(const record of Object.values(state.stories)) {
     const current=versions.get(storyKey(record.date,record.id));
     if(current > record.version && !record.needsUpdate) {record.needsUpdate=true;changed=true;}
+    if(current && clearObsoleteReadingDepth(record,current))changed=true;
   }
   return changed;
 }

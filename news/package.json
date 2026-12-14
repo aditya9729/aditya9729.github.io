@@ -4,5 +4,5 @@
   "private": true,
   "type": "module",
   "description": "A free static news reader with context and optional recall.",
-  "scripts": {"test": "node --test tests/learning.test.mjs"}
+  "scripts": {"test": "node --test tests/*.test.mjs"}
 }
