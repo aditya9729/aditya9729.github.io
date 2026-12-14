@@ -42,6 +42,51 @@ keys in this design.
 
 ## Commands
 
+### Establish a verified checkout first
+
+Check repository access before spending the run's time on reporting. Read this
+document and `news/SCHEMA.md` from current `main` with the GitHub connector, then
+create a clean checkout of that same branch. Some managed environments supply
+their trusted certificate bundle through `SSL_CERT_FILE` or
+`REQUESTS_CA_BUNDLE`; Git needs it in `GIT_SSL_CAINFO`. A failed ordinary clone is
+not sufficient evidence that repository access is unavailable. Use the supplied
+trust store, with certificate verification enabled:
+
+```bash
+python3 - /tmp/context-site <<'PY'
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+env = os.environ.copy()
+env.pop("GIT_SSL_NO_VERIFY", None)
+for name in ("GIT_SSL_CAINFO", "SSL_CERT_FILE", "REQUESTS_CA_BUNDLE"):
+    bundle = env.get(name)
+    if bundle and Path(bundle).is_file():
+        env["GIT_SSL_CAINFO"] = bundle
+        break
+subprocess.run([
+    "git", "-c", "http.sslVerify=true", "clone", "--depth=1", "--branch", "main",
+    "https://github.com/aditya9729/aditya9729.github.io.git", sys.argv[1],
+], env=env, check=True)
+PY
+```
+
+Use a new, empty destination; never overwrite an existing checkout. For an
+existing checkout, first inspect its origin, branch and working tree. Pass the
+same verified environment to `git fetch origin main`, then reconcile current
+`main` without discarding local work. Keep this environment for later Git network
+operations. Never use `sslVerify=false`, `GIT_SSL_NO_VERIFY=1`, or an unverified
+certificate workaround. A public checkout does not need an access token; writes
+can use the authorized GitHub connector after validation.
+
+The trusted-bundle path was verified with a fresh public clone on December 14,
+2026 after an ordinary fetch failed certificate validation. This establishes a
+tested checkout route; it does not by itself establish successful publication.
+
+### Validate and build
+
 From the repository root, with Python 3.10 or newer and system IANA timezone data:
 
 ```bash
@@ -177,11 +222,33 @@ ready to reconcile; do not recreate it blindly or reset unrelated work.
 ## Verification and failure behavior
 
 After GitHub confirms the commit, wait for the corresponding Pages deployment and
-open `/news/`, the permanent edition URL, and `/news/archive.json`. Check that the
+run the live verification command against the exact draft that was published:
+
+```bash
+python3 news/publish.py verify-live /tmp/context-edition.json
+```
+
+This read-only check uses verified HTTPS with the environment's trusted CA bundle.
+It requires the latest page and the permanent dated page to contain the expected
+edition data, and checks the archive's date, publication time, story count and
+story-version map. Stale pages, mismatched versions and failed requests produce a
+failure instead of a success message. A Pages workflow's successful completion
+is still checked separately; the live command confirms what readers can fetch.
+
+Open `/news/`, the permanent edition URL, and `/news/archive.json`. Check that the
 expected date, actual publication timestamp, story titles, source links and story
 version map are present. Exercise the affected reading or quiz controls after a
 code change; daily text updates need editorial/source validation and a focused
 publication check rather than an unrelated full-site test campaign.
+
+A search service's inability to fetch Pages is not a conclusive live-site check.
+For this authorized publication task, use the available browser to inspect the
+actual deployed pages, or an HTTPS fetch with the environment's trusted CA bundle.
+Keep TLS verification enabled. A successful chat run and a successful commit are
+separate from a successful Pages deployment. State the website's publication
+status near the start of the delivered briefing: verified live with its dated
+link, deployed but verification unavailable, or not published with the specific
+failed stage. Never turn a tooling failure into a claim that today's news is live.
 
 If research, validation, rendering, publication or live verification fails, retain
 the last verified edition. Deliver the ordinary chat briefing with verified facts

@@ -2,12 +2,17 @@
 import copy
 import datetime as dt
 import importlib.util
+from http.client import BadStatusLine, IncompleteRead
 import json
 from pathlib import Path
+import ssl
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import MagicMock, Mock, patch
+from urllib.error import HTTPError
+from urllib.request import Request
 import xml.etree.ElementTree as ET
 
 SPEC = importlib.util.spec_from_file_location("context_publish", Path(__file__).parents[1] / "publish.py")
@@ -391,6 +396,188 @@ class PublicationTests(unittest.TestCase):
         self.assertFalse(any("__pycache__" in e["path"] or "test-results" in e["path"] for e in data["tree_elements"]))
         self.assertEqual([e["path"] for e in data["binary_files"]], ["news/assets/social.png"])
         self.assertNotIn("content", data["binary_files"][0])
+
+
+class LiveVerificationTests(unittest.TestCase):
+    def setUp(self):
+        self.expected = edition()
+        self.urls = [publisher.LIVE_BASE + "/news/",
+                     publisher.LIVE_BASE + "/news/editions/2026-12-12/",
+                     publisher.LIVE_BASE + "/news/archive.json"]
+        self.responses = {url: self.html(self.expected) for url in self.urls[:2]}
+        self.responses[self.urls[2]] = publisher.encode(
+            publisher.archive_entries([self.expected])).encode("utf-8")
+        self.fetch = Mock(side_effect=lambda url: self.responses[url])
+
+    @staticmethod
+    def html(data):
+        return ('<!doctype html><html><body><script type="application/json" '
+                'id="edition-data">' + json.dumps(data, sort_keys=True)
+                + '</script></body></html>').encode("utf-8")
+
+    def verify(self):
+        return publisher.verify_live(self.expected, now=NOW, fetch=self.fetch)
+
+    def test_success_checks_all_fixed_urls_without_mutating_draft(self):
+        before = copy.deepcopy(self.expected)
+        result = self.verify()
+        self.assertEqual(result["date"], self.expected["date"])
+        self.assertEqual(result["published_at"], self.expected["published_at"])
+        self.assertEqual(result["story_count"], 1)
+        self.assertEqual(result["verified_urls"], self.urls)
+        self.assertEqual([call.args[0] for call in self.fetch.call_args_list], self.urls)
+        self.assertEqual(self.expected, before)
+
+    def test_expected_draft_is_strictly_validated_before_network_access(self):
+        del self.expected["stories"][0]["key_points"]
+        with self.assertRaisesRegex(publisher.ValidationError, "key_points"):
+            self.verify()
+        self.fetch.assert_not_called()
+
+    def test_rejects_stale_latest_or_dated_page(self):
+        for url in self.urls[:2]:
+            with self.subTest(url=url):
+                self.responses[url] = self.html(edition("2026-12-11"))
+                with self.assertRaisesRegex(publisher.ValidationError, "edition-data does not match"):
+                    self.verify()
+                self.responses[url] = self.html(self.expected)
+
+    def test_archive_date_timestamp_versions_and_count_must_match(self):
+        for key, wrong in (("date", "2026-12-11"),
+                           ("published_at", "2026-12-12T12:01:00-05:00"),
+                           ("story_versions", {"public-document": 2}),
+                           ("story_count", 2), ("story_count", True)):
+            with self.subTest(key=key, wrong=wrong):
+                archive = publisher.archive_entries([self.expected])
+                archive[0][key] = wrong
+                self.responses[self.urls[2]] = publisher.encode(archive).encode("utf-8")
+                with self.assertRaisesRegex(publisher.ValidationError, "archive entry does not match"):
+                    self.verify()
+
+    def test_archive_rejects_malformed_or_duplicate_entries(self):
+        entry = publisher.archive_entries([self.expected])[0]
+        for content in ({}, ["not an entry"], [entry, entry], [], [{"date": "invalid"}]):
+            with self.subTest(content=content):
+                self.responses[self.urls[2]] = publisher.encode(content).encode("utf-8")
+                with self.assertRaises(publisher.ValidationError):
+                    self.verify()
+
+    def test_expected_edition_must_be_first_and_newest_in_archive(self):
+        current = publisher.archive_entries([self.expected])[0]
+        older = publisher.archive_entries([edition("2026-12-11")])[0]
+        newer = publisher.archive_entries([edition("2026-12-13")])[0]
+        for archive in ([newer, current], [current, newer], [older, current]):
+            with self.subTest(dates=[entry["date"] for entry in archive]):
+                self.responses[self.urls[2]] = publisher.encode(archive).encode("utf-8")
+                with self.assertRaisesRegex(publisher.ValidationError, "first and newest"):
+                    self.verify()
+        self.responses[self.urls[2]] = publisher.encode([current, older]).encode("utf-8")
+        self.assertEqual(self.verify()["date"], current["date"])
+
+    def test_rejects_missing_duplicate_unclosed_or_malformed_edition_json(self):
+        valid = self.html(self.expected)
+        for content in (
+            b"<html><body>No edition data</body></html>",
+            valid + valid,
+            valid.replace(b"</script>", b""),
+            valid.replace(b'application/json', b'text/plain'),
+            b'<script id="edition-data" type="application/json">{"broken":}</script>',
+            b'<script id="edition-data" type="application/json">{"a":1,"a":2}</script>',
+        ):
+            with self.subTest(content=content[:80]):
+                self.responses[self.urls[0]] = content
+                with self.assertRaises(publisher.ValidationError):
+                    self.verify()
+
+    def test_json_boolean_and_float_do_not_match_expected_integer(self):
+        for value in (True, 1.0):
+            actual = copy.deepcopy(self.expected)
+            actual["schema_version"] = value
+            self.responses[self.urls[0]] = self.html(actual)
+            with self.subTest(value=value), self.assertRaisesRegex(
+                publisher.ValidationError, "edition-data does not match"
+            ):
+                self.verify()
+
+    def test_http_failure_propagates_without_a_success_result(self):
+        error = HTTPError(self.urls[0], 503, "Service unavailable", {}, None)
+        self.fetch.side_effect = error
+        with self.assertRaises(HTTPError) as caught:
+            self.verify()
+        self.assertIs(caught.exception, error)
+
+    def test_incomplete_or_malformed_http_has_a_clear_validation_error(self):
+        for error in (IncompleteRead(b"partial", 100), BadStatusLine("invalid status")):
+            with self.subTest(error=type(error).__name__):
+                self.fetch.side_effect = error
+                with self.assertRaisesRegex(publisher.ValidationError, "incomplete HTTP response") as caught:
+                    self.verify()
+                self.assertIs(caught.exception.__cause__, error)
+
+    def test_overflowing_json_number_is_rejected_cleanly(self):
+        self.responses[self.urls[0]] = self.html(self.expected).replace(
+            b'"schema_version": 1', b'"schema_version": 1e400')
+        with self.assertRaisesRegex(publisher.ValidationError, "non-finite number"):
+            self.verify()
+
+    def test_tls_context_uses_environment_ca_precedence_and_safe_defaults(self):
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        with tempfile.TemporaryDirectory() as folder:
+            first, second = Path(folder) / "first.pem", Path(folder) / "second.pem"
+            first.write_text("CA fixture; certificate loading is stubbed in this test.")
+            second.write_text("Second CA fixture.")
+            for environment, chosen in (
+                ({"SSL_CERT_FILE": str(first), "REQUESTS_CA_BUNDLE": str(second)}, first),
+                ({"REQUESTS_CA_BUNDLE": str(second), "GIT_SSL_CAINFO": str(first)}, second),
+                ({"GIT_SSL_CAINFO": str(first)}, first),
+                ({"GIT_SSL_CAINFO": str(Path(folder) / "missing.pem")}, None),
+            ):
+                with self.subTest(environment=environment), patch.dict(
+                    publisher.os.environ, environment, clear=True
+                ), patch.object(publisher.ssl, "create_default_context", return_value=context) as create:
+                    self.assertIs(publisher._live_ssl_context(), context)
+                    if chosen is None:
+                        create.assert_called_once_with()
+                    else:
+                        create.assert_called_once_with(cafile=str(chosen))
+                    self.assertTrue(context.check_hostname)
+                    self.assertEqual(context.verify_mode, ssl.CERT_REQUIRED)
+
+    def test_network_get_has_timeout_and_bounded_response_reads(self):
+        for raw, length, valid in ((b"ok", "2", True), (b"large", "33", False),
+                                   (b"x" * 33, None, False), (b"short", "7", False)):
+            response = MagicMock()
+            response.__enter__.return_value = response
+            response.status, response.headers = 200, {}
+            if length is not None:
+                response.headers["Content-Length"] = length
+            response.read.return_value = raw
+            opener = Mock()
+            opener.open.return_value = response
+            context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+            with self.subTest(length=length), patch.object(publisher, "MAX_LIVE_BYTES", 32), patch.object(
+                publisher, "_live_ssl_context", return_value=context
+            ), patch.object(publisher, "build_opener", return_value=opener) as build:
+                if valid:
+                    self.assertEqual(publisher._fetch_live(self.urls[0]), raw)
+                else:
+                    with self.assertRaises(publisher.ValidationError):
+                        publisher._fetch_live(self.urls[0])
+                request = opener.open.call_args.args[0]
+                self.assertEqual(request.full_url, self.urls[0])
+                self.assertEqual(request.get_method(), "GET")
+                self.assertEqual(opener.open.call_args.kwargs["timeout"], publisher.LIVE_TIMEOUT)
+                self.assertIs(build.call_args.args[0]._context, context)
+                self.assertIsInstance(build.call_args.args[1], publisher._NoLiveRedirects)
+                if length == "33":
+                    response.read.assert_not_called()
+                else:
+                    response.read.assert_called_once_with(33)
+
+    def test_redirects_cannot_leave_the_fixed_live_destination(self):
+        with self.assertRaises(HTTPError):
+            publisher._NoLiveRedirects().redirect_request(
+                Request(self.urls[0]), None, 302, "Found", {}, "https://elsewhere.example/")
 
 
 if __name__ == "__main__":

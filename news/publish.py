@@ -6,16 +6,21 @@ import argparse
 import datetime as dt
 from email.utils import format_datetime
 import hashlib
+from html.parser import HTMLParser
+from http.client import HTTPException
 import importlib.util
 import ipaddress
 import json
 import os
 from pathlib import Path
 import re
+import ssl
 import subprocess
 import tempfile
 import unicodedata
 from urllib.parse import parse_qsl, urlsplit
+from urllib.error import HTTPError
+from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_opener
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 
@@ -27,6 +32,9 @@ UTC = dt.timezone.utc
 ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 DAY = re.compile(r"\d{4}-\d{2}-\d{2}\Z")
 MAX_JSON_BYTES = 4 * 1024 * 1024
+LIVE_BASE = "https://aditya9729.github.io"
+MAX_LIVE_BYTES = 12 * 1024 * 1024
+LIVE_TIMEOUT = 15
 REGIONS = {"world", "us", "india"}
 
 
@@ -462,6 +470,126 @@ def archive_entries(editions):
             for e in sorted(editions, key=lambda e: e["date"], reverse=True)]
 
 
+class _NoLiveRedirects(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise HTTPError(req.full_url, code, "Live verification refuses redirects", headers, fp)
+
+
+def _live_ssl_context():
+    for name in ("SSL_CERT_FILE", "REQUESTS_CA_BUNDLE", "GIT_SSL_CAINFO"):
+        candidate = os.environ.get(name)
+        if candidate and Path(candidate).is_file():
+            return ssl.create_default_context(cafile=candidate)
+    return ssl.create_default_context()
+
+
+def _fetch_live(url):
+    """Bounded HTTPS GET; preserve certificate verification and reject redirects."""
+    opener = build_opener(HTTPSHandler(context=_live_ssl_context()), _NoLiveRedirects())
+    request = Request(url, method="GET", headers={
+        "Accept": "text/html, application/json", "Accept-Encoding": "identity",
+        "Cache-Control": "no-cache", "User-Agent": "Context-publication-verifier/1"})
+    with opener.open(request, timeout=LIVE_TIMEOUT) as response:
+        if response.status != 200:
+            fail(url, f"expected HTTP 200, received {response.status}")
+        length = response.headers.get("Content-Length")
+        if length is not None:
+            try:
+                length = int(length)
+            except (TypeError, ValueError):
+                fail(url, "invalid Content-Length")
+            if not 0 <= length <= MAX_LIVE_BYTES:
+                fail(url, "response exceeds the live verification size limit")
+        content = response.read(MAX_LIVE_BYTES + 1)
+        if len(content) > MAX_LIVE_BYTES:
+            fail(url, "response exceeds the live verification size limit")
+        if length is not None and length != len(content):
+            fail(url, "response length differs from Content-Length")
+        return content
+
+
+class _EditionDataParser(HTMLParser):
+    def __init__(self, label):
+        super().__init__(convert_charrefs=False)
+        self.label, self.parts = label, []
+        self.found = self.active = self.complete = False
+
+    def handle_starttag(self, tag, attrs):
+        if ("id", "edition-data") not in attrs:
+            return
+        fields = dict(attrs)
+        if (self.found or tag != "script" or len(fields) != len(attrs)
+                or fields.get("type") != "application/json" or "src" in fields):
+            fail(self.label, "expected one inline application/json edition-data script")
+        self.found = self.active = True
+
+    def handle_data(self, data):
+        if self.active:
+            self.parts.append(data)
+
+    def handle_endtag(self, tag):
+        if self.active and tag == "script":
+            self.active, self.complete = False, True
+
+
+def _same_json(actual, expected):
+    # Unlike Python equality, distinguish JSON true/1 and 1.0/1.
+    try:
+        return (json.dumps(actual, sort_keys=True, allow_nan=False)
+                == json.dumps(expected, sort_keys=True, allow_nan=False))
+    except ValueError:
+        fail("live JSON", "contains a non-finite number")
+
+
+def verify_live(expected, *, now=None, fetch=None):
+    """Read-only check of the authorized site's latest page, dated page and archive.
+
+    An injected fetch(url) returns bytes and may raise network errors; the default
+    fetch uses verified TLS, fixed timeouts and bounded reads.
+    """
+    validate(expected, now, require_key_points=True)
+    fetch = fetch or _fetch_live
+    urls = [LIVE_BASE + "/news/", LIVE_BASE + f'/news/editions/{expected["date"]}/',
+            LIVE_BASE + "/news/archive.json"]
+
+    def read(url):
+        try:
+            raw = fetch(url)
+        except HTTPException as exc:
+            raise ValidationError(f"{url}: invalid or incomplete HTTP response") from exc
+        if not isinstance(raw, bytes) or len(raw) > MAX_LIVE_BYTES:
+            fail(url, "expected a bounded byte response")
+        return raw.decode("utf-8")
+
+    for url in urls[:2]:
+        parser = _EditionDataParser(url)
+        parser.feed(read(url))
+        parser.close()
+        if not parser.complete or parser.active:
+            fail(url, "missing or unclosed edition-data script")
+        actual = decode("".join(parser.parts), url)
+        if not _same_json(actual, expected):
+            fail(url, "edition-data does not match the expected draft")
+
+    archive = decode(read(urls[2]), urls[2])
+    if not isinstance(archive, list):
+        fail(urls[2], "expected an archive list")
+    by_date = {}
+    for entry in archive:
+        if not isinstance(entry, dict):
+            fail(urls[2], "invalid archive entry")
+        day = date(entry.get("date"), "archive.date").isoformat()
+        if day in by_date:
+            fail(urls[2], "duplicate archive date")
+        by_date[day] = entry
+    if not _same_json(by_date.get(expected["date"]), archive_entries([expected])[0]):
+        fail(urls[2], "archive entry does not match the expected date, publication, stories or metadata")
+    if archive[0]["date"] != expected["date"] or max(by_date) != expected["date"]:
+        fail(urls[2], "expected edition must be first and newest in the archive")
+    return {"date": expected["date"], "published_at": expected["published_at"],
+            "story_count": len(expected["stories"]), "verified_urls": urls}
+
+
 def render_feed(archive):
     """Build RSS with XML escaping and stable, dated edition identifiers."""
     origin = "https://aditya9729.github.io"
@@ -691,6 +819,8 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     checker = commands.add_parser("validate", help="validate one JSON draft without writing")
     checker.add_argument("edition", type=Path)
+    live = commands.add_parser("verify-live", help="compare a draft with live pages and archive without writing")
+    live.add_argument("edition", type=Path)
     builder = commands.add_parser("build", help="validate all editions, then render publication")
     builder.add_argument("--edition", type=Path, help="add a draft or an explicitly corrected edition")
     transport = builder.add_mutually_exclusive_group()
@@ -701,6 +831,11 @@ def main():
     if args.command == "validate":
         edition = validate(load(args.edition), require_key_points=True)
         print(f'Valid Context edition {edition["date"]}: {len(edition["stories"])} stories.')
+        return
+    if args.command == "verify-live":
+        result = verify_live(load(args.edition))
+        print(f'Verified live Context edition {result["date"]} ({result["published_at"]}): '
+              f'{result["story_count"]} stories; latest, dated page and archive match.')
         return
     candidate = load(args.edition) if args.edition else None
     result = build(candidate)

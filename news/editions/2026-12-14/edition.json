@@ -1,0 +1,1553 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-14",
+  "timezone": "America/New_York",
+  "title": "Monday’s evening update",
+  "intro": "An evening briefing for December 14, covering today’s developments across World, U.S. and India. Start with ten sourced key points per story, follow the full explanation, and try an optional question when you are ready.",
+  "edition_kind": "update",
+  "cutoff_at": "2026-12-14T22:56:18Z",
+  "published_at": "2026-12-14T22:57:13Z",
+  "takeaways": [
+    "The G20 opened amid disagreement over Ukraine and trade; bilateral announcements still require careful reading of implementation terms.",
+    "A new tanker warning adds to concerns over Hormuz shipping, while China continues earthquake relief.",
+    "U.S. agencies are assessing cyberattack disclosures, and a federal court rejected contested emergency-grant conditions.",
+    "Congress advanced supersonic-aviation legislation; enactment, operating rules and passenger services remain separate milestones.",
+    "India faces a difficult mine rescue and airline recovery. Its latest wholesale release shows slower inflation, rather than falling prices."
+  ],
+  "stories": [
+    {
+      "id": "g20-opening-trade-ukraine",
+      "version": 1,
+      "region": "world",
+      "topic": "Diplomacy & trade",
+      "lead": true,
+      "headline": "G20 opens with Ukraine tensions and new trade announcements",
+      "dek": "Vietnam and India announcements mark negotiation progress; operative agreements still require further legal steps.",
+      "summary": "Alongside the G20 opening on December 14, Washington announced trade progress with Vietnam and India. Official texts distinguish those milestones from finalization and implementation of the underlying agreements.",
+      "event_date": "2026-12-14",
+      "change": "Opening-day exchanges and signed announcements replace yesterday’s summit previews.",
+      "key_points": [
+        {
+          "title": "Talks begin in Florida",
+          "text": "Leaders opened the December 14–15 summit at Doral on Monday.",
+          "source_ids": [
+            "g20-ap-opening",
+            "g20-council-agenda"
+          ]
+        },
+        {
+          "title": "Xi criticizes protectionism",
+          "text": "Xi Jinping criticized protectionism during the opening session, AP reported.",
+          "source_ids": [
+            "g20-ap-opening"
+          ]
+        },
+        {
+          "title": "Ukraine disagreement stays public",
+          "text": "Britain's Andy Burnham urged Putin to end the war; Putin appeared by video and offered work toward a settlement.",
+          "source_ids": [
+            "g20-ap-opening"
+          ]
+        },
+        {
+          "title": "A joint statement was signed",
+          "text": "The signed U.S.–Vietnam statement records substantially concluded negotiations; the underlying trade agreement is not yet operative.",
+          "source_ids": [
+            "g20-vietnam-joint"
+          ]
+        },
+        {
+          "title": "India also reaches a milestone",
+          "text": "AP reports a U.S.–India signing Monday. India's ministry describes substantially concluded negotiations, with final text and domestic procedures still ahead.",
+          "source_ids": [
+            "g20-ap-opening",
+            "g20-india-ministry"
+          ]
+        },
+        {
+          "title": "Market access is conditional",
+          "text": "The White House says finalization would remove Vietnamese tariffs on substantially all U.S. industrial and agricultural exports.",
+          "source_ids": [
+            "g20-vietnam-facts"
+          ]
+        },
+        {
+          "title": "Rules extend beyond tariffs",
+          "text": "The fact sheet also identifies digital-trade access, intellectual-property protection and changes to non-tariff barriers affecting U.S. exports.",
+          "source_ids": [
+            "g20-vietnam-facts"
+          ]
+        },
+        {
+          "title": "Commercial announcements accompany talks",
+          "text": "The White House announced accompanying deals above $19 billion, rather than goods already delivered.",
+          "source_ids": [
+            "g20-vietnam-facts"
+          ]
+        },
+        {
+          "title": "U.S. tariff rate remains unclear",
+          "text": "Reuters found no stated U.S. tariff rate for Vietnamese goods in the leaders' remarks or the White House fact sheet.",
+          "source_ids": [
+            "g20-reuters-vietnam"
+          ]
+        },
+        {
+          "title": "The summit continues Tuesday",
+          "text": "Growth, innovation and energy remain on the two-day agenda; collective outcomes differ from Monday's bilateral announcements.",
+          "source_ids": [
+            "g20-council-agenda",
+            "g20-vietnam-joint"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "what-changed",
+          "title": "Two diplomatic tracks",
+          "paragraphs": [
+            "AP describes public disagreement over trade and Ukraine. Alongside the meetings, signings involving Vietnam and India marked negotiating milestones; the official documents leave operative legal steps ahead."
+          ],
+          "source_ids": [
+            "g20-ap-opening",
+            "g20-vietnam-joint",
+            "g20-india-ministry"
+          ]
+        },
+        {
+          "id": "mechanism",
+          "title": "Read the signed text",
+          "paragraphs": [
+            "The Vietnam statement distinguishes negotiation completion, signature and implementation. Proposed market-access changes remain conditional, and Reuters identifies an unspecified U.S. tariff rate."
+          ],
+          "source_ids": [
+            "g20-vietnam-joint",
+            "g20-vietnam-facts",
+            "g20-reuters-vietnam"
+          ]
+        },
+        {
+          "id": "next",
+          "title": "What would establish practical change",
+          "paragraphs": [
+            "Analysis: practical change requires operative rules and dates. Check finalized trade texts, implementation details and summit-wide documents."
+          ],
+          "source_ids": [
+            "g20-vietnam-joint",
+            "g20-council-agenda",
+            "g20-india-ministry"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "g20-ap-opening",
+          "publisher": "Associated Press",
+          "title": "The Latest: World leaders tackle Russia-Ukraine war and the global economy at G20 summit",
+          "url": "https://apnews.com/article/c8c425776213ff2c2cdde0eba92aeed1",
+          "published_at": "2026-12-14"
+        },
+        {
+          "id": "g20-vietnam-joint",
+          "publisher": "The White House",
+          "title": "Joint statement on the U.S.–Vietnam agreement negotiations",
+          "url": "https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-an-agreement-between-the-united-states-of-america-and-the-socialist-republic-of-viet-nam-on-reciprocal-fair-and-balanced-trade/",
+          "published_at": "2026-12-14"
+        },
+        {
+          "id": "g20-vietnam-facts",
+          "publisher": "The White House",
+          "title": "Fact sheet on the U.S.–Vietnam trade announcement",
+          "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-bolsters-united-states-economic-relationship-with-vietnam-in-historic-trade-deal-strengthening-american-workers/",
+          "published_at": "2026-12-14"
+        },
+        {
+          "id": "g20-reuters-vietnam",
+          "publisher": "Reuters",
+          "title": "Trump, Vietnamese President Lam sign trade agreement at G20 summit",
+          "url": "https://www.reuters.com/world/trump-vietnamese-president-lam-sign-trade-agreement-2026-12-14/",
+          "published_at": "2026-12-14"
+        },
+        {
+          "id": "g20-council-agenda",
+          "publisher": "European Council",
+          "title": "G20 summit, United States, 14–15 December 2026 — agenda reviewed December 14",
+          "url": "https://www.consilium.europa.eu/en/meetings/international-summit/2026/12/14-15/",
+          "published_at": "2026-12-14"
+        },
+        {
+          "id": "g20-india-ministry",
+          "publisher": "Government of India, Ministry of Commerce & Industry",
+          "title": "India–United States Interim Bilateral Trade Agreement",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349658&lang=1&reg=48",
+          "published_at": "2026-12-15T02:52:00+05:30"
+        }
+      ],
+      "explainer": {
+        "type": "timeline",
+        "title": "Vietnam: what was signed today?",
+        "intro": "Signing a statement does not activate the underlying agreement.",
+        "items": [
+          {
+            "label": "December 14",
+            "title": "Joint statement",
+            "body": "Leaders signed a statement of negotiation progress."
+          },
+          {
+            "label": "Next steps",
+            "title": "Domestic preparation",
+            "body": "Each government completes internal processes."
+          },
+          {
+            "label": "Still ahead",
+            "title": "Signature and implementation",
+            "body": "Agreement signature and entry into force remain ahead."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hormuz-traffic-security",
+      "version": 1,
+      "region": "world",
+      "topic": "Shipping & energy",
+      "headline": "Hormuz tanker warning accompanies a sharp recorded traffic slowdown",
+      "dek": "New attack reporting and tracking data show disruption with measurement limits.",
+      "summary": "UKMTO reported a December 14 tanker strike near Oman. Reuters described fewer tracked commodity-vessel transits, with signal gaps limiting any inference of a complete halt.",
+      "event_date": "2026-12-14",
+      "change": "A fresh incident warning accompanies newly published weekend transit data.",
+      "key_points": [
+        {
+          "title": "A new tanker warning",
+          "text": "UKMTO recorded a December 14 incident at 00:05 UTC: an outbound tanker was struck by an unknown projectile near Limah, Oman.",
+          "source_ids": [
+            "ship-ukmto-241"
+          ]
+        },
+        {
+          "title": "Fire and uncertain effects",
+          "text": "The projectile caused a fire. UKMTO reported no casualties at that time, while the environmental impact remained unknown.",
+          "source_ids": [
+            "ship-ukmto-241"
+          ]
+        },
+        {
+          "title": "A separate earlier incident",
+          "text": "A second notice concerns an inbound tanker incident on December 13, reported late; it recorded no reported injuries or environmental impact.",
+          "source_ids": [
+            "ship-ukmto-242"
+          ]
+        },
+        {
+          "title": "Recorded transits fell sharply",
+          "text": "Reuters cited Kpler data showing five commodity-vessel transits Saturday and none registered Sunday, compared with 31 over the preceding weekend.",
+          "source_ids": [
+            "ship-reuters-tracking"
+          ]
+        },
+        {
+          "title": "Signals can be missing",
+          "text": "Background: EIA warns that AIS-based tracking can be incomplete when vessels' identification signals are turned off or manipulated.",
+          "source_ids": [
+            "ship-eia-methods"
+          ]
+        },
+        {
+          "title": "Other evidence fills gaps",
+          "text": "EIA supplements vessel tracking with origin, destination and route information, rather than treating broadcast positions as a complete traffic census.",
+          "source_ids": [
+            "ship-eia-methods"
+          ]
+        },
+        {
+          "title": "The waterway connects major routes",
+          "text": "Hormuz lies between Oman and Iran, connecting the Persian Gulf with the Gulf of Oman and the Arabian Sea.",
+          "source_ids": [
+            "ship-eia-routes"
+          ]
+        },
+        {
+          "title": "Historical flows show the stakes",
+          "text": "EIA estimates 20.9 million barrels daily passed through Hormuz in the first half of 2025; that background figure is not today's traffic.",
+          "source_ids": [
+            "ship-eia-routes"
+          ]
+        },
+        {
+          "title": "Bypasses have limited capacity",
+          "text": "EIA's background analysis says alternative pipelines can move only part of the oil normally routed through the strait.",
+          "source_ids": [
+            "ship-eia-routes"
+          ]
+        },
+        {
+          "title": "Investigations remain open",
+          "text": "UKMTO says authorities are investigating. Its December 14 warning identifies an unknown projectile, without establishing who launched it.",
+          "source_ids": [
+            "ship-ukmto-241"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "what-changed",
+          "title": "Keep the incident reports separate",
+          "paragraphs": [
+            "UKMTO's two notices concern different incidents on December 13 and 14. Only the later incident describes a projectile strike and fire."
+          ],
+          "source_ids": [
+            "ship-ukmto-241",
+            "ship-ukmto-242"
+          ]
+        },
+        {
+          "id": "measurement",
+          "title": "What a tracking count measures",
+          "paragraphs": [
+            "Reuters's Kpler figures show recorded traffic. EIA explains tracking gaps but does not independently verify this weekend's count."
+          ],
+          "source_ids": [
+            "ship-reuters-tracking",
+            "ship-eia-methods"
+          ]
+        },
+        {
+          "id": "impact",
+          "title": "Why disruption travels beyond the strait",
+          "paragraphs": [
+            "Background: EIA links disrupted chokepoints with delays and shipping costs. Analysis: disruptions can matter even without a complete physical closure."
+          ],
+          "source_ids": [
+            "ship-eia-routes"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "ship-ukmto-241",
+          "publisher": "UK Maritime Trade Operations",
+          "title": "Warning 241-26 — tanker incident near Limah, December 14",
+          "url": "https://www.ukmto.org/-/media/ukmto/products/20261214-ukmto_warning_241-26.pdf?rev=59fb4ef1f2674df3a9704c8bc49fe68e",
+          "published_at": "2026-12-14"
+        },
+        {
+          "id": "ship-ukmto-242",
+          "publisher": "UK Maritime Trade Operations",
+          "title": "Warning 242-26 — late report of a December 13 incident",
+          "url": "https://www.ukmto.org/-/media/ukmto/products/20261214-ukmto_warning_attack_242-26.pdf?rev=27897e10b9ce43a3897a9cc9fcbf3c4a",
+          "published_at": "2026-12-14"
+        },
+        {
+          "id": "ship-reuters-tracking",
+          "publisher": "Reuters, via Gulf Times",
+          "title": "Shipping slows through Strait of Hormuz after tanker attacks",
+          "url": "https://www.gulf-times.com/article/731298/shopping/shipping-slows-through-strait-of-hormuz-after-tanker-attacks",
+          "published_at": "2026-12-14"
+        },
+        {
+          "id": "ship-eia-routes",
+          "publisher": "U.S. Energy Information Administration",
+          "title": "World Oil Transit Chokepoints — historical background, updated March 3",
+          "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
+          "published_at": "2026-03-03"
+        },
+        {
+          "id": "ship-eia-methods",
+          "publisher": "U.S. Energy Information Administration",
+          "title": "Global Energy Security Data — November 16 supplement and methodology",
+          "url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
+          "published_at": "2026-11-16"
+        }
+      ],
+      "questions": [
+        {
+          "id": "observed-traffic",
+          "version": 1,
+          "prompt": "A tracking dataset records no transits. What can you safely conclude?",
+          "options": [
+            "No covered transits were detected; check for missing signals.",
+            "The waterway was legally closed to every vessel.",
+            "The count is directly comparable with any all-ship traffic figure."
+          ],
+          "answer": 0,
+          "explanation": "EIA explains that signal gaps can make tracking incomplete. A recorded zero does not establish a complete absence of movement.",
+          "option_explanations": [
+            "Correct: observations and total traffic can differ.",
+            "Legal status needs separate evidence.",
+            "Vessel coverage and time periods must match."
+          ],
+          "section_id": "measurement",
+          "source_ids": [
+            "ship-eia-methods"
+          ],
+          "durable": true,
+          "concept": {
+            "id": "observation-coverage",
+            "title": "Observed and actual totals",
+            "question": "Why might an observed zero differ from a true zero?",
+            "answer": "Incomplete measurement can miss events; check coverage, definitions and independent evidence."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gansu-earthquake-relief",
+      "version": 1,
+      "region": "world",
+      "topic": "Disaster & recovery",
+      "headline": "China's quake response shifts toward shelter after at least 62 deaths",
+      "dek": "Later updates describe resettlement and restored roads amid freezing conditions.",
+      "summary": "Authorities reported at least 62 deaths after Monday's Huining earthquake. Major searches largely ended, with winter relief continuing.",
+      "event_date": "2026-12-14",
+      "change": "Later reports document resettlement and service restoration.",
+      "key_points": [
+        {
+          "title": "A pre-dawn earthquake",
+          "text": "The quake struck at 5:13 a.m. local time on December 14 near the Gansu–Ningxia border, according to Chinese earthquake authorities.",
+          "source_ids": [
+            "quake-reuters"
+          ]
+        },
+        {
+          "title": "A shallow rural epicenter",
+          "text": "The reported depth was 10 kilometers, with the epicenter in Huining County, a landscape of hills and scattered rural communities.",
+          "source_ids": [
+            "quake-reuters",
+            "quake-ap"
+          ]
+        },
+        {
+          "title": "Magnitude estimates differ",
+          "text": "Chinese authorities reported magnitude 5.8; AP reports the U.S. Geological Survey estimate as 5.4. These are attributed agency estimates.",
+          "source_ids": [
+            "quake-ap"
+          ]
+        },
+        {
+          "title": "At least 62 deaths reported",
+          "text": "Officials reported 60 deaths in Gansu and two in Ningxia; the briefing has not independently verified their tally.",
+          "source_ids": [
+            "quake-xinhua",
+            "quake-reuters"
+          ]
+        },
+        {
+          "title": "The later injury update",
+          "text": "Xinhua's later dispatch reported 148 injured across the two regions, with severely injured patients transferred for higher-level care.",
+          "source_ids": [
+            "quake-xinhua"
+          ]
+        },
+        {
+          "title": "Thousands of homes damaged",
+          "text": "Reuters reported a preliminary total exceeding 6,300 damaged or destroyed houses in Gansu, while assessments of the full damage continued.",
+          "source_ids": [
+            "quake-reuters"
+          ]
+        },
+        {
+          "title": "Search operations largely conclude",
+          "text": "AP reports that officials described two completed search rounds, with 73 people rescued and 455 evacuated in some hardest-hit areas.",
+          "source_ids": [
+            "quake-ap"
+          ]
+        },
+        {
+          "title": "Services show later improvement",
+          "text": "Gansu authorities said affected roads had reopened and power and telecommunications were largely restored, according to Xinhua's dispatch.",
+          "source_ids": [
+            "quake-xinhua"
+          ]
+        },
+        {
+          "title": "Temporary shelter expands",
+          "text": "Xinhua reported 22 temporary resettlement sites in Gansu and 7,525 people relocated, alongside supplies including tents, heating stoves and winter clothing.",
+          "source_ids": [
+            "quake-xinhua"
+          ]
+        },
+        {
+          "title": "Secondary risks remain",
+          "text": "Officials warned of landslide and ground-collapse risks, while cold and snow continued to make shelter and relief logistics important.",
+          "source_ids": [
+            "quake-xinhua",
+            "quake-ap"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "what-changed",
+          "title": "From search to sustained relief",
+          "paragraphs": [
+            "Officials' evening briefing said major searches were largely over. Later reporting describes restored roads and services, shifting attention toward winter shelter, injury care and continuing hazards."
+          ],
+          "source_ids": [
+            "quake-ap",
+            "quake-xinhua"
+          ]
+        },
+        {
+          "id": "uncertainty",
+          "title": "Do not combine incompatible counts",
+          "paragraphs": [
+            "AP could not establish whether the earlier 41 reportedly trapped people belonged to the group of 73 rescued; the counts are not interchangeable."
+          ],
+          "source_ids": [
+            "quake-ap"
+          ]
+        },
+        {
+          "id": "impact",
+          "title": "Recovery continues after rescue",
+          "paragraphs": [
+            "Xinhua's latest dispatch describes temporary housing and heating supplies. Analysis: finishing searches does not finish disaster response; resettlement, medical treatment and monitoring unstable ground remain substantial needs."
+          ],
+          "source_ids": [
+            "quake-xinhua"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "quake-reuters",
+          "publisher": "Reuters",
+          "title": "Earthquake in northwest China kills at least 62, damages thousands of houses",
+          "url": "https://www.reuters.com/business/environment/earthquake-northwest-china-kills-14-state-media-reports-2026-12-14/",
+          "published_at": "2026-12-14"
+        },
+        {
+          "id": "quake-ap",
+          "publisher": "Associated Press",
+          "title": "Strong earthquake in northwest China kills at least 62 as rescuers largely complete their search",
+          "url": "https://apnews.com/article/china-earthquake-gansu-17c515ea2df9f7b137cbeb358d00471f",
+          "published_at": "2026-12-14"
+        },
+        {
+          "id": "quake-xinhua",
+          "publisher": "Xinhua",
+          "title": "Update: Relief efforts underway as deadly quake kills 62, injures 148 in northwest China",
+          "url": "https://english.news.cn/20261215/b1c1d1400019450987a83e31572493f7/c.html",
+          "published_at": "2026-12-15T00:40:16+08:00"
+        }
+      ]
+    },
+    {
+      "id": "us-cyber-agency-disclosures",
+      "version": 1,
+      "region": "us",
+      "topic": "Cybersecurity",
+      "lead": true,
+      "headline": "U.S. agencies assess intrusions after disclosures about a rapid hacking campaign",
+      "dek": "Researchers describe widespread exploitation of a Microsoft server flaw; the full damage remains uncertain.",
+      "summary": "Monday reporting named NASA, the Energy Department and the Patent and Trademark Office among government targets appearing in researchers’ attack records.",
+      "event_date": "2026-12-14",
+      "change": "The new development is agency identification and responses, following attacks recorded last week.",
+      "key_points": [
+        {
+          "title": "Newly named targets",
+          "text": "Reuters identified major federal agencies in records covering roughly 80 federal, state and local government entities.",
+          "source_ids": [
+            "cyber-reuters"
+          ]
+        },
+        {
+          "title": "Patent Office response",
+          "text": "The patent agency reported limited impact and no evidence that sensitive application information was compromised.",
+          "source_ids": [
+            "cyber-politico"
+          ]
+        },
+        {
+          "title": "Energy review continues",
+          "text": "The Energy Department said it was assessing reports and securing systems with federal cybersecurity officials.",
+          "source_ids": [
+            "cyber-politico"
+          ]
+        },
+        {
+          "title": "A shared technical weakness",
+          "text": "The flaw affects classic ASP.NET applications on Microsoft IIS servers. Microsoft released a fix on December 8.",
+          "source_ids": [
+            "cyber-socradar"
+          ]
+        },
+        {
+          "title": "One campaign’s measured scale",
+          "text": "Infrawatch reported backdoors on 81 government servers across 65 entities during fewer than 13 hours on December 9–10.",
+          "source_ids": [
+            "cyber-infrawatch"
+          ]
+        },
+        {
+          "title": "Servers are not agencies",
+          "text": "Those figures count different things: multiple affected servers can belong to one organization.",
+          "source_ids": [
+            "cyber-infrawatch"
+          ]
+        },
+        {
+          "title": "Local services also matter",
+          "text": "Observed targets included local records, employee portals and mapping services, alongside state and federal systems.",
+          "source_ids": [
+            "cyber-infrawatch"
+          ]
+        },
+        {
+          "title": "AI claims need qualification",
+          "text": "Researchers found signs of automated, AI-assisted activity. That assessment does not establish who directed the operation.",
+          "source_ids": [
+            "cyber-socradar"
+          ]
+        },
+        {
+          "title": "Patching is not cleanup",
+          "text": "A fix can close the entry point while separately installed backdoors still require investigation and removal.",
+          "source_ids": [
+            "cyber-hudson"
+          ]
+        },
+        {
+          "title": "The damage is unresolved",
+          "text": "SOCRadar’s examined files did not establish bulk data theft or network-wide compromise; that does not prove neither occurred.",
+          "source_ids": [
+            "cyber-socradar"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "what-changed",
+          "title": "What changed today",
+          "paragraphs": [
+            "The Monday disclosures identify agencies; they do not mean every listed organization has independently confirmed a breach."
+          ],
+          "source_ids": [
+            "cyber-reuters"
+          ]
+        },
+        {
+          "id": "context",
+          "title": "Why the timing matters",
+          "paragraphs": [
+            "The published investigation describes exploitation soon after the patch. Previously exposed systems need both remediation and checks for persistent access."
+          ],
+          "source_ids": [
+            "cyber-socradar"
+          ]
+        },
+        {
+          "id": "uncertainty",
+          "title": "What remains unverified",
+          "paragraphs": [
+            "Hudson Rock cautions that attacker records mix successful and incomplete attempts. Logs alone cannot establish every organization’s current security or losses. A patch closes the flaw but does not guarantee removal of a backdoor installed earlier."
+          ],
+          "source_ids": [
+            "cyber-hudson"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "cyber-reuters",
+          "publisher": "Reuters",
+          "title": "US space, energy and patent agencies hit by new AI hacking wave, data shows",
+          "url": "https://www.reuters.com/legal/government/us-space-energy-patent-agencies-hit-by-new-ai-hacking-wave-data-shows-2026-12-14/",
+          "published_at": "2026-12-14T11:06:38+00:00"
+        },
+        {
+          "id": "cyber-politico",
+          "publisher": "POLITICO",
+          "title": "Hackers targeted over 80 government agencies through Microsoft flaw",
+          "url": "https://www.politico.com/news/2026/12/14/hackers-microsoft-nemesiis-vulnerability-01210254",
+          "published_at": "2026-12-14T16:23:40-05:00"
+        },
+        {
+          "id": "cyber-socradar",
+          "publisher": "SOCRadar",
+          "title": "U.S. Government Hit by NemesIIS Hours After PoC",
+          "url": "https://socradar.io/blog/us-government-exploitation-nemesiis-cve-2026-142748/",
+          "published_at": "2026-12-11"
+        },
+        {
+          "id": "cyber-infrawatch",
+          "publisher": "Infrawatch",
+          "title": "ARTEX NemesIIS Campaign Compromised 81 U.S. Government Servers",
+          "url": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis",
+          "published_at": "2026-12-11"
+        },
+        {
+          "id": "cyber-hudson",
+          "publisher": "Hudson Rock",
+          "title": "Inside an Exposed NemesIIS Workspace Targeting Government Systems",
+          "url": "https://www.hudsonrock.com/blog/inside-an-exposed-nemesiis-workspace-targeting-government-systems",
+          "published_at": "2026-12-11"
+        }
+      ],
+      "questions": [
+        {
+          "id": "us-cyber-patch-and-cleanup",
+          "version": 1,
+          "prompt": "Why might patching an already compromised server be insufficient?",
+          "options": [
+            "It automatically removes all attacker access.",
+            "An attacker may have left a separate backdoor.",
+            "It proves no information was exposed."
+          ],
+          "answer": 1,
+          "explanation": "Closing a vulnerability and removing an intruder’s existing access are separate tasks.",
+          "option_explanations": [
+            "A patch does not guarantee cleanup.",
+            "Correct: persistent access needs separate investigation.",
+            "Patching cannot establish what happened earlier."
+          ],
+          "section_id": "uncertainty",
+          "source_ids": [
+            "cyber-hudson"
+          ],
+          "concept": {
+            "id": "security-patching-and-eradication",
+            "title": "Patch versus cleanup",
+            "question": "What is the difference?",
+            "answer": "Patching closes a vulnerability; cleanup removes access an intruder already established."
+          },
+          "durable": true
+        }
+      ]
+    },
+    {
+      "id": "us-fema-grant-conditions",
+      "version": 1,
+      "region": "us",
+      "topic": "Courts & public safety",
+      "lead": false,
+      "headline": "Federal judge blocks contested conditions on emergency-preparedness grants",
+      "dek": "The order protects the plaintiff jurisdictions and requires revised grant documents within seven days.",
+      "summary": "A coalition of states won its challenge to conditions attached to federal preparedness funding used for first responders, infrastructure protection and other public-safety work.",
+      "event_date": "2026-12-14",
+      "change": "Monday’s judgment vacates the challenged conditions and orders corrective grant documents.",
+      "key_points": [
+        {
+          "title": "A new court order",
+          "text": "Rhode Island Chief Judge Mary McElroy ruled in litigation brought by 25 states and the District of Columbia.",
+          "source_ids": [
+            "fema-court"
+          ]
+        },
+        {
+          "title": "Practical preparedness funding",
+          "text": "Covered programs support activities including first-responder training, hazardous-material response, cybersecurity and protection of important infrastructure.",
+          "source_ids": [
+            "fema-nyag"
+          ]
+        },
+        {
+          "title": "Immigration conditions challenged",
+          "text": "The dispute included requirements to cooperate with federal immigration enforcement as a condition of receiving grant money.",
+          "source_ids": [
+            "fema-ap"
+          ]
+        },
+        {
+          "title": "Election requirements challenged",
+          "text": "Other conditions concerned voter and poll-worker citizenship checks and the use of hand-marked paper ballots.",
+          "source_ids": [
+            "fema-ap"
+          ]
+        },
+        {
+          "title": "Money could be withheld",
+          "text": "The election-related requirements put 20 percent of Homeland Security Grant Program funding at issue.",
+          "source_ids": [
+            "fema-ap"
+          ]
+        },
+        {
+          "title": "Cancellation powers also disputed",
+          "text": "The administration also asserted discretion to terminate funding when awards no longer matched agency priorities.",
+          "source_ids": [
+            "fema-reuters"
+          ]
+        },
+        {
+          "title": "Legal authority is central",
+          "text": "The court found the challenged conditions unlawful under the Administrative Procedure Act and the Constitution.",
+          "source_ids": [
+            "fema-court"
+          ]
+        },
+        {
+          "title": "The relief has boundaries",
+          "text": "The injunction protects plaintiff jurisdictions; immigration relief excludes North Carolina, Arizona and the State Border Security Reinforcement Fund.",
+          "source_ids": [
+            "fema-court"
+          ]
+        },
+        {
+          "title": "A seven-day deadline",
+          "text": "Defendants must issue replacement funding notices and award letters that remove the unlawful conditions within seven days.",
+          "source_ids": [
+            "fema-court"
+          ]
+        },
+        {
+          "title": "What the ruling does not do",
+          "text": "This decision removes grant conditions; it does not itself appropriate new money or settle immigration policy generally.",
+          "source_ids": [
+            "fema-court"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "what-changed",
+          "title": "What changed today",
+          "paragraphs": [
+            "The December 14 order grants the states summary judgment, vacates the conditions and blocks materially similar requirements within its stated scope."
+          ],
+          "source_ids": [
+            "fema-court"
+          ]
+        },
+        {
+          "id": "impact",
+          "title": "Why recipients care",
+          "paragraphs": [
+            "Interpretation: more predictable access to these programs can help agencies plan training and preparedness work, rather than repeatedly revise plans around disputed funding requirements."
+          ],
+          "source_ids": [
+            "fema-nyag"
+          ]
+        },
+        {
+          "id": "next",
+          "title": "What to watch",
+          "paragraphs": [
+            "The immediate test is revised grant paperwork. Reuters reported no immediate Homeland Security Department response; an appeal or further order could change the legal outlook."
+          ],
+          "source_ids": [
+            "fema-reuters"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "fema-court",
+          "publisher": "U.S. District Court for the District of Rhode Island",
+          "title": "Illinois et al. v. FEMA et al.: memorandum and order, Document 61",
+          "url": "https://ag.ny.gov/sites/default/files/decisions/illinois-et-al-v-federal-emergency-management-agency-et-al-memorandum-and-order-2026.pdf",
+          "published_at": "2026-12-14"
+        },
+        {
+          "id": "fema-nyag",
+          "publisher": "New York Attorney General",
+          "title": "Attorney General James wins lawsuit protecting law-enforcement and public-safety funding",
+          "url": "https://ag.ny.gov/press-release/2026/attorney-general-james-wins-lawsuit-protecting-billions-dollars-law-enforcement",
+          "published_at": "2026-12-14"
+        },
+        {
+          "id": "fema-ap",
+          "publisher": "Associated Press",
+          "title": "Judge orders removal of immigration-enforcement rules from FEMA grants",
+          "url": "https://apnews.com/article/eb6c244a9947c40b9a34cacda0e185a1",
+          "published_at": "2026-12-14T20:34:27+00:00"
+        },
+        {
+          "id": "fema-reuters",
+          "publisher": "Reuters",
+          "title": "Judge blocks election and immigration conditions on counterterrorism grants",
+          "url": "https://www.reuters.com/legal/government/us-judge-blocks-trump-administrations-election-immigration-conditions-2026-12-14/",
+          "published_at": "2026-12-14T18:21:50+00:00"
+        }
+      ],
+      "questions": []
+    },
+    {
+      "id": "us-supersonic-bill-passage",
+      "version": 1,
+      "region": "us",
+      "topic": "Transport & technology",
+      "lead": false,
+      "headline": "House sends supersonic-aviation legislation to the president",
+      "dek": "Congressional approval moves the proposal forward; it does not immediately launch passenger services.",
+      "summary": "The House approved the Supersonic Aviation Modernization Act on Monday. The reviewed sources describe a bill awaiting presidential action, with regulatory work still ahead.",
+      "event_date": "2026-12-14",
+      "change": "The House passed S.1759 by voice vote on December 14.",
+      "key_points": [
+        {
+          "title": "The fresh congressional action",
+          "text": "The House Clerk records passage by voice vote at 2:30 p.m. Eastern on Monday.",
+          "source_ids": [
+            "aviation-clerk"
+          ]
+        },
+        {
+          "title": "The Senate acted earlier",
+          "text": "The Senate passed the bill on December 10; that earlier vote is background to today’s House action.",
+          "source_ids": [
+            "aviation-budd"
+          ]
+        },
+        {
+          "title": "Signature remains a separate step",
+          "text": "The sponsor’s Monday announcement says the bill is headed to the president’s desk. Enactment was not confirmed at this cutoff.",
+          "source_ids": [
+            "aviation-budd"
+          ]
+        },
+        {
+          "title": "A conditional regulatory deadline",
+          "text": "If enacted, the bill gives the FAA two years to issue a final rule creating noise-based certification standards.",
+          "source_ids": [
+            "aviation-bill"
+          ]
+        },
+        {
+          "title": "A standard for supersonic operations",
+          "text": "The text directs a regulatory framework for civil supersonic aircraft operations, rather than announcing a particular airline service.",
+          "source_ids": [
+            "aviation-bill"
+          ]
+        },
+        {
+          "title": "NASA must be consulted",
+          "text": "The FAA would develop the standard in consultation with NASA, connecting regulation with aviation research.",
+          "source_ids": [
+            "aviation-bill"
+          ]
+        },
+        {
+          "title": "Airport noise has a benchmark",
+          "text": "Permitted takeoff and landing noise must not exceed the subsonic-aircraft levels required when the law takes effect.",
+          "source_ids": [
+            "aviation-bill"
+          ]
+        },
+        {
+          "title": "The standards would evolve",
+          "text": "Periodic reviews would consider technology, sonic-boom research, acceptable noise levels and regulatory changes.",
+          "source_ids": [
+            "aviation-bill"
+          ]
+        },
+        {
+          "title": "Why the old restriction existed",
+          "text": "The longstanding overland restriction dates to 1973 and reflects concerns including noise and effects on communities.",
+          "source_ids": [
+            "aviation-rollcall"
+          ]
+        },
+        {
+          "title": "Potential is not a timetable",
+          "text": "Supporters anticipate faster travel and industrial benefits. Those expectations do not establish when commercial flights will begin.",
+          "source_ids": [
+            "aviation-rollcall"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "what-changed",
+          "title": "What changed today",
+          "paragraphs": [
+            "The official floor record establishes passage, not a recorded roll-call tally. Both chambers have now approved the proposal."
+          ],
+          "source_ids": [
+            "aviation-clerk"
+          ]
+        },
+        {
+          "id": "mechanism",
+          "title": "How it would work",
+          "paragraphs": [
+            "The two-year clock would start at enactment, not today’s House vote. The final rule would define a noise-based certification standard."
+          ],
+          "source_ids": [
+            "aviation-bill"
+          ]
+        },
+        {
+          "id": "next",
+          "title": "What remains uncertain",
+          "paragraphs": [
+            "Interpretation: the next useful distinction is between enactment, completion of FAA rules and eventual services. Today’s vote alone establishes none of those later milestones."
+          ],
+          "source_ids": [
+            "aviation-rollcall"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "aviation-clerk",
+          "publisher": "Clerk of the U.S. House of Representatives",
+          "title": "House floor proceedings, December 14, 2026: S.1759",
+          "url": "https://clerk.house.gov/FloorSummary/ViewFloorActions",
+          "published_at": "2026-12-14"
+        },
+        {
+          "id": "aviation-bill",
+          "publisher": "U.S. Government Publishing Office",
+          "title": "S.1759, engrossed in the Senate",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s1759es/html/BILLS-119s1759es.htm",
+          "published_at": "2026-12-10"
+        },
+        {
+          "id": "aviation-budd",
+          "publisher": "Office of Senator Ted Budd",
+          "title": "Sponsors announce congressional passage of the Supersonic Aviation Modernization Act",
+          "url": "https://www.budd.senate.gov/2026/12/14/budd-nelhs-issue-statements-after-the-sam-act-passes-congress-lifting-a-53-year-ban-on-civil-supersonic-flight/",
+          "published_at": "2026-12-14"
+        },
+        {
+          "id": "aviation-rollcall",
+          "publisher": "Roll Call",
+          "title": "Bill to allow supersonic flights heads to Trump’s desk",
+          "url": "https://www.rollcall.com/2026/12/14/bill-to-allow-supersonic-flights-heads-to-trumps-desk",
+          "published_at": "2026-12-14T16:09:00-05:00"
+        }
+      ],
+      "questions": [
+        {
+          "id": "us-aviation-bill-enactment",
+          "version": 1,
+          "prompt": "Why does congressional approval not establish that this proposal is already law?",
+          "options": [
+            "Presidential consideration is a separate stage.",
+            "Congress must pass it twice more.",
+            "Ticket sales determine whether it becomes law."
+          ],
+          "answer": 0,
+          "explanation": "Both chambers had approved the bill, but the reviewed sources still described it as awaiting presidential action.",
+          "option_explanations": [
+            "Correct: passage and enactment are distinct milestones.",
+            "Both chambers had already approved it.",
+            "Commercial sales do not enact legislation."
+          ],
+          "section_id": "next",
+          "source_ids": [
+            "aviation-budd"
+          ],
+          "concept": {
+            "id": "congressional-passage-and-enactment",
+            "title": "Passage versus enactment",
+            "question": "Are these the same milestone?",
+            "answer": "No. Approval by Congress and enactment are distinct steps in the legislative process."
+          },
+          "durable": true
+        }
+      ]
+    },
+    {
+      "id": "india-chinakuri-rescue-2026-12-14",
+      "version": 1,
+      "region": "india",
+      "lead": true,
+      "topic": "Mine rescue",
+      "headline": "Toxic gases hamper rescue of dozens trapped in Bengal mine",
+      "dek": "Monday’s operation expanded after Sunday’s explosion; worker totals and casualties remain disputed.",
+      "summary": "Specialist teams worked to restore safe airflow at Chinakuri No. 3 near Asansol. Officials reported deaths and dozens still trapped, but gave conflicting totals.",
+      "event_date": "2026-12-13",
+      "change": "December 14 brought additional rescuers and ventilation repairs; reaching the affected workings remained an unfinished operation.",
+      "key_points": [
+        {
+          "title": "The blast was Sunday",
+          "text": "The Coal Ministry dates the Chinakuri No. 3 explosion to December 13; Monday’s news concerns the rescue response.",
+          "source_ids": [
+            "india-mine-pib"
+          ]
+        },
+        {
+          "title": "Worker totals differ",
+          "text": "The New Indian Express reported conflicting official counts: 51 or 57 trapped, and one or two deaths.",
+          "source_ids": [
+            "india-mine-nie"
+          ]
+        },
+        {
+          "title": "Gases impede entry",
+          "text": "Carbon monoxide, methane and poor visibility prevented rescuers from advancing safely through deeper passages.",
+          "source_ids": [
+            "india-mine-ie"
+          ]
+        },
+        {
+          "title": "The fan was repaired",
+          "text": "ECL said the damaged main ventilation fan restarted at 2:40 a.m. Monday, enabling further underground progress.",
+          "source_ids": [
+            "india-mine-ie"
+          ]
+        },
+        {
+          "title": "Airways also need repair",
+          "text": "Damaged barriers separating intake and return airways meant restarting the fan alone could not restore effective deeper ventilation.",
+          "source_ids": [
+            "india-mine-ie"
+          ]
+        },
+        {
+          "title": "Specialists were airlifted",
+          "text": "An Air Force C-130J carried 24 mine-rescue specialists, equipment and oxygen cylinders from Nagpur to Durgapur.",
+          "source_ids": [
+            "india-mine-ie"
+          ]
+        },
+        {
+          "title": "Several agencies mobilised",
+          "text": "The Centre and West Bengal coordinated disaster-response and coal-company teams, with neighbouring companies establishing round-the-clock control rooms.",
+          "source_ids": [
+            "india-mine-pib"
+          ]
+        },
+        {
+          "title": "Experts guide the operation",
+          "text": "The Coal Ministry formed an expert committee to advise rescue and recovery teams on the technical challenges.",
+          "source_ids": [
+            "india-mine-pib"
+          ]
+        },
+        {
+          "title": "A private operating arrangement",
+          "text": "Innovative Mining Projects operates the mine through a revenue-sharing arrangement with state-owned Eastern Coalfields, Reuters reported.",
+          "source_ids": [
+            "india-mine-reuters"
+          ]
+        },
+        {
+          "title": "An inquiry remains ahead",
+          "text": "Coal Minister G. Kishan Reddy promised an inquiry after the rescue. Possible lapses have not established responsibility.",
+          "source_ids": [
+            "india-mine-nie"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "what-changed",
+          "title": "Monday’s rescue effort",
+          "paragraphs": [
+            "National and specialist resources supplemented local teams. In the evening, officials still described work to reach the affected zone; estimates of another 12–14 hours were projections, not a completion deadline."
+          ],
+          "source_ids": [
+            "india-mine-pib",
+            "india-mine-nie"
+          ]
+        },
+        {
+          "id": "mechanism",
+          "title": "Why repairing the fan was insufficient",
+          "paragraphs": [
+            "ECL’s account distinguishes the fan from the underground ventilation circuit. Damaged airway barriers disrupted circulation, while hazardous gas concentrations restricted access. Interpretation: more personnel cannot substitute for a safe route underground."
+          ],
+          "source_ids": [
+            "india-mine-ie"
+          ]
+        },
+        {
+          "id": "uncertainty",
+          "title": "What remains unresolved",
+          "paragraphs": [
+            "The blast’s cause was not established in Reuters’ reporting. Official casualty and missing-worker counts also conflicted. This edition therefore treats the operation as ongoing and does not present any tally as final."
+          ],
+          "source_ids": [
+            "india-mine-reuters",
+            "india-mine-nie"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "india-mine-pib",
+          "publisher": "Ministry of Coal / PIB",
+          "title": "Update on Explosion at Chinakuri No. 3 Colliery in West Bengal",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349197&lang=2&reg=48",
+          "published_at": "2026-12-14T02:19:00+05:30"
+        },
+        {
+          "id": "india-mine-ie",
+          "publisher": "The Indian Express",
+          "title": "Bengal coal mine explosion kills 1, dozens trapped; rescue ops on",
+          "url": "https://indianexpress.com/article/cities/kolkata/bengal-chinakuri-coal-mine-explosion-workers-trapped-iaf-rescue-team-11004781/",
+          "published_at": "2026-12-14T11:31:00+05:30"
+        },
+        {
+          "id": "india-mine-nie",
+          "publisher": "The New Indian Express",
+          "title": "Bengal coal mine blast: Toxic gases delay rescue as teams need up to 14 hours to reach trapped workers",
+          "url": "https://www.newindianexpress.com/states/west-bengal/2026/Dec/14/bengal-coal-mine-blast-toxic-gases-delay-rescue-as-teams-need-up-to-14-hours-to-reach-trapped-workers",
+          "published_at": "2026-12-14"
+        },
+        {
+          "id": "india-mine-reuters",
+          "publisher": "Reuters",
+          "title": "Rescuers race to reach at least 50 miners after blast at mine in eastern India",
+          "url": "https://www.reuters.com/world/india/india-mobilises-air-force-rescue-teams-after-mine-blast-traps-40-workers-2026-12-14/",
+          "published_at": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "india-indigo-azure-2026-12-14",
+      "version": 1,
+      "region": "india",
+      "lead": false,
+      "topic": "Aviation and technology",
+      "headline": "Azure outage disrupts IndiGo, exposing the gap between IT and flight recovery",
+      "dek": "An official snapshot counted 287 cancellations; restored check-in did not instantly resolve disrupted journeys.",
+      "summary": "IndiGo’s reservation and check-in disruption affected more than 51,000 passengers. Microsoft reported the underlying storage incident mitigated, while the airline worked through its operational backlog.",
+      "event_date": "2026-12-14",
+      "change": "Check-in systems recovered Monday morning; the ministry’s afternoon update still described full flight normalisation as an expectation.",
+      "key_points": [
+        {
+          "title": "Reservations and check-in failed",
+          "text": "The Civil Aviation Ministry attributed IndiGo’s early-Monday disruption across domestic and international services to the global Azure outage.",
+          "source_ids": [
+            "india-indigo-toi"
+          ]
+        },
+        {
+          "title": "A dated cancellation snapshot",
+          "text": "The ministry’s 1:01 p.m. IST update listed 287 cancellations out of 2,253 scheduled flights.",
+          "source_ids": [
+            "india-indigo-pib"
+          ]
+        },
+        {
+          "title": "Passenger disruption was substantial",
+          "text": "That update counted 51,264 affected passengers; 31,134 had been rebooked and 3,497 had chosen refunds.",
+          "source_ids": [
+            "india-indigo-toi"
+          ]
+        },
+        {
+          "title": "Backup and restoration differed",
+          "text": "Backup check-in began by 12:30 a.m.; the ministry said primary systems were stable by 6:30 a.m. IST.",
+          "source_ids": [
+            "india-indigo-pib"
+          ]
+        },
+        {
+          "title": "The cloud incident began earlier",
+          "text": "Microsoft dates the storage disruption from 17:20 UTC Sunday to 04:30 UTC Monday, affecting selected infrastructure across regions.",
+          "source_ids": [
+            "india-azure-status"
+          ]
+        },
+        {
+          "title": "A shared dependency spread impact",
+          "text": "Unavailable storage also disrupted dependent virtual machines and databases, according to Microsoft’s incident account.",
+          "source_ids": [
+            "india-azure-status"
+          ]
+        },
+        {
+          "title": "Cause analysis is unfinished",
+          "text": "Microsoft identified Host Agent failures and indications of memory corruption; the precise triggering change remained under investigation.",
+          "source_ids": [
+            "india-azure-status"
+          ]
+        },
+        {
+          "title": "No confirmed cyberattack",
+          "text": "Microsoft said its early investigation found no evidence of a cybersecurity event causing this incident.",
+          "source_ids": [
+            "india-azure-status"
+          ]
+        },
+        {
+          "title": "Concentration amplifies disruption",
+          "text": "Reuters says IndiGo carries nearly two-thirds of India’s domestic traffic, limiting the market’s alternatives when its network falters.",
+          "source_ids": [
+            "india-indigo-reuters"
+          ]
+        },
+        {
+          "title": "Flight recovery remains distinct",
+          "text": "The ministry relayed an expectation of normal flights by late evening; that forecast was not confirmation every journey recovered.",
+          "source_ids": [
+            "india-indigo-pib"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "what-changed",
+          "title": "Systems returned before journeys recovered",
+          "paragraphs": [
+            "In IndiGo’s statement reported by The Times of India, affected travellers could rebook free or cancel for a full refund. The airline also said it provided refreshments during extended waits."
+          ],
+          "source_ids": [
+            "india-indigo-toi"
+          ]
+        },
+        {
+          "id": "mechanism",
+          "title": "How cloud failure reaches the airport",
+          "paragraphs": [
+            "Storage failures can affect the computing services built on them. Microsoft’s account describes exactly that dependency. Interpretation: restoring the technology and clearing an airline’s disrupted schedule are separate stages."
+          ],
+          "source_ids": [
+            "india-azure-status",
+            "india-indigo-reuters"
+          ]
+        },
+        {
+          "id": "next",
+          "title": "The resilience question",
+          "paragraphs": [
+            "DGCA advised airlines on December 10 to maintain alternative systems. Interpretation: backup quality should be judged by the passenger services it preserves during outages."
+          ],
+          "source_ids": [
+            "india-indigo-pib"
+          ]
+        }
+      ],
+      "explainer": {
+        "type": "tabs",
+        "title": "Two kinds of recovery",
+        "intro": "A restored dependency does not settle every downstream consequence.",
+        "items": [
+          {
+            "label": "Technology",
+            "title": "Restore access",
+            "body": "Microsoft repaired affected storage resources and checked that dependent services recovered."
+          },
+          {
+            "label": "Operations",
+            "title": "Resolve disrupted journeys",
+            "body": "IndiGo still needed to manage cancellations, rebook passengers and process requested refunds."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "id": "india-indigo-pib",
+          "publisher": "Ministry of Civil Aviation / PIB",
+          "title": "IndiGo check-in systems restored after global Microsoft Azure outage",
+          "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2349270&lang=2&reg=48",
+          "published_at": "2026-12-14T13:01:00+05:30"
+        },
+        {
+          "id": "india-azure-status",
+          "publisher": "Microsoft Azure",
+          "title": "Mitigated — Azure Storage experiencing issues across multiple regions (YG6T-SK8)",
+          "url": "https://azure.status.microsoft/status/history/?eventId=11223",
+          "published_at": "2026-12-13"
+        },
+        {
+          "id": "india-indigo-reuters",
+          "publisher": "Reuters",
+          "title": "Microsoft outage hits India’s IndiGo, disrupting hundreds of flights",
+          "url": "https://www.reuters.com/world/india/indias-indigo-adjusts-flight-schedule-amid-global-microsoft-outage-2026-12-14/",
+          "published_at": "2026-12-14"
+        },
+        {
+          "id": "india-indigo-toi",
+          "publisher": "The Times of India",
+          "title": "Over 51,000 IndiGo passengers affected after Microsoft Azure outage",
+          "url": "https://timesofindia.indiatimes.com/city/mumbai/over-51000-indigo-passengers-affected-after-microsoft-azure-outage-airline-cancels-287-flights-31134-rebooked-and-3497-seek-refunds-mumbai-accounts-for-52-cancellations/articleshow/136719614.cms",
+          "published_at": "2026-12-14T13:40:00+05:30"
+        }
+      ]
+    },
+    {
+      "id": "india-wholesale-inflation-2026-12-14",
+      "version": 1,
+      "region": "india",
+      "lead": false,
+      "topic": "Prices and the economy",
+      "headline": "Wholesale inflation eases to 11.92%, while the price index still rises",
+      "dek": "November’s release shows slower annual inflation, with fuel and power remaining a major pressure point.",
+      "summary": "November wholesale inflation eased to 11.92%. The monthly index still rose, illustrating slower inflation without a falling price level.",
+      "event_date": "2026-12-14",
+      "change": "The December 14 release supplied provisional November data; it does not describe prices first observed today.",
+      "key_points": [
+        {
+          "title": "Annual inflation slowed",
+          "text": "November wholesale prices were 11.92% above a year earlier, compared with October’s 12.29% annual increase.",
+          "source_ids": [
+            "india-wpi-pib"
+          ]
+        },
+        {
+          "title": "The price level rose",
+          "text": "The all-commodities index increased from 113.3 to 113.6, even as its annual inflation rate eased.",
+          "source_ids": [
+            "india-wpi-ians"
+          ]
+        },
+        {
+          "title": "Fuel remained elevated",
+          "text": "Fuel and power prices rose 31.22% annually, down from 32.84%; that still represents a large increase.",
+          "source_ids": [
+            "india-wpi-reuters"
+          ]
+        },
+        {
+          "title": "Food barely eased",
+          "text": "The wholesale food index’s annual increase slipped only slightly, from 8.58% to 8.55%.",
+          "source_ids": [
+            "india-wpi-ians"
+          ]
+        },
+        {
+          "title": "Manufacturing inflation moderated",
+          "text": "Manufactured-product prices were 9.05% above a year earlier, compared with a 9.54% increase in October.",
+          "source_ids": [
+            "india-wpi-ians"
+          ]
+        },
+        {
+          "title": "Primary articles went the other way",
+          "text": "Annual inflation in primary articles increased from 9.24% to 9.35%, showing that easing was not uniform.",
+          "source_ids": [
+            "india-wpi-pib"
+          ]
+        },
+        {
+          "title": "Near the survey forecast",
+          "text": "Reuters’ economist poll expected 11.95%; the reported 11.92% was only marginally lower.",
+          "source_ids": [
+            "india-wpi-reuters"
+          ]
+        },
+        {
+          "title": "November remains provisional",
+          "text": "The initial estimate used an 85.8% weighted response rate, leaving scope for later revisions.",
+          "source_ids": [
+            "india-wpi-pib"
+          ]
+        },
+        {
+          "title": "September is now final",
+          "text": "September’s annual rate remained 11.39% after finalisation, with a much higher 99.5% weighted response rate.",
+          "source_ids": [
+            "india-wpi-ians"
+          ]
+        },
+        {
+          "title": "The next release is scheduled",
+          "text": "The government schedules December’s wholesale and producer-price indices for January 14, 2027.",
+          "source_ids": [
+            "india-wpi-pib"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "what-changed",
+          "title": "A small slowdown, unevenly distributed",
+          "paragraphs": [
+            "The release shows a broad goods basket still experiencing substantial annual price increases. Fuel, food and manufactured products eased at different speeds; primary articles did not share that direction."
+          ],
+          "source_ids": [
+            "india-wpi-pib",
+            "india-wpi-ians"
+          ]
+        },
+        {
+          "id": "meaning",
+          "title": "Inflation and prices answer different questions",
+          "paragraphs": [
+            "Background: inflation measures the pace of change, while a price index describes the level. A smaller positive annual rate means the basket is still more expensive than a year earlier; that is disinflation, not deflation."
+          ],
+          "source_ids": [
+            "inflation-concept-fed"
+          ]
+        },
+        {
+          "id": "uncertainty",
+          "title": "Read the estimate as provisional",
+          "paragraphs": [
+            "The November estimate is less complete than final September data. Interpretation: one release cannot establish a durable trend, and an aggregate wholesale index does not show every product moving together."
+          ],
+          "source_ids": [
+            "india-wpi-pib",
+            "india-wpi-ians"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "india-wpi-price-level-question",
+          "version": 1,
+          "prompt": "If positive annual inflation slows, what follows about the overall price level?",
+          "options": [
+            "Prices remain above their year-earlier level.",
+            "The price level has fallen.",
+            "Every product became cheaper.",
+            "Prices have stopped changing."
+          ],
+          "answer": 0,
+          "explanation": "A smaller positive inflation rate still represents a year-on-year increase; it does not reverse earlier rises.",
+          "option_explanations": [
+            "Correct: the annual increase is smaller, but still positive.",
+            "A fall in the price level is different from slower inflation.",
+            "An aggregate does not establish every product’s movement.",
+            "Positive inflation means the overall price level is changing."
+          ],
+          "section_id": "meaning",
+          "source_ids": [
+            "inflation-concept-fed"
+          ],
+          "concept": {
+            "id": "inflation-rate-versus-price-level",
+            "title": "Inflation versus prices",
+            "question": "Can inflation fall while prices rise?",
+            "answer": "Yes. Slower positive inflation still means rising prices."
+          },
+          "durable": true
+        }
+      ],
+      "sources": [
+        {
+          "id": "india-wpi-pib",
+          "publisher": "Ministry of Commerce and Industry / PIB",
+          "title": "Provisional wholesale and producer-price indices for November 2026",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349238&lang=1&reg=48",
+          "published_at": "2026-12-14T12:00:00+05:30"
+        },
+        {
+          "id": "india-wpi-ians",
+          "publisher": "IANS",
+          "title": "India’s wholesale inflation moderates to 11.92 in November: Govt data",
+          "url": "https://ianslive.in/indias-wholesale-inflation-moderates-to-1192-in-november-govt-data--20261214122102",
+          "published_at": "2026-12-14"
+        },
+        {
+          "id": "india-wpi-reuters",
+          "publisher": "Reuters",
+          "title": "India’s wholesale prices rise 11.92% year-on-year in November",
+          "url": "https://www.reuters.com/world/india/indias-wholesale-prices-rise-1192-year-on-year-november-cnbc-tv-18-reports-2026-12-14/",
+          "published_at": "2026-12-14"
+        },
+        {
+          "id": "inflation-concept-fed",
+          "publisher": "Federal Reserve Bank of St. Louis — background",
+          "title": "Inflation, Disinflation and Deflation: What Do They All Mean?",
+          "url": "https://www.stlouisfed.org/open-vault/2023/august/explaining-inflation-disinflation-deflation",
+          "published_at": "2023-08-23"
+        }
+      ]
+    }
+  ],
+  "watch": [
+    {
+      "title": "G20 outcomes and trade implementation",
+      "detail": "Follow the summit’s closing documents and the final legal texts behind bilateral announcements. A ceremony, a negotiated framework and rules taking effect establish different things."
+    },
+    {
+      "title": "Rescue and relief updates",
+      "detail": "Watch verified updates on the Bengal mine operation, care and shelter after China’s earthquake, and investigations into tanker incidents. Keep changing counts tied to their reporting times."
+    },
+    {
+      "title": "U.S. follow-through",
+      "detail": "Look for agency confirmations of cyber impact, revised FEMA grant documents and presidential action on the aviation bill."
+    },
+    {
+      "title": "Airline recovery",
+      "detail": "Check actual flight status and passenger assistance. Restoring the underlying technology does not by itself confirm that every disrupted journey has been resolved."
+    }
+  ],
+  "corrections": []
+}

@@ -1,5 +1,29 @@
 [
   {
+    "date": "2026-12-14",
+    "title": "Monday’s evening update",
+    "intro": "An evening briefing for December 14, covering today’s developments across World, U.S. and India. Start with ten sourced key points per story, follow the full explanation, and try an optional question when you are ready.",
+    "published_at": "2026-12-14T22:57:13Z",
+    "story_count": 9,
+    "regions": [
+      "world",
+      "us",
+      "india"
+    ],
+    "url": "/news/editions/2026-12-14/",
+    "story_versions": {
+      "g20-opening-trade-ukraine": 1,
+      "hormuz-traffic-security": 1,
+      "gansu-earthquake-relief": 1,
+      "us-cyber-agency-disclosures": 1,
+      "us-fema-grant-conditions": 1,
+      "us-supersonic-bill-passage": 1,
+      "india-chinakuri-rescue-2026-12-14": 1,
+      "india-indigo-azure-2026-12-14": 1,
+      "india-wholesale-inflation-2026-12-14": 1
+    }
+  },
+  {
     "date": "2026-12-13",
     "title": "Before the week begins",
     "intro": "An evening launch edition for Sunday, December 13. Follow the evidence behind the coming week's diplomacy, the continuity of public services, and India's trade and technology choices. Nine stories connect the immediate developments with the institutions and decisions underneath them.",
