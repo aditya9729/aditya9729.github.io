@@ -1,6 +1,112 @@
 {
-  "checked_at": "2026-12-14T15:09:44Z",
+  "checked_at": "2026-12-14T16:12:01Z",
   "entries": [
+    {
+      "arxiv_id": "2612.18100",
+      "date_note": "arXiv v1 submitted December 11, 2026; listed December 14. Generation success is simulated, not physical robot success.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T16:12:01Z",
+      "id": "egoreal2sim-2026-12-11",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T16:12:01Z",
+      "organization": "Southeast University · Monash University · Bosch",
+      "source_date": "2026-12-11",
+      "summary": "EgoReal2Sim uses a simulation agent, physics verifier and reusable failure histories to reconstruct or generate egocentric interactions and derive mesh-vertex force labels. On 18 held-out assets its self-improvement loop raises mean generation success from 21.1% to 60.2%; human-hand grip priors and simulated forces need separate low-DOF gripper calibration before trajectory replay.",
+      "title": "EgoReal2Sim: physics-verified interactions with force annotations",
+      "topics": [
+        "contact annotations",
+        "digital cousins",
+        "human demonstrations",
+        "real2sim"
+      ],
+      "updated_at": "2026-12-14T16:12:01Z",
+      "url": "https://arxiv.org/abs/2612.18100v1"
+    },
+    {
+      "arxiv_id": "2612.16040",
+      "date_note": "Earlier useful reference; arXiv v1 submitted December 10, 2026. Task progress is not binary success.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T16:12:01Z",
+      "id": "umi-tracker-noise-2026-12-10",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T16:12:01Z",
+      "organization": "Shanghai Jiao Tong University · Ant Group · Shanghai Innovation Institute",
+      "source_date": "2026-12-10",
+      "summary": "This study synchronizes multiple trackers and injects trajectory noise to separate sensing quality from policy performance. On wrist-view Flexiv tasks, relative noise of 1.465 mm and 0.211° reduced UMI-trained mean task progress from 74.07% to 63.43%; these fixed-arm results, with unequal dataset sizes across collection methods, are not bimanual acceptance thresholds.",
+      "title": "How trajectory tracking noise affects UMI policy learning",
+      "topics": [
+        "data quality",
+        "policy learning",
+        "trajectory tracking",
+        "UMI"
+      ],
+      "updated_at": "2026-12-14T16:12:01Z",
+      "url": "https://arxiv.org/abs/2612.16040v1"
+    },
+    {
+      "arxiv_id": "2612.15996",
+      "date_note": "Earlier useful reference; arXiv v1 submitted December 10, 2026. Timing is model inference rather than end-to-end control latency.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T16:12:01Z",
+      "id": "edge-expert-vla-2026-12-10",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T16:12:01Z",
+      "organization": "Meta Reality Labs · UCLA",
+      "source_date": "2026-12-10",
+      "summary": "EE-VLA sends one main view through the vision-language model and compresses each extra camera into a single action-side token. Five-camera GR00T N1.7 retains 66.3% simulated RoboCasa success versus 66.1% for conventional processing and reduces Jetson Thor inference from 441 to 185 ms at 640×640; physical synchronization and sensor-to-actuator latency remain unverified.",
+      "title": "Edge-Expert VLA: compact auxiliary camera tokens",
+      "topics": [
+        "action chunks",
+        "edge deployment",
+        "multi-camera",
+        "VLA inference"
+      ],
+      "updated_at": "2026-12-14T16:12:01Z",
+      "url": "https://arxiv.org/abs/2612.15996v1"
+    },
+    {
+      "arxiv_id": "2611.35306",
+      "date_note": "Earlier useful reference; November 25, 2026 preprint, outside the overlap window. Downloadable model assets not independently verified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T16:12:01Z",
+      "id": "robotrack-2026-11-25",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T16:12:01Z",
+      "organization": "Allen Institute for AI · University of Washington · UNC Chapel Hill",
+      "source_date": "2026-11-25",
+      "summary": "RoboTrack benchmarks manipulation point tracks using 307 physical robot and human clips, and fine-tunes tracking on MolmoSpaces synthetic trajectories. In a fixed-arm pipette task, tracking-based alignment succeeded on 17/20 layouts versus 8/20 for mask centroids; prolonged full occlusion still fails, and 2D tracks need metric calibration for mobile retargeting.",
+      "title": "RoboTrack: point tracks for manipulation alignment",
+      "topics": [
+        "object tracking",
+        "point tracking",
+        "retargeting",
+        "visual servoing"
+      ],
+      "updated_at": "2026-12-14T16:12:01Z",
+      "url": "https://arxiv.org/abs/2611.35306"
+    },
+    {
+      "arxiv_id": "2611.31577",
+      "date_note": "Earlier useful reference; arXiv v1 submitted November 23, 2026, outside the overlap window. Results refer to tested simulator configurations, not every possible solver configuration.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T16:12:01Z",
+      "id": "fabricbench-2026-11-23",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T16:12:01Z",
+      "organization": "Shanghai Jiao Tong University · Horizon Robotics · Style3D Research",
+      "related_source": "https://fabricbench.github.io/",
+      "source_date": "2026-11-23",
+      "summary": "FabricBench changes cloth-rigid contact and bidirectional force coupling in Newton so grasps rely on contact rather than artificial attachment. A recorded dual-arm shirt trajectory passed grasp-hold-release in 45/45 replays versus 0/45 for tested baseline configurations; fixed-base results do not establish mobile replay stability, and the project still marks code as forthcoming.",
+      "title": "FabricBench: cloth grasp replay with bidirectional contact coupling",
+      "topics": [
+        "bimanual manipulation",
+        "contact",
+        "deformable simulation",
+        "trajectory replay"
+      ],
+      "updated_at": "2026-12-14T16:12:01Z",
+      "url": "https://arxiv.org/abs/2611.31577v1"
+    },
     {
       "arxiv_id": "2612.19034",
       "date_note": "Earlier useful reference: arXiv v1 submitted 2026-12-11; author-reported results, not independently validated.",
