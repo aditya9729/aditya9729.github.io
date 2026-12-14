@@ -1,6 +1,72 @@
 {
-  "checked_at": "2026-12-14T19:01:45Z",
+  "checked_at": "2026-12-14T19:58:17Z",
   "entries": [
+    {
+      "arxiv_id": "2612.18627",
+      "date_note": "Preprint v1 submitted December 11; paper dated December 14. Quantitative latency measured on eight H100 GPUs; author-reported results.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T19:58:17Z",
+      "id": "lento-2026-12-11",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T19:58:17Z",
+      "organization": "Tsinghua University · Striding AI · Infinigence · Zhongguancun Academy",
+      "source_date": "2026-12-11",
+      "summary": "Simulation-only supervised training on 6,584 closed-loop trajectories teaches a compact robot-use agent semantic grounding, relative motion and self-correction; physical Franka tests report 82.5% success versus 30% for the base VLM. Its 0.89-second steady-state per-action latency excludes network jitter and warmup, and bimanual demonstrations do not establish mobile or force-sensitive manipulation performance.",
+      "title": "Lento 1.0: constrain the agent interface and overlap perception with motion",
+      "topics": [
+        "deployment",
+        "hierarchical planning",
+        "inference latency",
+        "recovery",
+        "sim2real"
+      ],
+      "updated_at": "2026-12-14T19:58:17Z",
+      "url": "https://arxiv.org/abs/2612.18627v1"
+    },
+    {
+      "arxiv_id": "2612.18169",
+      "date_note": "Preprint v1 submitted December 11; the manuscript identifies the RoboPAD workshop. No independent venue acceptance or mobile-base validation claimed.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T19:58:17Z",
+      "id": "beyond-task-success-2026-12-11",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T19:58:17Z",
+      "organization": "LAAS-CNRS · New York University · collaborators",
+      "source_date": "2026-12-11",
+      "summary": "Controlled prompt substitutions show that GR00T and pi0.5 can associate irrelevant color words with recorded motions; removing the color-motion correlation in simulated twins reduces this effect to near the noise floor. The result motivates independently varying semantic and geometric attributes in demonstration mixtures and scoring instruction compliance separately from task success; experiments are limited to simple reaching and grasping.",
+      "title": "Beyond Task Success: use color twins to audit instruction shortcuts",
+      "topics": [
+        "data mixtures",
+        "digital cousins",
+        "goal annotations",
+        "policy evaluation",
+        "post-training"
+      ],
+      "updated_at": "2026-12-14T19:58:17Z",
+      "url": "https://arxiv.org/abs/2612.18169v1"
+    },
+    {
+      "arxiv_id": "2611.29240",
+      "date_note": "Earlier useful reference, submitted November 22; not a new release. Correlations are author-reported on the evaluated policy pool, not evidence of general simulator fidelity.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T19:58:17Z",
+      "id": "tacinf-2026-11-22",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T19:58:17Z",
+      "organization": "NVIDIA · HKUST (Guangzhou) · University of Cambridge",
+      "source_date": "2026-11-22",
+      "summary": "Tacinf combines matched handheld and deployment grippers, simulated tactile data and hybrid force-position control; eight policy variants show a simulation-to-real success correlation of 0.998, or 0.961 excluding two zero-success baselines. This is a useful protocol for force-aware two-finger demonstrations, although the measured force gap and the need for calibrated tactile hardware limit direct transfer.",
+      "title": "Tacinf: pair tactile handheld demonstrations with simulated force control",
+      "topics": [
+        "contact",
+        "force control",
+        "sim2real",
+        "tactile sensing",
+        "UMI"
+      ],
+      "updated_at": "2026-12-14T19:58:17Z",
+      "url": "https://arxiv.org/abs/2611.29240v1"
+    },
     {
       "arxiv_id": "2612.18403",
       "date_note": "Preprint v1 submitted December 11 and listed December 14; roughly 3,500 hours of memory pretraining, author-reported results. The manuscript has anonymous affiliations; implementation availability not verified.",
