@@ -21,7 +21,11 @@ mechanism. This document does not create or modify a schedule.
    `coverage_note` for a smaller edition or incomplete regional coverage. Do not
    invent stories, current developments, sources or an all-clear finding when
    verification fails. Keep private source-audit notes and credentials outside
-   the repository.
+   the repository. Every article must include exactly ten `key_points` objects
+   with `title`, descriptive `text`, and nonempty supporting `source_ids` from
+   that story. Write ten distinct, sourced explanations; do not add unsupported
+   claims or repeat points to fill the count. See the text bounds and duplicate
+   rules in `SCHEMA.md`.
 4. Write 4–6 optional questions across the edition. Ask about explained mechanisms,
    evidence and conditional consequences. Each question needs one defensible
    answer, explanations for all options, a real supporting section and source,
@@ -47,7 +51,15 @@ python3 -m unittest discover -s news/tests -p 'test_publish.py' -v
 python3 news/publish.py build --bundle /tmp/context-publication.json
 ```
 
-`validate` checks one draft and makes no writes. `build` checks every existing
+`validate` checks one draft and makes no writes. It requires exactly ten sourced
+key points on every story. `build --edition` applies the same requirement to the
+submitted draft, including revisions to older editions. Previously published
+editions and immutable snapshots without `key_points` remain readable during a
+rebuild without a new draft; a present field must always meet the full contract.
+This compatibility keeps the original record intact and does not waive the
+requirement for new submissions. `schema_version` remains 1.
+
+`build` checks every existing
 edition, historical snapshot and Git-tracked baseline before rendering. It renders
 all outputs before writing any, stages complete text in temporary files, and
 replaces each file atomically. The latest index is replaced last. Publication of
@@ -71,7 +83,8 @@ edition is no longer the newest one. Dated article links use
 
 Validation covers ID uniqueness, reference integrity, source URL form, timestamp
 timezones, future dates, answer indexes, option counts, version agreement, text
-bounds, regional coverage notes and correction history. It does not prove the
+bounds, exactly ten sourced key points per submitted story, distinct normalized
+point titles and bodies, regional coverage notes and correction history. It does not prove the
 truth, authority, balance or copyright status of the reporting. Those remain
 editorial verification tasks. The renderer escapes plain text and constrains URLs.
 
@@ -93,6 +106,13 @@ relevant story. Adding a story to a published edition needs a correction record
 for that added story. Published stories are retained: explain a retraction in a
 new story version rather than deleting the record. Merely changing `published_at`
 is rejected, because it would make unchanged reporting appear fresh.
+
+Adding the ten key points to a legacy article, or changing existing key points,
+also requires a higher story version, matching question versions, an explicit
+change note and the actual revision publication time. The previous version is
+preserved without retrofitting its historical JSON. If the points summarize
+already verified reporting, keep the existing reporting cutoff; do not present
+the summary addition as a fresh news-verification pass.
 
 Tracked dated editions and historical snapshots cannot be deleted. Historical
 snapshots cannot be rewritten. The publisher also compares in-place editorial

@@ -28,13 +28,33 @@ def pretty_date(value):
     return datetime.strptime(value, "%Y-%m-%d").strftime("%A, %B %d, %Y").replace(" 0", " ")
 
 
+def compact_date(value):
+    return datetime.strptime(value, "%Y-%m-%d").strftime("%a, %b %d").replace(" 0", " ")
+
+
 def pretty_time(value):
     dt = datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York"))
     return dt.strftime("%I:%M %p %Z").lstrip("0")
 
 
+def edition_time(value, edition_date):
+    dt = datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York"))
+    prefix = dt.strftime("%b %d, ").replace(" 0", " ") if dt.date().isoformat() != edition_date else ""
+    return prefix + pretty_time(value)
+
+
+def update_time(value):
+    dt = datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York"))
+    return dt.strftime("%b %d, %Y at %I:%M %p %Z").replace(" 0", " ")
+
+
 def word_count(story):
     return sum(len(p.split()) for s in story["sections"] for p in s["paragraphs"])
+
+
+def brief_word_count(story):
+    points = sum(len((point["title"] + " " + point["text"]).split()) for point in story.get("key_points", []))
+    return points + len(story["summary"].split()) + len(story["change"].split())
 
 
 def source_links(story, ids):
@@ -49,6 +69,8 @@ def article_url(edition, story):
 def story_card(story, edition, compact=False, featured=False):
     sid = e(story["id"])
     features = []
+    if story.get("key_points"):
+        features.append("10 key points")
     if story.get("explainer"):
         features.append("Timeline" if story["explainer"]["type"] == "timeline" else "Interactive explainer")
     if story.get("questions"):
@@ -59,7 +81,7 @@ def story_card(story, edition, compact=False, featured=False):
       <h3 class="story-title"><a href="#story-{sid}">{e(story['headline'])}</a></h3>
       <p class="story-summary">{e(story['dek'])}</p>
       <div class="story-features">{badges}</div>
-      <div class="story-meta"><span>{max(1, math.ceil((word_count(story)+len(story['summary'].split()))/220))} min read</span><a href="#story-{sid}--sources">{len(story['sources'])} source{'s' if len(story['sources']) != 1 else ''}</a><span data-card-status="{sid}"></span></div>
+      <div class="story-meta"><span>{max(1, math.ceil((word_count(story)+brief_word_count(story))/220))} min read</span><a href="#story-{sid}--sources">{len(story['sources'])} source{'s' if len(story['sources']) != 1 else ''}</a><span data-card-status="{sid}"></span></div>
       <div class="story-card-actions"><a class="text-link" href="#story-{sid}" data-action="read-explanation" data-id="{sid}">Read explanation</a><button class="button-text js-only" data-action="save-story" data-id="{sid}" aria-pressed="false" aria-label="Save story: {e(story['headline'])}">Save story</button></div>
     </article>'''
 
@@ -79,14 +101,14 @@ def render_home(edition):
     updates = "".join(story_card(s, edition, True) for s in support)
     coverage = f'<p class="coverage-note">{e(edition["coverage_note"])}</p>' if edition.get("coverage_note") else ""
     launch = "Launch edition" if edition.get("edition_kind") == "launch" else "Morning edition" if edition.get("edition_kind") == "morning" else "Updated edition"
-    overview_words = sum(len(s["summary"].split()) for s in stories)
+    overview_words = sum(brief_word_count(s) for s in stories)
     mode_words = {"overview": overview_words, "guided": overview_words + sum(word_count(s) for s in leads), "full": overview_words + sum(word_count(s) for s in stories)}
     depth_buttons = "".join(f'<button data-action="set-depth" data-depth="{mode}" aria-pressed="{str(mode == "guided").lower()}"><span>{label}</span><span>About {max(1, math.ceil(mode_words[mode]/220))} min</span></button>' for mode, label in (("overview", "Overview"), ("guided", "Guided"), ("full", "Full edition")))
-    filters = '<button class="button-secondary is-active" data-action="home-region" data-region="all" aria-pressed="true">All stories</button>' + "".join(f'<button class="button-secondary" data-action="home-region" data-region="{r}" aria-pressed="false">{name}</button>' for r, name in REGIONS.items())
+    filters = '<button class="button-secondary is-active" data-action="home-region" data-region="all" aria-pressed="true" aria-label="All stories"><span class="desktop-label" aria-hidden="true">All stories</span><span class="mobile-label" aria-hidden="true">All</span></button>' + "".join(f'<button class="button-secondary" data-action="home-region" data-region="{r}" aria-pressed="false">{name}</button>' for r, name in REGIONS.items())
     return f'''<section id="today" data-view="today" aria-labelledby="today-title">
-    <header class="edition-heading"><div class="edition-heading-top"><p><time datetime="{e(edition['date'])}">{pretty_date(edition['date'])}</time><span>{launch}</span></p><a href="/news/archive/" class="text-link">Past editions</a></div><div class="edition-title-row"><div><p class="eyebrow">WORLD · U.S. · INDIA</p><h1 id="today-title">{e(edition['title'])}</h1></div><p class="edition-count">{len(stories)} stories<span>{questions} optional questions</span></p></div><div class="edition-meta"><span>Published <time datetime="{e(edition['published_at'])}">{pretty_time(edition['published_at'])}</time></span><span>Reporting checked through <time datetime="{e(edition['cutoff_at'])}">{pretty_time(edition['cutoff_at'])}</time></span></div><p id="edition-freshness" class="status-note" hidden></p>
+    <header class="edition-heading"><div class="edition-heading-top"><p><time datetime="{e(edition['date'])}"><span class="desktop-date">{pretty_date(edition['date'])}</span><span class="mobile-date">{compact_date(edition['date'])}</span></time><span class="edition-kind">{launch}</span></p><a href="/news/archive/" class="text-link">Past editions</a></div><div class="edition-title-row"><div><p class="eyebrow">WORLD · U.S. · INDIA</p><h1 id="today-title">{e(edition['title'])}</h1></div><p class="edition-count">{len(stories)} stories<span>{questions} optional questions</span></p></div><div class="edition-meta"><span>Published <time datetime="{e(edition['published_at'])}">{edition_time(edition['published_at'], edition['date'])}</time></span><span>Reporting checked through <time datetime="{e(edition['cutoff_at'])}">{edition_time(edition['cutoff_at'], edition['date'])}</time></span></div><p id="edition-freshness" class="status-note" hidden></p>
     <details class="edition-details"><summary>Inside this edition</summary><p>{e(edition['intro'])}</p>{coverage}<ul class="takeaway-list">{takeaways}</ul></details></header>
-    <div class="edition-filters js-only" role="group" aria-label="Filter this edition by region">{filters}<a href="#topics" class="button-text">Search the edition</a><span id="home-results-label" class="small-label" aria-live="polite"></span></div>
+    <div class="edition-filters js-only" role="group" aria-label="Filter this edition by region">{filters}<a href="#topics" class="button-text edition-search-link" aria-label="Search the edition"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><span class="desktop-label" aria-hidden="true">Search the edition</span></a><span id="home-results-label" class="small-label" aria-live="polite"></span></div>
     <section id="edition-stories" aria-label="Lead stories"><div class="lead-grid">{cards}</div></section>
     <section class="reading-plan js-only" aria-labelledby="reading-plan-title"><div class="reading-plan-heading"><p class="eyebrow">MAKE IT YOUR MORNING</p><h2 id="reading-plan-title">How deep do you want to go?</h2><p id="depth-description">Three regional leads in full, with the other stories in brief.</p></div><div class="depth-control"><div class="depth-switch" role="group" aria-label="Reading depth">{depth_buttons}</div><div class="hero-actions"><a href="#story-{e(stories[0]['id'])}" class="button" data-action="start-edition">Start my edition</a><span id="resume-story-title" class="small-label"></span></div><div class="reading-progress"><p id="reading-progress-label">Your place is saved as you read.</p><div class="progress-track" role="progressbar" aria-label="Stories complete at your chosen depth" aria-valuemin="0" aria-valuemax="{len(stories)}" aria-valuenow="0"><span id="reading-progress-fill"></span></div></div></div></section>
     <section class="edition-list"><div class="section-heading"><div><p class="eyebrow">ACROSS THE EDITION</p><h2>More to understand.</h2></div><span class="section-note">Open any story for the full explanation</span></div><div class="updates-grid">{updates}</div><p id="home-empty" class="empty-state" hidden>No more stories in this region. The lead story is above.</p></section>
@@ -118,6 +140,22 @@ def render_quiz(story):
     return "".join(parts)
 
 
+def render_key_points(story):
+    points = story.get("key_points", [])
+    if not points:
+        return ""
+    sid = e(story["id"])
+    items = "".join(
+        f'<li class="key-point" id="key-point-{sid}-{i+1}"><div class="key-point-content">'
+        f'<h3 class="key-point-title">{e(point["title"])}</h3>'
+        f'<p class="key-point-text">{e(point["text"])}</p>'
+        f'<details class="key-point-sources"><summary>Evidence<span class="sr-only"> for point {i+1}: {e(point["title"])}</span></summary>'
+        f'<div>{source_links(story, point["source_ids"])}</div></details></div></li>'
+        for i, point in enumerate(points)
+    )
+    return f'<section class="key-points" id="key-points-{sid}" aria-labelledby="key-points-title-{sid}"><div class="key-points-heading"><h2 id="key-points-title-{sid}">{len(points)} key points</h2><span class="small-label">The story at a glance</span></div><ol class="key-points-list" role="list">{items}</ol></section>'
+
+
 def render_story(story, edition, index):
     sid = e(story["id"])
     navigation = "".join(f'<a href="#story-{sid}--{e(s["id"])}">{e(s["title"])}</a>' for s in story["sections"])
@@ -132,17 +170,22 @@ def render_story(story, edition, index):
     uncertain_panel = f'<div class="context-block context-uncertain"><p class="eyebrow">KEEP IN MIND</p><p>{e(uncertainty["paragraphs"][0])}</p></div>' if uncertainty else ""
     next_story = edition["stories"][index+1] if index+1<len(edition["stories"]) else None
     next_link = f'<a class="button-secondary" href="#story-{e(next_story["id"])}" data-action="next-story">Next story</a>' if next_story else '<a class="button-secondary" href="#finish" data-action="next-story">Continue this route</a>'
-    corrections = "".join(f'<p class="status-note">Updated {e(c["at"][:10])}: {e(c["note"])}</p>' for c in edition.get("corrections", []) if c["story_id"] == story["id"])
+    correction_notes = "".join(f'<p>Updated {e(update_time(c["at"]))}: {e(c["note"])}</p>' for c in edition.get("corrections", []) if c["story_id"] == story["id"])
+    corrections = f'<details class="story-update"><summary>Update note</summary>{correction_notes}</details>' if correction_notes else ""
+    key_points = render_key_points(story)
+    key_points_link = f'<a href="#key-points-{sid}">Key points</a>' if key_points else ""
     return f'''<article id="story-{sid}" class="story-view" data-view="story" data-story-id="{sid}" data-region="{e(story['region'])}" aria-labelledby="headline-{sid}">
     <div class="reader-toolbar"><a href="#today" class="text-link" data-return-link>Back to edition</a><span data-route-position>Story {index+1} of {len(edition['stories'])}</span><div class="reader-route-controls js-only"><button class="button-text" data-action="previous-story">Previous</button><button class="button-secondary" data-action="next-story">Next story</button></div><div class="reader-progress js-only" role="progressbar" aria-label="Position in this article" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-reader-progress></span></div></div>
-    <div class="article-layout"><div class="article-main"><header class="story-header"><div class="story-kicker"><span>{REGIONS[story['region']]}</span><span>{e(story['topic'])}</span></div><h1 id="headline-{sid}" tabindex="-1">{e(story['headline'])}</h1><p class="story-dek">{e(story['dek'])}</p><div class="story-meta"><span>Event: {e(story['event_date'])}</span><span>{max(1,math.ceil((word_count(story)+len(story['summary'].split()))/220))} min read</span><a href="#story-{sid}--sources">{len(story['sources'])} sources</a><span>Version {story['version']}</span></div><div class="article-actions js-only"><button class="button-text" data-action="save-story" data-id="{sid}" aria-pressed="false" aria-label="Save story: {e(story['headline'])}">Save story</button><button class="button-text" data-action="share-story" data-id="{sid}">Share story</button></div>{corrections}</header>
+    <div class="article-layout"><div class="article-main"><header class="story-header"><div class="story-kicker"><span>{REGIONS[story['region']]}</span><span>{e(story['topic'])}</span></div><h1 id="headline-{sid}" tabindex="-1">{e(story['headline'])}</h1><p class="story-dek">{e(story['dek'])}</p><div class="story-meta"><span>Event: {e(story['event_date'])}</span><span>{max(1,math.ceil((word_count(story)+brief_word_count(story))/220))} min read</span><a href="#story-{sid}--sources">{len(story['sources'])} sources</a><span>Version {story['version']}</span></div><div class="article-actions js-only"><button class="button-text" data-action="save-story" data-id="{sid}" aria-pressed="false" aria-label="Save story: {e(story['headline'])}">Save story</button><button class="button-text" data-action="share-story" data-id="{sid}">Share story</button></div>{corrections}</header>
     <div class="story-reading-tools js-only"><div class="story-depth-switch" role="group" aria-label="Depth for this story"><button data-action="story-depth" data-reading-depth="overview" aria-pressed="false">Brief</button><button data-action="story-depth" data-reading-depth="full" aria-pressed="true">Full explanation</button></div><div class="reading-controls" role="group" aria-label="Reading text size"><button data-action="font-size" data-size="normal" aria-label="Standard reading text" aria-pressed="true">A</button><button data-action="font-size" data-size="large" aria-label="Larger reading text" aria-pressed="false">A+</button></div></div>
+    <nav class="story-jump-links" aria-label="Jump within this article">{key_points_link}<a href="#full-story-{sid}">Full story</a><a href="#story-{sid}--sources">Sources</a></nav>
+    {key_points}
     <div class="story-summary-box"><span class="eyebrow">THE ESSENTIAL DEVELOPMENT</span><p>{e(story['summary'])}</p></div><div class="story-change"><p class="eyebrow">WHAT CHANGED</p><p>{e(story['change'])}</p></div><p class="mode-note js-only" data-mode-note></p>
-    <details class="story-outline"><summary>In this story</summary><nav aria-label="Sections in this story">{navigation}<a href="#story-{sid}--sources">Sources</a></nav></details>
-    <div class="story-body">{''.join(sections)}</div>{render_quiz(story)}
+    <details class="story-outline"><summary>In this story</summary><nav aria-label="Sections in this story">{key_points_link}{navigation}<a href="#story-{sid}--sources">Sources</a></nav></details>
+    <div class="story-body" id="full-story-{sid}">{''.join(sections)}</div>{render_quiz(story)}
     <section class="article-section" id="story-{sid}--sources"><h2>Follow the sources.</h2><p class="source-note">Read the original reporting and documents. Links may lead to publishers with their own access policies.</p><ol class="source-list">{sources}</ol></section>
     <div class="story-end js-only"><div><p class="eyebrow">KEEP YOUR PLACE</p><p data-next-story-label>Finished with this story?</p></div><button class="button" data-action="finish-story" data-id="{sid}">Mark read &amp; continue</button>{next_link}</div>
-    </div><aside class="article-context">{uncertain_panel}{f'<div class="glossary"><h3>A few useful terms</h3>{terms}</div>' if terms else ''}<div class="context-block"><p class="small-label">THIS EDITION</p><p>{pretty_date(edition['date'])}</p><p>Reporting checked through {pretty_time(edition['cutoff_at'])}.</p><a class="text-link" href="/news/">Latest edition</a></div><div class="context-block js-only"><p class="eyebrow">YOUR READING ROUTE</p><p data-route-summary>Read at your own pace.</p><a href="#today" class="text-link">Choose your reading depth</a></div></aside></div></article>'''
+    </div><aside class="article-context">{uncertain_panel}{f'<div class="glossary"><h3>A few useful terms</h3>{terms}</div>' if terms else ''}<div class="context-block"><p class="small-label">THIS EDITION</p><p>{pretty_date(edition['date'])}</p><p>Reporting checked through {edition_time(edition['cutoff_at'], edition['date'])}.</p><a class="text-link" href="/news/">Latest edition</a></div><div class="context-block js-only"><p class="eyebrow">YOUR READING ROUTE</p><p data-route-summary>Read at your own pace.</p><a href="#today" class="text-link">Choose your reading depth</a></div></aside></div></article>'''
 
 
 def support_panel():

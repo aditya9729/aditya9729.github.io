@@ -14,6 +14,7 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
+import unicodedata
 from urllib.parse import parse_qsl, urlsplit
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
@@ -189,8 +190,12 @@ def references(value, available, label, minimum=1):
         fail(label, "contains duplicate or missing references")
 
 
-def validate(edition, now=None):
-    """Validate one version-1 edition. This does not assert factual accuracy."""
+def validate(edition, now=None, *, require_key_points=False):
+    """Validate version-1 content, requiring ten key points for submitted drafts.
+
+    Historical editions may lack key_points. If the field is present, its full
+    contract is enforced in every mode. Validation does not assert factual accuracy.
+    """
     now = clock(now)
     obj(edition, "edition", ("schema_version", "date", "title", "intro", "cutoff_at",
         "published_at", "timezone", "edition_kind", "takeaways", "stories", "watch", "corrections"),
@@ -220,7 +225,7 @@ def validate(edition, now=None):
     for story in stories:
         obj(story, "story", ("id", "version", "region", "topic", "headline", "dek", "summary",
             "event_date", "change", "sections", "sources"),
-            ("lead", "related_ids", "terms", "explainer", "questions"))
+            ("lead", "related_ids", "terms", "explainer", "questions", "key_points"))
         sid = ident(story["id"], "story.id")
         if sid in story_map:
             fail(sid, "duplicate story ID")
@@ -253,6 +258,21 @@ def validate(edition, now=None):
                     fail(sid, "source date is in the future")
             else:
                 timestamp(source["published_at"], f"{sid}.source.published_at", now)
+        if require_key_points and "key_points" not in story:
+            fail(f"{sid}.key_points", "new drafts require exactly 10 sourced key points per story")
+        if "key_points" in story:
+            points = array(story["key_points"], f"{sid}.key_points", 10, 10)
+            titles, bodies = set(), set()
+            for index, point in enumerate(points):
+                label = f"{sid}.key_points[{index}]"
+                obj(point, label, ("title", "text", "source_ids"))
+                for key, limit, seen in (("title", 160, titles), ("text", 1600, bodies)):
+                    value = text(point[key], f"{label}.{key}", limit)
+                    normalized = " ".join(unicodedata.normalize("NFKC", value).casefold().split())
+                    if normalized in seen:
+                        fail(f"{label}.{key}", f"duplicate normalized key point {key}")
+                    seen.add(normalized)
+                references(point["source_ids"], source_ids, f"{label}.source_ids")
         sections = {}
         for section in array(story["sections"], f"{sid}.sections", 1, 16):
             obj(section, f"{sid}.section", ("id", "title", "paragraphs", "source_ids"))
@@ -491,7 +511,7 @@ def prepare(root=ROOT, edition=None, now=None, renderer=None):
         if "/history/" in relative and histories.get(relative) != old:
             fail(relative, "historical snapshots are immutable")
     if edition is not None:
-        validate(edition, now)
+        validate(edition, now, require_key_points=True)
         editions[edition["date"]] = edition
     if not editions:
         fail("build", "provide at least one verified dated edition")
@@ -679,7 +699,7 @@ def main():
     builder.add_argument("--message", help="publication commit message")
     args = parser.parse_args()
     if args.command == "validate":
-        edition = validate(load(args.edition))
+        edition = validate(load(args.edition), require_key_points=True)
         print(f'Valid Context edition {edition["date"]}: {len(edition["stories"])} stories.')
         return
     candidate = load(args.edition) if args.edition else None

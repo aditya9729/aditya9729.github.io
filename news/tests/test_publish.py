@@ -5,6 +5,7 @@ import importlib.util
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
@@ -31,6 +32,9 @@ def edition(day="2026-12-12"):
                          "url": "https://example.org/document", "published_at": day}],
             "sections": [{"id": "context", "title": "Context", "paragraphs": ["The policy has a mechanism."],
                           "source_ids": ["original"]}],
+            "key_points": [{"title": f"Point {index + 1}",
+                            "text": f"The source supports fixture detail {index + 1}.",
+                            "source_ids": ["original"]} for index in range(10)],
             "questions": [{"id": "document-mechanism", "version": 1,
                            "prompt": "What does the document explain?", "options": ["A mechanism", "A preference"],
                            "answer": 0, "explanation": "The source describes the mechanism.",
@@ -94,6 +98,117 @@ class PublicationTests(unittest.TestCase):
         before = (self.root / "index.html").stat().st_mtime_ns
         self.assertEqual(self.build()["changed_files"], 0)
         self.assertEqual(before, (self.root / "index.html").stat().st_mtime_ns)
+
+    def test_submitted_stories_require_exactly_ten_key_points(self):
+        self.assertIsNotNone(publisher.validate(edition(), NOW, require_key_points=True))
+        for count in (9, 11):
+            data = edition()
+            data["stories"][0]["key_points"] = [
+                {"title": f"Point {i}", "text": f"Distinct fact {i}.", "source_ids": ["original"]}
+                for i in range(count)
+            ]
+            with self.subTest(count=count), self.assertRaisesRegex(publisher.ValidationError, "key_points"):
+                publisher.validate(data, NOW, require_key_points=True)
+            # A malformed present field is also invalid on historical reads.
+            with self.subTest(historical_count=count), self.assertRaises(publisher.ValidationError):
+                publisher.validate(data, NOW)
+        data = edition()
+        second = copy.deepcopy(data["stories"][0])
+        second["id"], second["region"] = "second-story", "us"
+        second["questions"][0]["id"] = "second-question"
+        del second["key_points"]
+        data["stories"].append(second)
+        with self.assertRaisesRegex(publisher.ValidationError, "second-story.key_points"):
+            publisher.validate(data, NOW, require_key_points=True)
+
+    def test_key_points_validate_sources_structure_and_text_bounds(self):
+        changes = (("source_ids", []), ("source_ids", ["missing"]),
+                   ("source_ids", ["original", "original"]), ("title", " "),
+                   ("title", "t" * 161), ("text", "t" * 1601),
+                   ("text", "invalid\x00control"), ("text", 123))
+        for key, value in changes:
+            data = edition()
+            data["stories"][0]["key_points"][0][key] = value
+            with self.subTest(key=key, value=value), self.assertRaises(publisher.ValidationError):
+                publisher.validate(data, NOW, require_key_points=True)
+        data = edition()
+        data["stories"][0]["key_points"][0]["unknown"] = "No extra keys"
+        with self.assertRaisesRegex(publisher.ValidationError, "unknown fields"):
+            publisher.validate(data, NOW)
+        data = edition()
+        del data["stories"][0]["key_points"][0]["source_ids"]
+        with self.assertRaisesRegex(publisher.ValidationError, "missing source_ids"):
+            publisher.validate(data, NOW)
+
+    def test_key_points_reject_normalized_duplicate_titles_or_bodies(self):
+        for key, original, duplicate in (
+            ("title", "Policy cost", "  POLICY\t COST  "),
+            ("title", "Policy cost", "ＰＯＬＩＣＹ　ＣＯＳＴ"),
+            ("text", "The rule changes costs.", "\nTHE RULE   CHANGES COSTS.\t"),
+        ):
+            data = edition()
+            data["stories"][0]["key_points"][0][key] = original
+            data["stories"][0]["key_points"][1][key] = duplicate
+            with self.subTest(key=key, duplicate=duplicate), self.assertRaisesRegex(
+                publisher.ValidationError, "duplicate normalized key point"
+            ):
+                publisher.validate(data, NOW)
+
+    def test_legacy_editions_read_but_cannot_be_resubmitted_without_points(self):
+        original = edition()
+        del original["stories"][0]["key_points"]
+        self.assertEqual(publisher.validate(original, NOW), original)
+        folder = self.root / "editions" / original["date"]
+        folder.mkdir(parents=True)
+        (folder / "edition.json").write_text(publisher.encode(original))
+        self.build()
+        latest = (self.root / "index.html").read_bytes()
+        with self.assertRaisesRegex(publisher.ValidationError, "exactly 10 sourced key points"):
+            self.build(original)
+        self.assertEqual((self.root / "index.html").read_bytes(), latest)
+        self.assertFalse((folder / "history").exists())
+
+    def test_adding_key_points_requires_versioned_correction_and_preserves_legacy_history(self):
+        self.init_git()
+        original = edition()
+        del original["stories"][0]["key_points"]
+        folder = self.root / "editions" / original["date"]
+        folder.mkdir(parents=True)
+        (folder / "edition.json").write_text(publisher.encode(original))
+        self.build()
+        self.commit()
+        updated = copy.deepcopy(original)
+        updated["stories"][0]["key_points"] = edition()["stories"][0]["key_points"]
+        updated["published_at"] = "2026-12-13T17:00:00-05:00"
+        with self.assertRaisesRegex(publisher.ValidationError, "correction note"):
+            self.build(updated)
+        updated["corrections"] = [{"story_id": "public-document", "version": 1,
+                                  "note": "Added ten sourced key points without changing the reporting cutoff.",
+                                  "at": updated["published_at"]}]
+        with self.assertRaisesRegex(publisher.ValidationError, "higher version"):
+            self.build(updated)
+        updated["stories"][0]["version"] = 2
+        updated["stories"][0]["questions"][0]["version"] = 2
+        updated["corrections"][0]["version"] = 2
+        self.build(updated)
+        snapshot = folder / "history" / publisher.fingerprint(original) / "edition.json"
+        self.assertEqual(json.loads(snapshot.read_text()), original)
+        self.assertEqual(updated["cutoff_at"], original["cutoff_at"])
+        self.assertEqual(self.build()["changed_files"], 0)
+
+    def test_validate_command_requires_key_points(self):
+        draft = self.repo / "draft.json"
+        original = edition()
+        del original["stories"][0]["key_points"]
+        draft.write_text(publisher.encode(original))
+        command = [sys.executable, "-B", str(Path(publisher.__file__)), "validate", str(draft)]
+        rejected = subprocess.run(command, capture_output=True, text=True)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn("key_points", rejected.stderr)
+        draft.write_text(publisher.encode(edition()))
+        accepted = subprocess.run(command, capture_output=True, text=True)
+        self.assertEqual(accepted.returncode, 0, accepted.stderr)
+        self.assertIn("Valid Context edition", accepted.stdout)
 
     def test_invalid_answer_and_boolean_answer_are_rejected(self):
         for answer in (-1, 2, True, "0"):

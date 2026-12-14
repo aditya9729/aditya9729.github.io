@@ -13,6 +13,7 @@ If Context helps you make sense of the day, **[star the repository](https://gith
 ## The experience
 
 - **Start with the news.** Regional lead stories come first. Filter World, U.S. or India, or search the whole edition from Browse.
+- **Get ten key points.** Each article opens with ten numbered, source-linked points covering the development, context, consequences and uncertainties. Read all ten directly, then jump to the full story or its sources.
 - **Choose your depth.** Overview, a guided route through the major stories, or the full edition. Switch an individual story between its brief and full explanation; the reader remembers that choice when you return.
 - **Understand the mechanism.** Timelines, useful terms, and explanations of how a development can affect people.
 - **Follow the evidence.** Sources, event dates, publication cutoffs, uncertainty and corrections belong in the reading experience.

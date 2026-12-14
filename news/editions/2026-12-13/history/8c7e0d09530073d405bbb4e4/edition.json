@@ -1,0 +1,935 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-13",
+  "title": "Before the week begins",
+  "intro": "An evening launch edition for Sunday, December 13. Follow the evidence behind the coming week's diplomacy, the continuity of public services, and India's trade and technology choices. Nine stories connect the immediate developments with the institutions and decisions underneath them.",
+  "cutoff_at": "2026-12-13T22:26:51Z",
+  "published_at": "2026-12-13T22:46:02Z",
+  "timezone": "America/New_York",
+  "edition_kind": "launch",
+  "coverage_note": "An evening launch edition; earlier developments are dated in each story.",
+  "takeaways": [
+    "The G20 opens December 14–15 with trade negotiations and the consequences of war competing for attention.",
+    "Washington has extended most agency funding through March 19, while a separate cybersecurity disruption is testing access to unemployment services.",
+    "India and Canada have concluded trade negotiations and are targeting a 2027 signature; implementation still lies ahead."
+  ],
+  "stories": [
+    {
+      "id": "g20-miami-agenda",
+      "version": 1,
+      "region": "world",
+      "topic": "Diplomacy",
+      "lead": true,
+      "headline": "The G20's real test comes after the summit",
+      "dek": "Leaders arrive in Florida for two days of talks. Agreements, deadlines and implementation will matter more than the group photograph.",
+      "summary": "The G20 meets at Trump National Doral on December 14–15. The immediate agenda includes a possible extension of the U.S.–China trade truce, while disagreement over war and international cooperation complicates the wider gathering.",
+      "event_date": "2026-12-13",
+      "change": "The European Council has published the summit agenda; leaders are due to begin their meeting Monday.",
+      "sections": [
+        {
+          "id": "what-changed",
+          "title": "What is on the table",
+          "paragraphs": [
+            "Reuters identifies the U.S.–China trade truce, due to expire January 10, as a central issue. An extension remains under discussion. Possible bilateral trade announcements are also being watched, but an anticipated signing ceremony is not evidence that final terms have been agreed.",
+            "The European Council's agenda identifies three working sessions: growth, innovation and energy. It presents issues for leaders to discuss, including regulation, emerging technology and reliable energy supply. These are the meeting's stated priorities; the eventual declaration may be narrower than the agenda."
+          ],
+          "source_ids": [
+            "g20-reuters",
+            "g20-council"
+          ]
+        },
+        {
+          "id": "context",
+          "title": "What this gathering can do",
+          "paragraphs": [
+            "Background: European Parliament researchers describe the G20 as a forum where major economies coordinate by consensus, without a permanent secretariat. AP's summit reporting emphasizes that collective statements are political commitments rather than automatically enforceable rules. A meeting can facilitate useful conversations even when it produces little common policy."
+          ],
+          "source_ids": [
+            "g20-eprs",
+            "g20-ap"
+          ]
+        },
+        {
+          "id": "impact",
+          "title": "Two levels of consequence",
+          "paragraphs": [
+            "Locally, the event is already affecting daily life. Miami-Dade County's December 8 advisory warns of security-related road closures, transit changes and delays extending beyond the two summit days. The county advises residents to check updated transport information because security arrangements can change.",
+            "Analysis: internationally, the useful distinction is between a shared declaration and a specific bargain with defined obligations. An announcement becomes easier to assess when it identifies who must act, what they must do, and when progress can be checked. Without those details, a promising headline leaves its practical effect uncertain."
+          ],
+          "source_ids": [
+            "g20-miami",
+            "g20-ap",
+            "g20-eprs"
+          ]
+        },
+        {
+          "id": "next",
+          "title": "What to watch",
+          "paragraphs": [
+            "Watch the published terms and duration of any trade-truce extension, then distinguish bilateral deals from the summit's collective statement. A comparison between the published agenda and the final documents will show which ambitions became commitments and which remained unsettled."
+          ],
+          "source_ids": [
+            "g20-reuters",
+            "g20-council",
+            "g20-eprs"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "g20-reuters",
+          "publisher": "Reuters",
+          "title": "What to expect from this week's G20 summit",
+          "url": "https://www.reuters.com/world/china/what-expect-this-weeks-g20-summit-2026-12-13/",
+          "published_at": "2026-12-13"
+        },
+        {
+          "id": "g20-ap",
+          "publisher": "Associated Press",
+          "title": "Global leaders head to Miami for the G20 as questions abound about relevance of big global forums",
+          "url": "https://apnews.com/article/g20-trump-miami-doral-china-iran-russia-2fae2c5c166e7c91132910f8aaa9356c",
+          "published_at": "2026-12-12"
+        },
+        {
+          "id": "g20-miami",
+          "publisher": "Miami-Dade County",
+          "title": "G20 Leaders' Summit: Prepare for Countywide Traffic Impacts & Detours, Dec. 10–16",
+          "url": "https://www.miamidade.gov/g20/",
+          "published_at": "2026-12-08"
+        },
+        {
+          "id": "g20-council",
+          "publisher": "European Council",
+          "title": "G20 summit, United States, 14–15 December 2026 (agenda reviewed December 11)",
+          "url": "https://www.consilium.europa.eu/en/meetings/international-summit/2026/12/14-15/",
+          "published_at": "2026-12-11"
+        },
+        {
+          "id": "g20-eprs",
+          "publisher": "European Parliamentary Research Service",
+          "title": "The G20 Leaders’ Summit in Miami, United States",
+          "url": "https://research.europarl.europa.eu/EPRS_BRI(2026)797069",
+          "published_at": "2026-12-03"
+        }
+      ],
+      "related_ids": [
+        "ukraine-winter-power",
+        "india-canada-cepa"
+      ],
+      "terms": [
+        {
+          "term": "Bilateral",
+          "definition": "Involving two parties or countries, rather than the full group attending a summit."
+        }
+      ]
+    },
+    {
+      "id": "ukraine-winter-power",
+      "version": 1,
+      "region": "world",
+      "topic": "War & civilian life",
+      "headline": "Ukraine's winter power crisis continues as diplomacy advances",
+      "dek": "An announced future pause in fighting has not ended the attacks being reported now.",
+      "summary": "Zelenskyy said overnight Russian attacks damaged infrastructure in six regions. The warning comes before the G20 and after announcements of limited holiday ceasefires, underscoring the distance between diplomatic plans and present civilian conditions.",
+      "event_date": "2026-12-13",
+      "change": "Ukraine reported new infrastructure damage on Sunday and urged partners to consider the attacks when engaging with Russia.",
+      "sections": [
+        {
+          "id": "what-changed",
+          "title": "The immediate picture",
+          "paragraphs": [
+            "Reuters reported local authorities' accounts of a blackout in Zhytomyr and outages elsewhere. Russia said it struck military-related energy and transport targets, including ships near Odesa; Reuters could not independently verify those Russian claims. The distinction between official assertions and verified effects remains essential."
+          ],
+          "source_ids": [
+            "ukraine-reuters"
+          ]
+        },
+        {
+          "id": "context",
+          "title": "The wider pattern is documented",
+          "paragraphs": [
+            "Background published December 9: the UN Human Rights Monitoring Mission said Russian attacks on energy facilities had become nearly daily from late September. Its reporting period ended November 30, so it does not independently verify this weekend's individual strikes.",
+            "The UN also documented outages from Ukrainian attacks on energy facilities in occupied territory. Its broader findings describe growing civilian harm and emphasize that damaging an opponent's economy is not, by itself, a legitimate military objective. These findings concern the conduct and consequences of warfare, not a prediction about the negotiations."
+          ],
+          "source_ids": [
+            "ukraine-un"
+          ]
+        },
+        {
+          "id": "diplomacy",
+          "title": "What the ceasefire announcement means",
+          "paragraphs": [
+            "On December 11, Trump announced proposed pauses covering December 31–January 2 and January 6–8; Moscow confirmed agreement and Zelenskyy expressed support. Those dates are still ahead. AP's Sunday reporting also describes arrangements for a prisoner exchange, which should be assessed separately from a lasting settlement."
+          ],
+          "source_ids": [
+            "ukraine-truce",
+            "ukraine-ap"
+          ]
+        },
+        {
+          "id": "impact",
+          "title": "Why the distinction matters",
+          "paragraphs": [
+            "Analysis: a temporary pause can offer humanitarian relief without settling territory, security guarantees or the war's political disputes. Its value depends on implementation. Readers should look for evidence of reduced attacks and completed humanitarian measures, while avoiding the conclusion that an announcement has already restored civilian safety."
+          ],
+          "source_ids": [
+            "ukraine-ap",
+            "ukraine-truce",
+            "ukraine-un"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "ukraine-reuters",
+          "publisher": "Reuters",
+          "title": "Ukraine's Zelenskiy urges allies not to ignore intensifying Russian attacks",
+          "url": "https://www.reuters.com/world/russia-says-it-struck-three-cargo-ships-near-ukraines-odesa-2026-12-13/",
+          "published_at": "2026-12-13"
+        },
+        {
+          "id": "ukraine-un",
+          "publisher": "UN Human Rights Monitoring Mission in Ukraine",
+          "title": "In Ukraine, Civilian Harm Highest since 2022, New UN Human Rights Report Finds",
+          "url": "https://ukraine.ohchr.org/en/In-Ukraine-Civilian-Harm-Highest-since-2022-New-UN-Human-Rights-Report-Finds",
+          "published_at": "2026-12-09"
+        },
+        {
+          "id": "ukraine-truce",
+          "publisher": "Reuters",
+          "title": "Russia's Putin agrees to a holiday ceasefire in Ukraine",
+          "url": "https://www.reuters.com/world/europe/trump-says-russias-putin-has-agreed-holiday-ceasefire-2026-12-11/",
+          "published_at": "2026-12-11"
+        },
+        {
+          "id": "ukraine-ap",
+          "publisher": "Associated Press",
+          "title": "Zelenskyy warns partners against welcoming Russia back as Trump presses him to 'make a deal'",
+          "url": "https://apnews.com/article/russia-ukraine-putin-trump-zelenskyy-g20-545cf38e4968ca9689ce69ba973835df",
+          "published_at": "2026-12-13"
+        }
+      ],
+      "related_ids": [
+        "g20-miami-agenda"
+      ]
+    },
+    {
+      "id": "israel-state-inquiry",
+      "version": 1,
+      "region": "world",
+      "topic": "Accountability",
+      "headline": "Israel's new government moves toward an October 7 inquiry",
+      "dek": "The announced Monday cabinet decision would begin an investigation; its findings remain ahead.",
+      "summary": "Prime Minister Gadi Eisenkot said his cabinet would approve a state commission to investigate the failures preceding the October 7, 2023 attack. The announcement marks a change in the government's approach to a long-contested demand for accountability.",
+      "event_date": "2026-12-13",
+      "change": "Eisenkot's office announced the intended cabinet approval following his conversation with Supreme Court President Isaac Amit.",
+      "sections": [
+        {
+          "id": "what-changed",
+          "title": "What was announced",
+          "paragraphs": [
+            "The Times of Israel reports that the cabinet decision is planned for Monday, December 14. AP independently reports the same intended approval. At this edition's cutoff, the available reporting describes a commitment to establish the commission, not its completed work or any conclusion about individual responsibility."
+          ],
+          "source_ids": [
+            "inquiry-toi",
+            "inquiry-ap"
+          ]
+        },
+        {
+          "id": "context",
+          "title": "Why its structure matters",
+          "paragraphs": [
+            "Background: Israel's Judicial Authority explains that a state commission is established through the relevant government or parliamentary process, while the president of the Supreme Court appoints its chair and members. That separation is central to understanding the institution being proposed.",
+            "The previous government resisted establishing a state inquiry. The new coalition had committed to one soon after taking office. Families' demands for an investigation form part of the context described by the reporting, but public pressure does not substitute for the evidence the commission will have to examine."
+          ],
+          "source_ids": [
+            "inquiry-judiciary",
+            "inquiry-toi"
+          ]
+        },
+        {
+          "id": "impact",
+          "title": "What an inquiry can establish",
+          "paragraphs": [
+            "Analysis: a credible examination needs to distinguish decisions, warnings, institutional responsibilities and failures of execution. Announcing an inquiry answers the question of whether a process will begin; it cannot yet answer what that process will find. Readers should resist treating the announcement as either an exoneration or a verdict.",
+            "The next meaningful documents are the cabinet's actual decision, the inquiry's remit and the appointments. Their publication will make it possible to assess what is being investigated and how the process will operate."
+          ],
+          "source_ids": [
+            "inquiry-toi",
+            "inquiry-judiciary"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "inquiry-toi",
+          "publisher": "The Times of Israel",
+          "title": "Eisenkot says cabinet will approve October 7 state commission of inquiry Monday",
+          "url": "https://www.timesofisrael.com/eisenkot-says-cabinet-will-approve-october-7-state-commission-of-inquiry-monday/",
+          "published_at": "2026-12-13"
+        },
+        {
+          "id": "inquiry-ap",
+          "publisher": "Associated Press",
+          "title": "Eisenkot announces an Israeli inquiry into Oct. 7 security failures, and other Mideast news",
+          "url": "https://apnews.com/article/houthis-iran-6fdedcb3fc6103b5af10481cda63fd8b",
+          "published_at": "2026-12-13"
+        },
+        {
+          "id": "inquiry-judiciary",
+          "publisher": "Israeli Judicial Authority",
+          "title": "State Commissions of Inquiry",
+          "url": "https://www.gov.il/en/pages/the_judicial_authority_official_inquiry_committees",
+          "published_at": "2026-06-28"
+        }
+      ],
+      "questions": [
+        {
+          "id": "inquiry-process",
+          "version": 1,
+          "prompt": "Why does the appointment process matter when assessing a state inquiry?",
+          "options": [
+            "It helps show how the investigation is institutionally separated from those establishing it.",
+            "It guarantees that every finding will be accepted.",
+            "It makes evidence unnecessary."
+          ],
+          "answer": 0,
+          "explanation": "The Judicial Authority distinguishes establishing a commission from appointing its members. That institutional design matters, while the evidence and conduct of the inquiry still need scrutiny.",
+          "option_explanations": [
+            "Correct: the allocation of decision-making roles is relevant to independence.",
+            "No process guarantees public agreement with its conclusions.",
+            "An inquiry still needs evidence."
+          ],
+          "section_id": "context",
+          "source_ids": [
+            "inquiry-judiciary"
+          ],
+          "concept": {
+            "id": "institutional-independence",
+            "title": "Institutional independence",
+            "question": "What should you examine when an investigation is described as independent?",
+            "answer": "Who establishes it, who appoints its members, and how its remit and evidence-gathering work."
+          },
+          "durable": true
+        }
+      ]
+    },
+    {
+      "id": "us-funding-march",
+      "version": 1,
+      "region": "us",
+      "topic": "Government",
+      "lead": true,
+      "headline": "The shutdown deadline moves to March",
+      "dek": "A signed spending law gives most agencies more time, with full-year funding for three areas.",
+      "summary": "Trump signed H.R. 1520 on Saturday, December 12. It provides most federal agencies with temporary funding through March 19, 2027, while the legislative branch, military construction and veterans affairs receive full-year appropriations.",
+      "event_date": "2026-12-12",
+      "change": "The spending measure became law on Saturday; today's consequential development is the shift from an immediate funding deadline to the next negotiation.",
+      "sections": [
+        {
+          "id": "what-changed",
+          "title": "What is now law",
+          "paragraphs": [
+            "The White House also says the law extends expiring programs and authorities, without detailing every extension in its signing notice."
+          ],
+          "source_ids": [
+            "funding-whitehouse"
+          ]
+        },
+        {
+          "id": "mechanism",
+          "title": "How a funding bridge works",
+          "paragraphs": [
+            "Background: CRS explains that continuing resolutions supply interim appropriations, usually using earlier funding levels and conditions with some exceptions.",
+            "This September background describes the earlier measure; Saturday's law sets the new deadline."
+          ],
+          "source_ids": [
+            "funding-crs",
+            "funding-whitehouse"
+          ]
+        },
+        {
+          "id": "impact",
+          "title": "Why the next round will differ",
+          "paragraphs": [
+            "AP reports that the Senate passed the measure Friday night and that the next spending debate will take place after Democrats assume control of both chambers following the midterms. That changes the negotiating setting, but does not determine the result.",
+            "Analysis: the new law provides continuity while leaving major spending choices unresolved. The next round will determine the remaining full-year budgets; the current package does not predict that result."
+          ],
+          "source_ids": [
+            "funding-ap",
+            "funding-whitehouse"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "funding-whitehouse",
+          "publisher": "The White House",
+          "title": "Congressional Bill H.R. 1520 Signed into Law",
+          "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/",
+          "published_at": "2026-12-12"
+        },
+        {
+          "id": "funding-ap",
+          "publisher": "Associated Press",
+          "title": "Trump signs bill that keeps the government open and averts shutdown. The next deadline is in March",
+          "url": "https://apnews.com/article/trump-government-shutdown-funding-march-deadline-f13c82f6a5b1f25e14dc8a0cf4792a03",
+          "published_at": "2026-12-12"
+        },
+        {
+          "id": "funding-crs",
+          "publisher": "Congressional Research Service, via EveryCRSReport",
+          "title": "Overview of Continuing Appropriations for FY2027 (Division A of P.L. 119-103) — background",
+          "url": "https://www.everycrsreport.com/reports/R49353.html",
+          "published_at": "2026-09-17"
+        }
+      ],
+      "related_ids": [
+        "farm-bill-next-votes"
+      ],
+      "questions": [
+        {
+          "id": "funding-duration",
+          "version": 1,
+          "prompt": "A spending law combines temporary funding with several full-year appropriations. What should you check?",
+          "options": [
+            "Assume its latest deadline applies equally to every agency.",
+            "Identify which activities are covered, and how long each is funded.",
+            "Treat temporary funding as a promise that still requires another law before any spending."
+          ],
+          "answer": 1,
+          "explanation": "Coverage and duration determine the law’s effect. A continuing resolution itself supplies interim appropriations, while other parts can provide full-year funding.",
+          "option_explanations": [
+            "A mixed package can give different activities different deadlines.",
+            "Correct: check both scope and duration.",
+            "Continuing appropriations authorize spending during their covered period."
+          ],
+          "section_id": "mechanism",
+          "source_ids": [
+            "funding-crs",
+            "funding-whitehouse"
+          ],
+          "concept": {
+            "id": "appropriations-duration",
+            "title": "Funding scope and duration",
+            "question": "What two questions clarify a government funding announcement?",
+            "answer": "Which programs or agencies are covered, and when their funding expires."
+          },
+          "durable": true
+        }
+      ],
+      "explainer": {
+        "type": "tabs",
+        "title": "Which funding lasts until when?",
+        "intro": "Compare coverage and duration in H.R. 1520.",
+        "items": [
+          {
+            "label": "Full-year",
+            "title": "Three areas for fiscal 2027",
+            "body": "The legislative branch, military construction and veterans affairs receive full-year appropriations."
+          },
+          {
+            "label": "Temporary",
+            "title": "Most agencies through March 19",
+            "body": "Other agencies receive continuing funding through March 19, 2027."
+          },
+          {
+            "label": "What next",
+            "title": "Resolve the remaining budgets",
+            "body": "Congress still needs to decide longer-term funding for activities covered by the temporary measure."
+          }
+        ]
+      }
+    },
+    {
+      "id": "farm-bill-next-votes",
+      "version": 1,
+      "region": "us",
+      "topic": "Food & agriculture",
+      "headline": "The farm bill advances, with more votes still ahead",
+      "dek": "The House has passed a negotiated package. Johnson now wants follow-up measures addressing conservative objections.",
+      "summary": "The House passed H.R. 11270 on December 11 by 376–43. On Sunday, Speaker Mike Johnson said he wanted additional votes early in the week, including action on Chinese purchases of American farmland. Senate passage remains pending.",
+      "event_date": "2026-12-13",
+      "change": "Johnson announced plans for follow-up legislation after Friday's House passage of the negotiated farm bill.",
+      "sections": [
+        {
+          "id": "what-changed",
+          "title": "The remaining legislative steps",
+          "paragraphs": [
+            "The House Agriculture Committee identifies the passed measure as the Farm, Food, and National Security Act of 2026, negotiated by bipartisan committee leaders. Reuters reports that Johnson expects follow-up votes Monday or Tuesday and that the Senate is planning a Monday-evening vote on the main bill. Plans can change; neither a planned vote nor House passage makes the package law."
+          ],
+          "source_ids": [
+            "farm-house",
+            "farm-reuters"
+          ]
+        },
+        {
+          "id": "context",
+          "title": "Why a farm bill reaches beyond farms",
+          "paragraphs": [
+            "Background: USDA describes the farm-bill framework as covering nutrition assistance, crop insurance, commodity support and conservation. These policies connect household food access, agricultural risk and land management. Consequently, different parts of the same legislation can matter to very different groups of people.",
+            "CRS explains another distinction: a farm bill can authorize programs with mandatory spending, while other programs depend on subsequent discretionary appropriations. An authorization sets a program's legal framework; it does not always supply the money required to carry it out."
+          ],
+          "source_ids": [
+            "farm-usda",
+            "farm-crs"
+          ]
+        },
+        {
+          "id": "impact",
+          "title": "How to read the next announcements",
+          "paragraphs": [
+            "Analysis: follow-up measures may address politically contentious issues without changing every part of the negotiated package. To assess the outcome, compare the actual text, the chambers' votes and the final status of each measure. Bundling all of those steps into a single headline can conceal what has—and has not—been enacted.",
+            "The broad House margin establishes support for the version passed Friday. It does not settle the Senate's decision or establish that every announced addition will survive. The next edition should report completed votes and any text changes separately."
+          ],
+          "source_ids": [
+            "farm-house",
+            "farm-reuters",
+            "farm-crs"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "farm-house",
+          "publisher": "House Agriculture Committee",
+          "title": "Chairman Thompson Statement on Farm Bill Passage from the House of Representatives",
+          "url": "https://agriculture.house.gov/news/documentsingle.aspx?DocumentID=8304",
+          "published_at": "2026-12-11"
+        },
+        {
+          "id": "farm-reuters",
+          "publisher": "Reuters",
+          "title": "US House to consider measures to fix 'problems' with farm bill, Speaker Johnson says",
+          "url": "https://www.reuters.com/legal/government/us-house-consider-measures-fix-problems-with-farm-bill-speaker-johnson-says-2026-12-13/",
+          "published_at": "2026-12-13"
+        },
+        {
+          "id": "farm-usda",
+          "publisher": "USDA Economic Research Service",
+          "title": "2026 Farm Bill — background",
+          "url": "https://www.ers.usda.gov/topics/farm-bill/2026-farm-bill",
+          "published_at": "2026-05-29"
+        },
+        {
+          "id": "farm-crs",
+          "publisher": "Congressional Research Service, via EveryCRSReport",
+          "title": "Farm Bill Primer: Overview and Status — September background",
+          "url": "https://www.everycrsreport.com/files/2026-09-24_IF12047_f699a37e329990027e1e448d58dc74e09a88b1ba.html",
+          "published_at": "2026-09-24"
+        }
+      ],
+      "questions": [
+        {
+          "id": "authorization-funding",
+          "version": 1,
+          "prompt": "A law authorizes a new discretionary program. What remains important to check?",
+          "options": [
+            "Whether appropriations provide money to operate it.",
+            "Whether authorization by itself fixes every year’s funded amount.",
+            "Whether its authorization period guarantees funding until the expiration date."
+          ],
+          "answer": 0,
+          "explanation": "CRS distinguishes authorizing a program from funding discretionary spending. Later appropriations may be necessary to put the authorized activity into operation.",
+          "option_explanations": [
+            "Correct: legal permission and funded operations can be separate steps.",
+            "Discretionary appropriations can still be needed.",
+            "An authorization period does not guarantee discretionary appropriations."
+          ],
+          "section_id": "context",
+          "source_ids": [
+            "farm-crs"
+          ],
+          "concept": {
+            "id": "authorization-appropriation",
+            "title": "Authorization and appropriation",
+            "question": "How can authorizing a program differ from funding it?",
+            "answer": "Authorization establishes the program's legal framework; discretionary operation can still require an appropriation."
+          },
+          "durable": true
+        }
+      ]
+    },
+    {
+      "id": "unemployment-cyber-disruption",
+      "version": 1,
+      "region": "us",
+      "topic": "Public services & technology",
+      "headline": "Cyber defenses disrupt a route to unemployment benefits",
+      "dek": "Protecting records can interrupt access to an essential service.",
+      "summary": "The Social Security Administration confirmed Saturday that it temporarily suspended state unemployment-system connections as a precaution amid cyberattacks. Maryland’s separate guidance describes an offline filing portal and efforts to arrange alternatives.",
+      "event_date": "2026-12-12",
+      "change": "The federal confirmation on December 12 adds a verification problem to existing state outages.",
+      "sections": [
+        {
+          "id": "what-changed",
+          "title": "The federal connection",
+          "paragraphs": [
+            "AP reports that SSA may restore connections confirmed secure, but supplied no timetable. Its report does not establish an SSA data breach."
+          ],
+          "source_ids": [
+            "cyber-ap"
+          ]
+        },
+        {
+          "id": "context",
+          "title": "A state example with specific consequences",
+          "paragraphs": [
+            "Maryland's December 12 guidance says BEACON remains offline, blocking new claims and weekly certifications. Roughly 90% of existing claimants received the first week's payments after submitting materials before the outage. The state is developing alternative and backdated filing options, with no restoration date yet.",
+            "Maryland says eligible claimants will receive their benefits. Interrupted access and loss of eligibility are different questions; this guidance concerns Maryland alone."
+          ],
+          "source_ids": [
+            "cyber-maryland-faq"
+          ]
+        },
+        {
+          "id": "response",
+          "title": "What the emergency declaration changes",
+          "paragraphs": [
+            "Background: Governor Wes Moore declared an emergency on December 11, describing a response involving multiple agencies and additional resources. Maryland characterized the incidents as AI-driven. That attribution is the state's assessment; the material reviewed here does not independently establish the attackers' tools or identities.",
+            "Analysis: protecting records and keeping services available are simultaneous responsibilities. A defensive shutdown may reduce exposure while making essential administration harder. The public-interest test is both whether systems are secured and whether people can use a reliable replacement process during recovery."
+          ],
+          "source_ids": [
+            "cyber-maryland-governor"
+          ]
+        },
+        {
+          "id": "next",
+          "title": "What would constitute progress",
+          "paragraphs": [
+            "Watch official recovery notices and filing alternatives. The archived account cannot establish today's operating status or an individual's entitlement."
+          ],
+          "source_ids": [
+            "cyber-maryland-faq"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "cyber-ap",
+          "publisher": "Associated Press",
+          "title": "Social Security Administration cuts off some computer connections from states amid cyberattacks",
+          "url": "https://apnews.com/article/cybersecurity-attacks-states-social-security-unemployment-90ae60c2ee614593815484c1bacf6930",
+          "published_at": "2026-12-12"
+        },
+        {
+          "id": "cyber-maryland-governor",
+          "publisher": "Office of the Governor of Maryland",
+          "title": "Governor Moore Declares State of Emergency to Protect Marylanders Against Recent AI-Driven Cyber Incidents",
+          "url": "https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc",
+          "published_at": "2026-12-11"
+        },
+        {
+          "id": "cyber-maryland-faq",
+          "publisher": "Maryland Department of Labor",
+          "title": "BEACON Cybersecurity Incident: Frequently Asked Questions",
+          "url": "https://labor.maryland.gov/unemployment-insurance/beacon-cybersecurity-faqs.shtml",
+          "published_at": "2026-12-12"
+        }
+      ],
+      "questions": [
+        {
+          "id": "availability-eligibility",
+          "version": 1,
+          "prompt": "What follows from Maryland’s account of the portal outage?",
+          "options": [
+            "Every claimant’s payment has stopped.",
+            "An interrupted filing service does not by itself mean eligibility has ended.",
+            "Previous payments show that new claims can still be filed."
+          ],
+          "answer": 1,
+          "explanation": "Maryland distinguishes previously processed payments, blocked filing and continuing eligibility. These are different parts of delivering a benefit.",
+          "option_explanations": [
+            "Many previously processed claims were paid.",
+            "Correct: service availability and eligibility are separate.",
+            "The guidance says new filing remains blocked."
+          ],
+          "section_id": "context",
+          "source_ids": [
+            "cyber-maryland-faq"
+          ],
+          "concept": {
+            "id": "availability-eligibility",
+            "title": "Access and eligibility",
+            "question": "Does an unavailable public-service portal establish lost eligibility?",
+            "answer": "No. Check the eligibility rules and the available filing or recovery process separately."
+          },
+          "durable": true
+        }
+      ]
+    },
+    {
+      "id": "india-canada-cepa",
+      "version": 1,
+      "region": "india",
+      "topic": "Trade & diplomacy",
+      "lead": true,
+      "headline": "India and Canada finish trade talks; implementation is still ahead",
+      "dek": "The governments are targeting a 2027 signature and a larger trading relationship by 2030.",
+      "summary": "India and Canada announced the conclusion of CEPA negotiations during Modi's December 11–12 visit to Canada. Their joint statement targets signing in 2027. This is a negotiated milestone, with entry into force and practical market access still to follow.",
+      "event_date": "2026-12-12",
+      "change": "The governments confirmed that seven rounds of negotiations had concluded. India published the joint announcement early on December 13.",
+      "sections": [
+        {
+          "id": "what-changed",
+          "title": "What the governments agreed to pursue",
+          "paragraphs": [
+            "The joint trade statement covers goods, services, digital trade, investment promotion and other economic cooperation. It identifies opportunities across manufacturing, labor-intensive industries, agriculture, energy and critical minerals, while retaining sensitivities in areas such as agriculture and supply management.",
+            "The C$70 billion bilateral-trade goal for 2030 is a target, not a recorded outcome."
+          ],
+          "source_ids": [
+            "cepa-joint"
+          ]
+        },
+        {
+          "id": "context",
+          "title": "The broader relationship",
+          "paragraphs": [
+            "The prime ministers' wider joint statement connects trade with security, customs, energy and technology cooperation. It describes a joint security task force and arrangements intended to support customs cooperation. These are distinct initiatives; readers should not assume that concluding CEPA talks automatically implements every part of the wider partnership."
+          ],
+          "source_ids": [
+            "cepa-pmo"
+          ]
+        },
+        {
+          "id": "mechanism",
+          "title": "From political milestone to business change",
+          "paragraphs": [
+            "Canada's trade ministry describes tariff and non-tariff barrier reductions as benefits expected after full implementation. The timeline separates that future effect from the completed negotiations.",
+            "Analysis: actual trade, investment and market access will provide the economic test. Firms' opportunities depend on the operative rules for their products and services."
+          ],
+          "source_ids": [
+            "cepa-canada",
+            "cepa-joint"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "cepa-joint",
+          "publisher": "Government of India, Ministry of Commerce & Industry",
+          "title": "Joint Statement on the conclusion of negotiations for the Canada-India Comprehensive Economic Partnership Agreement",
+          "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2348952&lang=2&reg=48",
+          "published_at": "2026-12-13T03:29:00+05:30"
+        },
+        {
+          "id": "cepa-canada",
+          "publisher": "Global Affairs Canada",
+          "title": "Minister Sidhu welcomes conclusion of negotiations on Canada-India comprehensive economic partnership agreement",
+          "url": "https://www.canada.ca/en/global-affairs/news/2026/12/minister-sidhu-meets-with-indias-minister-of-commerce-and-industry-and-welcomes-conclusion-of-negotiations-on-canada-india-comprehensive-economic-p.html",
+          "published_at": "2026-12-12"
+        },
+        {
+          "id": "cepa-pmo",
+          "publisher": "Prime Minister of India",
+          "title": "India-Canada Joint Statement",
+          "url": "https://www.pmindia.gov.in/en/news_updates/india-canada-joint-statement/",
+          "published_at": "2026-12-13"
+        }
+      ],
+      "related_ids": [
+        "g20-miami-agenda"
+      ],
+      "questions": [
+        {
+          "id": "trade-entry-into-force",
+          "version": 1,
+          "prompt": "Trade negotiations have concluded. What can an exporter safely infer?",
+          "options": [
+            "Every tariff has already disappeared.",
+            "The agreement has reached a milestone; effective rules and dates still need checking.",
+            "The stated trade target has already been achieved."
+          ],
+          "answer": 1,
+          "explanation": "Conclusion of negotiations, signing and implementation are distinct stages. Canada's announcement describes benefits after full implementation, while the joint statement targets a future signature.",
+          "option_explanations": [
+            "Negotiation completion does not itself demonstrate this.",
+            "Correct: check the operative agreement and its timing.",
+            "A target is a desired future outcome."
+          ],
+          "section_id": "mechanism",
+          "source_ids": [
+            "cepa-canada",
+            "cepa-joint"
+          ],
+          "concept": {
+            "id": "agreement-implementation",
+            "title": "Agreement versus implementation",
+            "question": "Why distinguish a negotiated agreement from its implementation?",
+            "answer": "The practical obligations, dates and conditions determine when the announced changes actually apply."
+          },
+          "durable": true
+        }
+      ],
+      "explainer": {
+        "type": "timeline",
+        "title": "Three stages of CEPA",
+        "intro": "A negotiated deal passes through distinct stages.",
+        "items": [
+          {
+            "label": "December 12, 2026",
+            "title": "Talks concluded",
+            "body": "The governments announced that negotiations had finished."
+          },
+          {
+            "label": "2027 target",
+            "title": "Signature ahead",
+            "body": "The joint statement sets a future signing target."
+          },
+          {
+            "label": "Dates to check",
+            "title": "Rules take effect",
+            "body": "Check the signed agreement’s effective dates, product rules and conditions; tariff benefits depend on implementation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kanpur-drone-research",
+      "version": 1,
+      "region": "india",
+      "topic": "Research & industry",
+      "headline": "Kanpur's new drone hub aims to connect research with usable systems",
+      "dek": "The launch emphasizes domestic components, testing and collaboration, with results still to be demonstrated.",
+      "summary": "India launched the National Military Drone Technology Hub at IIT Kanpur on December 13. The announced initial defense-ministry funding is ₹500 crore. Its purpose is to connect researchers, industry and the armed forces around domestic drone and counter-drone development.",
+      "event_date": "2026-12-13",
+      "change": "The hub was inaugurated on Sunday, establishing a new institutional framework for the announced research program.",
+      "sections": [
+        {
+          "id": "what-changed",
+          "title": "What is being built",
+          "paragraphs": [
+            "The Defence Ministry's announcement describes collaboration among the services, DRDO, companies, startups and academia. It also connects the hub with a planned shared flight-testing center in Kanpur Dehat. The stated ambition is a path from research and prototypes through controlled testing and evaluation."
+          ],
+          "source_ids": [
+            "drone-pib"
+          ]
+        },
+        {
+          "id": "context",
+          "title": "Why the component emphasis matters",
+          "paragraphs": [
+            "The Indian Express reports Defence Minister Rajnath Singh's argument that self-reliance requires developing critical components, rather than stopping at assembly. It also reports his call for coordination across the services and for common technological needs to be identified.",
+            "Analysis: the distinction is organizational as well as technical. A finished demonstration does not establish repeatable manufacturing, reliability or a dependable supply chain. The announced hub will be more consequential if it helps institutions share test facilities, translate requirements clearly and evaluate progress against them."
+          ],
+          "source_ids": [
+            "drone-express"
+          ]
+        },
+        {
+          "id": "uncertainty",
+          "title": "What the launch does not establish",
+          "paragraphs": [
+            "The ministry describes a three-to-five-year effort to move priority technologies through design, integration and controlled evaluation. That is a development horizon, not evidence that operational products have already passed those stages.",
+            "Analysis: useful follow-up reporting should examine how funding is deployed, which collaborations become active and what independently assessable results are produced. The announcement identifies an intended process; its effectiveness will be judged by subsequent work."
+          ],
+          "source_ids": [
+            "drone-pib",
+            "drone-express"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "drone-pib",
+          "publisher": "Government of India, Ministry of Defence",
+          "title": "Raksha Mantri & UP Chief Minister launch National Military Drone Technology Hub at IIT Kanpur with Rs 500 crore initial MoD funding",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349045&lang=2&reg=48",
+          "published_at": "2026-12-13T14:43:00+05:30"
+        },
+        {
+          "id": "drone-express",
+          "publisher": "The Indian Express",
+          "title": "Rajnath Singh, UP CM Adityanath inaugurate National Military Drone Technology Hub at IIT-Kanpur",
+          "url": "https://indianexpress.com/article/india/rajnath-singh-yogi-adityanath-inaugurate-national-military-drone-technology-hub-iit-kanpur-500-crore-11004160/",
+          "published_at": "2026-12-13T19:43:00+05:30"
+        }
+      ]
+    },
+    {
+      "id": "zoji-la-rescue",
+      "version": 1,
+      "region": "india",
+      "topic": "Weather & infrastructure",
+      "headline": "More than 1,000 rescued after snow traps vehicles at Zoji La",
+      "dek": "The overnight operation shows how rapidly conditions can change on the Kashmir–Ladakh route.",
+      "summary": "Police said more than 1,000 people were rescued after sudden snowfall stranded vehicles at Zoji La on Saturday night. The operation continued for about ten hours, with several agencies assisting on a difficult high-altitude route.",
+      "event_date": "2026-12-12",
+      "change": "Sunday reporting detailed the overnight rescue, including an avalanche that also immobilized a police team's vehicle.",
+      "sections": [
+        {
+          "id": "what-changed",
+          "title": "The rescue and its limits",
+          "paragraphs": [
+            "The Indian Express reports that the pass had reopened after a three-day snow closure before conditions deteriorated again. Police described freezing temperatures, slippery roads and poor visibility. The reported rescue totals and conditions come from their account, rather than an independently conducted count."
+          ],
+          "source_ids": [
+            "zoji-express"
+          ]
+        },
+        {
+          "id": "response",
+          "title": "How the agencies divided the work",
+          "paragraphs": [
+            "Moneycontrol's account, drawing on a police handout and PTI, says the Border Roads Organisation and the State Disaster Response Force assisted with clearance and evacuation, with additional support from the CRPF and Army. Seven trucks considered unsafe to move downhill were parked in safer locations.",
+            "During the final sweep, four police personnel were caught when an avalanche immobilized their vehicle. Police said all four subsequently returned safely to Sonamarg. This is a reported outcome of that rescue, not an assurance about present road conditions."
+          ],
+          "source_ids": [
+            "zoji-moneycontrol"
+          ]
+        },
+        {
+          "id": "impact",
+          "title": "Why reopening is not a lasting guarantee",
+          "paragraphs": [
+            "Analysis: the episode illustrates the difference between a road being passable at one moment and remaining safe as weather changes. Clearance, communications and access for rescue teams are interdependent. A successful evacuation can resolve the immediate emergency without removing the route's underlying exposure.",
+            "The practical follow-up is the authorities' current traffic and weather guidance. The sources reviewed describe the overnight operation; they do not establish an enduring all-clear for travel. This edition therefore does not present yesterday's reopening or today's rescue as a recommendation to use the pass."
+          ],
+          "source_ids": [
+            "zoji-express",
+            "zoji-moneycontrol"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "zoji-express",
+          "publisher": "The Indian Express",
+          "title": "10 hours, -25 degrees: How 1,000 people stranded in Zoji La were rescued",
+          "url": "https://indianexpress.com/article/india/zoji-la-1000-people-stranded-rescue-jammu-and-kashmir-police-11003721/",
+          "published_at": "2026-12-14T01:12:00+05:30"
+        },
+        {
+          "id": "zoji-moneycontrol",
+          "publisher": "Moneycontrol, with PTI inputs",
+          "title": "Jammu and Kashmir: Over 1000 stranded at Zoji La due to heavy snowfall rescued",
+          "url": "https://www.moneycontrol.com/news/india/jammu-and-kashmir-over-1000-stranded-at-zoji-la-due-to-heavy-snowfall-rescued-14102542.html",
+          "published_at": "2026-12-13T10:16:00+05:30"
+        }
+      ]
+    }
+  ],
+  "watch": [
+    {
+      "title": "December 14–15 · G20 outcomes",
+      "detail": "Compare the final communiqués and bilateral documents with the proposals described before the summit."
+    },
+    {
+      "title": "December 14 · Israel's intended inquiry decision",
+      "detail": "Check whether the cabinet approves the commission and publishes its remit and appointment process."
+    },
+    {
+      "title": "The week ahead · U.S. farm legislation",
+      "detail": "Report completed Senate and House votes separately from leaders' announced plans."
+    },
+    {
+      "title": "Public-service recovery",
+      "detail": "Watch official state notices for restored unemployment filing and certification, including practical alternatives while systems remain offline."
+    },
+    {
+      "title": "India–Canada implementation",
+      "detail": "Look for the signed trade text and effective dates; the current announcement targets signing in 2027."
+    }
+  ],
+  "corrections": []
+}

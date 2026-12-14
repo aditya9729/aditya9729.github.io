@@ -16,6 +16,26 @@ Useful sections: what-changed, context, mechanism, impact, uncertainty, next. Ea
 
 Optional: `lead: boolean` (one per region), `related_ids: string[]`, `terms: {term, definition}[]`, `explainer: {type: tabs | timeline, title, intro, items: {label, title, body}[]}`, `questions: Question[]`.
 
+### Ten key points
+
+Every story in a newly submitted draft must also include `key_points`, a list of **exactly 10** objects. Each object has exactly these fields:
+
+```json
+{
+  "title": "A concise, distinct point heading",
+  "text": "A descriptive explanation supported by the cited sources.",
+  "source_ids": ["original-source-id"]
+}
+```
+
+`title` is nonempty plain text up to 160 characters. `text` is nonempty plain text up to 1,600 characters. `source_ids` is a nonempty list of distinct IDs from that story's `sources`. A point may cite several sources; a source may support several points. Render these fields as text, escaping HTML characters.
+
+The ten points should explain distinct aspects of the article without adding unsupported claims or filler. Titles and point bodies must each be unique within the story after Unicode NFKC normalization, case folding and whitespace collapsing. Keep facts, attributed claims, interpretation and uncertainty distinguishable. Existing `summary` and full `sections` remain part of the story.
+
+`schema_version` remains 1. Previously published editions and immutable historical snapshots that lack `key_points` remain readable and valid during archival rebuilds. If the field is present, it must meet the complete ten-point contract. Both the `validate` command and `build --edition` require the field on **every** submitted story, including a revised older edition.
+
+Adding or changing key points is an editorial change: increment the affected story's version, update its question versions, append an explicit correction/change note, and use the actual revision publication time. Preserve the previous JSON snapshot. Adding a summary of existing reporting does not by itself justify advancing `cutoff_at`.
+
 ## Question
 
 `id`, `version` (matching story version), `prompt`, `options: string[]`, `answer` (zero-based integer), `explanation`, `option_explanations: string[]` (same length as options), `section_id` (actual story section), `source_ids: string[]`, `concept: {id, title, question, answer}`, `durable: boolean`.

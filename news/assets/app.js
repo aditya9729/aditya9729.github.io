@@ -67,7 +67,7 @@ function setMode(mode,{clearPreferences=true}={}){
   state.mode=mode;document.body.dataset.mode=mode;
   if(clearPreferences)for(const record of Object.values(state.stories)){delete record.readingDepth;delete record.readingDepthVersion;}
   $$('[data-depth]').forEach(b=>{const on=b.dataset.depth===mode;b.setAttribute('aria-pressed',String(on));b.classList.toggle('is-active',on);});
-  const copy={overview:'The essential development in every story. Open a full explanation whenever you want.',guided:'A detailed lead from each region, with the remaining stories in brief. Questions are optional.',full:'Every explanation, in full. Your reading position is saved as you go.'};
+  const copy={overview:'Ten key points and the essential development in every story. Open a full explanation whenever you want.',guided:'A detailed lead from each region, with ten key points for every story. Questions are optional.',full:'Ten key points, then every explanation in full. Your reading position is saved as you go.'};
   if($('#depth-description'))$('#depth-description').textContent=copy[mode];
   if(currentStory)applyStoryDepth(stories.get(currentStory));
   persist();
@@ -80,18 +80,22 @@ function applyStoryDepth(story){
   $$('.quiz',view).forEach(q=>{q.hidden=!show||stale;$('.quiz-content',q).hidden=q.dataset.skipped==='true';$('.quiz-skipped',q).hidden=q.dataset.skipped!=='true';});
   $$('[data-reading-depth]',view).forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.readingDepth==='full')===show)));
   const note=$('[data-mode-note]',view);
-  note.textContent='This is the brief. Choose “Full explanation” above whenever you want the background and detail.';
+  note.textContent=story.key_points?.length?'For the background behind these ten points, choose “Full explanation”.':'This is the brief. Choose “Full explanation” above whenever you want the background and detail.';
   note.hidden=show;
   $('[data-action="finish-story"]',view).textContent=show?'Mark read & continue':'Mark brief read & continue';
   updateRouteControls(view);
+}
+function compactControlLabel(control,label,shortLabel){
+  control.setAttribute('aria-label',label);
+  control.innerHTML=`<span class="desktop-label" aria-hidden="true">${esc(label)}</span><span class="mobile-label" aria-hidden="true">${esc(shortLabel)}</span>`;
 }
 function updateRouteControls(view){
   if(!currentStory||!edition)return;
   const order=routeOrder(),index=order.findIndex(s=>s.id===currentStory),next=order[index+1];
   $('[data-route-position]',view).textContent=`${modeLabels[state.mode]} · ${index+1} of ${order.length}`;
-  const back=$('[data-return-link]',view);back.href=storyReturn.hash;back.textContent=storyReturn.label;
-  $('[data-action="previous-story"]',view).disabled=index<=0;
-  $$('[data-action="next-story"]',view).forEach(b=>{b.textContent=next?'Next story':'Finish route';if(b.tagName==='A')b.href=next?`#story-${next.id}`:'#finish';});
+  const back=$('[data-return-link]',view);back.href=storyReturn.hash;compactControlLabel(back,storyReturn.label,'Back');
+  const previous=$('[data-action="previous-story"]',view);previous.disabled=index<=0;compactControlLabel(previous,'Previous story','Prev');
+  $$('[data-action="next-story"]',view).forEach(b=>{compactControlLabel(b,next?'Next story':'Finish route',next?'Next':'Finish');if(b.tagName==='A')b.href=next?`#story-${next.id}`:'#finish';});
   $('[data-next-story-label]',view).textContent=next?`Up next: ${next.headline}`:'You’re at the end of this route. You can revisit any story.';
   const p=routeProgress(state,edition);
   $('[data-route-summary]',view).textContent=`${p.complete} of ${p.total} complete at your chosen depth. ${p.full} full reads · ${p.overview} briefs.`;
@@ -179,7 +183,7 @@ function setLocalDepth(depth){
   const s=stories.get(currentStory);if(!s)return;
   setReadingDepth(state,edition,s,depth);applyStoryDepth(s);persist();
   if(depth==='full')focusElement($('.story-body h2',document.getElementById(`story-${s.id}`)),{scroll:true});
-  else focusElement($('.story-summary-box',document.getElementById(`story-${s.id}`)),{scroll:true});
+  else {const view=document.getElementById(`story-${s.id}`);focusElement($('.key-points h2',view)||$('.story-summary-box',view),{scroll:true});}
   updateReaderPosition();
 }
 function feedbackMarkup(q,choice){
@@ -258,7 +262,7 @@ function renderCompletion(){
 }
 function filterStories(){
   const query=($('#story-search')?.value||'').trim().toLocaleLowerCase();let count=0;
-  $$('#topic-results [data-card-story]').forEach(card=>{const s=stories.get(card.dataset.cardStory);const text=[s.headline,s.topic,s.dek,s.summary,...s.sections.flatMap(x=>x.paragraphs)].join(' ').toLocaleLowerCase();const visible=(activeRegion==='all'||s.region===activeRegion)&&text.includes(query);card.hidden=!visible;if(visible)count++;});
+  $$('#topic-results [data-card-story]').forEach(card=>{const s=stories.get(card.dataset.cardStory);const text=[s.headline,s.topic,s.dek,s.summary,...(s.key_points||[]).flatMap(x=>[x.title,x.text]),...s.sections.flatMap(x=>x.paragraphs)].join(' ').toLocaleLowerCase();const visible=(activeRegion==='all'||s.region===activeRegion)&&text.includes(query);card.hidden=!visible;if(visible)count++;});
   $('#search-results-label').textContent=`${count} stor${count===1?'y':'ies'}${activeRegion==='all'?'':` in ${({world:'World',us:'the U.S.',india:'India'})[activeRegion]}`}`;
   $('#search-empty').hidden=count>0;
   $$('[data-action="filter-region"]').forEach(b=>{const on=b.dataset.region===activeRegion;b.setAttribute('aria-pressed',String(on));b.classList.toggle('is-active',on);});
