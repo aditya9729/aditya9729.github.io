@@ -1,5 +1,9 @@
 {
   "entries": {},
-  "landscape": {},
+  "landscape": {
+    "sunday": [
+      "history/landscape/sunday/c4339fedabc44a77f4c0.json"
+    ]
+  },
   "schema_version": 1
 }

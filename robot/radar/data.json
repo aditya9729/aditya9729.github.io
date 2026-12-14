@@ -1,6 +1,140 @@
 {
-  "checked_at": "2026-12-14T03:13:43Z",
+  "checked_at": "2026-12-14T04:32:26Z",
   "entries": [
+    {
+      "arxiv_id": "2612.17132",
+      "date_note": "Preprint v1 submitted December 10, 2026; reviewed v2 revised December 11. Timing is world-model inference, not total control latency; conference acceptance not independently verified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T04:32:26Z",
+      "id": "wm4vla-2026-12-11",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T04:32:26Z",
+      "organization": "Tsinghua University; Velabot AI; Peking University",
+      "related_source": "https://wm4vla.github.io/",
+      "source_date": "2026-12-11",
+      "summary": "WM4VLA forecasts the camera views expected when the next action chunk starts, using already committed actions and a horizon-conditioned predictor that takes 31.3 ms on RTX 4090. In fixed-base Franka conveyor picking it achieved 31/50 successes versus 26/50 for real-time chunking; moving-base egomotion and multi-camera sensor-to-command latency remain untested.",
+      "title": "WM4VLA: forecast the observation at action execution time",
+      "topics": [
+        "action chunks",
+        "latency",
+        "VLA inference",
+        "world models"
+      ],
+      "updated_at": "2026-12-14T04:32:26Z",
+      "url": "https://arxiv.org/abs/2612.17132v2"
+    },
+    {
+      "arxiv_id": "2612.15683",
+      "date_note": "Preprint v1 December 9, 2026; v2 December 11. Project advertises a preview and Hugging Face lists a gated dataset; full downloadable assets not verified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T04:32:26Z",
+      "id": "form-hoi-2026-12-11",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T04:32:26Z",
+      "organization": "NVIDIA",
+      "related_source": "https://nvidia-isaac.github.io/FORM-HOI/",
+      "source_date": "2026-12-11",
+      "summary": "FORM-HOI reconstructs body motion and metric object poses from 43.6 hours of multiview stereo footage covering 50 people and 96 objects, with automated checks and human failure flags. Retargeted humanoid policies are evaluated in simulation, not on wheeled robots; the annotation pipeline is relevant, but low-DOF grasp retargeting and wrist-only sensing need separate validation.",
+      "title": "FORM-HOI: markerless metric human-object trajectories",
+      "topics": [
+        "3D reconstruction",
+        "6D pose tracking",
+        "annotations",
+        "human demonstrations",
+        "retargeting"
+      ],
+      "updated_at": "2026-12-14T04:32:26Z",
+      "url": "https://arxiv.org/abs/2612.15683v2"
+    },
+    {
+      "arxiv_id": "2612.16912",
+      "date_note": "Preprint v1 submitted December 10, 2026; reviewed v2 revised December 11. No venue acceptance or implementation availability inferred.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T04:32:26Z",
+      "id": "codescaff-2026-12-11",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T04:32:26Z",
+      "organization": "University of Sydney",
+      "related_source": "https://aus.bot/research/CodeScaff/",
+      "source_date": "2026-12-11",
+      "summary": "CodeScaff reconstructs RGB-D workspaces and calibrates robot dynamics, then uses successful agent-written subgoal programs to seed a privileged RL teacher and distills corrective behavior into an onboard-vision student. Randomized simulation success averaged 95.9% versus 21.9% for programs, and corrections beat behavior cloning on six mobile bimanual hardware tasks; transfer still requires measured calibration and task-specific simulation.",
+      "title": "CodeScaff: agent-written programs as an RL curriculum for mobile bimanual control",
+      "topics": [
+        "bimanual manipulation",
+        "real2sim",
+        "recovery",
+        "RL",
+        "sim2real",
+        "subgoal annotations"
+      ],
+      "updated_at": "2026-12-14T04:32:26Z",
+      "url": "https://arxiv.org/abs/2612.16912v2"
+    },
+    {
+      "arxiv_id": "2612.16897",
+      "date_note": "First preprint submitted December 10, 2026; discovered in the December 11 arXiv batch. Authors report RA-L acceptance; publisher record not independently accessible.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T04:32:26Z",
+      "id": "warpvox-2026-12-10",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T04:32:26Z",
+      "organization": "University of Zurich; ETH Zurich; Microsoft Spatial AI Lab",
+      "source_date": "2026-12-10",
+      "summary": "WarpVox uses corrected keyframe poses and surface correspondences to deform an active TSDF after loop closure instead of replaying the measurement history. Across 51 loop closures it reports map F@25 within 0.32 percentage points of reintegration in dataset means and 48x mean RGB-D update speedup; dynamic-object consistency and memory growth remain deployment concerns.",
+      "title": "WarpVox: correct the active volumetric map without replaying all measurements",
+      "topics": [
+        "3D reconstruction",
+        "Gaussian splats",
+        "navigation",
+        "persistent scene state",
+        "SLAM"
+      ],
+      "updated_at": "2026-12-14T04:32:26Z",
+      "url": "https://arxiv.org/abs/2612.16897v1"
+    },
+    {
+      "arxiv_id": "2612.16918",
+      "date_note": "First preprint submitted December 10, 2026; discovered in the December 11 arXiv batch. Author-reported evaluations; no venue acceptance inferred.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T04:32:26Z",
+      "id": "midivla-2026-12-10",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T04:32:26Z",
+      "organization": "Harbin Institute of Technology; NTU; Tsinghua University; Shandong University; Raytron",
+      "related_source": "https://weiyu0726.github.io/midivla/",
+      "source_date": "2026-12-10",
+      "summary": "MiDiVLA concentrates action information in a coarse discrete latent scale and trains temporally composable transitions to pseudo-label videos for VLA pretraining. With EgoDex and 100 robot demonstrations per task, it reports 61.7% mean success on four Franka tasks versus 38.7% for LAPA; the latent codes still require robot adaptation and mobile bimanual transfer is untested.",
+      "title": "MiDiVLA: separate appearance from latent actions for video pretraining",
+      "topics": [
+        "human demonstrations",
+        "latent actions",
+        "pretraining",
+        "VLA"
+      ],
+      "updated_at": "2026-12-14T04:32:26Z",
+      "url": "https://arxiv.org/abs/2612.16918v1"
+    },
+    {
+      "date_note": "Earlier useful reference outside the discovery window: December 3, 2026 company report materially updates the previous ACT-1 landscape note. Not independently validated.",
+      "evidence": "company_report",
+      "first_seen_at": "2026-12-14T04:32:26Z",
+      "id": "sunday-memo-beta-2026-12-03",
+      "kind": "deployment",
+      "last_seen_at": "2026-12-14T04:32:26Z",
+      "organization": "Sunday Robotics",
+      "source_date": "2026-12-03",
+      "summary": "Sunday reports a single ACT-2 model deployed across 20 homes without deployment-time post-training, handling 1,860 garments in 121 folding missions over several weeks. The company reports operation without teleoperator control for 99.8% of task time, not 99.8% mission success; interventions, task completion rates and transfer to low-DOF grippers warrant independent evaluation.",
+      "title": "Sunday Memo: early household laundry deployment with ACT-2",
+      "topics": [
+        "bimanual manipulation",
+        "deformable manipulation",
+        "deployment",
+        "pretraining",
+        "recovery"
+      ],
+      "updated_at": "2026-12-14T04:32:26Z",
+      "url": "https://www.sunday.ai/blog/beta"
+    },
     {
       "date_note": "Official company research post dated December 11, 2026; real-robot scaling is described as future work, not established by the simulated rollout gallery.",
       "evidence": "company_report",
@@ -171,14 +305,14 @@
     {
       "category": "Hardware + human-data pipeline",
       "evidence": "company_report",
-      "evidence_note": "Its technical post describes Skill Transform aligning glove trajectories and appearance, and map-conditioned navigation integrated with manipulation. This is an earlier reference with company-reported demonstrations.",
-      "focus": "Home mobile manipulation with co-designed collection gloves and robot hands.",
+      "evidence_note": "Sunday reports 20 homes, 1,860 garments and 121 folding missions, with 99.8% of task time free from teleoperator control and no post-training at deployment. This autonomy-time metric is not a mission success rate; evidence is company-reported.",
+      "focus": "Home mobile manipulation with co-designed collection gloves and robot hands; ACT-2 household laundry deployment.",
       "id": "sunday",
       "name": "Sunday Robotics",
-      "source_date": "2025-11-19",
-      "source_title": "ACT-1: A Robot Foundation Model Trained on Zero Robot Data",
-      "source_url": "https://www.sunday.ai/blog/no-robot-data",
-      "watch_for": "Retargeting acceptance criteria, held-out trials and transfer to two-finger grippers rather than Memo-specific hand geometry."
+      "source_date": "2026-12-03",
+      "source_title": "Bringing Intelligence Home",
+      "source_url": "https://www.sunday.ai/blog/beta",
+      "watch_for": "Mission completion and failure denominators, intervention duration and frequency, held-out homes, and transfer to two-finger grippers rather than Memo-specific hand geometry."
     },
     {
       "category": "Hardware + policy",

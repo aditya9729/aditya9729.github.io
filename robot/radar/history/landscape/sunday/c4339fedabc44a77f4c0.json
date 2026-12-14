@@ -1,0 +1,26 @@
+{
+  "archived_at": "2026-12-14T04:32:26Z",
+  "changed_fields": [
+    "evidence_note",
+    "focus",
+    "source_date",
+    "source_title",
+    "source_url",
+    "watch_for"
+  ],
+  "collection": "landscape",
+  "id": "sunday",
+  "previous": {
+    "category": "Hardware + human-data pipeline",
+    "evidence": "company_report",
+    "evidence_note": "Its technical post describes Skill Transform aligning glove trajectories and appearance, and map-conditioned navigation integrated with manipulation. This is an earlier reference with company-reported demonstrations.",
+    "focus": "Home mobile manipulation with co-designed collection gloves and robot hands.",
+    "id": "sunday",
+    "name": "Sunday Robotics",
+    "source_date": "2025-11-19",
+    "source_title": "ACT-1: A Robot Foundation Model Trained on Zero Robot Data",
+    "source_url": "https://www.sunday.ai/blog/no-robot-data",
+    "watch_for": "Retargeting acceptance criteria, held-out trials and transfer to two-finger grippers rather than Memo-specific hand geometry."
+  },
+  "schema_version": 1
+}
