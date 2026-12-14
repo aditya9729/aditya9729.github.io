@@ -1,0 +1,525 @@
+{
+  "checked_at": "2026-12-14T18:51:52Z",
+  "coverage_note": "Sources checked on 14 December 2026. New means an announcement or paper dated 7–14 December; older and undated material is baseline context. Public sources verify what was reported, not an independent audit of every performance claim. Commercial stages and evidence provenance are labeled separately.",
+  "date": "2026-12-14",
+  "entries": [
+    {
+      "company": "Sunday",
+      "constraints": [
+        "Beta robots used temporary LiDAR.",
+        "Teleoperator interventions remained possible.",
+        "July evaluation excluded socks, bras, underwear and accessories."
+      ],
+      "environments": [
+        "homes"
+      ],
+      "event_date": "2026-12-03",
+      "evidence": "vendor",
+      "evidence_note": "Sunday reports selected-family beta results; public aggregate metrics are not an independent fleet audit.",
+      "freshness": "baseline",
+      "id": "sunday-memo-beta",
+      "implication": "Recommended: pair autonomy-time reporting with mission success, fold quality, intervention events and operator seconds per mission. Test inference optimizations against all four.",
+      "inference": {
+        "control": "Policy frequency and action-chunk schedule not disclosed.",
+        "hardware": "CPU, GPU and microcontroller workload assignment described; chip models undisclosed.",
+        "latency": "Inference latency not disclosed.",
+        "location": "Per-component onboard/cloud partition not disclosed.",
+        "model": "ACT-2",
+        "optimization": "Compilation, kernel fusion and quantization.",
+        "unknowns": [
+          "Model size and precision",
+          "Network-loss behavior",
+          "Tail latency and power"
+        ]
+      },
+      "metrics": [
+        {
+          "detail": "Share of beta task time, not garment or mission success.",
+          "label": "Time without teleoperator control",
+          "value": "99.8%"
+        },
+        {
+          "detail": "1,860 garments over several weeks.",
+          "label": "Beta exposure",
+          "value": "20 homes · 121 missions"
+        },
+        {
+          "detail": "July benchmark: 99.1%; a successful attempt autonomously folds and stacks a garment.",
+          "label": "Earlier folding success",
+          "value": "778 / 785"
+        },
+        {
+          "detail": "Successful July attempts, from retrieval through stacking; includes retries and recovery.",
+          "label": "Earlier median fold time",
+          "value": "2 min 13 sec"
+        }
+      ],
+      "robot": "Memo",
+      "sources": [
+        {
+          "date": "2026-12-03",
+          "publisher": "Sunday",
+          "title": "Bringing Intelligence Home",
+          "url": "https://www.sunday.ai/blog/beta"
+        },
+        {
+          "date": "2026-07-17",
+          "publisher": "Sunday",
+          "title": "ACT-2 Preview: Generalizing Reliability",
+          "url": "https://www.sunday.ai/blog/act-2-preview"
+        }
+      ],
+      "stage": "pilot",
+      "summary": "Sunday reports autonomous laundry work across 20 homes, using ACT-2 without deployment-specific post-training. Its July folding evaluation provides a separate, narrower success benchmark.",
+      "tasks": [
+        "Garment folding, sorting and stacking"
+      ],
+      "title": "A quantified home laundry beta"
+    },
+    {
+      "company": "Vibe Robotics",
+      "constraints": [
+        "The promotional film is explicitly labeled a render; separate footage shows a real robot.",
+        "The company says navigation is autonomous while a remote operator can take over manipulation during pilots.",
+        "No occupied guest-room entry; contact surfaces are cleaned or swapped between dirty-linen and delivery work.",
+        "Transport and full laundry workflows are design claims, not quantified completed-pilot outcomes."
+      ],
+      "environments": [
+        "hotels"
+      ],
+      "event_date": null,
+      "evidence": "vendor",
+      "evidence_note": "The company-authored YC profile reports a Hilton-property pilot. No named-property confirmation or pilot outcome report was found in the checked primary sources.",
+      "freshness": "baseline",
+      "id": "vibe-01-hotel-pilot",
+      "implication": "Recommended: evaluate delivery, elevator use and folding as separate service modules, then measure an entire shift including handoffs, cleaning transitions and remote assistance.",
+      "inference": {
+        "control": "Policy/servo rates and action chunks not disclosed.",
+        "hardware": "Compute hardware not disclosed.",
+        "latency": "Policy latency not disclosed; towel timings measure task duration.",
+        "location": "Onboard/cloud inference split not disclosed.",
+        "model": "Policy architecture and model size not disclosed.",
+        "optimization": "Training from a few hundred human demonstrations is claimed; inference optimizations undisclosed.",
+        "unknowns": [
+          "Intervention rate",
+          "Operator-to-robot ratio",
+          "Network requirements",
+          "Mission success and uptime"
+        ]
+      },
+      "metrics": [
+        {
+          "detail": "Vendor demonstration timing, not sustained hotel throughput; footage shown at 2× speed.",
+          "label": "Speed-oriented towel example",
+          "value": "23.8 s"
+        },
+        {
+          "detail": "A different operating choice, also shown at 2× speed.",
+          "label": "Quality-oriented towel example",
+          "value": "41.1 s"
+        }
+      ],
+      "robot": "Vibe 01",
+      "sources": [
+        {
+          "date": null,
+          "publisher": "Vibe Robotics",
+          "title": "Vibe 01 product page",
+          "url": "https://www.viberobotics.co/"
+        },
+        {
+          "date": null,
+          "publisher": "Y Combinator — company profile",
+          "title": "Robotics workforce for hotels",
+          "url": "https://www.ycombinator.com/companies/vibe-robotics"
+        },
+        {
+          "date": null,
+          "publisher": "Vibe Robotics",
+          "title": "About — safety and privacy",
+          "url": "https://www.viberobotics.co/about"
+        }
+      ],
+      "stage": "pilot",
+      "summary": "Vibe 01 combines wheels, a lift and two seven-joint arms. The company shows towel folding and proposes guest delivery, linen transport and overnight laundry workflows.",
+      "tasks": [
+        "Vendor-demonstrated towel folding",
+        "Proposed delivery and housekeeping support",
+        "Proposed elevator-button operation"
+      ],
+      "title": "Hotel pilot claims with manipulation assistance disclosed"
+    },
+    {
+      "company": "FamilyMart / Telexistence",
+      "constraints": [
+        "Staff still load smart shelves.",
+        "Structured cooler/shelf workflow; mobile bimanual transfer is unproven."
+      ],
+      "environments": [
+        "grocery"
+      ],
+      "event_date": "2026-11-19",
+      "evidence": "customer",
+      "evidence_note": "Retailer-confirmed pilot results and rollout plan; broad installation begins January 2027.",
+      "freshness": "baseline",
+      "id": "familymart-tx-ghost-rollout",
+      "implication": "Recommended: quantify human shelf-loading time alongside robot output. A constrained workflow can offer a clearer operating baseline for grocery manipulation.",
+      "inference": {
+        "control": "Not disclosed.",
+        "hardware": "Not disclosed.",
+        "latency": "Not disclosed.",
+        "location": "Not disclosed.",
+        "model": "Proprietary AI for stocking priority and inventory suggestions; no VLA architecture identified.",
+        "optimization": "Not disclosed.",
+        "unknowns": [
+          "Intervention rate",
+          "Inference hardware and connectivity",
+          "Average sustained throughput"
+        ]
+      },
+      "metrics": [
+        {
+          "detail": "Daily beverage inventory/replenishment workload, not total store labor.",
+          "label": "Pilot labor reduction",
+          "value": "About 70%"
+        },
+        {
+          "detail": "Maximum stated capability, not an average observed store rate.",
+          "label": "Advertised stocking capacity",
+          "value": "Up to 1,800 bottles/day"
+        }
+      ],
+      "robot": "TX GHOST + smart shelves",
+      "sources": [
+        {
+          "date": "2026-11-19",
+          "publisher": "FamilyMart",
+          "title": "Drink-replenishment robot rollout from January 2027",
+          "url": "https://www.family.co.jp/company/news_releases/2026/20261119_02.html"
+        }
+      ],
+      "stage": "announced",
+      "summary": "FamilyMart plans phased deployment of drink-replenishment robots and digital inventory shelves after store trials.",
+      "tasks": [
+        "Move drinks from backroom inventory to sales shelves",
+        "Prioritize stocking using sales data"
+      ],
+      "title": "Retailer reports pilot savings before a January rollout"
+    },
+    {
+      "company": "AEON Global SCM / Telexistence",
+      "constraints": [
+        "New dual-arm system remains development work.",
+        "No live site count or throughput disclosed.",
+        "Remote monitoring and recovery are part of the service proposal."
+      ],
+      "environments": [
+        "grocery",
+        "general"
+      ],
+      "event_date": "2026-12-10",
+      "evidence": "vendor",
+      "evidence_note": "Named joint agreement reported by Telexistence; deployment and co-development are prospective.",
+      "freshness": "new",
+      "id": "aeon-telexistence-partnership",
+      "implication": "Recommended: evaluate the installed depalletizer and proposed dual-arm system independently. Include remote recovery cost when comparing automation with staffed operations.",
+      "inference": {
+        "control": "Not disclosed.",
+        "hardware": "Not disclosed.",
+        "latency": "Not disclosed.",
+        "location": "Not disclosed.",
+        "model": "Domain-specific robot foundation model planned under GENIAC.",
+        "optimization": "Not disclosed.",
+        "unknowns": [
+          "Deployed model configuration",
+          "Network dependence",
+          "Recovery staffing",
+          "Mobile-base capability"
+        ]
+      },
+      "metrics": [
+        {
+          "detail": "Announced 10 December; not an operational launch date.",
+          "label": "Agreement signed",
+          "value": "30 Sep 2026"
+        }
+      ],
+      "robot": "Phantom; proposed dual-arm logistics robot",
+      "sources": [
+        {
+          "date": "2026-12-10",
+          "publisher": "Telexistence",
+          "title": "AEON Global SCM and Telexistence Sign Partnership Agreement",
+          "url": "https://tx-inc.com/en/blog/2026/12/10/12912/"
+        }
+      ],
+      "stage": "announced",
+      "summary": "The partnership proposes Phantom depalletizing at distribution centers and joint development of dual-arm case stacking.",
+      "tasks": [
+        "Depalletizing with Phantom",
+        "Future case loading at chute outlets"
+      ],
+      "title": "A logistics partnership separates today's system from future development"
+    },
+    {
+      "company": "Matic",
+      "constraints": [
+        "Supported objects, reach, payload and base configuration are undisclosed.",
+        "No published mission success or home-pilot outcomes for the new machine."
+      ],
+      "environments": [
+        "homes"
+      ],
+      "event_date": "2026-12-11",
+      "evidence": "vendor",
+      "evidence_note": "Matic acknowledges the preview in its press roundup; the roadmap still labels manipulation as in development. A founder interview supplies the reported codename.",
+      "freshness": "new",
+      "id": "matic-manipulation-preview",
+      "implication": "Recommended: look for a complete find–pick–place–recover sequence across unfamiliar clutter, then ask whether navigation and manipulation share an end-to-end latency budget.",
+      "inference": {
+        "control": "Not disclosed.",
+        "hardware": "Not disclosed.",
+        "latency": "Not disclosed.",
+        "location": "Not disclosed for the new robot. The existing floor cleaner's on-device vision claim cannot establish this product's architecture.",
+        "model": "Not disclosed.",
+        "optimization": "Not disclosed.",
+        "unknowns": [
+          "Compute and network dependence",
+          "Teleoperation involvement",
+          "Task scope",
+          "Shipping timing"
+        ]
+      },
+      "metrics": [
+        {
+          "detail": "Forward-looking preview; no demonstrated deployment scale.",
+          "label": "Product milestone",
+          "value": "Spring 2027 reveal"
+        }
+      ],
+      "robot": "Next household robot (reported codename: Droid)",
+      "sources": [
+        {
+          "date": "2026-12-11",
+          "publisher": "Matic",
+          "title": "Matic press roundup — 11 December preview",
+          "url": "https://maticrobots.com/press"
+        },
+        {
+          "date": null,
+          "publisher": "Matic",
+          "title": "Matic company roadmap",
+          "url": "https://maticrobots.com/company"
+        },
+        {
+          "date": null,
+          "publisher": "Matic",
+          "title": "Matic floor-cleaner product page",
+          "url": "https://maticrobots.com/"
+        },
+        {
+          "date": "2026-12-11",
+          "publisher": "The Verge",
+          "title": "Matic is making a robot with arms — founder interview",
+          "url": "https://www.theverge.com/tech/1055093/matic-droid-robot-tidier-teaser"
+        }
+      ],
+      "stage": "announced",
+      "summary": "Matic is previewing a two-arm household robot, with a fuller reveal expected in spring 2027. This is a preview date, not a verified shipping commitment.",
+      "tasks": [
+        "Proposed household tidying and object handling"
+      ],
+      "title": "A home manipulation preview, with product details still open"
+    },
+    {
+      "company": "Galbot",
+      "constraints": [
+        "The guide specifies indoor use, no standing water, stable Wi-Fi and 1.5 m personnel clearance.",
+        "Rated eight-hour operation is laboratory-derived, not validated retail-shift uptime.",
+        "Product revisions and deployed site configurations may differ."
+      ],
+      "environments": [
+        "grocery",
+        "general"
+      ],
+      "event_date": null,
+      "evidence": "vendor",
+      "evidence_note": "Manufacturer-reported retail operations on an undated product page; not an independently audited count or a newly dated rollout.",
+      "freshness": "baseline",
+      "id": "galbot-g1-retail-baseline",
+      "implication": "Recommended: use the documented operating envelope when designing comparisons. Validate model latency under concurrent perception and navigation before treating a hardware rating as deployment evidence.",
+      "inference": {
+        "control": "Policy and servo frequencies not disclosed.",
+        "hardware": "NVIDIA AGX Orin 64 GB; manufacturer rating 275 TOPS.",
+        "latency": "Not disclosed; TOPS does not measure policy latency.",
+        "location": "Onboard accelerator specified; exact workload partition and cloud dependence undisclosed.",
+        "model": "AstraBrain advertised; deployed checkpoint and size not disclosed.",
+        "optimization": "Not disclosed.",
+        "unknowns": [
+          "Model precision",
+          "Shared-workload tail latency",
+          "Network-loss behavior",
+          "Intervention frequency"
+        ]
+      },
+      "metrics": [
+        {
+          "detail": "Undated Space Capsule product-page claim; site count is not robot count.",
+          "label": "Manufacturer's retail footprint",
+          "value": "170+ sites · 40+ cities"
+        },
+        {
+          "detail": "Specified at the wrist center; 10 kg total.",
+          "label": "Nominal payload",
+          "value": "5 kg per arm"
+        }
+      ],
+      "robot": "G1",
+      "sources": [
+        {
+          "date": null,
+          "publisher": "Galbot",
+          "title": "Galbot G1 product page",
+          "url": "https://www.galbot.com/g1/"
+        },
+        {
+          "date": null,
+          "publisher": "Galbot Developer Platform",
+          "title": "Galbot G1 Quick Start Guide V2.0",
+          "url": "https://developer.galbot.com/docs/g1/2.2.4/en/g1/"
+        }
+      ],
+      "stage": "deployed",
+      "summary": "Galbot describes operating retail kiosks and warehouse workflows using G1. The product and developer documentation provide a concrete wheeled bimanual hardware baseline.",
+      "tasks": [
+        "Retail picking and handover",
+        "Inventory and restocking",
+        "Order picking and packing"
+      ],
+      "title": "A retail baseline with a published compute and operating envelope"
+    },
+    {
+      "company": "WM4VLA research team",
+      "constraints": [
+        "Single-arm experiment; mobile bimanual transfer untested."
+      ],
+      "environments": [
+        "general"
+      ],
+      "event_date": "2026-12-10",
+      "evidence": "paper",
+      "evidence_note": "Author-reported laboratory study; 50 trials per method, not a commercial deployment.",
+      "freshness": "new",
+      "id": "wm4vla-inference-foresight",
+      "implication": "Recommended: compare observation staleness and closed-loop task success under matched compute; a faster component alone does not establish a better deployed controller.",
+      "inference": {
+        "control": "20 Hz; 50-action chunks; replan after 16 actions.",
+        "hardware": "One NVIDIA RTX 4090.",
+        "latency": "144.71 ms mean; 157.74 ms P95, observation processing to first corresponding controller action.",
+        "location": "GPU experiment; onboard/remote packaging unspecified.",
+        "model": "π0.5 plus action-conditioned world model.",
+        "optimization": "Distillation, LightVAE, compilation, source-only encoding and selective decoding.",
+        "unknowns": [
+          "Edge-GPU performance",
+          "Field intervention rate"
+        ]
+      },
+      "metrics": [
+        {
+          "detail": "Warmed isolated forward pass; excludes VLA and controller integration.",
+          "label": "World model alone",
+          "value": "31.3 ms"
+        },
+        {
+          "detail": "RTC baseline: 26/50 (52%), same conveyor protocol.",
+          "label": "Pick-and-place success",
+          "value": "31 / 50 (62%)"
+        }
+      ],
+      "robot": "Franka Research 3",
+      "sources": [
+        {
+          "date": "2026-12-11",
+          "publisher": "arXiv — author preprint, version 2",
+          "title": "Real-Time VLAs with World Model Foresight",
+          "url": "https://arxiv.org/html/2612.17132v2"
+        }
+      ],
+      "stage": "research",
+      "summary": "World-model forecasts align visual inputs with the time an asynchronous VLA chunk begins execution.",
+      "tasks": [
+        "Conveyor ball picking into a bowl"
+      ],
+      "title": "Predict the observation at action time"
+    }
+  ],
+  "experiment": {
+    "hypothesis": "Reducing observation staleness should improve responses to changed object positions, provided action continuity and output quality are preserved.",
+    "limitation": "A small controlled experiment cannot establish household readiness, safe public operation or commercial labor savings. Forecast accuracy may degrade for independently moving objects.",
+    "steps": [
+      "Choose one repeatable task such as moving grocery items from a bin onto a shelf. Freeze the policy, objects, scoring rules and controller settings.",
+      "Instrument camera timestamps, preprocessing, inference, network transfer, action availability and first commanded execution. Record mission success and assistance.",
+      "Compare the current execution schedule with an asynchronous schedule. Introduce controlled 50, 100 and 200 ms inference delays; keep the local stop and collision handling active.",
+      "Repeat identical conditions, including a moved object and a failed grasp. If a compatible foresight implementation is available, add it as a separately labeled comparison.",
+      "Report P50/P95 latency, observation age, deadline misses, task completion, output quality and operator seconds. Include failures when calculating throughput."
+    ],
+    "success": "Predeclare a latency budget. Prefer the schedule that meets it with fewer stale-observation failures and no material regression in mission success or output quality.",
+    "title": "Measure latency and recovery on one useful manipulation task"
+  },
+  "inference_focus": {
+    "points": [
+      {
+        "source_urls": [
+          "https://arxiv.org/html/2612.17132v2"
+        ],
+        "text": "Log observation capture, preprocessing, inference submission, action arrival and first commanded execution. Report tail latency, observation age and deadline misses separately from task duration.",
+        "title": "Timestamp the complete path"
+      },
+      {
+        "source_urls": [
+          "https://www.sunday.ai/blog/beta",
+          "https://www.sunday.ai/blog/act-2-preview",
+          "https://www.viberobotics.co/about"
+        ],
+        "text": "Report intervention events, operator seconds, completed missions and quality. A time-based autonomy statistic answers a different question from a task-success statistic.",
+        "title": "Keep assistance visible"
+      },
+      {
+        "source_urls": [
+          "https://developer.galbot.com/docs/g1/2.2.4/en/g1/",
+          "https://maticrobots.com/"
+        ],
+        "text": "Record model checkpoint, precision, accelerator, concurrent workloads and power settings. Verify the onboard/cloud split and behavior when connectivity degrades.",
+        "title": "Publish the actual configuration"
+      },
+      {
+        "source_urls": [
+          "https://www.sunday.ai/blog/beta",
+          "https://arxiv.org/html/2612.17132v2"
+        ],
+        "text": "Compare mission completion, output quality and recovery before and after compression or scheduling changes. Include sustained runs so thermal limits and latency tails become visible.",
+        "title": "Evaluate optimizations in closed loop"
+      }
+    ],
+    "summary": "Use these as engineering questions. Missing disclosures remain unknown rather than being filled in from a demo, an accelerator specification or another product.",
+    "title": "What to ask before calling inference deployable"
+  },
+  "quiet": false,
+  "schema_version": 1,
+  "summary": "A home beta, hotel service pilots and structured retail automation reveal useful operating lessons. Three dated developments are paired with four clearly marked baselines, including a concrete study of inference latency.",
+  "takeaways": [
+    {
+      "text": "Track completed missions, intervention events and operator time separately. A high share of time without teleoperation can coexist with failed tasks or occasional long recoveries.",
+      "title": "Define the autonomy denominator"
+    },
+    {
+      "text": "Distinguish a model forward pass, observation-to-action latency, policy updates and the low-level controller. Task cycle time belongs in a separate column.",
+      "title": "Measure the whole inference path"
+    },
+    {
+      "text": "Ask what humans still prepare, which objects and spaces are supported, and how the robot recovers. Those boundaries determine whether a promising capability becomes a useful service.",
+      "title": "Evaluate the deployed operating envelope"
+    }
+  ],
+  "title": "Deployment & Inference — 14 December 2026"
+}

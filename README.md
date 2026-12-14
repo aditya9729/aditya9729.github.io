@@ -13,5 +13,6 @@ If the project helps, a star on this repository is appreciated. Reading and lear
 ## More projects
 
 - [Robot Notebook](https://aditya9729.github.io/robot/) — interactive robotics research explanations.
+- [Fieldnotes](https://aditya9729.github.io/robot/deployments/) — daily robot deployments, evidence, and inference engineering, with an interactive sunburst and latency playground.
 - [Signal Desk](https://aditya9729.github.io/trade/) — market research and a guided trading dashboard.
 - [Monikers](https://aditya9729.github.io/monikers/) — a browser party game.

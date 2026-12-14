@@ -59,7 +59,7 @@ def records():
 def shell(title, route, body, script=""):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f6f1"><meta name="description" content="A robotics engineering notebook. Understand the method, inspect the evidence, and leave with an experiment."><title>{esc(title)} · Robot Notebook</title><link rel="canonical" href="{PUBLIC}{route}"><link rel="icon" href="/robot/assets/mark.svg"><link rel="stylesheet" href="/robot/assets/site.css">{script}<link rel="stylesheet" href="/robot/assets/notebook.css?v=20261213"></head>
-<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><div class="barinner"><a class="brand" href="/robot/">Robot Notebook</a><nav aria-label="Notebook"><a href="/robot/">Today</a><a href="/robot/#library">Papers</a><a href="/robot/concepts/">Concepts</a><a href="/robot/radar/">Radar</a><a href="/robot/add/">Add paper +</a></nav></div></header>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><div class="barinner"><a class="brand" href="/robot/">Robot Notebook</a><nav aria-label="Notebook"><a href="/robot/">Today</a><a href="/robot/#library">Papers</a><a href="/robot/concepts/">Concepts</a><a href="/robot/radar/">Radar</a><a href="/robot/deployments/">Deployments</a><a href="/robot/add/">Add paper +</a></nav></div></header>
 <main class="shell" id="main">{body}</main><footer class="footer"><div class="shell"><span>Read the method. Check the evidence. Try an experiment.</span><a href="/notebook.html">Aditya Gudal’s research portfolio ↗</a></div></footer></body></html>
 """
 

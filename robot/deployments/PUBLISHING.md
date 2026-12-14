@@ -1,0 +1,81 @@
+# Publishing Fieldnotes
+
+Fieldnotes is the public robot deployments and inference brief at `/robot/deployments/`. GitHub Pages serves committed HTML and assets from `main` in `aditya9729/aditya9729.github.io`. The reader needs no model service, account, or build runtime. Scheduled research happens through the saved **Robot Deployments & Inference** task, whose cadence is daily. The page reports the actual source-review time; it does not claim the scheduler is currently running.
+
+`AUTOMATION_PROMPT.md` records the public editorial and publication instructions used by that scheduled task. The task owns the schedule; the file alone does not create or activate an automation.
+
+## Prepare an edition
+
+Start from current `main`. Read the current `latest.json`, recent dated editions, and `SCHEMA.md`. Search current public sources, open the originals, and prepare a complete edition outside the repository. Publish only public information. Do not copy private company plans, correspondence, connected-account data, credentials, raw uploads, or signed download links into the website.
+
+Rank developments relevant to wheeled bimanual robots in homes, hotels, and grocery settings. Keep commercial status separate from evidence strength. Attribute reported numbers, identify teleoperation or supervision where known, and mark missing specifications **Not disclosed**. Distinguish model-only latency, end-to-end delay, policy replanning, action-chunk execution, and servo frequency. An inference paper is a research item, not a commercial deployment.
+
+`checked_at` is the actual completed source-review time with an explicit timezone. `date` is the edition date in America/New_York. Event/source dates remain their original dates. A review today does not make older news new. Use `freshness: "baseline"` for retained context. Never advance the check timestamp after a failed or incomplete search. A completed quiet review may use `quiet: true`, no new entries, and an explicit coverage note; earlier editions remain available.
+
+Validate, then render the completed public edition:
+
+```bash
+python3 robot/deployments/publish.py validate /tmp/deployment-edition.json
+python3 robot/deployments/publish.py apply /tmp/deployment-edition.json
+```
+
+The renderer writes the homepage, `latest.json`, archive index, and permanent dated edition. It preserves older dates. Identical retries change nothing. A stale review or older edition cannot replace a newer publication. For a material change to the current date, provide a later `checked_at` and a precise `change_note`. The previous complete JSON and HTML are retained immutably under `editions/<date>/history/<content-hash>/`; `editions/<date>/history.json` records the correction. A check-time-only refresh does not manufacture a content revision.
+
+Re-render existing saved data after a reviewed UI change without changing its review times:
+
+```bash
+python3 robot/deployments/publish.py render
+```
+
+## Publish with the connected GitHub tools
+
+Export the generated publication from a checkout pinned to the current `main` head:
+
+```bash
+python3 robot/deployments/publish.py apply /tmp/deployment-edition.json --bundle /tmp/deployment-publication.json
+```
+
+The bundle contains `repository`, `branch`, `parent`, `base_tree`, `message`, and exact `tree_elements`. Keep it outside the public repository. The daily publisher includes only these generated outputs:
+
+- `robot/deployments/index.html`
+- `robot/deployments/latest.json`
+- `robot/deployments/archive.json`
+- `robot/deployments/archive/index.html`
+- `robot/deployments/editions/<date>/edition.json` and `index.html`
+- Correction manifests and immutable snapshots within those edition directories
+
+It never bundles the renderer, template, JavaScript, CSS, instructions, paper library, research radar, or unrelated site files. Publish reviewed code/design changes separately.
+
+1. Read the actual current `main` ref. Confirm it still equals the bundle's `parent`.
+2. Use GitHub `create_tree` with that bundle's `base_tree` as `base_tree_sha` and the exact changed `tree_elements`. Preserve the existing repository tree.
+3. Use `create_commit` with the returned tree, the recorded parent, and the recorded message.
+4. Use `update_ref` for `main` with `expected_sha` set to the recorded parent and `force=false`.
+5. Check the live homepage, `latest.json`, and dated edition. Verify the date, source-review timestamp, expected titles, working source links, and assets. A successful commit alone does not establish successful Pages publication.
+
+If the head moved, fetch current `main`, inspect the new state, reapply the saved input, and rebuild the bundle. Never force-push or reuse a stale base tree. An empty bundle is a no-op after the live edition is verified. If the current edition is already newer, retain it and report that the stale update was skipped.
+
+If shell networking is unavailable, use the authorized GitHub connector to read current `main`, its tree, and the required files pinned to that commit. Prepare a temporary folder with `publish.py`, `render.py`, `template.html`, `latest.json`, and all retained edition JSON/HTML/history files. Run `apply` without Git flags, compare the generated outputs with the pinned originals, and construct the same scoped tree bundle using the actual commit and base-tree SHAs. Never invent hashes. A network fallback does not grant access when the connector denies it.
+
+## Authenticated shell publishing
+
+An existing authenticated checkout may use:
+
+```bash
+python3 robot/deployments/publish.py apply /tmp/deployment-edition.json --push
+```
+
+This requires branch `main`, a clean Git index, the configured website origin, and an exact match between local and remote `main` before committing. Only generated outputs are staged. An ordinary fast-forward push prevents overwriting concurrent work. If transport fails after a local commit, inspect the remote and reconcile the saved commit; do not blindly create another commit or force the ref. The connector route above is preferred when the shell has no GitHub credential.
+
+## Failure and freshness behavior
+
+Validation and rendering finish before public files are replaced. A local advisory lock serializes this publisher. Ordinary write errors roll back replaced files; `latest.json` is replaced last. The remote site changes through one Git commit. Source/network/render/publication failure must retain the last successful public edition. Deliver the chat brief if available and report the specific publication limitation instead of claiming the website was refreshed.
+
+The validator checks structure, dates, source URL shape, and publication scope. It cannot independently establish factual truth, site accessibility, DNS destinations, or whether a reported metric was independently measured. Source review remains the researcher's responsibility.
+
+## Focused checks
+
+```bash
+python3 -m unittest discover -s robot/deployments/tests -p 'test_publish.py' -v
+```
+
+Tests use fictional local fixtures. They cover exact retries, retained editions and corrections, stale writes, source/URL validation, future dates, quiet checks, rollback, and scoped bundles. They do not make GitHub writes or validate real research claims.
