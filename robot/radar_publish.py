@@ -259,7 +259,7 @@ def validate_batch(batch):
     fields(batch, {'checked_at', 'entries', 'landscape'}, {'checked_at', 'entries'}, 'batch')
     checked = stamp(batch['checked_at'])
     if not isinstance(batch['entries'], list) or len(batch['entries']) > 200:
-        raise ValueError('An hourly batch must contain at most 200 entries.')
+        raise ValueError('A radar batch must contain at most 200 entries.')
     if not isinstance(batch.get('landscape', []), list) or len(batch.get('landscape', [])) > 100:
         raise ValueError('A landscape batch must contain at most 100 rows.')
     return {'checked_at': checked, 'entries': [entry_row(x, checked) for x in batch['entries']],

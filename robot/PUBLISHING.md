@@ -8,7 +8,7 @@ GitHub Pages serves the committed HTML on main. Every lesson and edition has its
 
 The daily edition selects up to five strong papers and connects them to complete lessons. The library accumulates papers across days; a daily run does not rewrite every existing lesson. Preserve original publication and revision dates, version history, and manual library additions. Use the previous seven editions to detect gaps in topic coverage, without filling a quota with weak work.
 
-`/robot/radar/` is a separate hourly source-linked feed and competitor/adjacent research landscape. Its publishing workflow is documented in `robot/radar/PUBLISHING.md`. Radar signals may be candidates for the daily brief, but primary evidence must be rechecked before a signal becomes a full lesson. Both publishers use current-main expected-head checks so concurrent updates cannot silently overwrite each other.
+`/robot/radar/` is a separate source-linked feed checked every eight hours (7 a.m., 3 p.m. and 11 p.m. America/New_York) and competitor/adjacent research landscape. Its publishing workflow is documented in `robot/radar/PUBLISHING.md`. Radar signals may be candidates for the daily brief, but primary evidence must be rechecked before a signal becomes a full lesson. Both publishers use current-main expected-head checks so concurrent updates cannot silently overwrite each other.
 
 ## Publish a daily edition
 

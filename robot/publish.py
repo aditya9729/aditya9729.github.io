@@ -171,7 +171,7 @@ def library(catalog, editions):
 def research_focus():
     focus = load(ROOT / 'research-focus.json')
     groups = ''.join('<article><h3>'+esc(group['title'])+'</h3><p class="focus-topics">'+esc(' · '.join(group['topics']))+'</p><p>'+esc(group['detail'])+'</p></article>' for group in focus['groups'])
-    return '<section class="research-focus" id="research-focus"><div class="focus-heading"><div><p class="eyebrow">The research focus</p><h2>'+esc(focus['platform'])+'</h2></div><a class="radar-link" href="/robot/radar/">Open the hourly radar ↗</a></div><p>'+esc(focus['description'])+'</p><details><summary>Coverage across the whole system</summary><div class="focus-grid">'+groups+'</div></details><p class="meta">Daily: selected papers and complete lessons. Hourly radar: source links, short summaries, competitor developments and ideas. Publication dates stay separate from discovery dates.</p></section>'
+    return '<section class="research-focus" id="research-focus"><div class="focus-heading"><div><p class="eyebrow">The research focus</p><h2>'+esc(focus['platform'])+'</h2></div><a class="radar-link" href="/robot/radar/">Open the research radar ↗</a></div><p>'+esc(focus['description'])+'</p><details><summary>Coverage across the whole system</summary><div class="focus-grid">'+groups+'</div></details><p class="meta">Daily: selected papers and complete lessons. Radar every 8 hours: source links, short summaries, competitor developments and ideas. Publication dates stay separate from discovery dates.</p></section>'
 
 def learning_paths():
     return '''<section class="sectionline" id="learning"><div class="section-heading"><h2>Find your way into a paper</h2><a href="/robot/concepts/">All concepts ↗</a></div><div class="learning-paths">

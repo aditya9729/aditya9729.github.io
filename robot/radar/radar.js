@@ -106,10 +106,11 @@
   if (!checked || !age) return;
   const timestamp = Date.parse(checked.dateTime);
   if (!Number.isFinite(timestamp)) return;
+  // Eight-hour cadence plus four hours for research and publication.
   function updateAge() {
     const elapsed = Date.now() - timestamp;
     age.hidden = false;
-    age.dataset.stale = String(elapsed >= 3 * 60 * 60 * 1000);
+    age.dataset.stale = String(elapsed >= 12 * 60 * 60 * 1000);
     if (elapsed < 0) {
       age.textContent = 'Check timestamp is ahead of this device’s clock.';
       return;
@@ -119,7 +120,7 @@
     const when = minutes < 1 ? 'less than a minute ago'
       : minutes < 60 ? `${minutes} min ago`
       : `${hours} h ${minutes % 60} min ago`;
-    age.textContent = `Checked ${when}.` + (hours >= 3 ? ' Sources may have changed since.' : '');
+    age.textContent = `Checked ${when}.` + (hours >= 12 ? ' Sources may have changed since.' : '');
   }
   updateAge();
   window.setInterval(updateAge, 60000);

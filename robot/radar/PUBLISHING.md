@@ -2,6 +2,12 @@
 
 Radar is a separate public link-and-summary feed at `/robot/radar/`. It does not edit daily editions, the paper library, or complete lessons. The static reader needs no credentials. An authenticated research run prepares a batch of verified public observations and uses this publisher to merge and publish it.
 
+## Cadence and selection
+
+The radar checks sources every eight hours, at 7 a.m., 3 p.m. and 11 p.m. America/New_York. The daily brief keeps its separate morning schedule. A completed check may add no entries; never advance checked_at for an incomplete review. The reader marks a check stale after twelve hours, allowing four hours beyond one planned interval for completion and publication.
+
+Prioritize interesting, technically substantial work from strong universities and research labs, alongside serious company research and first-party technical blogs. Explain the useful mechanism, evidence or failure insight and its implication for wheeled bimanual manipulation. Rank relevance and evidence above novelty or brand; skip filler. Verify primary sources and publication status, preserve source dates, and label our experiment ideas as untested proposals.
+
 ## Commands
 
 From the repository root, apply a completed check and render the updated feed:
@@ -130,13 +136,13 @@ Repeating the same batch is an exact no-op. A different material update using an
 
 The complete batch, existing state, history links and rendered page are validated before public files change. The local merge uses an advisory lock, stages complete files, replaces them atomically, and rolls back replaced files on an ordinary write failure. `data.json` is replaced last. Remote readers see the completed batch through one Git commit; a validation or deployment failure leaves the prior committed site available.
 
-Hourly publication is limited to:
+Radar publication is limited to:
 
 - `robot/radar/data.json`
 - `robot/radar/index.html`
 - `robot/radar/history/**`
 
-It does not stage or bundle the template, CSS, JavaScript, publisher, instructions, paper library, daily editions, or unrelated repository changes. Deploy code and asset changes separately after review. The hourly workflow should start from the code already committed to current main.
+It does not stage or bundle the template, CSS, JavaScript, publisher, instructions, paper library, daily editions, or unrelated repository changes. Deploy code and asset changes separately after review. The radar workflow should start from the code already committed to current main.
 
 `--push` requires main, a clean Git index, and a matching remote main head before committing. It stages only validated radar outputs and uses an ordinary fast-forward push. An interrupted push can be retried when the only local unpublished commit is the same scoped radar update. A competing main commit fails closed; refresh/rebase the checkout, inspect current state and reapply the saved batch. Never force-push.
 
