@@ -1,6 +1,133 @@
 {
-  "checked_at": "2026-12-14T16:12:01Z",
+  "checked_at": "2026-12-14T17:22:19Z",
   "entries": [
+    {
+      "arxiv_id": "2612.18632",
+      "date_note": "arXiv v1 submitted December 11, 2026; listed December 14. MuJoCo/MJX results at 500 candidate trajectories per MPC step, not hardware validation.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T17:22:19Z",
+      "id": "symbolic-bimanual-cost-2026-12-11",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T17:22:19Z",
+      "organization": "University of Tartu",
+      "source_date": "2026-12-11",
+      "summary": "An LLM proposes symbolic MPC stage-cost revisions from failed rollouts, retaining changes that improve paired simulation trials and freezing the cost for deployment without model calls. On 50 held-out scenes per task, from-scratch costs improved lifting, pushing and handover by 72, 42 and 26 percentage points over handcrafted baselines; physical state estimation and mobile-base control remain unvalidated.",
+      "title": "Closed-loop symbolic cost learning for bimanual MPC",
+      "topics": [
+        "bimanual manipulation",
+        "contact",
+        "simulation",
+        "trajectory optimization"
+      ],
+      "updated_at": "2026-12-14T17:22:19Z",
+      "url": "https://arxiv.org/abs/2612.18632v1"
+    },
+    {
+      "arxiv_id": "2612.18391",
+      "date_note": "arXiv v1 submitted December 11, 2026; listed December 14. Authors state AAAI 2027 acceptance; independent acceptance listing not verified. Physical evaluation is audio-based.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T17:22:19Z",
+      "id": "sound2place-2026-12-11",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T17:22:19Z",
+      "organization": "Taiyuan University of Technology · University of Osaka · Nanjing University · UCL",
+      "related_source": "https://sound2place.github.io/Sound2Place/",
+      "source_date": "2026-12-11",
+      "summary": "Sound2Place learns a simulated contact-audio generator and uses impact loudness, repeated impacts and settling energy as shared rewards for staged SAC and bounded physical residual adaptation. It reports 95% simulation success under a physics criterion and 91.11–93.33% physical success under an acoustic criterion; robot noise, microphone calibration and bimanual contact attribution require separate tests.",
+      "title": "Sound2Place: contact audio as a transferable placement reward",
+      "topics": [
+        "contact annotations",
+        "reinforcement learning",
+        "reward models",
+        "sim2real"
+      ],
+      "updated_at": "2026-12-14T17:22:19Z",
+      "url": "https://arxiv.org/abs/2612.18391v1"
+    },
+    {
+      "arxiv_id": "2612.18078",
+      "date_note": "arXiv v1 submitted December 11, 2026; listed December 14. Controlled RGB-D mobile search, not open-world manipulation.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T17:22:19Z",
+      "id": "scout-perception-gap-2026-12-11",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T17:22:19Z",
+      "organization": "NYU Abu Dhabi",
+      "source_date": "2026-12-11",
+      "summary": "SCOUT screens detectors by embedded update rate, tail latency and distance traveled between observations rather than benchmark accuracy alone. On an Orin Nano, YOLO-World-S FP16 delivered 6.67 Hz and a 3 cm perception gap at 0.2 m/s; only 11 of 20 controlled search trials succeeded, so collision recovery and larger-scale fisheye navigation still need validation.",
+      "title": "SCOUT: measure spatial perception gaps before deploying semantic navigation",
+      "topics": [
+        "deployment",
+        "inference latency",
+        "navigation",
+        "recovery"
+      ],
+      "updated_at": "2026-12-14T17:22:19Z",
+      "url": "https://arxiv.org/abs/2612.18078v1"
+    },
+    {
+      "arxiv_id": "2612.18383",
+      "date_note": "arXiv v1 submitted December 11, 2026; listed December 14. One physical task, not a generalist deployment.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T17:22:19Z",
+      "id": "residual-velocity-steering-2026-12-11",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T17:22:19Z",
+      "organization": "Zhejiang University · Beihang University",
+      "source_date": "2026-12-11",
+      "summary": "RVS retrieves demonstration-derived velocity residuals at each flow denoising step, avoiding gradient updates while retaining conditioning on the current observation. Three demonstrations improved a task-trained Franka policy from 9/30 to 22/30 placement successes, but an endpoint-only residual was competitive in simulation and LoRA performed better on weak base skills; bimanual transfer is untested.",
+      "title": "Residual Velocity Steering: adapt frozen flow policies with three demonstrations",
+      "topics": [
+        "action chunks",
+        "post-training",
+        "residual policy learning",
+        "VLA inference"
+      ],
+      "updated_at": "2026-12-14T17:22:19Z",
+      "url": "https://arxiv.org/abs/2612.18383v1"
+    },
+    {
+      "arxiv_id": "2612.18079",
+      "date_note": "arXiv v1 submitted December 11, 2026; listed December 14. Preprint; code and weights not verified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T17:22:19Z",
+      "id": "gla-latent-actions-2026-12-11",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T17:22:19Z",
+      "organization": "LG AI Research · Seoul National University",
+      "source_date": "2026-12-11",
+      "summary": "GLA jointly predicts robot commands and task-relevant, view-consistent latent actions learned from 14,100 hours of heterogeneous video. After roughly 300 hours of multitask AI Worker post-training it reports 80% mean subgoal progress on held-out tasks; the low-DOF bimanual mobile hardware is relevant, but progress is not full success and coordinated base motion is not established.",
+      "title": "GLA: view-consistent latent actions for heterogeneous video pretraining",
+      "topics": [
+        "bimanual manipulation",
+        "human demonstrations",
+        "latent actions",
+        "pretraining"
+      ],
+      "updated_at": "2026-12-14T17:22:19Z",
+      "url": "https://arxiv.org/abs/2612.18079v1"
+    },
+    {
+      "arxiv_id": "2612.14377",
+      "date_note": "Earlier useful reference; arXiv v1 submitted December 9, 2026. Simulation benchmarks; implementation and dataset availability not verified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T17:22:19Z",
+      "id": "mobilerua-2026-12-09",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T17:22:19Z",
+      "organization": "Peking University · Tsinghua University · HKU · HKUST (Guangzhou) · CAS · SYSU",
+      "source_date": "2026-12-09",
+      "summary": "MobileRUA combines head-view reachability masks, an online TSDF map and two-tier motion and goal primitives to coordinate household search and manipulation. It achieves 42% success versus 26% for RoboHarness V2 across 100 simulated BEHAVIOR-1K tasks, but averages 128 minutes waiting on model inference per episode; reuse the spatial interfaces rather than the synchronous control architecture.",
+      "title": "MobileRUA: reachability overlays and online TSDF for household planning",
+      "topics": [
+        "bimanual manipulation",
+        "hierarchical planning",
+        "navigation",
+        "scene memory"
+      ],
+      "updated_at": "2026-12-14T17:22:19Z",
+      "url": "https://arxiv.org/abs/2612.14377v1"
+    },
     {
       "arxiv_id": "2612.18100",
       "date_note": "arXiv v1 submitted December 11, 2026; listed December 14. Generation success is simulated, not physical robot success.",
