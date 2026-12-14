@@ -1,6 +1,120 @@
 {
-  "checked_at": "2026-12-14T13:06:05Z",
+  "checked_at": "2026-12-14T14:39:47Z",
   "entries": [
+    {
+      "arxiv_id": "2612.18043",
+      "date_note": "arXiv v1 submitted December 11, 2026; announced December 14. Author-reported physical trials, not independent deployment evidence.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T14:39:47Z",
+      "id": "repract-2026-12-11",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T14:39:47Z",
+      "organization": "University of Connecticut · University of California, Irvine",
+      "source_date": "2026-12-11",
+      "summary": "RePract freezes a nominal assembly program, uses laser-measured deployment failures to select simulation parameters, and generates increasingly difficult recovery states for coding agents. After one recovery round, physical gear insertion and cover assembly achieved 8/10 and 10/10 successes versus ASPIRE at 2/10 and 1/10; calibrated CAD, external inspection, fixed stations and manual resets limit direct mobile transfer.",
+      "title": "RePract: practice measured contact failures rather than arbitrary perturbations",
+      "topics": [
+        "contact",
+        "digital twins",
+        "failure annotations",
+        "real2sim",
+        "recovery",
+        "sim2real"
+      ],
+      "updated_at": "2026-12-14T14:39:47Z",
+      "url": "https://arxiv.org/abs/2612.18043v1"
+    },
+    {
+      "arxiv_id": "2612.18985",
+      "date_note": "arXiv v1 submitted December 11, 2026; announced December 14. Author-reported single-seed simulation pilot; no venue acceptance or implementation availability established.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T14:39:47Z",
+      "id": "echo-roboworld-2026-12-11",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T14:39:47Z",
+      "organization": "HKU · JD Joy Future Academy · HKUST and collaborators",
+      "source_date": "2026-12-11",
+      "summary": "Echo-RoboWorld conditions head-camera video synthesis on projected targets for both end effectors, retaining the original commands, wrist views and provenance without inventing success labels. In a RoboTwin pilot, replacing 20% of head views improved clean Elo by 52 points, whereas 60% substitution gained 223 randomized Elo but lost 101 clean Elo; physical transfer and cross-camera consistency remain unverified.",
+      "title": "Echo-RoboWorld: audit generated head views separately from commands and outcomes",
+      "topics": [
+        "action annotations",
+        "digital cousins",
+        "multi-camera rendering",
+        "pretraining",
+        "real2real",
+        "UMI"
+      ],
+      "updated_at": "2026-12-14T14:39:47Z",
+      "url": "https://arxiv.org/abs/2612.18985v1"
+    },
+    {
+      "arxiv_id": "2612.17667",
+      "date_note": "Earlier useful reference: arXiv v1 submitted December 10, 2026. Dataset described in paper; downloadable assets and physical robot transfer not verified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T14:39:47Z",
+      "id": "egoreach-2026-12-10",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T14:39:47Z",
+      "organization": "UT Dallas · UC Riverside · NVIDIA · Cornell University · DeepReach AI and collaborators",
+      "source_date": "2026-12-10",
+      "summary": "EgoREACH describes 433 hours of workplace egocentric recordings with stereo-calibrated, gravity-aligned camera and hand trajectories plus atomic action descriptions. Adding its data at a matched training budget reduced HaMeR aligned joint error from 8.23 to 7.89 mm, but aligned pose accuracy does not establish metric end-effector accuracy, contact forces or successful low-DOF robot retargeting.",
+      "title": "EgoREACH: workplace ego video with calibrated hand and camera trajectories",
+      "topics": [
+        "action annotations",
+        "camera calibration",
+        "hand tracking",
+        "human demonstrations",
+        "retargeting",
+        "UMI"
+      ],
+      "updated_at": "2026-12-14T14:39:47Z",
+      "url": "https://arxiv.org/abs/2612.17667v1"
+    },
+    {
+      "arxiv_id": "2612.17541",
+      "date_note": "Earlier useful reference: arXiv v1 submitted December 10, 2026. Author-reported results; no coordinated mobile-base test or independently verified release.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T14:39:47Z",
+      "id": "collaparte-2026-12-10",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T14:39:47Z",
+      "organization": "Seoul National University of Science and Technology · KAIST · ETH Zurich · Maum.ai · Seoul National University",
+      "source_date": "2026-12-10",
+      "summary": "CollaParte perturbs a cooperating partner’s timing, while Fermata-hold uses waiting-state supervision and action-chunk masking to prevent premature departures. Across three physical bimanual tasks, pi0.5 mean success during an eight-second pause increased from 22% to 50%, with unperturbed success unchanged at 67%; the fixed-base setup controls one arm while its partner follows an external trajectory.",
+      "title": "CollaParte / Fermata: prevent action chunks from leaking across wait boundaries",
+      "topics": [
+        "action chunks",
+        "bimanual manipulation",
+        "recovery",
+        "stage annotations",
+        "VLA inference"
+      ],
+      "updated_at": "2026-12-14T14:39:47Z",
+      "url": "https://arxiv.org/abs/2612.17541v1"
+    },
+    {
+      "arxiv_id": "2612.13192",
+      "date_note": "Earlier useful reference: arXiv v1 submitted December 8, 2026. Author-reported simulation comparison; fixed-arm physical demonstrations do not establish mobile generalization.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T14:39:47Z",
+      "id": "graphgit-2026-12-08",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T14:39:47Z",
+      "organization": "Tsinghua University · Fudan University · Harbin Institute of Technology",
+      "source_date": "2026-12-08",
+      "summary": "GraphGit records object and relationship changes as versioned graph edits and checks whether observed post-action changes match a predicted graph difference. Across seven non-video RoboMME tasks it reports 66.5% success versus 23% without memory, but simulated graph updates use privileged information and real RGB-D tracking can switch object identities; moving-base state estimation remains open.",
+      "title": "GraphGit: verify predicted scene-graph changes after manipulation",
+      "topics": [
+        "hierarchical planning",
+        "persistent scene state",
+        "recovery",
+        "scene graphs",
+        "task verification",
+        "tracking"
+      ],
+      "updated_at": "2026-12-14T14:39:47Z",
+      "url": "https://arxiv.org/abs/2612.13192v1"
+    },
     {
       "arxiv_id": "2612.18668",
       "date_note": "Version 1 submitted December 11; technical report, not independent commercial deployment evidence.",
