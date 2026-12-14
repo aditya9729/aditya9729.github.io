@@ -1,6 +1,94 @@
 {
-  "checked_at": "2026-12-14T18:00:30Z",
+  "checked_at": "2026-12-14T19:01:45Z",
   "entries": [
+    {
+      "arxiv_id": "2612.18403",
+      "date_note": "Preprint v1 submitted December 11 and listed December 14; roughly 3,500 hours of memory pretraining, author-reported results. The manuscript has anonymous affiliations; implementation availability not verified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T19:01:45Z",
+      "id": "worldmemory-2026-12-11",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T19:01:45Z",
+      "organization": "Jiahao Liu et al. (affiliations not stated in manuscript)",
+      "source_date": "2026-12-11",
+      "summary": "WorldMemory trains a shared visual diffusion transformer to reconstruct sampled past clips and predict future scenes, using recurrent fixed-size memory tokens that avoid history-length growth at inference. Across four physical manipulation tasks, authors report 70.83% success versus 40.83% for the strongest baseline; test whether memory survives base motion, occlusion and task-stage resets before transferring to mobile bimanual execution.",
+      "title": "WorldMemory: train recurrent WAM memory to reconstruct earlier observations",
+      "topics": [
+        "long-horizon tasks",
+        "pretraining",
+        "scene memory",
+        "WAM inference",
+        "world models"
+      ],
+      "updated_at": "2026-12-14T19:01:45Z",
+      "url": "https://arxiv.org/abs/2612.18403v1"
+    },
+    {
+      "arxiv_id": "2612.18798",
+      "date_note": "December 11 arXiv v1, listed December 14; authors report earlier CoRL workshop presentation on November 12, 2026. Real-world curves use one seed per setting; not a safety monitor.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T19:01:45Z",
+      "id": "sleeve-2026-12-11",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T19:01:45Z",
+      "organization": "University of Toronto",
+      "source_date": "2026-12-11",
+      "summary": "SLEEVE estimates a least-squares slope of recent critic Q-values and asks for assistance when progress stalls, without training another intervention model. Two physical insertion tasks reach similar success to human gating in single-seed runs, with 31% fewer expert steps on USB insertion but 10% more on waterproof insertion; cyclic motions and regrasping can defeat the progress proxy.",
+      "title": "SLEEVE: request interventions when critic values stop improving",
+      "topics": [
+        "deployment",
+        "failure detection",
+        "offline-to-online RL",
+        "post-training",
+        "recovery"
+      ],
+      "updated_at": "2026-12-14T19:01:45Z",
+      "url": "https://arxiv.org/abs/2612.18798v1"
+    },
+    {
+      "arxiv_id": "2612.18237",
+      "date_note": "December 11 arXiv v1, listed December 14. Authors claim AAAI 2027 acceptance; independent venue confirmation and implementation availability not established. Evaluated in Habitat with RGB-D.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T19:01:45Z",
+      "id": "safari-2026-12-11",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T19:01:45Z",
+      "organization": "Xiamen University · Sun Yat-sen University",
+      "source_date": "2026-12-11",
+      "summary": "SAFARI groups tracked objects by function, uses a VLM to suppress unpromising frontiers, and chooses close viewpoints in regions where targets may have been missed. On simulated HM3D-OVON it reports 56.8% success and 31.8% SPL, but false-positive stops remain common after re-observation; validate target identity and manipulation-ready base pose separately on physical robots.",
+      "title": "SAFARI: search functional regions and revisit missed targets",
+      "topics": [
+        "exploration",
+        "navigation",
+        "object tracking",
+        "persistent scene state",
+        "task verification"
+      ],
+      "updated_at": "2026-12-14T19:01:45Z",
+      "url": "https://arxiv.org/abs/2612.18237v1"
+    },
+    {
+      "arxiv_id": "2612.18819",
+      "date_note": "December 11 preprint v1, listed December 14. The study targets dexterous humanoid sign language and gestures, not object-manipulation success.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T19:01:45Z",
+      "id": "dexanchor-2026-12-11",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T19:01:45Z",
+      "organization": "ETH Zürich · NVIDIA · CUHK",
+      "source_date": "2026-12-11",
+      "summary": "DexAnchor maps semantic body-surface anchors across embodiments, then optimizes whole trajectories under contact-distance, joint-limit and self-collision constraints. In sign-language retargeting it reaches 77% of labeled contacts versus 50% for prior baselines; transferring the objective to gripper-object and gripper-gripper relations is promising, but task contact forces and low-DOF manipulation are not validated.",
+      "title": "DexAnchor: preserve contact distances when retargeting human motion",
+      "topics": [
+        "bimanual manipulation",
+        "contact annotations",
+        "human demonstrations",
+        "retargeting",
+        "trajectory optimization"
+      ],
+      "updated_at": "2026-12-14T19:01:45Z",
+      "url": "https://arxiv.org/abs/2612.18819v1"
+    },
     {
       "arxiv_id": "2612.19032",
       "date_note": "Preprint v1 submitted December 11 and listed December 14; AgileX NERO, three cameras, 30 Hz actions, 20 trials per task for learned policies. No code or weights release verified.",
