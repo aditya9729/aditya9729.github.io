@@ -1,6 +1,137 @@
 {
-  "checked_at": "2026-12-14T14:39:47Z",
+  "checked_at": "2026-12-14T15:09:44Z",
   "entries": [
+    {
+      "arxiv_id": "2612.19034",
+      "date_note": "Earlier useful reference: arXiv v1 submitted 2026-12-11; author-reported results, not independently validated.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T15:09:44Z",
+      "id": "plami-2026-12-11",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T15:09:44Z",
+      "organization": "Inria · ENS · CNRS · PSL · Czech Technical University",
+      "source_date": "2026-12-11",
+      "summary": "PLAMI wraps a frozen VLA in an agent that reads structured execution reports, checks visual progress and selects retries or direct corrective moves. On a fixed-base UR5 it achieved 47/50 full successes versus 6/50 for the VLA alone, but 32 successes involved direct control and each such motion required human approval.",
+      "title": "PLAMI: monitor and correct a frozen VLA during execution",
+      "topics": [
+        "deployment",
+        "failure detection",
+        "hierarchical planning",
+        "recovery",
+        "VLA inference"
+      ],
+      "updated_at": "2026-12-14T15:09:44Z",
+      "url": "https://arxiv.org/abs/2612.19034v1"
+    },
+    {
+      "arxiv_id": "2612.17172",
+      "date_note": "Earlier useful reference: arXiv v1 submitted 2026-12-10; author-reported results, not independently validated.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T15:09:44Z",
+      "id": "pyrua-coder-2026-12-10",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T15:09:44Z",
+      "organization": "Peking University · NVIDIA · Magenta Labs · Impossible Inc.",
+      "source_date": "2026-12-10",
+      "summary": "PyRUA-Coder distills a 27B model in simulation and applies reinforcement learning over executable robot programs using a shared API and embodiment descriptions. On unseen fixed dual-arm Franka hardware it succeeds in seven of ten goal-image stacking trials and eight of ten clutter searches; overhead stereo and wrist RGB-D assumptions and mobile-base coordination remain transfer gaps.",
+      "title": "PyRUA-Coder: transfer executable control programs across embodiments",
+      "topics": [
+        "action chunks",
+        "bimanual manipulation",
+        "deployment",
+        "RL",
+        "sim2real"
+      ],
+      "updated_at": "2026-12-14T15:09:44Z",
+      "url": "https://arxiv.org/abs/2612.17172v1"
+    },
+    {
+      "arxiv_id": "2612.17324",
+      "date_note": "Earlier useful reference: arXiv v1 submitted 2026-12-10; author-reported results, not independently validated.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T15:09:44Z",
+      "id": "physhow-2026-12-10",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T15:09:44Z",
+      "organization": "Stanford University · Johns Hopkins University · MIT",
+      "source_date": "2026-12-10",
+      "summary": "PhysHow compiles written procedures into simulation scenes, task predicates, physical constraints and a closed-loop expert, then rejects false success under zero action and tests perturbed starts. On 12 guides, its harness raises physics pass from 58.3% to 91.7% versus the same coding model alone; the single-hand task filter excludes bimanual workflows.",
+      "title": "PhysHow: compile procedures into physically checked simulation tasks",
+      "topics": [
+        "contact",
+        "real2sim",
+        "subgoal annotations",
+        "synthetic data",
+        "task verification"
+      ],
+      "updated_at": "2026-12-14T15:09:44Z",
+      "url": "https://arxiv.org/abs/2612.17324v1"
+    },
+    {
+      "date_note": "Earlier useful release published December 10, 2026 at 16:17:58 UTC; tagged implementation inspected December 14. Separate release from the retained Newton 1.8 entry.",
+      "evidence": "code",
+      "first_seen_at": "2026-12-14T15:09:44Z",
+      "id": "newton-19-2026-12-10",
+      "kind": "release",
+      "last_seen_at": "2026-12-14T15:09:44Z",
+      "organization": "Newton open-source project",
+      "related_source": "https://github.com/newton-physics/newton/blob/v1.9.0/newton/_src/sensors/sensor_tactile.py",
+      "source_date": "2026-12-10",
+      "summary": "Newton 1.9 adds MuJoCo flex support for deformables, experimental hydroelastic taxel deformation sensing, and electrical motor models with shared power supplies. Tagged implementation files are available, making contact and actuator fidelity testable for gripper and cloth simulations; tactile output is normal deformation rather than a calibrated real sensor response, and physical transfer is not established.",
+      "title": "Newton 1.9: deformable contacts, tactile deformation and actuator models",
+      "topics": [
+        "contact",
+        "deformable manipulation",
+        "digital cousins",
+        "sim2real",
+        "simulation"
+      ],
+      "updated_at": "2026-12-14T15:09:44Z",
+      "url": "https://github.com/newton-physics/newton/releases/tag/v1.9.0"
+    },
+    {
+      "arxiv_id": "2612.17052",
+      "date_note": "Earlier useful reference: arXiv v1 submitted 2026-12-10; author-reported results, not independently validated.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T15:09:44Z",
+      "id": "diagnose-before-distill-2026-12-10",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T15:09:44Z",
+      "organization": "Harvard University",
+      "source_date": "2026-12-10",
+      "summary": "Diagnose Before You Distill identifies video-to-action conditioning mismatch and endpoint errors when reducing WAM denoising steps, with training-free corrections. On randomized RoboTwin, two steps per denoiser reduce server inference from 2.10 to 0.224 seconds per second of executed motion while success changes from 93.6% to 92.2%; physical closed-loop latency remains untested.",
+      "title": "Diagnose Before You Distill: correct WAM sampling before retraining",
+      "topics": [
+        "action chunks",
+        "latency",
+        "policy evaluation",
+        "WAM inference"
+      ],
+      "updated_at": "2026-12-14T15:09:44Z",
+      "url": "https://arxiv.org/abs/2612.17052v1"
+    },
+    {
+      "arxiv_id": "2612.10240",
+      "date_note": "Earlier useful reference: arXiv v1 submitted 2026-12-07; author-reported results, not independently validated.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T15:09:44Z",
+      "id": "sisyphus-2026-12-07",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T15:09:44Z",
+      "organization": "National University of Singapore · University of Maryland · Fudan University",
+      "source_date": "2026-12-07",
+      "summary": "Sisyphus separates object grounding from attribute-conditioned pick-and-place and verifies each reset with retry and scene repair logic. In a 25-episode policy evaluation its resets required one human intervention versus 25 for manual resets, but total time rose from 36.2 to 84.2 minutes; separate continuous reset trials still required humans to rebuild starting scenes.",
+      "title": "Sisyphus: measure the human-time tradeoff of autonomous resets",
+      "topics": [
+        "deployment",
+        "persistent scene state",
+        "policy evaluation",
+        "post-training",
+        "recovery"
+      ],
+      "updated_at": "2026-12-14T15:09:44Z",
+      "url": "https://arxiv.org/abs/2612.10240v1"
+    },
     {
       "arxiv_id": "2612.18043",
       "date_note": "arXiv v1 submitted December 11, 2026; announced December 14. Author-reported physical trials, not independent deployment evidence.",
