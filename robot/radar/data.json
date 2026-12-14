@@ -1,6 +1,99 @@
 {
-  "checked_at": "2026-12-14T17:22:19Z",
+  "checked_at": "2026-12-14T18:00:30Z",
   "entries": [
+    {
+      "arxiv_id": "2612.19032",
+      "date_note": "Preprint v1 submitted December 11 and listed December 14; AgileX NERO, three cameras, 30 Hz actions, 20 trials per task for learned policies. No code or weights release verified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T18:00:30Z",
+      "id": "visual-thought-action-2026-12-11",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T18:00:30Z",
+      "organization": "ByteDance Seed · Tsinghua University · Peking University · CUHK",
+      "related_source": "https://visual-thought-action-model.github.io/",
+      "source_date": "2026-12-11",
+      "summary": "VTA generates a video for each semantic subtask, compresses it through an inverse-dynamics expert and conditions a feedback VLA on that memory and live images. With about 20 hours of adaptation data, authors report 81% success across five unseen physical tasks at about 25 seconds per task; mobile coordination, contact forces and progress-triggered replanning remain unresolved.",
+      "title": "Visual Thought Action: compile video plans into reusable action memory",
+      "topics": [
+        "action chunks",
+        "pretraining",
+        "subgoal annotations",
+        "VLA inference",
+        "WAM inference"
+      ],
+      "updated_at": "2026-12-14T18:00:30Z",
+      "url": "https://arxiv.org/abs/2612.19032v1"
+    },
+    {
+      "arxiv_id": "2612.15479",
+      "date_note": "Earlier useful reference: arXiv v1 submitted December 9. Project page reports Pearson correlation; implementation release not verified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T18:00:30Z",
+      "id": "robotarena360-2026-12-09",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T18:00:30Z",
+      "organization": "Carnegie Mellon University",
+      "related_source": "https://robotarena360.github.io/",
+      "source_date": "2026-12-09",
+      "summary": "RobotArena reconstructs 20 DROID scenes from single images and generates deterministic scoring programs over simulator state, separating terminal success from stage-wise progress. Six policies were evaluated, with scoring correlation to human progress of 0.88 versus 0.81 for GVL; this is useful for cousin evaluation, but generated geometry and simulated timing are not physical mobile-robot validation.",
+      "title": "RobotArena 360: score physical subgoals with executable evaluators",
+      "topics": [
+        "digital twins",
+        "Gaussian splats",
+        "latency",
+        "policy evaluation",
+        "real2sim",
+        "subgoal annotations"
+      ],
+      "updated_at": "2026-12-14T18:00:30Z",
+      "url": "https://arxiv.org/abs/2612.15479v1"
+    },
+    {
+      "arxiv_id": "2612.11634",
+      "date_note": "Earlier useful reference: arXiv v1 submitted December 7. Physical evaluation is limited to two hoses and two goals; dataset marked coming soon.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T18:00:30Z",
+      "id": "r-hdlo-2026-12-07",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T18:00:30Z",
+      "organization": "UC Berkeley · Carnegie Mellon University · Samsung Research America",
+      "related_source": "https://routing-hose.github.io/",
+      "source_date": "2026-12-07",
+      "summary": "R-HDLO trains graph dynamics on four simulator formulations and adapts a latent mechanics representation from observed interactions before sampling-based bimanual planning. With equal training-data budgets, simulation routing success reaches 81.3% versus 25% for the best single-source model; physical success is 62.5% across two routing goals, with 1.07-second replanning and limited hardware coverage.",
+      "title": "R-HDLO: learn hose dynamics across multiple physics solvers",
+      "topics": [
+        "bimanual manipulation",
+        "contact",
+        "deformable manipulation",
+        "sim2real",
+        "simulation",
+        "trajectory optimization"
+      ],
+      "updated_at": "2026-12-14T18:00:30Z",
+      "url": "https://arxiv.org/abs/2612.11634v1"
+    },
+    {
+      "arxiv_id": "2612.11304",
+      "date_note": "Earlier useful reference: arXiv v1 submitted December 7. Dataset evaluation with injected odometry drift, not a deployed robot trial; code announced for future release.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T18:00:30Z",
+      "id": "fm-rag-fusion-2026-12-07",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T18:00:30Z",
+      "organization": "Beihang University · Mondo Robotics · Nanjing University",
+      "source_date": "2026-12-07",
+      "summary": "FM-RAG Fusion anchors object geometry to depth submaps and updates room and object memory after pose-graph optimization instead of trusting every new semantic label. On two HM3DSem sequences with synthetic odometry drift, trajectory ATE falls from 0.659 to 0.134 metres, but verified target retrieval is only 50% and RGB-D assumptions require adaptation to fisheye and LiDAR sensing.",
+      "title": "FM-RAG Fusion: preserve semantic object memory through loop closure",
+      "topics": [
+        "localization",
+        "object tracking",
+        "persistent scene state",
+        "scene graphs",
+        "SLAM"
+      ],
+      "updated_at": "2026-12-14T18:00:30Z",
+      "url": "https://arxiv.org/abs/2612.11304v1"
+    },
     {
       "arxiv_id": "2612.18632",
       "date_note": "arXiv v1 submitted December 11, 2026; listed December 14. MuJoCo/MJX results at 500 candidate trajectories per MPC step, not hardware validation.",
