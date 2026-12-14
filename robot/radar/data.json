@@ -1,6 +1,144 @@
 {
-  "checked_at": "2026-12-14T09:12:09Z",
+  "checked_at": "2026-12-14T13:06:05Z",
   "entries": [
+    {
+      "arxiv_id": "2612.18668",
+      "date_note": "Version 1 submitted December 11; technical report, not independent commercial deployment evidence.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T13:06:05Z",
+      "id": "thinker-rsi-2026-12-11",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T13:06:05Z",
+      "organization": "UBTECH Thinker Team",
+      "source_date": "2026-12-11",
+      "summary": "On the wheeled dual-arm Cruzr S2, a reasoning agent checks fixture alignment and grasp state, reviews predicted head and wrist images, and switches between navigation, placement and low-level control. The authors report 17/20 successful workpiece placements starting with the object already grasped; development reduced task duration from roughly 60 to seven minutes, but handoff alignment remains a failure mode.",
+      "title": "Thinker-RSI: verify the navigation-to-placement handoff with world predictions",
+      "topics": [
+        "deployment",
+        "navigation",
+        "recovery",
+        "VLA inference",
+        "WAM inference",
+        "wheeled manipulation"
+      ],
+      "updated_at": "2026-12-14T13:06:05Z",
+      "url": "https://arxiv.org/abs/2612.18668v1"
+    },
+    {
+      "arxiv_id": "2612.18343",
+      "date_note": "Submitted December 11; listed December 14. Authors report AAAI 2027 acceptance, not independently verified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T13:06:05Z",
+      "id": "risc-3d-2026-12-11",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T13:06:05Z",
+      "organization": "Shanghai Jiao Tong University · Xiaomi Robotics",
+      "source_date": "2026-12-11",
+      "summary": "RISC-3D routes rigid objects, articulated assets and built-in cabinetry through different reconstruction paths, then resolves support contacts and exports interactive scenes. Across three bimanual tasks, simulated demonstrations improved physical pi-0.5 success from 0/30 to 18/30 without real adaptation; scale calibration, inferred physical parameters and fixed deformables remain limitations, and the study does not compare alternative scene sources on robot success.",
+      "title": "RISC-3D: convert metric room splats into articulated simulation scenes",
+      "topics": [
+        "3D reconstruction",
+        "articulated objects",
+        "bimanual manipulation",
+        "Gaussian splats",
+        "real2sim",
+        "sim2real"
+      ],
+      "updated_at": "2026-12-14T13:06:05Z",
+      "url": "https://arxiv.org/abs/2612.18343v1"
+    },
+    {
+      "arxiv_id": "2612.18550",
+      "date_note": "Version 1 submitted December 11. Public framework implementation inspected December 14; it imports dexsim, so complete solver source and reproduction of the paper benchmark remain unverified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T13:06:05Z",
+      "id": "embodichain-2026-12-11",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T13:06:05Z",
+      "organization": "DexForce · CUHK-Shenzhen and collaborators",
+      "related_source": "https://github.com/DexForce/EmbodiChain/blob/main/embodichain/lab/sim/sim_manager.py",
+      "source_date": "2026-12-11",
+      "summary": "EmbodiChain joins task-program synthesis, physical scene construction, multimodal rendering and coupled rigid/deformable dynamics in one platform. Its five-run bimanual shirt-fold comparison reports mean hem errors of 25.9 versus 46.4 mm and physics step times of 21.7 versus 71.5 ms against Isaac Lab; solver iteration budgets differ, and replay agreement is not physical policy-transfer evidence.",
+      "title": "EmbodiChain: compare coupled multiphysics on bimanual cloth replay",
+      "topics": [
+        "bimanual manipulation",
+        "contact",
+        "deformable manipulation",
+        "digital cousins",
+        "real2sim",
+        "simulation"
+      ],
+      "updated_at": "2026-12-14T13:06:05Z",
+      "url": "https://arxiv.org/abs/2612.18550v1"
+    },
+    {
+      "arxiv_id": "2612.18814",
+      "date_note": "Version 1 submitted December 11; announced December 14. Author-reported dataset evaluation, not a new physical deployment; folds share training routes.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T13:06:05Z",
+      "id": "ekf-residual-nclt-2026-12-11",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T13:06:05Z",
+      "organization": "Vishnu Rudrasamudram · Vizuara AI Labs",
+      "source_date": "2026-12-11",
+      "summary": "A leave-one-session-out study fits a neural speed residual inside a physics-based EKF without using held-out sessions for training. Mean localization RMSE worsens from 7.90 to 12.20 metres across 27 NCLT sessions, suggesting closed-loop stability and heading headroom matter more than offline residual fit; indoor fisheye/LiDAR fusion remains untested.",
+      "title": "Learned EKF residuals can worsen closed-loop localization",
+      "topics": [
+        "deployment",
+        "localization",
+        "navigation",
+        "sensor fusion",
+        "state estimation"
+      ],
+      "updated_at": "2026-12-14T13:06:05Z",
+      "url": "https://arxiv.org/abs/2612.18814v1"
+    },
+    {
+      "arxiv_id": "2612.17163",
+      "date_note": "Earlier useful reference: version 1 submitted December 10; listed December 11. Code, datasets and weights are promised, not established as released.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T13:06:05Z",
+      "id": "touchmeter-2026-12-10",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T13:06:05Z",
+      "organization": "Nanjing University · SIMATE · Caltech · Fudan University · SUSTech · SJTU · HKUST",
+      "source_date": "2026-12-10",
+      "summary": "TouchMeter pretrains on visual, tactile and gripper-state streams, then supervises task progress, contact-event timing and time to the next interaction. Its RGB-only model scores 0.95 on out-of-distribution VOC-last versus 0.91 for RoboReward-8B; jaw aperture is only a proxy for contact, particularly for cloth, empty closures and slipping grasps.",
+      "title": "TouchMeter: ground progress rewards in contact and release events",
+      "topics": [
+        "annotations",
+        "contact",
+        "failure detection",
+        "pretraining",
+        "reward models",
+        "RL"
+      ],
+      "updated_at": "2026-12-14T13:06:05Z",
+      "url": "https://arxiv.org/abs/2612.17163v1"
+    },
+    {
+      "arxiv_id": "2612.16879",
+      "date_note": "Earlier useful reference: version 1 submitted December 10, announced December 11. Percentages are relative to matched-cue success, not absolute task success.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-14T13:06:05Z",
+      "id": "optic-icl-2026-12-10",
+      "kind": "research",
+      "last_seen_at": "2026-12-14T13:06:05Z",
+      "organization": "KAIST · ETH Zurich · KAUST",
+      "source_date": "2026-12-10",
+      "summary": "OPTIC tests whether in-context imitation policies follow an object or its demonstrated position when the two cues disagree. Across six policies trained on aligned cues, spatial-follow retains 93.7% of matched-test success while object-follow retains 1.7%; object-only training pairs raise the latter to 34.2%, but the benchmark covers short simulated tasks rather than mobile bimanual execution.",
+      "title": "OPTIC: separate object-following from position-following in context imitation",
+      "topics": [
+        "data mixtures",
+        "digital cousins",
+        "goal annotations",
+        "in-context learning",
+        "policy evaluation",
+        "pretraining"
+      ],
+      "updated_at": "2026-12-14T13:06:05Z",
+      "url": "https://arxiv.org/abs/2612.16879v1"
+    },
     {
       "arxiv_id": "2612.16904",
       "date_note": "arXiv v1 uploaded December 10, 2026; arXiv journal reference identifies the October 2024 IROS ROMADO workshop. Earlier work worth reading, not a new 2026 result; author-reported trials and release not verified.",
@@ -568,14 +706,14 @@
     {
       "category": "3D reconstruction + world models",
       "evidence": "company_report",
-      "evidence_note": "Atlas uses camera-ray geometry and scale anchors, then post-trains for depth and splats. The project explicitly schedules code/weights for early 2027, separately from hosted access.",
-      "focus": "Posed-view synthesis, depth, Gaussian splats and scene assets for reconstruction workflows.",
+      "evidence_note": "The undated official notice specifies January 8, 2027 for Marble and Marble API shutdown and February 28, 2027 for the end of direct asset URL availability. It does not establish new model weights or a physics solver release.",
+      "focus": "Atlas is replacing Marble for generation and reconstruction workflows; existing Marble world and API asset users need a migration plan.",
       "id": "world-labs",
       "name": "World Labs",
-      "source_date": "2026-12-08",
-      "source_title": "Atlas: Autoregressive View Synthesis from Reconstruction to Generation",
-      "source_url": "https://worldlabs.ai/blog/atlas-paper",
-      "watch_for": "Metric geometry, poses, collision meshes and identified materials; visually plausible worlds are not automatically dynamic twins."
+      "source_date": null,
+      "source_title": "Marble discontinuation notice",
+      "source_url": "https://marble.worldlabs.ai/pricing",
+      "watch_for": "Export existing splats, meshes and other assets before January 8; evaluate Atlas migration, metric geometry, collision meshes and material identification separately."
     },
     {
       "category": "Hardware + human-data pipeline",

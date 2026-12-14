@@ -1,0 +1,26 @@
+{
+  "archived_at": "2026-12-14T13:06:05Z",
+  "changed_fields": [
+    "evidence_note",
+    "focus",
+    "source_date",
+    "source_title",
+    "source_url",
+    "watch_for"
+  ],
+  "collection": "landscape",
+  "id": "world-labs",
+  "previous": {
+    "category": "3D reconstruction + world models",
+    "evidence": "company_report",
+    "evidence_note": "Atlas uses camera-ray geometry and scale anchors, then post-trains for depth and splats. The project explicitly schedules code/weights for early 2027, separately from hosted access.",
+    "focus": "Posed-view synthesis, depth, Gaussian splats and scene assets for reconstruction workflows.",
+    "id": "world-labs",
+    "name": "World Labs",
+    "source_date": "2026-12-08",
+    "source_title": "Atlas: Autoregressive View Synthesis from Reconstruction to Generation",
+    "source_url": "https://worldlabs.ai/blog/atlas-paper",
+    "watch_for": "Metric geometry, poses, collision meshes and identified materials; visually plausible worlds are not automatically dynamic twins."
+  },
+  "schema_version": 1
+}
