@@ -4,8 +4,8 @@
 <meta name="description" content="Learn how a force-sensing robot reuses one demonstrated contact trajectory, and compare physical trial counts on four tasks.">
 <link rel="canonical" href="https://aditya9729.github.io/robot/papers/replay-and-reinforce/">
 <link rel="stylesheet" href="/robot/assets/site.css"><link rel="stylesheet" href="./replay.css"><script defer src="./compare.js"></script>
-</head><body><a class="skip" href="#main">Skip to lesson</a>
-<header class="topbar"><div class="barinner"><a class="brand" href="/robot/">Robot Notebook</a><nav aria-label="Notebook"><a href="/robot/">Daily brief</a><a href="/robot/#archive">Archive</a></nav></div></header>
+<link rel="stylesheet" href="/robot/assets/notebook.css?v=20261213"><script src="/robot/assets/reader.js?v=20261213" defer></script></head><body><a class="skip" href="#main">Skip to lesson</a>
+<header class="topbar"><div class="barinner"><a class="brand" href="/robot/">Robot Notebook</a><nav aria-label="Notebook"><a href="/robot/">Today</a><a href="/robot/#library">Papers</a><a href="/robot/concepts/">Concepts</a><a href="/robot/add/">Add paper +</a></nav></div></header>
 <main id="main" class="lesson shell replay"><p class="eyebrow">Online reinforcement learning / Contact-rich manipulation</p>
 <h1>Replay and Reinforce</h1>
 <p class="lede">A wrist motion that springs open a compliant latch can jam against a stiffer lid. R²RL keeps the recorded motion available at each timestep and learns when to replace it from experience on the new object. On the authors' physical OpenBox and PlugIn tasks, an adapted policy succeeded in 10 of 10 trials on each, after direct replay succeeded in 0 of 10 on each.</p>
@@ -13,7 +13,7 @@
 <p class="resources"><a href="https://arxiv.org/abs/2612.02847v1">Paper &amp; history ↗</a> · <a href="https://github.com/impala-shen/R2RL">Code ↗</a> · <a href="https://github.com/impala-shen/R2RL/tree/main/data/demonstrations">Demonstrations ↗</a></p>
 <nav class="r2-nav" aria-label="Lesson sections"><a href="#basics">Basics</a><a href="#method">Method</a><a href="#experiment">Compare trials</a><a href="#robot">Robot test</a></nav>
 
-<section id="basics"><p class="eyebrow">Basics</p><h2>What does the robot know at contact?</h2>
+<div class="concept-links" aria-label="Prerequisite concepts"><a href="/robot/concepts/contact/">Contact</a><a href="/robot/concepts/reinforcement-learning/">Reinforcement learning</a></div><section id="basics"><p class="eyebrow">Basics</p><h2>What does the robot know at contact?</h2>
 <p>Imagine an insertion with the plug held in a parallel gripper. Every 50 ms, the UR5e reads an 18-value observation: six tool-pose coordinates, six force/torque measurements and the six previous velocity commands. The policy chooses new linear and angular tool velocities. In the insertion tasks, passing the prescribed depth earns a reward of one. Lateral force or torque readings and insertion progress are different signals; feeling resistance alone does not mean the plug has seated. <a href="https://arxiv.org/html/2612.02847v1#S6.SS1">§VI-A, observations, rewards and termination ↗</a></p>
 <p>The source and target start in aligned Cartesian task frames. The replayed action at timestep 40 depends on the demonstration clock. A <strong>critic</strong> estimates what could happen if the robot took that action in its current measured state. A similar motion can therefore receive a different score after fixture stiffness or friction changes. <a href="https://arxiv.org/html/2612.02847v1#S3">§III, compatibility conditions ↗</a></p></section>
 

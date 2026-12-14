@@ -21,5 +21,10 @@
     "Fixed-base arm",
     "Parallel-jaw gripper"
   ],
-  "summary": "Choose between replay and a learned action when a new object changes the contact forces."
+  "summary": "Choose between replay and a learned action when a new object changes the contact forces.",
+  "concepts": [
+    "contact",
+    "reinforcement-learning"
+  ],
+  "venue": "arXiv preprint · v1"
 }

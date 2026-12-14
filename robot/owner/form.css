@@ -1,1 +1,70 @@
-:root{color-scheme:light;--ink:#192a38;--sub:#455d66;--line:#bfcdca;--green:#146658;--bg:#f7f8f2}*{box-sizing:border-box}.intake{max-width:48rem;margin:auto;padding:2.6rem 1.2rem 6rem;color:var(--ink);font:16px/1.55 system-ui,sans-serif}.intake h1{font:500 clamp(2.3rem,6vw,3.8rem)/1.06 Georgia,serif;margin:1.4rem 0}.intake h2{font-size:1.35rem}.intake a{color:#075c56}.intake p{max-width:67ch}.intake label{display:block;font-weight:640;margin-top:1rem}.intake input:not([type=checkbox]),.intake textarea,.intake select{display:block;width:100%;font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:.4rem;padding:.7rem;background:white}.intake button,.intake .act{display:inline-block;border:0;border-radius:.4rem;padding:.7rem 1rem;margin:.5rem .45rem .25rem 0;background:var(--green);color:white;font:600 .94rem/1.3 system-ui;cursor:pointer;text-decoration:none}.intake button:disabled{opacity:.48;cursor:default}.intake button:focus-visible,.intake a:focus-visible,.intake input:focus-visible,.intake select:focus-visible{outline:3px solid #c55d22;outline-offset:3px}.intake .drop{border:1px dashed #67887c;border-radius:.65rem;margin:1rem 0;padding:1rem;background:#eef4ec}.intake .drop.over{border:3px solid var(--green)}.intake pre{background:#e7ece6;padding:.8rem;white-space:pre-wrap;word-break:break-word}.intake article,.intake section{border-top:1px solid var(--line);padding:1rem 0;margin:1rem 0}.intake .error{color:#962e18}.intake .muted{color:var(--sub)}.intake [hidden]{display:none!important}.intake output{display:block;margin:.6rem 0;font-weight:600}.intake .step{font:.77rem/1.6 monospace;color:var(--green);letter-spacing:.09em;text-transform:uppercase}
+.intake {
+  --form-ink: var(--ink, #192a38);
+  --form-muted: var(--sub, #455d66);
+  --form-line: var(--line, #bfcdca);
+  --form-accent: var(--green, #244d3f);
+  box-sizing: border-box;
+  max-width: 50rem;
+  margin: auto;
+  padding: 2.5rem clamp(1.1rem, 5vw, 3rem) 6rem;
+  color: var(--form-ink);
+  font: 16px/1.65 var(--sans, system-ui, sans-serif);
+  overflow-wrap: anywhere;
+}
+.intake * { box-sizing: border-box; }
+.intake nav { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.7rem; }
+.intake h1 { font: 500 clamp(2.6rem, 7vw, 4.1rem)/1.08 var(--display, Georgia, serif); margin: 1.1rem 0; letter-spacing: -.04em; }
+.intake h2 { font-size: 1.2rem; line-height: 1.35; margin: 0 0 .5rem; }
+.intake a { color: var(--form-accent); text-underline-offset: .2em; }
+.intake p { max-width: 67ch; }
+.intake .intake-lede { font-size: 1.13rem; color: var(--form-muted); margin-bottom: 2rem; }
+.intake label { display: block; font-weight: 640; margin-top: 1rem; }
+.intake input:not([type=checkbox]), .intake textarea, .intake select {
+  display: block; width: 100%; font: inherit; color: var(--form-ink); border: 1px solid var(--form-line);
+  border-radius: .4rem; padding: .75rem; background: #fff; min-height: 46px;
+}
+.intake input[aria-invalid=true] { border-color: #aa422b; }
+.intake input[type=file] { border: 0; padding: .45rem 0; background: transparent; font-size: .9rem; }
+.intake input[type=file]::file-selector-button {
+  border: 1px solid var(--form-line); border-radius: .25rem; padding: .55rem .7rem; margin-right: .7rem;
+  background: #fff; color: var(--form-ink); cursor: pointer; font: inherit;
+}
+.intake button, .intake .act {
+  display: inline-block; border: 1px solid var(--form-accent); border-radius: .35rem; padding: .7rem 1rem;
+  margin: .5rem .45rem .25rem 0; background: var(--form-accent); color: #fff;
+  font: 600 .94rem/1.35 var(--sans, system-ui, sans-serif); cursor: pointer; text-decoration: none; min-height: 44px;
+}
+.intake .quiet-button { color: var(--form-accent); background: transparent; border-color: var(--form-line); }
+.intake button:disabled { opacity: .48; cursor: default; }
+.intake button:focus-visible, .intake a:focus-visible, .intake input:focus-visible, .intake select:focus-visible, .intake summary:focus-visible {
+  outline: 3px solid #c55d22; outline-offset: 3px;
+}
+.intake .desk-note { border-left: 3px solid var(--form-accent); padding: 1rem 1.3rem; background: #edf3e9; margin: 1.8rem 0 2rem; }
+.intake .desk-note p { font-size: .93rem; margin: .6rem 0; }
+.intake .desk-note a { font-size: .93rem; font-weight: 600; }
+.intake .field-help { color: var(--form-muted); font-size: .86rem; margin: .45rem 0; }
+.intake .drop { border: 1px dashed #7b8f82; border-radius: .5rem; margin: 1.3rem 0; padding: 1rem 1.2rem; background: rgba(228, 238, 224, .4); }
+.intake .drop label { margin-top: 0; }
+.intake .drop.over { outline: 3px solid var(--form-accent); outline-offset: 2px; }
+.intake .file-selection { display: flex; align-items: center; gap: .7rem; justify-content: space-between; flex-wrap: wrap; padding-top: .4rem; }
+.intake .file-selection span { font-size: .88rem; font-weight: 600; }
+.intake .destination { font-size: .88rem; color: var(--form-muted); margin: 1.5rem 0 1rem; }
+.intake .destination strong { color: var(--form-ink); }
+.intake .public-path { white-space: nowrap; }
+.intake pre { background: #e7ece6; padding: 1rem; white-space: pre-wrap; word-break: break-word; border-radius: .4rem; font-size: .82rem; line-height: 1.7; }
+.intake article, .intake section { border-top: 1px solid var(--form-line); padding: 1.4rem 0; margin: 1.4rem 0; }
+.intake .import-explainer { font-size: .93rem; }
+.intake details { border-top: 1px solid var(--form-line); padding-top: 1.1rem; scroll-margin-top: 1rem; }
+.intake summary { cursor: pointer; font-weight: 650; padding: .4rem 0; }
+.intake .error { color: #962e18; }
+.intake .muted { color: var(--form-muted); }
+.intake [hidden] { display: none !important; }
+.intake output { display: block; margin: .8rem 0; font-weight: 600; font-size: .93rem; }
+.intake output:empty { margin: 0; }
+.intake .step { font: .77rem/1.6 var(--mono, monospace); color: var(--form-accent); letter-spacing: .08em; text-transform: uppercase; }
+@media (max-width: 480px) {
+  .intake { padding-top: 1.5rem; }
+  .intake nav { margin-bottom: 2rem; }
+  .intake .submit-row button { width: 100%; }
+  .intake .desk-note { padding: 1rem; }
+}

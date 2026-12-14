@@ -6,9 +6,9 @@
 <link rel="canonical" href="https://aditya9729.github.io/robot/papers/far/">
 <link rel="stylesheet" href="/robot/assets/site.css"><link rel="stylesheet" href="./far.css">
 <script defer src="./conveyor.js"></script>
-</head><body>
+<link rel="stylesheet" href="/robot/assets/notebook.css?v=20261213"><script src="/robot/assets/reader.js?v=20261213" defer></script></head><body>
 <a class="far-skip" href="#main">Skip to lesson</a>
-<header class="topbar"><div class="barinner"><a class="brand" href="/robot/">Robot Notebook</a><nav aria-label="Notebook"><a href="/robot/">Daily brief</a><a href="/robot/#archive">Archive</a></nav></div></header>
+<header class="topbar"><div class="barinner"><a class="brand" href="/robot/">Robot Notebook</a><nav aria-label="Notebook"><a href="/robot/">Today</a><a href="/robot/#library">Papers</a><a href="/robot/concepts/">Concepts</a><a href="/robot/add/">Add paper +</a></nav></div></header>
 <main class="lesson shell far" id="main">
 <header class="far-head">
 <p class="eyebrow">Policy learning / Inference latency</p>
@@ -20,7 +20,7 @@
 
 <nav class="far-jumps" aria-label="Lesson sections"><a href="#basics">Basics</a><a href="#workbench">Conveyor lab</a><a href="#method">Method</a><a href="#experiments">Evidence</a><a href="#transfer">Robot test</a></nav>
 
-<section id="basics"><p class="eyebrow">Basics</p><h2>Where will the cup be when the command lands?</h2>
+<div class="concept-links" aria-label="Prerequisite concepts"><a href="/robot/concepts/action-chunks/">Action chunks</a><a href="/robot/concepts/latency/">Latency</a></div><section id="basics"><p class="eyebrow">Basics</p><h2>Where will the cup be when the command lands?</h2>
 <p>At exposure, the wrist camera gives you the cup's position at one instant. By the time the first command reaches the arm, that position is old. On a belt moving at constant speed, displacement in millimeters is <strong>speed (cm/s) × delay (ms) ÷ 100</strong>. At 3 cm/s, 100 ms adds 3 mm of travel. A grasp can still succeed if the policy leads the target or the fingers tolerate that offset.</p>
 <p>An <strong>action chunk</strong> is an ordered group of future commands. Predicting several commands together saves computation. Executing more of them before looking again also leaves more time for the scene to change. FAR predicts a whole chunk, executes a prefix, and uses fresh images to replan. <a href="https://arxiv.org/html/2612.07966v1#S1">§1, deployment loop ↗</a></p></section>
 

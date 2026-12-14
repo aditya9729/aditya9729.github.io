@@ -1,0 +1,15 @@
+.concept-lesson { max-width: 920px; padding-inline: 0; }
+.concept-lesson .concept-equation { background: var(--wash, #edf1e9); border-left: 3px solid var(--green); padding: 1rem; overflow-wrap: anywhere; }
+.concept-equation code { font-size: .92rem; white-space: normal; }
+.concept-experiment { background: var(--wash, #edf1e9); border: 1px solid var(--line); border-radius: 12px; padding: clamp(1rem,3vw,2rem) !important; }
+.concept-controls { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: .8rem 1.5rem; margin: 1.3rem 0; }
+.concept-controls label { font-size: .88rem; font-weight: 600; }
+.concept-controls output { display: block; color: var(--green); font-size: .82rem; font-weight: 500; }
+.concept-controls input { display: block; width: 100%; }
+#concept-diagram { display: block; width: 100%; height: 180px; }
+#concept-diagram text { font: 13px var(--sans); fill: var(--ink); }
+#concept-result { display: flex; align-items: baseline; flex-wrap: wrap; gap: .8rem 1.5rem; padding: .9rem 0; border-top: 1px solid var(--line); }
+#concept-result p { margin: 0; font-size: .86rem; }
+#concept-result strong { display: block; font: 500 1.4rem var(--mono); margin-top: .3rem; color: var(--ink); }
+.concept-lesson li { margin-block: .7rem; }
+@media(max-width:460px) { .concept-controls { grid-template-columns: 1fr; } }

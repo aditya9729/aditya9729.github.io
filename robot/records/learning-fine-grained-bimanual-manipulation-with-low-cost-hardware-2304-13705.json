@@ -23,5 +23,12 @@
   "summary": "Measure how predicting overlapping chunks of joint targets changes fine bimanual manipulation.",
   "versions": [],
   "kind": "paper",
-  "changed": "First reviewed version"
+  "changed": "First reviewed version",
+  "concepts": [
+    "action-chunks",
+    "contact"
+  ],
+  "short": "ACT / ALOHA",
+  "venue": "RSS 2023",
+  "venue_source": "https://www.roboticsproceedings.org/rss19/p016.html"
 }

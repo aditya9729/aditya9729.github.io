@@ -129,8 +129,9 @@ def draft(j,data):
     display_history=list(old.get('versions',[])) if old else []
     if old and old.get('version')!=m.get('version'):
         display_history.append({'version':old['version'],'url':BASE+'papers/'+old['slug']+'/','changed':old.get('changed','Earlier lesson')})
+    m['slug']=lesson_slug(m,old)
     (j/'preview.html').write_text(render(m,data,display_history,resources=list(known.values())))
-    setstate(j,status='review',error='',message='Review the lesson, evidence and release links before publishing.')
+    setstate(j,status='review',metadata=m,error='',message='Review the lesson, evidence and release links before publishing.')
 def generate(j):
     binary=shutil.which('codex')
     if not binary: raise ValueError('Codex CLI is unavailable. Download the private evidence packet and import reviewed lesson JSON.')
@@ -140,12 +141,36 @@ def generate(j):
     answer=re.sub(r'^\x60\x60\x60(?:json)?\s*|\s*\x60\x60\x60$','',answer)
     draft(j,json.loads(answer))
 def slugify(s): return re.sub('[^a-z0-9]+','-',s.lower()).strip('-')[:68].rstrip('-') or 'paper'
+def lesson_slug(m,old=None):
+    """Keep confirmed revisions at their URL and never claim an occupied new URL."""
+    if old:
+        slug=old['slug']
+    else:
+        title=m['title'].split(':',1)[0] if ':' in m['title'] and len(m['title'].split(':',1)[0])>=10 else m['title']
+        # Choose an identity before slugification: slugify('') intentionally returns
+        # 'paper', so using it in an `or` chain would discard the PDF fingerprint.
+        identity=m.get('arxiv')
+        if not identity:
+            digest=m.get('sha256') or (hashlib.sha256(m['source'].encode()).hexdigest() if m.get('source') else '')
+            if not re.fullmatch(r'[a-fA-F0-9]{64}',digest):
+                raise ValueError('This import has no stable source identity. Resolve the primary link or process the full PDF again before publishing.')
+            identity=digest[:12]
+        slug=slugify(title)+'-'+slugify(identity)
+    if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',slug):
+        raise ValueError('The selected title generated an invalid lesson identifier. Check the confirmed title before retrying.')
+    folder=ROOT/'papers'/slug
+    record=ROOT/'records'/f'{slug}.json'
+    if folder.is_symlink() or record.is_symlink():
+        raise ValueError('The lesson address points to a filesystem link. Restore its normal files before retrying; no lesson was replaced.')
+    if not old and (folder.exists() or record.exists()):
+        raise ValueError('This lesson address is already occupied by another entry. No lesson was replaced. Start a new import with a distinctive title, or explicitly confirm the existing paper as a revision.')
+    return slug
 def publish(j,push=True):
     s=state(j); m=s['metadata']; doc=json.loads((j/'draft.json').read_text()) if m['kind']=='paper' else None
     with LOCK:
         old=matching(ROOT,m)
-        slug=old['slug'] if old else slugify(m['title'].split(':',1)[0] if ':' in m['title'] and len(m['title'].split(':',1)[0])>=10 else m['title'])+'-'+(slugify(m.get('arxiv','')) or m.get('sha256','')[:8] or slugify(m['version']))
-        if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',slug): raise ValueError('The selected title generated an invalid lesson identifier. Check the confirmed title before retrying.')
+        slug=lesson_slug(m,old)
+        m['slug']=slug
         folder=ROOT/'papers'/slug
         rec=ROOT/'records'/f'{slug}.json'
         link=BASE+'papers/'+slug+'/'
@@ -175,7 +200,7 @@ def publish(j,push=True):
             page=render(m,doc,history,resources=resource_list(j,True)) if doc else note_html(m)
             (folder/'index.html').write_text(page)
             write(rec,record)
-            setstate(j,pending_push=True)
+            setstate(j,pending_push=True,metadata=m)
         cmd=[sys.executable, str(ROOT/'publish.py'),'library',slug]
         if OUTBOX: cmd+=['--bundle',str(OUTBOX/(j.name+'.json'))]
         elif push: cmd+=['--push']
@@ -219,8 +244,9 @@ class Handler(BaseHTTPRequestHandler):
         if not self.logged(): return self.send({'error':'Sign in using the private launch link printed by console.py.'},status=401)
         try:
             if p=='/api/session': return self.send({'ok':True})
-            if p in ('/robot/assets/site.css','/robot/owner/reading.css','/robot/owner/result.js'):
-                return self.send((ROOT/p.removeprefix('/robot/')).read_bytes(),'text/javascript' if p.endswith('.js') else 'text/css')
+            if p in ('/robot/assets/site.css','/robot/assets/notebook.css','/robot/assets/reader.js','/robot/assets/mark.svg','/robot/owner/reading.css','/robot/owner/result.js'):
+                kind={'.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml'}[Path(p).suffix]
+                return self.send((ROOT/p.removeprefix('/robot/')).read_bytes(),kind)
             bits=p.strip('/').split('/')
             if len(bits)!=3 or bits[0]!='api': raise ValueError('Unknown route.')
             j=job(bits[1])
@@ -265,6 +291,7 @@ class Handler(BaseHTTPRequestHandler):
                     m['summary']=clean(d.get('note'))
                     if not m['summary']: raise ValueError('Write a short public research note in your own words.')
                     m['title']=clean(d.get('title'))
+                    m['slug']=lesson_slug(m,matching(ROOT,m))
                     (j/'preview.html').write_text(note_html(m)); return self.send(setstate(j,status='review',metadata=m))
                 return self.send(spawn(j,'extracting',lambda:stage(j,m)))
             if op=='/api/generate' and (j/'packet.zip').exists(): return self.send(spawn(j,'generating',lambda:generate(j)))

@@ -1,0 +1,245 @@
+{
+  "metadata": {
+    "slug": "far-1",
+    "title": "FAR-1: a robotics-native omni-model",
+    "short": "Amazon FAR-1",
+    "authors": [
+      "FAR Technical Staff"
+    ],
+    "affiliation": "Amazon Frontier AI & Robotics",
+    "arxiv": "2612.06623",
+    "published": "2026-12-03",
+    "revised": "",
+    "version": "v1",
+    "source": "https://arxiv.org/abs/2612.06623v1",
+    "pdf": "https://arxiv.org/pdf/2612.06623v1",
+    "topics": [
+      "Foundation models",
+      "3D reconstruction",
+      "Tracking",
+      "Deployment"
+    ],
+    "embodiments": [
+      "Cross-embodiment",
+      "Camera system"
+    ],
+    "concepts": [
+      "camera-frames",
+      "metric-scale",
+      "latency"
+    ],
+    "summary": "Amazon’s shared perception and reasoning foundation exposes fast geometric heads and a slower reasoning path; understand what its benchmarks establish before treating it as a robot policy.",
+    "venue": "Industry technical report / arXiv preprint; conference acceptance not established",
+    "reading_minutes": 13
+  },
+  "pages": 61,
+  "lesson": {
+    "opening": [
+      "Picking the bottle nearest a shelf edge requires finding its pixels, understanding the spatial relation, and locating the grasp in three dimensions.",
+      "Amazon FAR-1 trains a shared visual representation with direct perception heads and a discrete multimodal transformer that can reason and call those heads.",
+      "The base report supports strong segmentation and calibrated multiview depth results, but does not establish a closed-loop bimanual manipulation policy."
+    ],
+    "summary": "This is Amazon FAR-1, not A Simple World Action Model (FAR): its central contribution is a shared perception/reasoning foundation with selectable inference budgets.",
+    "topics": [
+      "Foundation models",
+      "3D reconstruction",
+      "Tracking",
+      "Deployment"
+    ],
+    "embodiments": [
+      "Cross-embodiment",
+      "Camera system"
+    ],
+    "concepts": [
+      "camera-frames",
+      "metric-scale",
+      "latency"
+    ],
+    "basics": [
+      {
+        "name": "A mask is not a grasp pose",
+        "explanation": "A segmentation mask identifies image pixels. Depth and camera geometry locate those pixels in space. Object identity, camera pose, object pose and a collision-free gripper pose are different outputs.",
+        "example": "For a ray p = o + zr, o is the camera origin, r its ray direction and z its depth parameter. Estimating a bottle’s visible surface this way does not reveal the hidden handle or certify finger clearance. Appendix B.2 uses this ray geometry inside attention."
+      },
+      {
+        "name": "Direct perception versus reasoning about perception",
+        "explanation": "A direct head can delineate a named object quickly. A relational instruction may require reasoning first: which bottle is nearest the edge, rather than which pixels look bottle-like? FAR-1 can allocate extra inference to this distinction.",
+        "example": "Illustrative task: three bottles all receive valid masks, yet only one satisfies ‘nearest the shelf edge.’ Better mask boundaries alone cannot fix the wrong referent. ReasonSeg measures segmentation for descriptions requiring reasoning; it does not measure grasp success."
+      }
+    ],
+    "method_type": "other",
+    "blocks": [
+      {
+        "name": "Learn dense visual structure",
+        "phase": "Training",
+        "input": "Multiview images/video and supervision for several perception tasks.",
+        "output": "A shared approximately 1.1B-parameter encoder and modality-specific decoders.",
+        "learning": "Joint learning preserves segmentation and geometry features. Frame attention supports independent, global multiview, and causal streaming configurations.",
+        "reference": "encoder"
+      },
+      {
+        "name": "Preserve detail in discrete tokens",
+        "phase": "Training",
+        "input": "Frozen continuous visual features and reconstruction/perception targets.",
+        "output": "Discrete image, segmentation and depth representations.",
+        "learning": "The tokenizer is trained before the codebook is frozen. Image tokens use up to 64-bit binary spherical quantization; the masked bit-modeling head avoids an impractical flat vocabulary.",
+        "reference": "tokens"
+      },
+      {
+        "name": "Learn multimodal reasoning",
+        "phase": "Training",
+        "input": "Discrete modality sequences, then instruction and verifiable-reward data.",
+        "output": "A 60B mixture-of-experts transformer for multimodal generation and tool use.",
+        "learning": "Pretraining is followed by chat adaptation and GRPO. This reinforcement learning optimizes answer/perception rewards; it is not evidence of real-robot policy post-training.",
+        "reference": "training"
+      },
+      {
+        "name": "Read the current scene directly",
+        "phase": "Fast inference",
+        "input": "Images, prompts, optional calibration and previous instance embeddings.",
+        "output": "Masks, depth/normals/confidence, and camera geometry.",
+        "learning": "Fixed trained heads operate without the 60B reasoner. Segmentation reuses instance embeddings for tracking; the geometry head combines ray-aware attention with a Pairformer for camera relationships.",
+        "reference": "heads"
+      },
+      {
+        "name": "Resolve the question and call a head",
+        "phase": "Thinking inference",
+        "input": "The observation, instruction and visual tokens.",
+        "output": "Reasoned text and modality outputs through integrated decoder calls.",
+        "learning": "Fixed inference weights add the 60B reasoner to the roughly 2B perception path. The base report does not specify a controller, IK module, actuation frequency or complete perception-to-command path.",
+        "reference": "inference"
+      }
+    ],
+    "contributions": [
+      {
+        "change": "A shared foundation can expose both direct and reasoning-assisted perception",
+        "evidence": "Table 1 compares FAR-1 fast and thinking on identical reasoning-segmentation benchmarks. This tests useful inference modes, though it does not isolate each architecture component or equalize inference cost.",
+        "reference": "segmentation"
+      },
+      {
+        "change": "Discrete visual tokens need enough capacity for geometry",
+        "evidence": "In small-model ablations, only image representation changes: 16, 32, 64 and 256 bits approach continuous-feature performance as capacity increases. Depth has the largest low-bit penalty. Separately, adding image generation naively increases text/segmentation loss by 2.5%/3.0%; the final recipe keeps both changes below 0.3%.",
+        "reference": "ablation"
+      }
+    ],
+    "experiments": [
+      {
+        "question": "Does reasoning change which pixels are selected?",
+        "baseline": "FAR-1 fast uses the same model family without its full reasoning path.",
+        "constant": "ReasonSeg validation examples and gIoU scoring.",
+        "variable": "Fast versus thinking inference.",
+        "result": "gIoU increases from 14.2 to 78.6 on the table’s 0–100 scale. SAM 3 plus Gemini 2.5 Pro scores 77.0, as reported from prior work.",
+        "conditions": "Offline, zero-shot segmentation evaluation. Table 1 supplies neither confidence intervals nor matched per-example latency for these rows.",
+        "interpretation": "Semantic reasoning matters for this benchmark; the difference is not an isolated causal estimate for one component, and does not establish real-time performance.",
+        "reference": "segmentation"
+      },
+      {
+        "question": "Can one geometry model compete across input configurations?",
+        "baseline": "MVSAnywhere and DepthAnything3 are relevant geometric specialists.",
+        "constant": "The calibrated multiview-stereo evaluation with 2–8 images.",
+        "variable": "Geometry predictor.",
+        "result": "AbsRel: FAR-1 0.020, MVSAnywhere 0.034, DepthAnything3 0.040. In monocular depth FAR-1’s 0.099 trails UniK3D’s 0.087.",
+        "conditions": "Table 4 aggregates offline benchmark results; Appendix C.2 gives dataset protocols. AbsRel is dimensionless, not millimeters. Stereo uses a different metric, disparity EPE.",
+        "interpretation": "The contribution is broad geometric competence, especially multiview prediction. The paper does not show universal superiority or object 6D pose-tracking accuracy.",
+        "reference": "geometry"
+      }
+    ],
+    "interaction": {
+      "mode": "select",
+      "kind": "reported",
+      "question": "Predict: does spending inference on reasoning change the selected mask?",
+      "variable": "FAR-1 inference mode",
+      "metric": "ReasonSeg validation gIoU — higher is better",
+      "unit": "points on a 0–100 scale",
+      "points": [
+        {
+          "condition": "Fast — direct perception heads",
+          "value": 14.2
+        },
+        {
+          "condition": "Thinking — includes multimodal reasoning",
+          "value": 78.6
+        }
+      ],
+      "interpretation": "These are author-reported aggregate measurements, not fabricated masks or predictions for a particular robot scene. gIoU measures mask overlap, not task completion. Extra compute changes the inference procedure; Table 1 does not pair these scores with latency measurements, so no speed–accuracy curve can be inferred.",
+      "reference": "segmentation"
+    },
+    "conclusion": "The authors present FAR-1 as a foundation for robotics, with specialist-level capabilities across several perception tasks and a reasoning path that improves difficult grounding.",
+    "limitation": "Robot actions appear among supported modalities, but the base report demonstrates perception and qualitative world generation rather than closed-loop manipulation success. Private training infrastructure and unavailable public weights prevent reproducing the full model from this lesson.",
+    "future": "Section 5 explicitly proposes demonstrating locomotion, navigation and manipulation applications in future work. This lesson scopes its conclusions to the base-model report, rather than combining separate downstream publications.",
+    "followup": "Ours: test whether improved relational grounding still improves grasp target selection after calibration, timestamp error and occlusion are included.",
+    "transfer": "Use the architecture as a perception interface: instance identities, masks, depth and confidence feed a wheeled bimanual planner. Do not substitute camera-pose estimates for object poses.",
+    "assumption": "Camera models, synchronization and geometric conditioning must match the deployed head/wrist setup; fisheye performance and persistent object identity through long occlusions require separate validation.",
+    "test": "Ours: record static, calibrated multiview scenes with several similar objects and relational instructions. Evaluate fast and reasoning-assisted target selection offline before commanding a gripper.",
+    "baseline": "A public segmentation-plus-depth pipeline with a separate relational selector, using identical images. A direct FAR-1 comparison requires actual access; no public implementation or weights were verified.",
+    "measurement": "Target identity accuracy, mask overlap, independently checked 3D target error in millimeters, and camera-to-planner p50/p95 latency. Keep inference time distinct from command and actuator delay.",
+    "abandon": "Reject the added reasoning path if it increases delay without reducing wrong-target or out-of-tolerance 3D selections under the same scene protocol.",
+    "citations": [
+      {
+        "label": "encoder",
+        "location": "§2 and §2.1: model components and shared vision encoder",
+        "page": 4
+      },
+      {
+        "label": "tokens",
+        "location": "§2.2: discrete any-to-any representations and bit modeling",
+        "page": 5
+      },
+      {
+        "label": "training",
+        "location": "§3: staged training, instruction tuning and reinforcement learning",
+        "page": 9
+      },
+      {
+        "label": "heads",
+        "location": "§2.3.2–2.3.3, Figure 3: tracking prompts and geometry decoder",
+        "page": 7
+      },
+      {
+        "label": "inference",
+        "location": "§3 inference considerations and multimodal post-training",
+        "page": 10
+      },
+      {
+        "label": "segmentation",
+        "location": "Table 1: ReasonSeg and RefCOCOg, fast versus thinking",
+        "page": 11
+      },
+      {
+        "label": "geometry",
+        "location": "§4.2.1, Table 4: metric depth across input configurations",
+        "page": 14
+      },
+      {
+        "label": "ablation",
+        "location": "§4.7.2–4.7.3, Figures 10–11: bit capacity and joint objectives",
+        "page": 23
+      },
+      {
+        "label": "ray-attention",
+        "location": "Appendix B.2: 3D rotary position encoding and ray geometry",
+        "page": 31
+      },
+      {
+        "label": "future-work",
+        "location": "§5: scope and future robotic applications",
+        "page": 23
+      }
+    ],
+    "resources": [
+      {
+        "label": "Versioned base-model technical report",
+        "url": "https://arxiv.org/abs/2612.06623v1",
+        "kind": "paper",
+        "status": "First submitted December 3, 2026; report and project dated December 4"
+      },
+      {
+        "label": "Amazon FAR base-model project",
+        "url": "https://far.amazon/blog/far-1-base/",
+        "kind": "project",
+        "status": "Official research description; public code and weights not verified available"
+      }
+    ],
+    "changed": "First reviewed version, v1. ArXiv submission December 3 is distinct from the December 4 report/project date. This is not the unrelated conveyor FAR paper."
+  }
+}

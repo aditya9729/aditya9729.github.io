@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-13",
+  "label": "Notebook reading edition",
+  "brief_heading": "Five papers to build from",
+  "reason": "Atlas turns predicting a new camera view into a lesson in geometry—and shows exactly why a convincing image still needs a metric-scale check.",
+  "note": "A reading selection for the expanded notebook. Research dates and revisions are listed separately. Earlier selections return here for their lessons and experiments.",
+  "items": [
+    {
+      "slug": "atlas",
+      "problem": "Generate a missing camera view while preserving the structure constrained by observed views.",
+      "result": "With one input view, scale anchors reduce mean absolute log₂ scale error from 0.788 to 0.0682 in Table 7.",
+      "limitation": "Camera poses are supplied. The depth benchmark rescales scenes, so its accuracy alone cannot certify metric grasp geometry.",
+      "open": "camera rays, scale grounding, and an anchor-on/anchor-off evidence comparison.",
+      "change": "Added to this library December 13 · original v1 report",
+      "paper": {
+        "title": "Atlas: Autoregressive View Synthesis from Reconstruction to Generation",
+        "short": "Atlas",
+        "affiliation": "World Labs",
+        "version": "v1",
+        "published": "2026-12-08",
+        "revised": "",
+        "source": "https://arxiv.org/abs/2612.12474v1",
+        "topics": [
+          "3D reconstruction",
+          "Digital twins",
+          "World models"
+        ]
+      }
+    },
+    {
+      "slug": "pixel-umi",
+      "problem": "Turn a human grasp into a coordinated robot posture that accounts for scene obstacles.",
+      "result": "The authors report 87.0% mean difficulty-weighted task progress across five physical tasks.",
+      "limitation": "Partial stages receive credit. Two tasks use robot correction data.",
+      "open": "an interactive reachability experiment and the controller-delay interface.",
+      "change": "Earlier work worth reading · source version unchanged",
+      "paper": {
+        "title": "Pixel-UMI: Learning Environment-Aware Whole-Body Manipulation from Sensorized Human Demonstrations",
+        "short": "Pixel-UMI",
+        "affiliation": "Carnegie Mellon University",
+        "version": "v1",
+        "published": "2026-11-02",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2611.03647",
+        "topics": [
+          "UMI & retargeting",
+          "Whole-body control"
+        ]
+      }
+    },
+    {
+      "slug": "r-hdlo",
+      "problem": "Predict hose behavior across uncertain mechanics using several simulation formulations.",
+      "result": "Physical routing averages 62.5%, comprising 3/12 successes on one goal and 12/12 on another.",
+      "limitation": "Ideal simulated grasps and settled-state observations leave contact and control transfer gaps.",
+      "open": "solver assumptions, mechanics adaptation, and a measured physical prediction-error comparison.",
+      "change": "Expanded notebook explanation December 13 · paper remains v1",
+      "paper": {
+        "title": "R-HDLO: Routing Hoses and Tubing Using Learned Predictive Dynamics for Hollow Deformable Linear Objects",
+        "short": "R-HDLO",
+        "affiliation": "UC Berkeley · Carnegie Mellon · Samsung Research America",
+        "version": "v1",
+        "published": "2026-12-07",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.11634",
+        "topics": [
+          "Deformable simulation",
+          "Sim2real",
+          "Bimanual manipulation"
+        ]
+      }
+    },
+    {
+      "slug": "far-1",
+      "problem": "Combine fast visual prediction with reasoning that can call segmentation and geometry tools.",
+      "result": "On calibrated 2–8-view depth, FAR-1 scores 0.020 AbsRel against 0.034 for MVSAnywhere.",
+      "limitation": "The base report’s visual rollouts supply qualitative evidence. A closed-loop bimanual success rate remains unestablished.",
+      "open": "the fast and thinking branches, and a segmentation evidence explorer.",
+      "change": "Added to this library December 13 · original base-model report",
+      "paper": {
+        "title": "FAR-1: a robotics-native omni-model",
+        "short": "FAR-1 · Amazon",
+        "affiliation": "Amazon Frontier AI & Robotics",
+        "version": "v1",
+        "published": "2026-12-03",
+        "revised": "",
+        "source": "https://arxiv.org/abs/2612.06623v1",
+        "topics": [
+          "Foundation models",
+          "3D reconstruction",
+          "Tracking",
+          "Deployment"
+        ]
+      }
+    },
+    {
+      "slug": "far",
+      "problem": "Make an action policy respond before its target moves away.",
+      "result": "At 6 cm/s on the physical conveyor, FAR succeeds in 12/20 grasps against 0/20 for each reported baseline.",
+      "limitation": "The comparison changes the policy and its latency together. Reported model latency excludes external I/O.",
+      "open": "a conveyor timing experiment with separate model and sensing/command delays.",
+      "change": "Earlier work worth reading · source version unchanged",
+      "paper": {
+        "title": "A Simple World Action Model",
+        "short": "FAR · A Simple WAM",
+        "affiliation": "UC San Diego and Adobe Research",
+        "version": "v1",
+        "published": "2026-12-04",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.07966",
+        "topics": [
+          "Policy learning",
+          "Inference latency"
+        ]
+      }
+    }
+  ],
+  "method": "Hold out a calibrated wrist view of a stationary box. Compare Atlas with RGBD reprojection using identical inputs, then measure grasp-edge displacement in pixels and depth error in millimeters without rescaling. Evaluate visible and newly revealed surfaces separately. Reject geometry that exceeds the measured gripper-clearance margin. This is our proposed experiment."
+}

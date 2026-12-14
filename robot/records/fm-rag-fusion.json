@@ -22,5 +22,10 @@
   "embodiments": [
     "Mobile robot"
   ],
-  "summary": "Keep object identity, geometry and room hierarchy consistent after pose-graph correction."
+  "summary": "Keep object identity, geometry and room hierarchy consistent after pose-graph correction.",
+  "concepts": [
+    "scene-memory",
+    "camera-frames"
+  ],
+  "venue": "arXiv preprint · v1"
 }

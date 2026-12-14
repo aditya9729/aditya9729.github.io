@@ -1,3 +1,71 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Bring a paper into the robotics research notebook."><title>Add paper · Robotics Notebook</title><link rel="stylesheet" href="/robot/assets/site.css"><link rel="stylesheet" href="/robot/owner/form.css"><script defer src="add.js"></script></head><body><main class="intake"><nav><a href="/robot/">← Robotics Notebook</a> &nbsp; / &nbsp; <a href="/robot/#library">Library</a></nav><h1>Add a paper</h1><p>Bring a paper into the library, even on a day when it falls outside the brief.</p><section><label for="source">Paper, project or post</label><input id="source" placeholder="arXiv ID or a primary-source URL" autocomplete="off"><div class="drop" id="drop"><label for="pdf">Or drop a PDF</label><input type="file" id="pdf" accept="application/pdf,.pdf"><span id="fileName" aria-live="polite"></span></div><p id="destination">Destination: your private owner console on this computer. The PDF stays outside GitHub. Only the reviewed lesson and its citations are published.</p><button type="button" id="go" aria-describedby="destination">Continue to owner desk ↗</button><output id="status" role="status" aria-live="polite"></output></section><details id="setup"><summary>Start the owner desk on this computer</summary><p>Run these commands in your checkout of the Pages repository. The console prints a private sign-in link and opens it in your browser. Return here in the same browser to transfer the source.</p><pre>python3 -m venv ~/.local/share/robot-notebook/venv
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Add an arXiv paper, PDF or research link to your robotics notebook, with full-paper review before publication.">
+  <meta name="theme-color" content="#f8f8f2">
+  <link rel="canonical" href="https://aditya9729.github.io/robot/add/">
+  <link rel="icon" href="/robot/assets/mark.svg">
+  <title>Add a paper · Robot Notebook</title>
+  <link rel="stylesheet" href="/robot/assets/site.css">
+  <link rel="stylesheet" href="/robot/owner/form.css">
+  <script defer src="add.js"></script>
+<link rel="stylesheet" href="/robot/assets/notebook.css?v=20261213"></head>
+<body><header class="topbar"><div class="barinner"><a class="brand" href="/robot/">Robot Notebook</a><nav aria-label="Notebook"><a href="/robot/">Today</a><a href="/robot/#library">Papers</a><a href="/robot/concepts/">Concepts</a><a href="/robot/add/">Add paper +</a></nav></div></header>
+  <a class="skip" href="#main">Skip to content</a>
+  <main class="intake add-paper" id="main">
+    <nav aria-label="Notebook"><a href="/robot/">← Robot Notebook</a><a href="/robot/#library">Paper library</a></nav>
+    <header>
+      <h1>Add a paper</h1>
+      <p class="intake-lede">Something worth understanding belongs in your library. Bring the source, review the lesson, and publish a permanent link.</p>
+    </header>
+
+    <aside class="desk-note" aria-labelledby="desk-title">
+      <h2 id="desk-title">Use the owner desk on your computer</h2>
+      <p>Imports run in a private desk on the same computer and browser as this page. Start it once, then send a paper here. Reading on your phone? Copy the source link and open the desk on your computer.</p>
+      <a href="#setup" id="setupLink">Set up the owner desk →</a>
+    </aside>
+
+    <form id="paperForm" novalidate>
+      <label for="source">Paper, project or post</label>
+      <input id="source" name="source" type="text" placeholder="arXiv ID or https://…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="sourceHelp">
+      <p id="sourceHelp" class="field-help">Accepts arXiv abs, HTML or PDF links, a lab or project page, and public X posts.</p>
+      <button type="button" class="quiet-button" id="copySource" disabled>Copy source link</button>
+
+      <div class="drop" id="drop">
+        <label for="pdf">Or choose a PDF</label>
+        <p class="field-help">Drop or paste one full-text PDF. Up to 60 MiB.</p>
+        <input type="file" id="pdf" accept="application/pdf,.pdf">
+        <div class="file-selection" id="fileSelection" hidden>
+          <span id="fileName"></span>
+          <button type="button" class="quiet-button" id="removeFile">Remove</button>
+        </div>
+      </div>
+
+      <p id="destination" class="destination"><strong>Processing destination</strong> Your private owner desk on this computer. After you review the result, the lesson and its source citations are published at <span class="public-path">aditya9729.github.io/robot/</span>. Original PDFs stay in the private import folder.</p>
+      <div class="submit-row"><button type="submit" id="go" aria-describedby="destination">Continue to owner desk ↗</button></div>
+      <output id="status" role="status" aria-live="polite" aria-atomic="true"></output>
+      <noscript><p>Enable JavaScript to transfer a source, or start the owner desk below and submit it directly there.</p></noscript>
+    </form>
+
+    <section class="import-explainer" aria-labelledby="next-title">
+      <h2 id="next-title">What happens next</h2>
+      <p>The desk resolves the paper and asks you to confirm its title, authors and version. It processes the full text and figures, then opens the lesson for review. Existing versions return you to their lesson. Revisions keep an accessible history.</p>
+      <p>When a post cites several papers, choose the source you want. An inaccessible post or an unreadable PDF gives you a recovery step.</p>
+    </section>
+
+    <details id="setup">
+      <summary>Start the owner desk</summary>
+      <p>In an up-to-date checkout of <a href="https://github.com/aditya9729/aditya9729.github.io">the portfolio repository</a>, run these commands from its root.</p>
+      <pre id="setupCommands">python3 -m venv ~/.local/share/robot-notebook/venv
 ~/.local/share/robot-notebook/venv/bin/pip install -r robot/owner/requirements.txt
-~/.local/share/robot-notebook/venv/bin/python robot/owner/console.py</pre><p>Use an authenticated Git checkout with push access. For automatic writing, sign in with the Codex CLI. You can also give the private evidence packet to your own research editor, then import their reviewed lesson JSON.</p><p><a href="https://github.com/aditya9729/aditya9729.github.io/tree/main/robot/owner">Owner workflow and publishing instructions</a></p><p><a href="https://github.com/aditya9729/aditya9729.github.io/blob/main/robot/owner/README.md">Owner guide, publication options and recovery steps ↗</a></p></details></main></body></html>
+~/.local/share/robot-notebook/venv/bin/python robot/owner/console.py</pre>
+      <button type="button" class="quiet-button" id="copyCommands">Copy commands</button>
+      <p>The desk opens a private sign-in link. Keep it running, sign in, then return here in the same browser. Git push access is required to publish. You can submit directly in the private desk if your browser blocks the handoff.</p>
+      <p>For automatic writing, sign in with the Codex CLI. The desk also accepts a reviewed lesson from an authenticated research editor using its full-text evidence packet.</p>
+      <p><a href="https://github.com/aditya9729/aditya9729.github.io/blob/main/robot/owner/README.md">Owner guide, publication options and recovery →</a></p>
+    </details>
+  </main>
+</body>
+</html>

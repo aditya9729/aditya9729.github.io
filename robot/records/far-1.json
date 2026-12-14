@@ -1,0 +1,35 @@
+{
+  "slug": "far-1",
+  "title": "FAR-1: a robotics-native omni-model",
+  "short": "FAR-1 · Amazon",
+  "authors": [
+    "FAR Technical Staff"
+  ],
+  "affiliation": "Amazon Frontier AI & Robotics",
+  "arxiv": "2612.06623",
+  "published": "2026-12-03",
+  "revised": "",
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.06623v1",
+  "pdf": "https://arxiv.org/pdf/2612.06623v1",
+  "topics": [
+    "Foundation models",
+    "3D reconstruction",
+    "Tracking",
+    "Deployment"
+  ],
+  "embodiments": [
+    "Cross-embodiment",
+    "Camera system"
+  ],
+  "concepts": [
+    "camera-frames",
+    "metric-scale",
+    "latency"
+  ],
+  "summary": "Amazon’s shared perception and reasoning foundation exposes fast geometric heads and a slower reasoning path; understand what its benchmarks establish before treating it as a robot policy.",
+  "venue": "Industry technical report / arXiv preprint; conference acceptance not established",
+  "reading_minutes": 13,
+  "lesson_updated": "2026-12-13",
+  "changed": "First reviewed version, v1. ArXiv submission December 3 is distinct from the December 4 report/project date. This is not the unrelated conveyor FAR paper."
+}

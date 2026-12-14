@@ -1,0 +1,236 @@
+{
+  "metadata": {
+    "slug": "atlas",
+    "title": "Atlas: Autoregressive View Synthesis from Reconstruction to Generation",
+    "short": "Atlas",
+    "authors": [
+      "Atlas Team"
+    ],
+    "affiliation": "World Labs",
+    "arxiv": "2612.12474",
+    "published": "2026-12-08",
+    "revised": "",
+    "version": "v1",
+    "source": "https://arxiv.org/abs/2612.12474v1",
+    "pdf": "https://arxiv.org/pdf/2612.12474v1",
+    "topics": [
+      "3D reconstruction",
+      "Digital twins",
+      "World models"
+    ],
+    "embodiments": [
+      "Camera system",
+      "Cross-embodiment"
+    ],
+    "concepts": [
+      "camera-frames",
+      "metric-scale"
+    ],
+    "summary": "A posed-view generator that becomes a reconstruction model as observations constrain it; learn why camera rays and scale anchors matter more than plausible appearance.",
+    "venue": "Technical report / arXiv preprint; conference acceptance not established",
+    "reading_minutes": 13
+  },
+  "pages": 73,
+  "lesson": {
+    "opening": [
+      "When a wrist camera moves behind a box, one image cannot tell the robot whether the hidden surface is real, guessed, or even at the right scale.",
+      "Atlas generates each new view from previous observed and generated views, with explicit camera-ray geometry and optional depth anchors to constrain the world.",
+      "Its strongest robotics-relevant evidence separates improved scale-aligned depth prediction from a distinct experiment showing that anchors reduce single-view scale error."
+    ],
+    "summary": "World Labs turns autoregressive view synthesis into a common foundation for generation and reconstruction, while leaving pose estimation and physical validity to other systems.",
+    "topics": [
+      "3D reconstruction",
+      "Digital twins",
+      "World models"
+    ],
+    "embodiments": [
+      "Camera system",
+      "Cross-embodiment"
+    ],
+    "concepts": [
+      "camera-frames",
+      "metric-scale"
+    ],
+    "basics": [
+      {
+        "name": "A picture constrains a ray, not a distance",
+        "explanation": "A pixel says which direction light arrived from. A small nearby box and a larger distant box can occupy the same pixels. A calibrated moving camera supplies parallax; a measured depth anchor supplies an explicit distance constraint.",
+        "example": "Illustrative example: doubling both a box’s width and its camera distance preserves its angular width. A robot needs the correct centimeters for collision checking, even when both renderings look convincing. Atlas’s anchors pair a selected pixel with its log z-depth (§3.2)."
+      },
+      {
+        "name": "Denoising time is not scene time",
+        "explanation": "Atlas first corrupts a target image representation with noise, then learns to recover it using previous views. The denoising variable t describes noise level; the frame’s timestamp describes when the scene was observed.",
+        "example": "In zₜ = (1 − t)x + tε, x is the clean image latent and ε is noise. At t = 1 the input is noise; at t = 0 it is the image. Neither endpoint says that a cup moved for one second (§3.1)."
+      }
+    ],
+    "method_type": "other",
+    "blocks": [
+      {
+        "name": "Teach clean history and noisy targets",
+        "phase": "Pretraining",
+        "input": "Text, images, posed video and a noisy copy of each target block.",
+        "output": "A denoiser conditioned on clean preceding blocks.",
+        "learning": "The 14B transformer learns with double-sequence teacher forcing. Block-causal attention matches the clean history cached at inference.",
+        "reference": "autoregression"
+      },
+      {
+        "name": "Put attention in camera-ray frames",
+        "phase": "View synthesis",
+        "input": "Patch features, supplied camera poses and intrinsics, optional timestamps and scale anchors.",
+        "output": "Geometry-conditioned attention through RICE.",
+        "learning": "Ray-aligned transforms Tᵢ are geometric inputs; attention uses relative Tᵢ⁻¹Tⱼ. A shared world-frame transform cancels, so changing the coordinate origin changes no relative geometry. Native distorted-camera rays are supported.",
+        "reference": "rice"
+      },
+      {
+        "name": "Generate one posed view",
+        "phase": "View synthesis",
+        "input": "The desired camera and timestamp, noise, and cached preceding views.",
+        "output": "One synthesized frame, then its features as context for later frames.",
+        "learning": "The learned rectified-flow denoiser operates within each frame; autoregression operates across frames. Hierarchical view ordering stretches coverage beyond one context window.",
+        "reference": "rollouts"
+      },
+      {
+        "name": "Adapt the prior to explicit 3D",
+        "phase": "Depth post-training",
+        "input": "Posed sequences with depth supervision.",
+        "output": "Atlas-3D depth predictions and per-pixel Gaussian splats.",
+        "learning": "A learned dense head predicts depth; a Gaussian branch predicts rendering attributes. These representations encode visible geometry and appearance, not mass, stiffness, or contact laws.",
+        "reference": "depth-method"
+      },
+      {
+        "name": "Audit before using geometry",
+        "phase": "Robotics integration — our proposal",
+        "input": "Predicted geometry plus independently calibrated and measured held-out views.",
+        "output": "Accepted geometry or a request for another observation.",
+        "learning": "This verification stage is ours. The paper supplies no robot controller, IK, collision-certified mesh, or policy execution rate; a separate robotics stack must provide them.",
+        "reference": "limitations"
+      }
+    ],
+    "contributions": [
+      {
+        "change": "Camera geometry is part of attention, not just an appended pose vector",
+        "evidence": "Matched 5B-model ablations compare RICE with PRoPE: rotation error falls from 9.09° to 6.29°, translation error from 0.0219 to 0.0125, and LPIPS from 0.416 to 0.391. This supports the encoding under the tested training budget; translation is not a millimeter grasp-error measurement.",
+        "reference": "rice-ablation"
+      },
+      {
+        "change": "View generation supplies useful depth pretraining",
+        "evidence": "After the same depth-training stage, 5B variants achieve AbsRel 0.136 from scratch, 0.0877 after text-to-image pretraining, and 0.0630 after additional novel-view synthesis. The controlled comparison supports the extra training stage, not a claim that appearance guarantees physics.",
+        "reference": "pretrain-ablation"
+      }
+    ],
+    "experiments": [
+      {
+        "question": "Does a depth anchor resolve single-view scale ambiguity?",
+        "baseline": "Atlas trained without anchors isolates the missing scale constraint.",
+        "constant": "One input view and the DL3DV evaluation protocol.",
+        "variable": "Whether training and conditioning include scale anchors.",
+        "result": "Scale error decreases from 0.788 to 0.0682; LPIPS decreases from 0.472 to 0.339.",
+        "conditions": "Table 7 rescales scenes from 0.25× to 4×. Error is mean |log₂ ŝ|, where ŝ is estimated/requested camera-distance scale. No confidence intervals are supplied in this table.",
+        "interpretation": "Anchors constrain scale. They do not prove that every surface is accurate or collision-safe.",
+        "reference": "anchors"
+      },
+      {
+        "question": "Is the resulting depth competitive with specialist reconstruction models?",
+        "baseline": "π3X and DepthAnything3 use the same ground-truth-pose condition.",
+        "constant": "The same 512×512 frames, valid depth pixels and per-scene median-scale alignment.",
+        "variable": "The reconstruction model.",
+        "result": "Mean AbsRel over seven datasets: Atlas-3D 0.0255, π3X 0.0291, DepthAnything3 0.0398.",
+        "conditions": "Offline benchmark images; 14–76 frames per ETH3D scene and at most 48 elsewhere. Table 2 gives dataset results, not robot trials or error bars.",
+        "interpretation": "This establishes relative depth quality after alignment. It cannot establish absolute metric scale because evaluation explicitly adjusts that scale.",
+        "reference": "depth-results"
+      }
+    ],
+    "interaction": {
+      "mode": "select",
+      "kind": "reported",
+      "question": "Predict: how much does an anchor help when there is only one view?",
+      "variable": "Single-view scale-anchor condition",
+      "metric": "Mean absolute log₂ scale error — lower is better",
+      "unit": "dimensionless",
+      "points": [
+        {
+          "condition": "Without scale anchors",
+          "value": 0.788
+        },
+        {
+          "condition": "With scale anchors",
+          "value": 0.0682
+        }
+      ],
+      "interpretation": "Author-reported DL3DV aggregates from Table 7. Error 1 means a factor-of-two scale mismatch in either direction. These are measured conditions, not a continuous law or robot success probabilities. With four views, the corresponding errors are already 0.0221 and 0.0195: parallax substantially constrains scale before adding anchors.",
+      "reference": "anchors"
+    },
+    "conclusion": "The authors conclude that posed-view synthesis can unify reconstruction and generation, and its learned prior can improve explicit depth reconstruction.",
+    "limitation": "Atlas consumes camera poses rather than predicting them. Generated hidden surfaces can be plausible guesses; long autoregressive rollouts drift, and high-frame-rate video flickers.",
+    "future": "The paper identifies drift, flicker and further compute/data scaling as open directions, without a robot-validation plan. The official December 8 project announcement plans code and weights for early 2027; it is not a current open release.",
+    "followup": "Ours: test whether another real view improves collision geometry more than several generated views under an equal inference budget.",
+    "transfer": "A calibrated head/wrist camera system could use the ray encoding and scale-anchor interface to propose unseen viewpoints or augment scene reconstruction.",
+    "assumption": "Accurate poses and distortion models may fail during moving-base capture; temporal misalignment must not be mistaken for scene geometry.",
+    "test": "Ours: capture one static tabletop object from held-out calibrated views. Compare one versus four observed views with independently measured depth anchors. Use hosted capabilities only where the necessary controls are exposed.",
+    "baseline": "An available geometric reconstruction baseline using identical views and camera calibration; do not compare against a deliberately uncalibrated baseline.",
+    "measurement": "Held-out depth error in millimeters, reprojection error in pixels, and missed occupied volume against an independent depth scan; report appearance separately.",
+    "abandon": "Reject generated geometry for collision checking if it improves visual similarity but fails the gripper-clearance tolerance or creates false free space.",
+    "citations": [
+      {
+        "label": "autoregression",
+        "location": "§3.1, Equation 1 and Figure 3: autoregressive denoising and teacher forcing",
+        "page": 3
+      },
+      {
+        "label": "rollouts",
+        "location": "Figure 4: hierarchical and bit-reversal view-generation ordering",
+        "page": 4
+      },
+      {
+        "label": "rice",
+        "location": "§3.2, Figure 5: RICE camera encoding and scale anchors",
+        "page": 4
+      },
+      {
+        "label": "depth-method",
+        "location": "§3.3: post-training for depth and Gaussian splats",
+        "page": 4
+      },
+      {
+        "label": "rice-ablation",
+        "location": "§4.4, Table 6: camera-encoding ablation",
+        "page": 8
+      },
+      {
+        "label": "pretrain-ablation",
+        "location": "Figure 8: depth pretraining ablation",
+        "page": 6
+      },
+      {
+        "label": "anchors",
+        "location": "Table 7 and scale-error definition: one versus four views",
+        "page": 9
+      },
+      {
+        "label": "depth-results",
+        "location": "§4.3, Table 2 and evaluation setup: median-scale-aligned depth",
+        "page": 6
+      },
+      {
+        "label": "limitations",
+        "location": "Limitations and conclusion: drift, flicker and input camera poses",
+        "page": 9
+      }
+    ],
+    "resources": [
+      {
+        "label": "Versioned technical report",
+        "url": "https://arxiv.org/abs/2612.12474v1",
+        "kind": "paper",
+        "status": "v1 submitted December 8, 2026; no conference acceptance verified"
+      },
+      {
+        "label": "World Labs project and availability statement",
+        "url": "https://worldlabs.ai/blog/atlas-paper",
+        "kind": "project",
+        "status": "Hosted apps/API announced available; code and weights planned for early 2027, not verified released"
+      }
+    ],
+    "changed": "First reviewed version, v1. The technical report was submitted December 8, 2026; the earlier hosted product release is a distinct event."
+  }
+}

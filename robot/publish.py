@@ -58,9 +58,9 @@ def records():
 
 def shell(title, route, body, script=""):
     return f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f8f2"><title>{esc(title)} · Robot Notebook</title><link rel="canonical" href="{PUBLIC}{route}"><link rel="icon" href="/robot/assets/mark.svg"><link rel="stylesheet" href="/robot/assets/site.css">{script}</head>
-<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><div class="barinner"><a class="brand" href="/robot/">Robot Notebook</a><nav aria-label="Notebook"><a href="/robot/">Daily brief</a><a href="/robot/#library">Archive</a><a href="/robot/add/">Add paper</a></nav></div></header>
-<main class="shell" id="main">{body}</main><footer class="footer"><div class="shell"><a href="/notebook.html">Aditya Gudal’s research portfolio</a> · <a href="/robot/">Robot Notebook</a></div></footer></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f6f1"><meta name="description" content="A robotics engineering notebook. Understand the method, inspect the evidence, and leave with an experiment."><title>{esc(title)} · Robot Notebook</title><link rel="canonical" href="{PUBLIC}{route}"><link rel="icon" href="/robot/assets/mark.svg"><link rel="stylesheet" href="/robot/assets/site.css">{script}<link rel="stylesheet" href="/robot/assets/notebook.css?v=20261213"></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><div class="barinner"><a class="brand" href="/robot/">Robot Notebook</a><nav aria-label="Notebook"><a href="/robot/">Today</a><a href="/robot/#library">Papers</a><a href="/robot/concepts/">Concepts</a><a href="/robot/add/">Add paper +</a></nav></div></header>
+<main class="shell" id="main">{body}</main><footer class="footer"><div class="shell"><span>Read the method. Check the evidence. Try an experiment.</span><a href="/notebook.html">Aditya Gudal’s research portfolio ↗</a></div></footer></body></html>
 """
 
 def datename(value):
@@ -120,6 +120,8 @@ def brief(edition,catalog,home=False):
     mast = f'<div class="mastline"><p class="stamp">{esc(label)}</p><time class="stamp" datetime="{day}">{esc(datename(day))} · New York</time></div>'
     if lead["slug"]=="pixel-umi":
         art = '<figure class="plate"><div class="plate-label"><span>PIXEL-UMI</span><span>PLAN VIEW</span></div><img width="480" height="260" src="/robot/assets/reach-plate.svg" alt="Two robot arm links intersect an obstacle even though the target wrist path clears it."><figcaption>Illustrative geometry · A clear wrist path can still put an elbow through the scene.</figcaption></figure>'
+    elif lead["slug"] == "atlas":
+        art = '<figure class="plate atlas-plate"><div class="plate-label"><span>ATLAS · CAMERA GEOMETRY</span><span>ILLUSTRATIVE</span></div><img width="520" height="310" src="/robot/assets/atlas-views.svg" alt="Two observed views constrain a box, while Atlas predicts a third view from a requested camera pose."><figcaption>A new viewpoint has to agree with the geometry in the views you already have.</figcaption></figure>'
     else:
         art = f'<figure class="plate metric"><div class="plate-label"><span>REPORTED EVIDENCE</span></div><blockquote class="lede">{esc(lead["result"])}</blockquote><figcaption>{esc(paper["title"])}</figcaption></figure>'
     hero = f'<section class="hero"><div><p class="eyebrow">Today’s best paper to understand</p><h1>{esc(paper.get("short") or paper["title"])}</h1><p class="lede">{esc(edition["reason"])}</p><div class="links"><a class="button" href="{url}">Open the lesson →</a><a href="#brief">Read the brief ↓</a></div></div>{art}</section>'
@@ -133,18 +135,80 @@ def brief(edition,catalog,home=False):
         if item.get("change"): info.append(item["change"])
         rows.append(f'<li class="entry"><span class="rank" aria-hidden="true">{i:02}</span><article><h3><a href="{lesson_link(item,catalog)}">{esc(rec["title"])}</a></h3><p>{esc(item["problem"])}</p><p><b>Evidence.</b> {esc(item["result"])}</p><p><b>Limit.</b> {esc(item["limitation"])}</p><p><b>Open it for</b> {esc(item["open"])}</p><p class="meta">{esc(" · ".join(info))}</p></article></li>')
     note = f'<p class="muted">{esc(edition["note"])}</p>' if edition.get("note") else ''
-    return mast+hero+f'<section class="sectionline" id="brief"><h2>Ranked daily brief</h2>{note}<ol class="entries">{"".join(rows)}</ol></section><aside class="try"><h3>One method worth testing</h3><p>{esc(edition["method"])}</p><a href="/robot/editions/{day}/">Permanent edition link ↗</a></aside>'
+    overview = (f'<div class="library-overview"><span>{len(catalog)} papers in the library</span><a href="/robot/concepts/">Learn the prerequisite concepts ↗</a><a href="/robot/#library">Find your next paper ↓</a></div>' if home else '')
+    brief_heading = edition.get('brief_heading', 'Ranked daily brief')
+    return mast+hero+overview+f'<section class="sectionline" id="brief"><h2>{esc(brief_heading)}</h2>{note}<ol class="entries">{"".join(rows)}</ol></section><aside class="try"><p class="eyebrow">From reading to implementation</p><h3>One method worth testing</h3><p>{esc(edition["method"])}</p><a href="/robot/editions/{day}/">Permanent edition link ↗</a></aside>'
 
 def library(catalog, editions):
     def options(key):
         values=sorted({v for row in catalog.values() for v in row[key]},key=str.casefold)
         return ''.join(f'<option>{esc(v)}</option>' for v in values)
-    cards=[]
-    for rec in sorted(catalog.values(),key=lambda r:r.get("revised") or r.get("published") or "",reverse=True):
-        search=' '.join([rec["title"],rec["slug"],rec.get("arxiv") or "",rec.get("summary",""),*rec["authors"],*rec["topics"],*rec["embodiments"]]).lower()
-        cards.append(f'<article class="paper" data-paper data-search="{esc(search)}" data-topics="{esc(json.dumps(rec["topics"]))}" data-embodiments="{esc(json.dumps(rec["embodiments"]))}"><p class="meta">{esc(" / ".join(rec["topics"]))}</p><h3><a href="/robot/papers/{rec["slug"]}/">{esc(rec["title"])}</a></h3><p>{esc(rec.get("summary",""))}</p><p class="meta">{esc(rec.get("published") or "Publication date unverified")} · {esc(rec.get("version") or "Version unverified")}</p></article>')
+    cards = []
+    ordered = sorted(catalog.values(), key=lambda r:r.get('revised') or r.get('published') or '', reverse=True)
+    for rec in ordered:
+        slug = rec['slug']
+        short = rec.get('short') or rec['title']
+        search = ' '.join([rec['title'], short, slug, rec.get('arxiv') or '', rec.get('summary',''), *rec['authors'], *rec['topics'], *rec['embodiments']]).lower()
+        dates = 'Published ' + (rec.get('published') or 'date unverified')
+        if rec.get('revised'):
+            dates += ' · revised ' + rec['revised']
+        venue = rec.get('venue') or rec.get('version') or 'Status in lesson'
+        cards.append(f'''<article class="paper" data-paper data-slug="{slug}" data-search="{esc(search)}" data-topics="{esc(json.dumps(rec['topics']))}" data-embodiments="{esc(json.dumps(rec['embodiments']))}">
+<p class="paper-category meta">{esc(' / '.join(rec['topics'][:2]))}</p>
+<h3><a href="/robot/papers/{slug}/">{esc(short)}</a></h3>
+<p>{esc(rec.get('summary',''))}</p><p class="meta">{esc(venue)}<br>{esc(dates)}</p>
+<span class="paper-status" data-reading-status></span>
+<div class="paper-bottom"><a href="/robot/papers/{slug}/">Read the lesson ↗</a><button class="save-paper" type="button" data-save="{slug}" aria-label="Save {esc(short)}" aria-pressed="false">Save</button></div></article>''')
     links=''.join(f'<li><a href="/robot/editions/{e["date"]}/">{esc(datename(e["date"]))} · {esc(e.get("label","Robotics Daily Brief"))}</a></li>' for e in reversed(editions))
-    return f'<section class="sectionline" id="library"><h2>Paper library</h2><form class="filterbar" role="search"><label>Search papers<input name="q" type="search" placeholder="Title, author or method"></label><label>Topic<select name="topic"><option value="">All topics</option>{options("topics")}</select></label><label>Embodiment<select name="embodiment"><option value="">All embodiments</option>{options("embodiments")}</select></label></form><p class="meta" role="status" id="library-status">{len(cards)} papers</p><div class="booklist">{"".join(cards)}</div></section><section class="sectionline" id="editions"><h2>Daily editions</h2><ul class="editionlist">{links}</ul></section>'
+    return learning_paths() + f'''<section class="sectionline" id="library"><span id="archive"></span>
+<div class="section-heading"><h2>The paper library</h2><p class="muted">Methods, evidence, and an experiment to run. Save a lesson to return to it.</p></div>
+<form class="filterbar" role="search"><label>Search papers<input name="q" type="search" placeholder="Try UMI, cloth, geometry, or RL" autocomplete="off"></label><label>Topic<select name="topic"><option value="">All topics</option>{options('topics')}</select></label><label>Embodiment<select name="embodiment"><option value="">All embodiments</option>{options('embodiments')}</select></label></form>
+<div class="filter-status"><p class="meta" role="status" id="library-status">{len(cards)} papers</p><div class="filter-actions"><button type="button" class="secondary" id="saved-filter" aria-pressed="false">Saved</button><button type="button" class="secondary" id="unread-filter" aria-pressed="false">Unread</button><button type="button" class="secondary" id="clear-filters">Clear filters</button></div></div>
+<div class="booklist">{''.join(cards)}</div><div id="empty-library" class="empty-library" hidden><h3>No matching papers</h3><p>Try a broader search or clear your filters.</p></div>
+<p class="meta" id="storage-status">Saved papers and reading progress stay on this browser.</p></section>
+<section class="sectionline" id="editions"><div class="section-heading"><h2>Past editions</h2><p class="muted">Every selection keeps its original publication dates and permanent link.</p></div><ul class="editionlist">{links}</ul></section>'''
+
+def learning_paths():
+    return '''<section class="sectionline" id="learning"><div class="section-heading"><h2>Find your way into a paper</h2><a href="/robot/concepts/">All concepts ↗</a></div><div class="learning-paths">
+<article class="path-card"><h3>From a human demo to robot motion</h3><p>Start with camera frames, then retarget a grasp and account for the robot’s whole body.</p><a href="/robot/concepts/camera-frames/">Camera frames</a> · <a href="/robot/papers/universal-manipulation-interface-2402-10329/">UMI</a> · <a href="/robot/papers/pixel-umi/">Pixel-UMI</a></article>
+<article class="path-card"><h3>From pixels to a usable world</h3><p>Understand metric scale, learn what changes with viewpoint, and test a scene’s mechanics.</p><a href="/robot/concepts/metric-scale/">Metric scale</a> · <a href="/robot/papers/atlas/">Atlas</a> · <a href="/robot/papers/r-hdlo/">R-HDLO</a></article>
+<article class="path-card"><h3>From a policy to reliable execution</h3><p>Follow an action chunk, budget its delay, and use failures to improve the next rollout.</p><a href="/robot/concepts/action-chunks/">Action chunks</a> · <a href="/robot/papers/far/">FAR</a> · <a href="/robot/papers/replay-and-reinforce/">Replay &amp; Reinforce</a></article>
+</div></section>'''
+
+def concept_pages(catalog):
+    path = ROOT / 'concepts.json'
+    if not path.exists():
+        return {}
+    concepts = load(path)
+    output = {}
+    cards = []
+    for concept in concepts:
+        slug = safe_slug(concept['slug'])
+        route = f'/robot/concepts/{slug}/'
+        cards.append(f'<article class="concept-card"><h3><a href="{route}">{esc(concept["title"])}</a></h3><p>{esc(concept["summary"])}</p><a href="{route}">Work through an example ↗</a></article>')
+        papers = []
+        for paper_slug in concept['papers']:
+            if paper_slug not in catalog:
+                raise ValueError(f'Unknown concept paper: {paper_slug}')
+            paper = catalog[paper_slug]
+            papers.append(f'<li><a href="/robot/papers/{paper_slug}/">{esc(paper.get("short") or paper["title"])}</a> — {esc(paper["summary"])}</li>')
+        inputs = []
+        for field in concept['interaction']['inputs']:
+            identity = safe_slug(field['id'])
+            inputs.append(f'<label for="concept-{identity}">{esc(field["label"])} <output id="read-{identity}" for="concept-{identity}">{esc(field["value"])} {esc(field["unit"])}</output><input type="range" id="concept-{identity}" data-variable="{identity}" min="{esc(field["min"])}" max="{esc(field["max"])}" step="{esc(field["step"])}" value="{esc(field["value"])}" disabled></label>')
+        data = json.dumps(concept['interaction'], ensure_ascii=False).replace('<', r'\u003c')
+        sources = ''.join(f'<li><a href="{esc(source["url"])}">{esc(source["label"])}</a></li>' for source in concept['sources'])
+        body = f'''<article class="imported concept-lesson"><header class="lesson-header"><p class="eyebrow">Foundations for robot learning</p><h1>{esc(concept['title'])}</h1><p class="lede">{esc(concept['summary'])}</p></header>
+<section id="intuition"><h2>Start with a physical task</h2><p>{esc(concept['explanation'])}</p><p class="concept-equation"><code>{esc(concept['equation'])}</code></p><p>{esc(concept['example'])}</p></section>
+<section id="experiment" class="interactive concept-experiment"><p class="eyebrow">Illustrative calculation</p><h2>Change one variable</h2><div class="concept-controls">{''.join(inputs)}</div><svg id="concept-diagram" role="img" aria-label="Illustrative geometry for this calculation"></svg><div id="concept-result" role="status" aria-live="polite"></div><p>{esc(concept.get('prediction', 'Predict which quantity will change, then move a control and check the calculation.'))}</p><noscript><p>The worked example above supplies the calculation. Enable JavaScript to vary the inputs.</p></noscript><script id="concept-data" type="application/json">{data}</script></section>
+<section id="assumptions"><h2>Check the assumption</h2><p>{esc(concept['pitfall'])}</p></section>
+<section id="try"><h2>A small test to run</h2><p>{esc(concept['test'])}</p></section>
+<section id="papers"><h2>Read it in a paper</h2><ul>{''.join(papers)}</ul></section><section id="sources"><h2>Source material</h2><ul>{sources}</ul></section></article>'''
+        scripts = '<link rel="stylesheet" href="/robot/owner/reading.css"><link rel="stylesheet" href="/robot/assets/concepts.css"><script src="/robot/assets/concepts.js?v=20261213" defer></script><script src="/robot/assets/reader.js?v=20261213" defer></script>'
+        output[ROOT/'concepts'/slug/'index.html'] = shell(concept['title'], route, body, scripts)
+    index = '<div class="mastline"><p class="stamp">The concept notebook</p><span class="stamp">'+str(len(cards))+' worked foundations</span></div><section class="sectionline"><h1>Understand what the method assumes.</h1><p class="lede">Start with a physical task, work through the units, and change a variable before opening the paper.</p></section><div class="concept-grid">'+''.join(cards)+'</div>'
+    output[ROOT/'concepts'/'index.html'] = shell('Robotics concepts', '/robot/concepts/', index)
+    return output
 
 def build(edition=None):
     catalog=records()
@@ -171,7 +235,8 @@ def build(edition=None):
         output[edition_dir/'edition.json']=encode(ed)
         output[edition_dir/'index.html']=shell(datename(day),f"/robot/editions/{day}/",brief(ed,catalog))
     home=brief(editions[-1],catalog,True)+library(catalog,editions)
-    output[ROOT/'index.html']=shell("Daily robotics research","/robot/",home,'<script defer src="/robot/assets/library.js"></script>')
+    output[ROOT/'index.html']=shell("Daily robotics research","/robot/",home,'<script defer src="/robot/assets/library.js?v=20261213"></script>')
+    output.update(concept_pages(catalog))
     for path,content in output.items(): save(path,content)
 
 def scoped_paths(slugs):

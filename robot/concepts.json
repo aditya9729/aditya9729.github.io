@@ -1,0 +1,370 @@
+[
+  {
+    "slug": "camera-frames",
+    "title": "Camera, wrist, and robot-base frames",
+    "summary": "A point is usable by a robot only after its coordinate frame is clear.",
+    "explanation": "Imagine a wrist camera sees a grasp point 20 cm along its local x axis. That vector is not a robot-base command: the camera has its own location and orientation. A rigid transform rotates the local vector and then adds the camera origin expressed in the base frame. A wrist-mounted camera moves with the arm, so the transform must correspond to the image timestamp. In three dimensions the same operation uses a 3×3 rotation matrix and a three-vector translation; a chain of transforms connects the camera, wrist, arm, and base.",
+    "example": "Here the camera origin is (0.4, 0.1) m and the point is (0.2, 0) m in camera coordinates. At 0° yaw the base point is (0.6, 0.1) m; at 90° it is (0.4, 0.3) m.",
+    "equation": "p_base = R(yaw) × p_camera + t; x = 0.4 + 0.2 cos(yaw), y = 0.1 + 0.2 sin(yaw) [m].",
+    "pitfall": "Reversing a transform or using a stale wrist pose can preserve a convincing image overlay while moving the physical grasp.",
+    "test": "Record one stationary target from two wrist orientations. Transform both detections into the base frame and compare their positions in millimeters.",
+    "papers": [
+      "universal-manipulation-interface-2402-10329",
+      "pixel-umi",
+      "atlas"
+    ],
+    "sources": [
+      {
+        "label": "UMI — shared pose and timing interfaces",
+        "url": "https://arxiv.org/abs/2402.10329v3"
+      }
+    ],
+    "interaction": {
+      "kind": "camera-frames",
+      "evidence": "illustrative",
+      "question": "Predict the base-frame point before rotating the camera.",
+      "inputs": [
+        {
+          "id": "yaw",
+          "label": "Camera yaw",
+          "unit": "degrees",
+          "min": 0,
+          "max": 90,
+          "step": 1,
+          "value": 0
+        }
+      ],
+      "assumptions": "Planar rigid transform; fixed camera translation (0.4, 0.1) m and camera point (0.2, 0) m. No calibration uncertainty."
+    }
+  },
+  {
+    "slug": "metric-scale",
+    "title": "Metric scale and projective ambiguity",
+    "summary": "Matching image pixels does not establish a correct size or grasp depth.",
+    "explanation": "A small box nearby and a larger box farther away can occupy the same pixels. In a pinhole camera, projected width depends on the ratio of physical width to depth. Multiplying both by the same factor leaves the image unchanged. Reconstruction therefore needs a metric anchor before its coordinates can drive a gripper: a calibrated baseline, known dimension, reliable depth measurement, or another justified source of scale. Plausible rendering and geometric consistency are useful checks, but they answer different questions from whether a target is 40 cm from the wrist.",
+    "example": "A 10 cm wide object at 40 cm depth, with focal length 400 pixels, projects to 100 pixels. A scale factor of 1.5 gives a 15 cm object at 60 cm depth and still 100 pixels.",
+    "equation": "image_width_px = focal_length_px × width_cm / depth_cm = 400 × (10 × factor) / (40 × factor) = 100.",
+    "pitfall": "A learned depth prior can choose a plausible scale without measuring it; fisheye cameras additionally need the correct projection model.",
+    "test": "Include a measured 10 cm object, recover its width and depth independently, and report errors in centimeters before collision checking.",
+    "papers": [
+      "atlas",
+      "spavla",
+      "far-1"
+    ],
+    "sources": [
+      {
+        "label": "Atlas — camera-conditioned reconstruction and generation",
+        "url": "https://arxiv.org/abs/2612.12474v1"
+      },
+      {
+        "label": "SpaVLA — explicit 3D spatial grounding",
+        "url": "https://arxiv.org/abs/2612.11628v1"
+      }
+    ],
+    "interaction": {
+      "kind": "metric-scale",
+      "evidence": "illustrative",
+      "question": "Can the projected width stay fixed while the grasp depth changes?",
+      "inputs": [
+        {
+          "id": "factor",
+          "label": "Reconstruction scale factor",
+          "unit": "×",
+          "min": 0.6,
+          "max": 1.5,
+          "step": 0.05,
+          "value": 1
+        }
+      ],
+      "assumptions": "Illustrative pinhole camera; width 10 cm, depth 40 cm, focal length 400 px. Scale width and depth together. No lens distortion."
+    }
+  },
+  {
+    "slug": "action-chunks",
+    "title": "Action chunks and feedback intervals",
+    "summary": "Predicting a long sequence and executing a long sequence are separate choices.",
+    "explanation": "Suppose a robot predicts a short sequence of wrist or joint targets from one observation. Predicting several targets together can represent coordinated movement and amortize inference. The controller can still execute only a prefix, acquire fresh observations, and replace the remaining predictions. The prediction horizon describes how far the model looks ahead; the execution horizon describes how long its commands run before feedback can change them. Some methods combine overlapping predictions. That aggregation also needs a timing rule, especially when the object moves after the original image.",
+    "example": "At 20 Hz, each action lasts 50 ms. A 16-action chunk predicts 800 ms ahead. In this toy controller, executing only the first five actions creates a nominal 250 ms feedback interval.",
+    "equation": "prediction_ms = 1000 × K / 20; execution_ms = 1000 × min(K, 5) / 20, where K is chunk length.",
+    "pitfall": "A larger chunk does not automatically slow feedback; camera timing, inference scheduling, and the consumed prefix determine the delay.",
+    "test": "Log prediction time, command index, and image timestamp. Compare fixed-prefix runs while changing K, then compare fixed-K runs while changing the prefix.",
+    "papers": [
+      "learning-fine-grained-bimanual-manipulation-with-low-cost-hardware-2304-13705",
+      "far",
+      "pixel-umi"
+    ],
+    "sources": [
+      {
+        "label": "ACT — action chunking and temporal aggregation",
+        "url": "https://arxiv.org/abs/2304.13705v1"
+      }
+    ],
+    "interaction": {
+      "kind": "action-chunks",
+      "evidence": "illustrative",
+      "question": "Which horizon keeps growing after the fifth predicted action?",
+      "inputs": [
+        {
+          "id": "chunk",
+          "label": "Predicted actions K",
+          "unit": "actions",
+          "min": 1,
+          "max": 50,
+          "step": 1,
+          "value": 16
+        }
+      ],
+      "assumptions": "Illustrative 20 Hz command stream; execute min(K, 5) actions. Computation and sensing delay are omitted; this is not an ACT reproduction."
+    }
+  },
+  {
+    "slug": "latency",
+    "title": "From milliseconds to missed grasps",
+    "summary": "For moving objects, delay becomes a spatial error before the gripper arrives.",
+    "explanation": "A conveyor keeps moving while an image is exposed, processed, transmitted, and turned into a command. Faster model inference reduces one term in that chain. It does not remove the age of the image or the controller queue. If the target moves at a constant known speed and the command uses its old position without prediction, the displacement is speed multiplied by total delay. This calculation is a useful first budget, before studying acceleration, camera readout, moving-base motion, or the policy’s own compensation.",
+    "example": "At 6 cm/s, an extra 50 ms gives 3 mm of displacement. With 50 ms model latency and another 50 ms sensing/command delay, the illustrative displacement is 6 mm.",
+    "equation": "displacement_mm = 0.01 × speed_cm_per_s × (model_delay_ms + other_delay_ms).",
+    "pitfall": "Measured inference latency is not camera-to-actuator latency. Neither is displacement a measured success probability: grasp tolerance and prediction matter.",
+    "test": "Use a timestamped moving target. Measure image age at execution and compare the observed position offset with speed × delay before attributing misses to the policy.",
+    "papers": [
+      "far",
+      "far-1",
+      "universal-manipulation-interface-2402-10329"
+    ],
+    "sources": [
+      {
+        "label": "A Simple World Action Model — conveyor evaluation",
+        "url": "https://arxiv.org/abs/2612.07966"
+      }
+    ],
+    "interaction": {
+      "kind": "latency",
+      "evidence": "illustrative",
+      "question": "Can a faster model compensate for a slow sensing and command path?",
+      "inputs": [
+        {
+          "id": "speed",
+          "label": "Object speed",
+          "unit": "cm/s",
+          "min": 0,
+          "max": 20,
+          "step": 0.5,
+          "value": 6
+        },
+        {
+          "id": "delay",
+          "label": "Model latency",
+          "unit": "ms",
+          "min": 0,
+          "max": 200,
+          "step": 5,
+          "value": 50
+        },
+        {
+          "id": "other",
+          "label": "Other sensing/command delay",
+          "unit": "ms",
+          "min": 0,
+          "max": 200,
+          "step": 5,
+          "value": 50
+        }
+      ],
+      "assumptions": "Constant velocity, additive delays, no motion prediction. Calculated displacement is separate from measured grasp success."
+    }
+  },
+  {
+    "slug": "retargeting",
+    "title": "Retargeting a demonstration into robot motion",
+    "summary": "A demonstrated gripper path is a task target; a robot still has to realize it.",
+    "explanation": "A person can move a handheld gripper around a table without carrying the robot’s elbow, joint limits, or base. Retargeting turns that demonstration into commands feasible for a particular robot. Even with a correctly calibrated wrist target, inverse kinematics may fail or select a posture that collides. A mobile base can help by moving the arm’s reachable region, but the base and both arms then need synchronized planning. Matching a camera image alone does not certify that the arm can pass around an obstacle.",
+    "example": "This illustration uses two equal 45 cm links. A target 85 cm from the shoulder is within the geometric reach radius; a target 100 cm away exceeds it by 10 cm.",
+    "equation": "maximum_reach = L1 + L2 = 90 cm; reach_deficit = max(0, target_distance_cm − 90).",
+    "pitfall": "Inside the radius means potentially reachable, not safe: joint limits, orientation, singularities, collisions, and two-arm constraints are absent here.",
+    "test": "Replay one short grasp path with the base parked at three positions. Count IK failures and collisions separately from image-space tracking error.",
+    "papers": [
+      "pixel-umi",
+      "universal-manipulation-interface-2402-10329",
+      "learning-fine-grained-bimanual-manipulation-with-low-cost-hardware-2304-13705"
+    ],
+    "sources": [
+      {
+        "label": "Pixel-UMI — environment-aware retargeting",
+        "url": "https://arxiv.org/abs/2611.03647"
+      }
+    ],
+    "interaction": {
+      "kind": "retargeting",
+      "evidence": "illustrative",
+      "question": "When does moving a target closer restore geometric reach?",
+      "inputs": [
+        {
+          "id": "distance",
+          "label": "Shoulder-to-target distance",
+          "unit": "cm",
+          "min": 30,
+          "max": 120,
+          "step": 1,
+          "value": 85
+        }
+      ],
+      "assumptions": "Two equal 45 cm links, unrestricted joints and planar point target. No collision, torque, orientation, or bimanual model."
+    }
+  },
+  {
+    "slug": "contact",
+    "title": "Contact, friction, and grasp margin",
+    "summary": "A grasp must supply the needed force without exceeding what the contacts can transmit.",
+    "explanation": "When two fingers hold an object against gravity, normal force squeezes the surfaces together and friction resists sliding. In the simplest Coulomb model, available tangential friction grows with the coefficient of friction and the total normal load. Define the normal load carefully: adding both finger loads avoids an unnoticed factor of two. This static calculation gives an interpretable margin, but contact-rich motion also involves compliance, changing contact patches, torsional slip, impacts, and force limits. Those effects can make a visually correct grasp fail.",
+    "example": "A 0.5 kg object weighs about 4.905 N. With combined normal load 20 N and friction coefficient 0.3, the toy friction capacity is 6 N, giving a 1.095 N static margin.",
+    "equation": "friction_capacity_N = μ × N_total; weight_N = 0.5 × 9.81; static_margin_N = friction_capacity_N − weight_N.",
+    "pitfall": "Positive margin is not a safety guarantee. This model ignores acceleration and moments, and μ may change with contamination or surface pressure.",
+    "test": "At a safe load, vary commanded squeeze and measure slip onset. Compare total force and object weight before adding motion or claiming transfer.",
+    "papers": [
+      "replay-and-reinforce",
+      "r-hdlo"
+    ],
+    "sources": [
+      {
+        "label": "R-HDLO — contact-model and ideal-grasp assumptions",
+        "url": "https://arxiv.org/abs/2612.11634v1"
+      }
+    ],
+    "interaction": {
+      "kind": "contact",
+      "evidence": "illustrative",
+      "question": "Will the same squeeze hold the object after friction decreases?",
+      "inputs": [
+        {
+          "id": "friction",
+          "label": "Friction coefficient μ",
+          "unit": "unitless",
+          "min": 0.1,
+          "max": 1,
+          "step": 0.05,
+          "value": 0.3
+        },
+        {
+          "id": "normalforce",
+          "label": "Combined finger normal load",
+          "unit": "N",
+          "min": 5,
+          "max": 50,
+          "step": 1,
+          "value": 20
+        }
+      ],
+      "assumptions": "Static 0.5 kg object; g=9.81 m/s²; equal-quality contacts and Coulomb friction. N is the combined normal load of both fingers."
+    }
+  },
+  {
+    "slug": "reinforcement-learning",
+    "title": "Rewards, bootstrapping, and post-training",
+    "summary": "A value target connects what happened now to an estimate of what can happen next.",
+    "explanation": "At one robot timestep, an observation might contain wrist images and joint positions; the action might be a small joint or Cartesian command. A reward measures a chosen outcome such as progress, stable insertion, or successful completion. Value learning estimates the future return associated with actions. A one-step bootstrapped target combines the observed reward with a discounted estimate at the next state. This lets delayed outcomes influence earlier choices, but it also propagates errors in that estimate. In offline data, unsupported actions can look attractive to a poorly calibrated critic.",
+    "example": "For an illustrative nonterminal transition, reward r = 1 and next-state value estimate Q_next = 4. With discount γ = 0.9, the target is 4.6 reward units, not 4.6 newtons or a success percentage.",
+    "equation": "target = r + γ × Q_next = 1 + 4γ. At a true terminal state, the bootstrap term is zero.",
+    "pitfall": "A larger target does not establish better real behavior. Reward design, terminal flags, unsupported actions, and intervention accounting can dominate the result.",
+    "test": "Inspect ten successful and ten failed transitions. Check rewards and terminal labels against video before starting policy improvement.",
+    "papers": [
+      "replay-and-reinforce"
+    ],
+    "sources": [
+      {
+        "label": "Watkins and Dayan — Q-learning, §2",
+        "url": "https://www.gatsby.ucl.ac.uk/~dayan/papers/cjch.pdf"
+      }
+    ],
+    "interaction": {
+      "kind": "reinforcement-learning",
+      "evidence": "illustrative",
+      "question": "How strongly does this target trust its estimate of the future?",
+      "inputs": [
+        {
+          "id": "gamma",
+          "label": "Discount γ",
+          "unit": "unitless",
+          "min": 0,
+          "max": 0.99,
+          "step": 0.01,
+          "value": 0.9
+        }
+      ],
+      "assumptions": "One nonterminal transition with fixed r=1 and Q_next=4. Illustrative scalar target, not a complete training algorithm or measured return."
+    }
+  },
+  {
+    "slug": "deformable-simulation",
+    "title": "Deformable models and useful physical fidelity",
+    "summary": "A simulator is useful when its response to the intended action is predictive.",
+    "explanation": "A hose or cloth can look correct at rest and respond incorrectly when pulled. Geometry, material law, discretization, damping, constraints, contact, and time stepping all influence that response. A spring gives a first intuition: lower stiffness produces more extension under the same force. Cloth folding and rope routing require much richer models, including bending, large rotations, self-contact, and friction. Numerical stiffness also matters: changing the solver or time step can change the behavior even if a material parameter keeps the same name. Compare measured action-response pairs, not just final rendered appearance.",
+    "example": "Under an illustrative 2 N axial load, stiffness 100 N/m gives 20 mm extension; 400 N/m gives 5 mm. These values describe a linear spring, not a garment or a hose simulator.",
+    "equation": "extension_m = force_N / stiffness_N_per_m; extension_mm = 2000 / stiffness_N_per_m for force = 2 N.",
+    "pitfall": "A spring constant is not a universal material modulus. Real geometry and boundary conditions determine whether the small-deformation approximation is valid.",
+    "test": "Apply three repeatable pulls to a real sample and its simulated counterpart. Compare displacement, relaxation, and contact changes while varying the time step.",
+    "papers": [
+      "r-hdlo"
+    ],
+    "sources": [
+      {
+        "label": "R-HDLO — heterogeneous physical formulations, §IV-A",
+        "url": "https://arxiv.org/abs/2612.11634v1"
+      }
+    ],
+    "interaction": {
+      "kind": "deformable-simulation",
+      "evidence": "illustrative",
+      "question": "How does doubling stiffness change extension under a fixed force?",
+      "inputs": [
+        {
+          "id": "stiffness",
+          "label": "Linear spring stiffness",
+          "unit": "N/m",
+          "min": 50,
+          "max": 1000,
+          "step": 10,
+          "value": 100
+        }
+      ],
+      "assumptions": "Fixed 2 N axial force, linear elasticity, static equilibrium, small deformation relative to sample length. No cloth, rope, friction, damping, or solver is simulated."
+    }
+  },
+  {
+    "slug": "scene-memory",
+    "title": "Scene memory after a pose correction",
+    "summary": "Remembered objects must stay attached to the geometry and observations that justify them.",
+    "explanation": "A mobile robot may see the same mug from different rooms or after returning along a loop. A useful memory tracks identity, location, relationships, and the evidence behind each observation. When localization changes, stored geometry must move consistently with its supporting camera poses. Otherwise a correct object label can point to the wrong place, or one physical object can appear twice. Object permanence also requires caution: failure to see an object is not proof that it disappeared, while a remembered location is not proof it is still occupied.",
+    "example": "For a target 2 m away, a 1° yaw error produces approximately 34.9 mm of lateral displacement in this illustration. At 5°, the cross-track displacement is about 174.3 mm.",
+    "equation": "cross_track_error_mm = 1000 × 2 × sin(yaw_error_degrees × π / 180).",
+    "pitfall": "This is only lateral error from one rotational uncertainty. It omits translation, depth error, object motion, association mistakes, and full three-dimensional pose uncertainty.",
+    "test": "Revisit one tagged object after a loop closure. Check both persistent identity and the updated metric position, then verify its current presence before grasping.",
+    "papers": [
+      "fm-rag-fusion",
+      "far-1",
+      "spavla"
+    ],
+    "sources": [
+      {
+        "label": "FM-RAG Fusion — pose-anchored hierarchical spatial memory",
+        "url": "https://arxiv.org/abs/2612.11304v1"
+      }
+    ],
+    "interaction": {
+      "kind": "scene-memory",
+      "evidence": "illustrative",
+      "question": "How many millimeters can a small orientation error move a remembered target?",
+      "inputs": [
+        {
+          "id": "yaw",
+          "label": "Yaw error",
+          "unit": "degrees",
+          "min": 0,
+          "max": 5,
+          "step": 0.1,
+          "value": 1
+        }
+      ],
+      "assumptions": "Fixed target range 2 m; isolated yaw error; output is the lateral component, not total position error or a measured localization result."
+    }
+  }
+]

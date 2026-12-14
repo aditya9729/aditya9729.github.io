@@ -21,7 +21,7 @@
   "published": "2026-12-07",
   "revised": null,
   "version": "v1",
-  "source": "https://arxiv.org/abs/2612.11628",
+  "source": "https://arxiv.org/abs/2612.11628v1",
   "topics": [
     "Policy learning",
     "Scene graphs",
@@ -31,5 +31,11 @@
     "Fixed-base arm",
     "Parallel-jaw gripper"
   ],
-  "summary": "Use metric scene annotations and explicit spatial answers to condition action generation."
+  "summary": "Use metric scene annotations and explicit spatial answers to condition action generation.",
+  "concepts": [
+    "camera-frames",
+    "metric-scale"
+  ],
+  "venue": "arXiv preprint · v1",
+  "version_note": "This lesson covers v1 (December 7). A v2 exists dated December 10; its changes have not yet been reviewed."
 }

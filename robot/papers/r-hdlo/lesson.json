@@ -1,0 +1,275 @@
+{
+  "metadata": {
+    "slug": "r-hdlo",
+    "title": "R-HDLO: Routing Hoses and Tubing Using Learned Predictive Dynamics for Hollow Deformable Linear Objects",
+    "short": "R-HDLO",
+    "authors": [
+      "Uksang Yoo",
+      "Shamak Gowda",
+      "Nikhil Jain",
+      "Daehwa Kim",
+      "Shutong Jin",
+      "Ziyang Chen",
+      "Holly Dinkel",
+      "Yuki Shirai",
+      "Devesh Jha",
+      "Kris Hauser",
+      "Ken Goldberg"
+    ],
+    "affiliation": "UC Berkeley · Carnegie Mellon · Samsung Research America",
+    "arxiv": "2612.11634",
+    "published": "2026-12-07",
+    "revised": null,
+    "version": "v1",
+    "source": "https://arxiv.org/abs/2612.11634",
+    "topics": [
+      "Deformable simulation",
+      "Sim2real",
+      "Bimanual manipulation"
+    ],
+    "embodiments": [
+      "Fixed-base bimanual",
+      "Parallel-jaw gripper"
+    ],
+    "summary": "Learn a hose model from several physics formulations, adapt its mechanics from probes, and plan bimanual peg routing.",
+    "pdf": "https://arxiv.org/pdf/2612.11634v1",
+    "venue": "arXiv v1 preprint; conference acceptance not established",
+    "reading_minutes": 11,
+    "concepts": [
+      "metric-scale",
+      "contact",
+      "deformable-simulation"
+    ]
+  },
+  "lesson": {
+    "summary": "Learn a hose model from several physics formulations, adapt its mechanics from probes, and plan bimanual peg routing.",
+    "opening": [
+      "Two hoses can have the same visible curve yet bend, slip, and wrap around a peg differently.",
+      "R-HDLO pools four simulation formulations into a learned dynamics model and adjusts a mechanics latent from observed interactions before planning.",
+      "The authors demonstrate improved routing on their two physical goals, but the harder goal succeeds in only 25% of trials."
+    ],
+    "topics": [
+      "Deformable simulation",
+      "Sim2real",
+      "Bimanual manipulation"
+    ],
+    "embodiments": [
+      "Fixed-base bimanual",
+      "Parallel-jaw gripper"
+    ],
+    "concepts": [
+      "metric-scale",
+      "contact",
+      "deformable-simulation"
+    ],
+    "basics": [
+      {
+        "name": "Track material points, not just a pretty curve",
+        "explanation": "Imagine pulling a hose around a peg. An ordered centerline records positions along the same material, so a prediction can say which part moved. Similar silhouettes can hide different over–under orderings. Metric scale and consistent station identity therefore matter to both learning and grasp placement (§III).",
+        "example": "Illustration: on an unstretched 0.60 m hose, grasp coordinate g = 0.25 means 0.15 m from the indexed end. It does not mean one quarter of the image width. The released inference interface uses 28 stations in world meters."
+      },
+      {
+        "name": "A mechanics latent is a predictive memory",
+        "explanation": "The latent z summarizes observed responses rather than naming a Young’s modulus. To suppress spurious motion, the anchored predictor subtracts its own zero-motion forecast: next curve = current curve + Δ(C,a,z) − Δ(C,0,z). Here C is the centerline, a the commanded move, and Δ the predicted displacement (§IV-D).",
+        "example": "Illustration: if the model predicts 2 mm of drift even when a gripper stays still, subtracting that forecast removes the 2 mm bias. This enforces a useful stationary-action property; it does not certify correct contact forces."
+      },
+      {
+        "name": "Planning chooses between predicted consequences",
+        "explanation": "Model Predictive Path Integral control (MPPI) samples candidate movements and gives lower-cost outcomes larger weights. The cost includes geometry and which side of each peg the hose must pass, because shape distance alone can reward the wrong route (§IV-E).",
+        "example": "Illustration: costs 1 and 3 at temperature 1 give relative weights exp(−1)/exp(−3) = exp(2) ≈ 7.39. These are arbitrary teaching values, not routing results. Execute one action, observe again, then replan."
+      }
+    ],
+    "method_type": "other",
+    "blocks": [
+      {
+        "name": "Generate diverse mechanics",
+        "phase": "training",
+        "input": "Randomized hose shape, stiffness, damping, friction, pegs, and bimanual actions.",
+        "output": "Settled pre/post centerlines from AVBD compliant capsule joints, XPBD particle constraints, PhysX articulations, and tetrahedral FEM with IPC contact.",
+        "learning": "Physics generators are fixed; each pooled training batch draws equally from four sources. Grasps are kinematic.",
+        "reference": "physics"
+      },
+      {
+        "name": "Learn residual motion and context",
+        "phase": "training",
+        "input": "Centerline, grasp-relative waypoints, obstacle points, and earlier interactions.",
+        "output": "An initial mechanics code and a next-centerline prediction.",
+        "learning": "Jointly learn the context encoder and graph residual. Analytic grasp motion supplies a baseline; connectivity, self-contact, and obstacle-proximity edges transmit information.",
+        "reference": "dynamics"
+      },
+      {
+        "name": "Observe and adapt",
+        "phase": "deployment",
+        "input": "Calibrated RGB-D centerline estimates and six initial probing interactions.",
+        "output": "A refined z fitted to completed transitions.",
+        "learning": "Network weights stay frozen. Optimize z with a penalty toward its encoder initialization; reject invalid executions and excessive tracking error.",
+        "reference": "adapt"
+      },
+      {
+        "name": "Score candidate routes",
+        "phase": "deployment",
+        "input": "Current centerline, fixed z, reference shape, peg-side and crossing requirements.",
+        "output": "Two grasp coordinates plus three incremental xyz waypoints per hand: 20 action values.",
+        "learning": "MPPI is fixed optimization, not a learned policy. Reject geometrically infeasible proposals and weight candidates within a shared discrete grasp configuration.",
+        "reference": "planner"
+      },
+      {
+        "name": "Execute, release, and measure",
+        "phase": "deployment",
+        "input": "The first selected bimanual action.",
+        "output": "Synchronous gripper movement followed by a settled observation for the next planning cycle.",
+        "learning": "Physical IK implementation and servo frequency are unspecified. Released simulation uses 0.533 s per waypoint leg and 4 s settling; this is separate from planning latency.",
+        "reference": "execution"
+      }
+    ],
+    "contributions": [
+      {
+        "change": "Physics diversity at a matched training budget",
+        "evidence": "Table I holds architecture, optimization, and total interactions constant. It tests diversity, rather than simply giving the pooled model more data. It does not identify which solver pair is necessary.",
+        "reference": "sim-prediction"
+      },
+      {
+        "change": "Adapt predictions without fitting a particular simulator",
+        "evidence": "Table II isolates conditioning and refinement using preceding physical interactions. Table III then measures routing with a common planner. A better prediction metric alone would not establish control usefulness.",
+        "reference": "real-prediction"
+      }
+    ],
+    "experiments": [
+      {
+        "question": "Does mixing physics improve prediction?",
+        "baseline": "Best single-source predictor: AVBD.",
+        "constant": "Architecture, data count, update budget, context protocol, held-out partition.",
+        "variable": "One simulator versus four balanced sources.",
+        "result": "Node RMSE: 8.273 ± 3.659 cm versus 7.477 ± 3.606 cm.",
+        "conditions": "Simulation; the project labels ± as dataset standard deviation, not uncertainty on the mean.",
+        "interpretation": "A 9.6% mean improvement supports diversity within the tested simulator families. Centimeter error remains consequential near pegs.",
+        "reference": "sim-prediction"
+      },
+      {
+        "question": "How much does interaction adaptation help?",
+        "baseline": "Same predictor without interaction conditioning; also a cross-session linear action map.",
+        "constant": "10 physical sessions and 99 held-out transitions; only preceding context.",
+        "variable": "No context, encoder context, or refined latent.",
+        "result": "Displacement RMS: 5.280, 4.973, and 4.879 cm; linear baseline 5.720 cm.",
+        "conditions": "Real recorded interactions. Linear baseline trains on the other nine sessions; no uncertainty reported.",
+        "interpretation": "Refinement adds a small prediction gain beyond the encoder. This metric differs from Table I’s node RMSE.",
+        "reference": "real-prediction"
+      },
+      {
+        "question": "Does the predictor improve actual routing?",
+        "baseline": "Single-source learned dynamics inside the same MPPI planner.",
+        "constant": "Routing tasks and learned-model planner.",
+        "variable": "Predictive model’s training source.",
+        "result": "Simulation: 81.3% versus 25.0% best single-source. Real: 62.5% versus 50.0%. R-HDLO’s real G1/G5 scores are 25%/100%.",
+        "conditions": "Two YAM arms; calibrated RGB-D; two real hoses, 12 trials/model/physical goal; no success confidence intervals. Success requires every constraint across five released observations, within 30 actions.",
+        "interpretation": "The physical gain is modest and task-dependent. Reported 1.07 s planning excludes execution; 302.6 s direct-AVBD comparison is simulation only. Compute hardware is unspecified.",
+        "reference": "routing"
+      }
+    ],
+    "interaction": {
+      "mode": "select",
+      "kind": "reported",
+      "question": "Predict: will latent refinement remove centimeters of error or millimeters?",
+      "variable": "Mechanics information available to the predictor",
+      "metric": "Held-out physical displacement RMS",
+      "unit": "cm",
+      "points": [
+        {
+          "condition": "No interaction conditioning",
+          "value": 5.28
+        },
+        {
+          "condition": "Interaction encoder",
+          "value": 4.973
+        },
+        {
+          "condition": "Encoder plus latent refinement",
+          "value": 4.879
+        }
+      ],
+      "interpretation": "All conditions use the same 99 held-out physical transitions. The full gain is 4.01 mm; refinement beyond encoding adds 0.94 mm (calculated differences). These aggregate errors are not trajectories or grasp-success probabilities.",
+      "reference": "real-prediction"
+    },
+    "conclusion": "The authors support multi-physics prediction plus interaction adaptation as a useful prior for this routing setup (§VI).",
+    "limitation": "Quasi-static, centerline-only evaluation covers two real hoses and goals. Ideal simulated grasps omit physical slip; the released solver also caps post-release speed briefly to relax violations. Contact fidelity remains an experimental question.",
+    "future": "The authors propose tactile/force observations, fewer dedicated probes, and longer-horizon routing, insertion, and assembly (§VI).",
+    "followup": "Ours: hold the observed centerline fixed while varying grasp slip, then measure whether latent adaptation confuses gripper failure with hose mechanics.",
+    "transfer": "Park a wheeled bimanual base and adapt the object-centric waypoints to the two grippers. Base motion was not evaluated.",
+    "assumption": "Head/wrist RGB imagery may not supply calibrated depth, persistent material identity, or reliable crossing order.",
+    "test": "Ours: collect six probes and ten held-out drags around one peg; validate prediction before enabling routing.",
+    "baseline": "Use the same actions with an unconditioned model and a locally fitted linear action-to-displacement map.",
+    "measurement": "Centerline error in cm, grasp slip in mm, correct peg-side outcomes, and total sensing-to-settled-observation time.",
+    "abandon": "Ours: stop if the adapted predictor fails to outperform the linear map on held-out contact-changing actions, or recommends unsafe crossings.",
+    "citations": [
+      {
+        "label": "physics",
+        "location": "§III–IV-A; Fig. 2 — common state, solvers, kinematic grasps",
+        "page": 3
+      },
+      {
+        "label": "dynamics",
+        "location": "§IV-B–C; Fig. 3; Eqs. 2–3 — actions and residual graph model",
+        "page": 4
+      },
+      {
+        "label": "adapt",
+        "location": "§IV-D; Eqs. 4–7 — context, latent refinement, anchored predictor",
+        "page": 4
+      },
+      {
+        "label": "planner",
+        "location": "§IV-E; Eqs. 8–9 — task constraints, MPPI, execution",
+        "page": 5
+      },
+      {
+        "label": "execution",
+        "location": "Released Newton execution: timing, kinematic grasps, contact and speed cap; compare §IV-E",
+        "page": 5,
+        "url": "https://github.com/uksangyoo/routing-hose/blob/5ac7e9fe5865cfdef494cd870f8baf2e043b7e55/rhdlo/sim/newton.py"
+      },
+      {
+        "label": "sim-prediction",
+        "location": "Table I and §V-A — matched-budget prediction; SD interpretation on project",
+        "page": 5
+      },
+      {
+        "label": "real-prediction",
+        "location": "Table II and §V-B — 10 physical sessions, 99 held-out transitions",
+        "page": 5
+      },
+      {
+        "label": "routing",
+        "location": "Table III; §V-C; §VI — routing, timing, limitations, future work",
+        "page": 7
+      }
+    ],
+    "resources": [
+      {
+        "label": "Paper and version history",
+        "url": "https://arxiv.org/abs/2612.11634",
+        "kind": "paper",
+        "status": "v1 submitted December 7, 2026; no later arXiv revision or conference acceptance established."
+      },
+      {
+        "label": "Official project, setup, and measured results",
+        "url": "https://routing-hose.github.io/",
+        "kind": "project",
+        "status": "Identifies YAM hardware and dataset-standard-deviation convention. Dataset remains labeled coming soon."
+      },
+      {
+        "label": "Implementation and reproducibility instructions",
+        "url": "https://github.com/uksangyoo/routing-hose",
+        "kind": "code",
+        "status": "Actual model, training, MPPI, and Newton execution modules; initial code release December 7, 2026. The named corpus endpoint was inaccessible; a checkpoint download was not verified."
+      },
+      {
+        "label": "Pinned G1 simulation configuration",
+        "url": "https://github.com/uksangyoo/routing-hose/blob/5ac7e9fe5865cfdef494cd870f8baf2e043b7e55/configs/routing/G1.json",
+        "kind": "code",
+        "status": "60 Hz simulation frames, 64 substeps/frame, 64 iterations/solver step; these are not physical robot control rates."
+      }
+    ],
+    "changed": "Expanded the existing v1 lesson with physical intuition, solver and execution caveats, explicit trial conditions, and an adaptation comparison. This is a notebook explanation update; the paper remains v1."
+  },
+  "pages": 9
+}

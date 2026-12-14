@@ -30,5 +30,15 @@
     "Fixed-base bimanual",
     "Parallel-jaw gripper"
   ],
-  "summary": "Train across four physics backends, then identify mechanics from actual hose interactions."
+  "summary": "Learn a hose model from several physics formulations, adapt its mechanics from probes, and plan bimanual peg routing.",
+  "pdf": "https://arxiv.org/pdf/2612.11634v1",
+  "venue": "arXiv v1 preprint; conference acceptance not established",
+  "reading_minutes": 11,
+  "concepts": [
+    "metric-scale",
+    "contact",
+    "deformable-simulation"
+  ],
+  "lesson_updated": "2026-12-13",
+  "changed": "Expanded the existing v1 lesson with physical intuition, solver and execution caveats, explicit trial conditions, and an adaptation comparison. This is a notebook explanation update; the paper remains v1."
 }

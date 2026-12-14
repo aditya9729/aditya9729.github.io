@@ -29,5 +29,13 @@
   "summary": "The original UMI study shows why a bimanual wrist policy needs a shared coordinate frame and a shared clock.",
   "versions": [],
   "kind": "paper",
-  "changed": "First reviewed notebook lesson for arXiv v3, revised March 6, 2024."
+  "changed": "First reviewed notebook lesson for arXiv v3, revised March 6, 2024.",
+  "concepts": [
+    "camera-frames",
+    "latency",
+    "retargeting"
+  ],
+  "short": "UMI",
+  "venue": "RSS 2024",
+  "venue_source": "https://www.roboticsproceedings.org/rss20/p045.html"
 }

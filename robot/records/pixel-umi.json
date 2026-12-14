@@ -22,5 +22,12 @@
     "Wheeled bimanual",
     "Human demonstration"
   ],
-  "summary": "Retarget a demonstrated wrist path while accounting for the robot’s links, obstacles and controller delay."
+  "summary": "Retarget a demonstrated wrist path while accounting for the robot’s links, obstacles and controller delay.",
+  "concepts": [
+    "camera-frames",
+    "retargeting",
+    "action-chunks",
+    "latency"
+  ],
+  "venue": "arXiv preprint · v1"
 }

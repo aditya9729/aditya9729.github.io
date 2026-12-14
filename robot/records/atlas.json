@@ -1,0 +1,33 @@
+{
+  "slug": "atlas",
+  "title": "Atlas: Autoregressive View Synthesis from Reconstruction to Generation",
+  "short": "Atlas",
+  "authors": [
+    "Atlas Team"
+  ],
+  "affiliation": "World Labs",
+  "arxiv": "2612.12474",
+  "published": "2026-12-08",
+  "revised": "",
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.12474v1",
+  "pdf": "https://arxiv.org/pdf/2612.12474v1",
+  "topics": [
+    "3D reconstruction",
+    "Digital twins",
+    "World models"
+  ],
+  "embodiments": [
+    "Camera system",
+    "Cross-embodiment"
+  ],
+  "concepts": [
+    "camera-frames",
+    "metric-scale"
+  ],
+  "summary": "A posed-view generator that becomes a reconstruction model as observations constrain it; learn why camera rays and scale anchors matter more than plausible appearance.",
+  "venue": "Technical report / arXiv preprint; conference acceptance not established",
+  "reading_minutes": 13,
+  "lesson_updated": "2026-12-13",
+  "changed": "First reviewed version, v1. The technical report was submitted December 8, 2026; the earlier hosted product release is a distinct event."
+}

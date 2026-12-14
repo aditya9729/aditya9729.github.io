@@ -110,7 +110,20 @@ def render(m,d,history=(),resources=()):
         return f'<a class="pin" href="#source-{i}">{h(d["citations"][i]["location"])}</a>'
     def para(label,val): return f'<p><b>{h(label)}</b> {h(val)}</p>'
     def section(title,body): return f'<section><h2>{h(title)}</h2>{body}</section>'
-    parts=['<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+h(m['title'])+' · Robotics Notebook</title><link rel="stylesheet" href="/robot/assets/site.css"><link rel="stylesheet" href="/robot/owner/reading.css"></head><body><main class="imported"><nav><a href="/robot/">Robotics Notebook</a> / <a href="/robot/#library">Library</a></nav>','<h1>'+h(m['title'])+'</h1>', '<p>'+h(' · '.join(m['authors']))+'</p>','<p>'+h(m['version'])+(' · First arXiv submission ' if m.get('arxiv') else ' · Published ')+h(m.get('published') or 'date unavailable')+(' · Revised '+h(m['revised']) if m.get('revised') else '')+'</p>', '<div class="intro">'+''.join('<p>'+h(s)+'</p>' for s in d['opening'])+'</div>']
+    canonical = 'https://aditya9729.github.io/robot/papers/' + m.get('slug','') + '/'
+    parts = ['''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">''',
+             '<title>'+h(m['title'])+' · Robot Notebook</title><meta name="description" content="'+h(d['summary'])+'">',
+             '<link rel="canonical" href="'+h(canonical)+'"><link rel="icon" href="/robot/assets/mark.svg">',
+             '<link rel="stylesheet" href="/robot/assets/site.css"><link rel="stylesheet" href="/robot/owner/reading.css"><link rel="stylesheet" href="/robot/assets/notebook.css?v=20261213"><script src="/robot/assets/reader.js?v=20261213" defer></script></head>',
+             '<body><a class="skip" href="#main">Skip to lesson</a><header class="topbar"><div class="barinner"><a class="brand" href="/robot/">Robot Notebook</a><nav aria-label="Notebook"><a href="/robot/">Today</a><a href="/robot/#library">Papers</a><a href="/robot/concepts/">Concepts</a><a href="/robot/add/">Add paper +</a></nav></div></header><main class="imported" id="main">',
+             '<header class="lesson-header"><p class="eyebrow">'+h(' / '.join(d['topics'][:2]))+'</p><h1>'+h(m['title'])+'</h1>',
+             '<p class="meta">'+h(' · '.join(m['authors']))+'</p>',
+             '<p class="meta">'+h(m.get('affiliation',''))+' · '+h(m.get('venue','Research paper'))+'</p>',
+             '<p class="meta">'+h(m['version'])+' · First published '+h(m.get('published') or 'date unavailable')+(' · Revised '+h(m['revised']) if m.get('revised') else '')+'</p>',
+             '<div class="intro">'+''.join('<p>'+h(s)+'</p>' for s in d['opening'])+'</div></header>']
+    concepts = m.get('concepts', d.get('concepts', []))
+    if concepts:
+        parts.append('<div class="concept-links" aria-label="Prerequisite concepts">'+''.join('<a href="/robot/concepts/'+h(slug)+'/">'+h(slug.replace('-',' ').capitalize())+'</a>' for slug in concepts)+'</div>')
     if history:
         parts.append(section('What changed in '+m['version'],'<p>'+h(d.get('changed','Change not established'))+'</p>'))
     parts.append(section('Basics',''.join('<h3>'+h(x['name'])+'</h3><p>'+h(x['explanation'])+'</p><p>'+h(x['example'])+'</p>' for x in d['basics'])))
@@ -119,26 +132,35 @@ def render(m,d,history=(),resources=()):
     for block in d['blocks']:
         label=block['phase'].strip()
         phase_names.setdefault(label.lower(),label[:1].upper()+label[1:])
+    block_id = 0
     for phase,label in phase_names.items():
         group=[x for x in d['blocks'] if x['phase'].strip().lower()==phase]
-        blocks+='<h3>'+h(label)+'</h3><ol class="block-flow">'
-        for x in group: blocks+='<li><details><summary>'+h(x['name'])+'</summary>'+''.join(para(k.title(),x[k]) for k in ['input','output','learning'])+ref(x)+'</details></li>'
-        blocks+='</ol>'
-    parts.append(section('Method',blocks))
+        buttons = []
+        panels = []
+        for x in group:
+            identity = 'method-block-'+str(block_id)
+            buttons.append('<button class="method-node" type="button" data-method-target="'+identity+'" aria-controls="'+identity+'">'+h(x['name'])+'</button>')
+            panels.append('<div class="method-detail" id="'+identity+'"><h4>'+h(x['name'])+'</h4>'+''.join(para(k.title(),x[k]) for k in ['input','output','learning'])+ref(x)+'</div>')
+            block_id += 1
+        blocks += '<div class="method-phase" data-method-map><h3>'+h(label)+'</h3><div class="method-buttons">'+''.join(buttons)+'</div><div aria-live="polite">'+''.join(panels)+'</div></div>'
+    parts.append(section('Follow the method','<p class="muted">Select a block to trace its inputs, outputs, and learned components.</p><div class="method-map">'+blocks+'</div>'))
+    it=d['interaction']
+    parts.append('<section class="interactive" id="workbench"><p class="eyebrow">Make a prediction. Change one variable.</p><h2>'+h(it['question'])+'</h2>'+interaction_html(it,ref(it))+'</section>')
     parts.append(section('Contributions',''.join('<h3>'+h(x['change'])+'</h3><p>'+h(x['evidence'])+'</p>'+ref(x) for x in d['contributions'])))
     parts.append(section('Experiments',''.join('<article><h3>'+h(x['question'])+'</h3>'+''.join(para(a,x[b]) for a,b in [('Baseline','baseline'),('Held constant','constant'),('Changed','variable'),('Author-reported result','result'),('Conditions','conditions'),('Our interpretation','interpretation')])+ref(x)+'</article>' for x in d['experiments'])))
-    it=d['interaction']
-    parts.append(section(it['question'],interaction_html(it,ref(it))))
     parts.append(section('Conclusion and future work',''.join(para(a,d[b]) for a,b in [('Authors’ conclusion','conclusion'),('Strongest limitation','limitation'),('Authors’ future work','future'),('Our proposed follow-up','followup')])))
     parts.append(section('Try it on a robot',''.join(para(a,d[b]) for a,b in [('Transfer to a wheeled bimanual robot','transfer'),('Likely broken assumption','assumption'),('Smallest test','test'),('Baseline','baseline'),('Measurement','measurement'),('Abandon this idea if','abandon')])))
-    pdf=m.get('pdf') if source else ''
+    pdf = m.get('pdf') or ('https://arxiv.org/pdf/'+m['arxiv']+m.get('version','') if m.get('arxiv') else '')
     refs=''
     for i,r in enumerate(d['citations']):
         label=h(r['location'])+' · PDF p. '+str(r['page'])
-        refs+=f'<li id="source-{i}">'+(f'<a href="{h(pdf)}#page={r["page"]}">{label}</a>' if pdf else label+' · owner-supplied source')+'</li>'
+        linked = r.get('url') or (f'{pdf}#page={r["page"]}' if pdf else '')
+        if linked and urlsplit(linked).scheme not in ('https','http'):
+            linked = ''
+        refs+=f'<li id="source-{i}">'+(f'<a href="{h(linked)}">{label}</a>' if linked else label+' · owner-supplied source')+'</li>'
     parts.append(section('Source notes', ('<p><a href="'+h(source)+'">Primary source</a></p>' if source else '<p>The owner supplied the source privately.</p>')+'<ol>'+refs+'</ol>'+''.join('<p><a href="'+h(x['url'])+'">'+h(x['label'])+'</a> · '+h(x['status'])+'</p>' for x in resources)))
     if history: parts.append(section('Revision history',''.join('<p><a href="'+h(x['url'])+'">'+h(x['version'])+'</a> · '+h(x.get('changed','Earlier lesson'))+'</p>' for x in history)))
-    return ''.join(parts)+'</main></body></html>'
+    return ''.join(parts)+'</main><footer class="footer"><div class="shell"><a href="/robot/#library">← Back to the paper library</a><a href="/robot/concepts/">Explore the concepts ↗</a></div></footer></body></html>'
 
 def note_html(m):
     # Only the owner's public-facing synthesis is published, never the source post verbatim.
