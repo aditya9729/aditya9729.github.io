@@ -1,0 +1,31 @@
+{
+  "slug": "codescaff",
+  "title": "CodeScaff: From Agent-Written Programs to Zero-Shot Mobile Bimanual Visuomotor Policies",
+  "short": "CodeScaff",
+  "authors": [
+    "Jinhe Tang",
+    "Yuhao Wei",
+    "Ruixiao Dai",
+    "Yanan Zhou",
+    "Weiming Zhi"
+  ],
+  "affiliation": "The University of Sydney",
+  "arxiv": "2612.16912",
+  "published": "2026-12-10",
+  "topics": [
+    "Sim2real",
+    "Reinforcement learning",
+    "Policy recovery"
+  ],
+  "embodiments": [
+    "Wheeled bimanual"
+  ],
+  "summary": "Use brittle programs to initialize a privileged RL teacher, then learn recovery on student-visited states.",
+  "concepts": [
+    "action-chunks"
+  ],
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.16912v1",
+  "venue": "arXiv preprint · v1"
+}

@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-15",
+  "reason": "CodeScaff directly connects calibrated simulation, program scaffolds, recovery learning and physical wheeled bimanual execution.",
+  "items": [
+    {
+      "slug": "codescaff",
+      "problem": "Agent-written scripts are cheap to generate but fragile to slips and disturbances.",
+      "result": "Across ten randomized simulated tasks, teachers achieved 95.9% success versus 21.9% for scripts; DAgger improved real-robot performance on all six tested tasks.",
+      "limitation": "Requires calibrated simulation, task-specific success rules and large simulated interaction budgets; no deformable validation.",
+      "open": "Study the critic-filtered imitation and camera-aware teacher before generating synthetic recovery demonstrations.",
+      "paper": {
+        "title": "CodeScaff: From Agent-Written Programs to Zero-Shot Mobile Bimanual Visuomotor Policies",
+        "short": "CodeScaff",
+        "affiliation": "The University of Sydney",
+        "version": "v1",
+        "published": "2026-12-10",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.16912v1",
+        "topics": [
+          "Sim2real",
+          "Reinforcement learning",
+          "Policy recovery"
+        ]
+      }
+    },
+    {
+      "slug": "impress",
+      "problem": "Joint correspondence fails when human fingers and robot grippers differ.",
+      "result": "Simulated retargeting success reached 72.4% versus 32.0% for the strongest baseline; contact-guided RL reached 55.7% versus 32.9% for BC.",
+      "limitation": "Floating end effectors in simulation; arm reachability, self-collision and physical transfer are unvalidated.",
+      "open": "Study object-surface contact representations for low-DOF grippers and contact-aware rewards.",
+      "paper": {
+        "title": "ImPress: Imitation Learning from VR Human Demonstrations via Contact Pressure-Guided Retargeting",
+        "short": "ImPress",
+        "affiliation": "CMU, UIUC, UC Berkeley and Bosch",
+        "version": "v1",
+        "published": "2026-12-14",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.22931v1",
+        "topics": [
+          "Retargeting",
+          "Contact",
+          "Reinforcement learning"
+        ]
+      }
+    },
+    {
+      "slug": "spar",
+      "problem": "Autoregressive robot control is slow, and uniform quantization can corrupt recurrent state over long rollouts.",
+      "result": "On RTX 5090D, 9B mean camera-to-JSON latency fell from 1822.9 to 148.7 ms across three suites; dual-arm suite medians were 175–176 ms.",
+      "limitation": "Full dual-arm RoboDojo success was 12.27%; no Thor benchmark or whole-body mobile validation.",
+      "open": "Study selective precision, hybrid caching and closed-loop quantization auditing.",
+      "paper": {
+        "title": "Scaling Native Robot Control in Foundation Models from Pre-Training to Real-Time Deployment",
+        "short": "SPAR",
+        "affiliation": "Meituan Robotics",
+        "version": "v1",
+        "published": "2026-12-14",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.22941v1",
+        "topics": [
+          "Inference latency",
+          "Policy learning",
+          "Reinforcement learning"
+        ]
+      }
+    }
+  ],
+  "method": "Implement a simulated script-to-teacher-to-student recovery baseline on one rigid bimanual task. Compare equal-budget expert-only BC and DAgger under matched slips and pose perturbations; report simulation steps, physical success, recovery rate and sensor-to-actuator latency.",
+  "note": "Results are author-reported. CodeScaff is earlier work worth reading (December 10); the other two preprints are dated December 14."
+}

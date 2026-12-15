@@ -1,0 +1,32 @@
+{
+  "slug": "spar",
+  "title": "Scaling Native Robot Control in Foundation Models from Pre-Training to Real-Time Deployment",
+  "short": "SPAR",
+  "authors": [
+    "Manyuan Zhang",
+    "Pingrui Zhang",
+    "Jinjia Lin",
+    "Guanglu Wan",
+    "Jie Hu"
+  ],
+  "affiliation": "Meituan Robotics",
+  "arxiv": "2612.22941",
+  "published": "2026-12-14",
+  "topics": [
+    "Inference latency",
+    "Policy learning",
+    "Reinforcement learning"
+  ],
+  "embodiments": [
+    "Bimanual",
+    "Single arm"
+  ],
+  "summary": "Native JSON end-effector setpoints with protected recurrent state and fused edge inference.",
+  "concepts": [
+    "latency"
+  ],
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.22941v1",
+  "venue": "arXiv preprint · v1"
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "impress",
+  "title": "ImPress: Imitation Learning from VR Human Demonstrations via Contact Pressure-Guided Retargeting",
+  "short": "ImPress",
+  "authors": [
+    "Yuemin Mao",
+    "Richard Xu",
+    "Uksang Yoo",
+    "Romina Mir",
+    "Kalie Ching",
+    "Jonathan Francis",
+    "Jeffrey Ichnowski"
+  ],
+  "affiliation": "CMU, UIUC, UC Berkeley and Bosch",
+  "arxiv": "2612.22931",
+  "published": "2026-12-14",
+  "topics": [
+    "Retargeting",
+    "Contact",
+    "Reinforcement learning"
+  ],
+  "embodiments": [
+    "Parallel gripper",
+    "Dexterous hands"
+  ],
+  "summary": "Transfer object contact pressure across hand morphologies and use it to guide policy improvement.",
+  "concepts": [],
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.22931v1",
+  "venue": "arXiv preprint · v1"
+}
