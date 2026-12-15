@@ -1,6 +1,72 @@
 {
-  "checked_at": "2026-12-15T12:00:23Z",
+  "checked_at": "2026-12-15T20:01:02Z",
   "entries": [
+    {
+      "arxiv_id": "2612.22483",
+      "date_note": "Preprint v1 submitted December 14; graded score is not binary success and the reported 91.02 result uses five layouts per task.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-15T20:01:02Z",
+      "id": "uni-stereox-2026-12-14",
+      "kind": "research",
+      "last_seen_at": "2026-12-15T20:01:02Z",
+      "organization": "Zhejiang University · UniX AI · Yale University",
+      "source_date": "2026-12-14",
+      "summary": "Known wrist motion supplies stereo baselines for a persistent surfel map that records measurement uncertainty, removes outdated geometry and preserves unknown space rather than filling it in. The agent scored 91.02/100 on graded RoboDojo tasks with one planner; the architecture is promising for precision manipulation but the results are simulation-only and depend on accurate camera poses.",
+      "title": "Uni-StereoX: make uncertainty-aware wrist geometry the shared planning state",
+      "topics": [
+        "bimanual manipulation",
+        "camera calibration",
+        "hierarchical planning",
+        "metric 3D reconstruction",
+        "persistent scene state"
+      ],
+      "updated_at": "2026-12-15T20:01:02Z",
+      "url": "https://arxiv.org/abs/2612.22483v1"
+    },
+    {
+      "arxiv_id": "2612.22905",
+      "date_note": "Preprint v1 submitted December 14; physical results use a fixed-base TRLC-DK1 robot.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-15T20:01:02Z",
+      "id": "spotlight-wam-2026-12-14",
+      "kind": "research",
+      "last_seen_at": "2026-12-15T20:01:02Z",
+      "organization": "Goertek Alpha Labs",
+      "source_date": "2026-12-14",
+      "summary": "A stage estimator and tracked signed-distance maps condition a WAM on the current interaction target, with future maps supervised jointly with actions. In one-shot physical bimanual tests the reported two-stage success rose from 33.3% to 56.7%; the method motivates target-aware annotations, although the external perception stack needs depth, calibration and its own latency audit.",
+      "title": "Spotlight-WAM: predict the active interaction target along with actions",
+      "topics": [
+        "bimanual manipulation",
+        "object tracking",
+        "policy learning",
+        "stage annotations",
+        "WAM inference"
+      ],
+      "updated_at": "2026-12-15T20:01:02Z",
+      "url": "https://arxiv.org/abs/2612.22905v1"
+    },
+    {
+      "arxiv_id": "2612.20144",
+      "date_note": "Preprint v1 submitted December 12; discovered in the December 15 listing. Real-scene comparison is offline; the paper also shows closed-loop RB-Y1 execution.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-15T20:01:02Z",
+      "id": "orthobase-2026-12-12",
+      "kind": "research",
+      "last_seen_at": "2026-12-15T20:01:02Z",
+      "organization": "KTH Royal Institute of Technology",
+      "source_date": "2026-12-12",
+      "summary": "An equivariant TransporterNet proposes feasible base poses from orthographic RGB-D maps, and graph-based RL chooses the sequence of stops using travel cost, reachability and previous grasp outcomes. In offline evaluation on 23 real reconstructed scenes it completed 23 versus 20 for expected-cost solvers, but traveled farther; onboard mapping and non-top-down bimanual skills need separate validation.",
+      "title": "OrthoBaSe: learn where to stop before manipulating multiple objects",
+      "topics": [
+        "grasp planning",
+        "hierarchical planning",
+        "navigation",
+        "RL",
+        "wheeled manipulation"
+      ],
+      "updated_at": "2026-12-15T20:01:02Z",
+      "url": "https://arxiv.org/abs/2612.20144v1"
+    },
     {
       "date_note": "December 15 technical blog; human-graded company experiment, not independent commercial deployment or mobile-base validation.",
       "evidence": "company_report",
