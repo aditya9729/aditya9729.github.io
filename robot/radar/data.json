@@ -1,6 +1,116 @@
 {
-  "checked_at": "2026-12-15T04:05:01Z",
+  "checked_at": "2026-12-15T12:00:23Z",
   "entries": [
+    {
+      "date_note": "December 15 technical blog; human-graded company experiment, not independent commercial deployment or mobile-base validation.",
+      "evidence": "company_report",
+      "first_seen_at": "2026-12-15T12:00:23Z",
+      "id": "scale-agentic-robotics-2026-12-15",
+      "kind": "research",
+      "last_seen_at": "2026-12-15T12:00:23Z",
+      "organization": "Scale Labs",
+      "source_date": "2026-12-15",
+      "summary": "A company evaluation of six frontier models across 600 fixed-base dual-arm episodes finds aggregate zero-shot success rising from 26% to 44% across model generations, with shirt folding improving from 1/30 to 17/30. Zip-tie threading stays at 0/60, motivating a comparison of slow agentic verification against high-rate local contact policies rather than replacing the servo loop.",
+      "title": "Scale Labs: stronger frontier reasoning still leaves fine contact control unsolved",
+      "topics": [
+        "contact",
+        "deployment",
+        "failure detection",
+        "hierarchical planning",
+        "policy evaluation"
+      ],
+      "updated_at": "2026-12-15T12:00:23Z",
+      "url": "https://labs.scale.com/blog/agentic-robotics-can-frontier-models-drive-a-real-robot"
+    },
+    {
+      "arxiv_id": "2612.21781",
+      "date_note": "December 14 preprint; reported comparison is simulated, with separate fixed-base xArm7 physical experiments.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-15T12:00:23Z",
+      "id": "vgmp-2026-12-14",
+      "kind": "research",
+      "last_seen_at": "2026-12-15T12:00:23Z",
+      "organization": "Shenzhen University",
+      "source_date": "2026-12-14",
+      "summary": "Calibrated multi-view RGB-D observations produce object-centric geometric primitives tied to supporting visual evidence, letting a language planner check metric placement constraints before executing predefined skills. Across 218 simulated conditions strict success reaches 83.9% versus 61.9% for the same planner with annotated images; useful for packing and stage verification, but complex shapes and contact-rich skills remain limited.",
+      "title": "VGMP: ground planning in metric object primitives and check geometry before execution",
+      "topics": [
+        "hierarchical planning",
+        "metric 3D reconstruction",
+        "scene graphs",
+        "task verification",
+        "tracking"
+      ],
+      "updated_at": "2026-12-15T12:00:23Z",
+      "url": "https://arxiv.org/abs/2612.21781v1"
+    },
+    {
+      "arxiv_id": "2612.22941",
+      "date_note": "December 14 preprint, listed December 15; Table 10 reports per-action inference latency, not a mobile-base control-loop measurement.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-15T12:00:23Z",
+      "id": "spar-2026-12-14",
+      "kind": "research",
+      "last_seen_at": "2026-12-15T12:00:23Z",
+      "organization": "Meituan Robotics",
+      "related_source": "https://github.com/manyuan97/spar",
+      "source_date": "2026-12-14",
+      "summary": "SPAR trains an autoregressive VLM to emit robot setpoints in JSON, then combines recurrent-state-sensitive quantization, prefix caching and fused kernels for low-latency inference. On one RTX 5090D its 9B model reports 92 ms median on two-camera LIBERO and 175–176 ms on three-camera dual-arm simulations; neither measurement establishes sensor-to-actuator latency on an embedded mobile robot.",
+      "title": "SPAR: protect recurrent state when quantizing native robot control",
+      "topics": [
+        "bimanual manipulation",
+        "edge deployment",
+        "inference latency",
+        "pretraining",
+        "RL"
+      ],
+      "updated_at": "2026-12-15T12:00:23Z",
+      "url": "https://arxiv.org/abs/2612.22941v1"
+    },
+    {
+      "arxiv_id": "2612.22954",
+      "date_note": "December 14 preprint, listed December 15; reported result is simulation with synthesized consistent observations, not a physical deployment.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-15T12:00:23Z",
+      "id": "kinematic-reanchoring-2026-12-14",
+      "kind": "research",
+      "last_seen_at": "2026-12-15T12:00:23Z",
+      "organization": "Université Paris-Saclay · CentraleSupélec",
+      "source_date": "2026-12-14",
+      "summary": "A planner supplies object and target translations from their demonstration anchors; a wrapper transforms the frozen policy’s observations and actions into and out of the training frame, switching anchors during transport. With non-oracle perception on simulated pure position shifts, pi-0.5 improves from 335 to 706 successes in 750 scenes; moving cameras, rotational shifts and physical contact require further validation.",
+      "title": "Kinematic re-anchoring: send metric offsets to a frozen VLA",
+      "topics": [
+        "digital cousins",
+        "geometry",
+        "hierarchical planning",
+        "recovery",
+        "VLA inference"
+      ],
+      "updated_at": "2026-12-15T12:00:23Z",
+      "url": "https://arxiv.org/abs/2612.22954v1"
+    },
+    {
+      "arxiv_id": "2612.22931",
+      "date_note": "December 14 preprint, listed December 15; author-reported simulation experiments, no verified physical transfer or downloadable dataset claim.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-15T12:00:23Z",
+      "id": "impress-2026-12-14",
+      "kind": "research",
+      "last_seen_at": "2026-12-15T12:00:23Z",
+      "organization": "CMU · UIUC · UC Berkeley · Bosch",
+      "source_date": "2026-12-14",
+      "summary": "VR demonstrations inside a hydroelastic-contact simulator capture pressure distributions at hand-object and object-object interfaces, which guide grasp proposals and MPPI retargeting without matching finger anatomy. Across eight simulated tasks and three end effectors including Robotiq parallel grippers, retargeting succeeds 72.4% versus 32.0% for SPIDER with contact guidance; physical transfer and recovery still need testing.",
+      "title": "ImPress: retarget demonstrated contact pressure rather than hand geometry",
+      "topics": [
+        "bimanual manipulation",
+        "contact annotations",
+        "retargeting",
+        "RL",
+        "simulation"
+      ],
+      "updated_at": "2026-12-15T12:00:23Z",
+      "url": "https://arxiv.org/abs/2612.22931v1"
+    },
     {
       "date_note": "December 14 official product blog; company reports availability through Jimeng, with API service planned. No downloadable weights or independent sim2real evaluation verified.",
       "evidence": "company_report",
