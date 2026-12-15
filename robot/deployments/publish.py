@@ -24,20 +24,21 @@ ROOT = Path(__file__).resolve().parent
 REPOSITORY = "aditya9729/aditya9729.github.io"
 WEB_ROOT = "/robot/deployments/"
 NY = ZoneInfo("America/New_York")
-ENVIRONMENTS = {"homes", "hotels", "grocery", "general"}
-STAGES = {"deployed", "pilot", "announced", "demo", "research"}
+ENVIRONMENTS = {"homes", "hotels", "grocery", "manufacturing", "logistics", "packaging", "general"}
+STAGES = {"deployed", "pilot", "announced", "demo", "completed", "research"}
 EVIDENCE = {"vendor", "customer", "independent", "paper"}
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 EDITION_FIELDS = {
     "schema_version", "date", "checked_at", "title", "summary", "coverage_note",
-    "takeaways", "entries", "inference_focus", "experiment", "quiet", "change_note",
+    "takeaways", "entries", "inference_focus", "experiment", "quiet", "change_note", "editorial", "figures",
 }
 ENTRY_FIELDS = {
     "id", "company", "robot", "title", "environments", "stage", "evidence",
     "evidence_note", "event_date", "freshness", "summary", "tasks", "constraints",
-    "inference", "metrics", "implication", "sources",
+    "inference", "metrics", "implication", "sources", "form_factor", "workflow", "workflow_note", "deep_dive",
 }
+OPTIONAL_ENTRY_FIELDS = {"form_factor", "workflow", "workflow_note", "deep_dive"}
 INFERENCE_FIELDS = {"location", "hardware", "model", "latency", "control", "optimization", "unknowns"}
 TRACKING = {"fbclid", "gclid", "dclid", "msclkid", "mc_cid", "mc_eid", "igshid", "_ga", "_gl"}
 SECRET_QUERY = {
@@ -174,7 +175,7 @@ def source(value, latest):
 
 
 def entry(value, latest):
-    fields(value, ENTRY_FIELDS, ENTRY_FIELDS, "entry")
+    fields(value, ENTRY_FIELDS, ENTRY_FIELDS - OPTIONAL_ENTRY_FIELDS, "entry")
     identifier = value["id"]
     if not isinstance(identifier, str) or len(identifier) > 96 or not SLUG.fullmatch(identifier):
         raise ValueError("Entry ids must contain lowercase letters, digits, and single hyphens, up to 96 characters.")
@@ -205,11 +206,81 @@ def entry(value, latest):
     result["sources"] = [source(x, latest) for x in array(value["sources"], "sources", 1, 12)]
     if len({x["url"] for x in result["sources"]}) != len(result["sources"]):
         raise ValueError("Entry sources must use unique URLs.")
+    for name, limit in [("form_factor", 240), ("workflow_note", 1200)]:
+        if name in value:
+            result[name] = plain(value[name], name, limit)
+    if "workflow" in value:
+        result["workflow"] = []
+        for step in array(value["workflow"], "workflow", 2, 6):
+            fields(step, {"title", "text"}, {"title", "text"}, "workflow step")
+            result["workflow"].append({"title": plain(step["title"], "workflow title", 160),
+                                       "text": plain(step["text"], "workflow text", 1000)})
+        if not result.get("workflow_note"):
+            raise ValueError("A workflow needs a workflow_note explaining its evidence and scope.")
+    if "deep_dive" in value:
+        result["deep_dive"] = sourced_paragraphs(value["deep_dive"], "deep_dive", {x["url"] for x in result["sources"]}, 1, 6)
+    return result
+
+
+def sourced_paragraphs(value, name, source_urls=None, minimum=1, maximum=6):
+    result = []
+    for paragraph in array(value, name, minimum, maximum):
+        fields(paragraph, {"title", "text", "source_urls"}, {"title", "text", "source_urls"}, name)
+        urls = list(dict.fromkeys(public_url(x) for x in array(paragraph["source_urls"], name + " sources", 1, 8)))
+        if source_urls is not None and not set(urls) <= source_urls:
+            raise ValueError(name + " must cite sources included in its entry.")
+        result.append({"title": plain(paragraph["title"], name + " title", 240),
+                       "text": plain(paragraph["text"], name + " text", 2400), "source_urls": urls})
+    return result
+
+
+def figures(value):
+    result = []
+    for figure in array(value, "figures", 0, 5):
+        required = {"id", "kind", "title", "caption", "note", "source_urls"}
+        fields(figure, required | {"series", "unit", "maximum", "steps"}, required, "figure")
+        identifier = figure["id"]
+        if not isinstance(identifier, str) or len(identifier) > 96 or not SLUG.fullmatch(identifier):
+            raise ValueError("Figure id must be a safe slug.")
+        if figure["kind"] not in {"bars", "pipeline"}:
+            raise ValueError("Unknown figure kind.")
+        row = {"id": identifier, "kind": figure["kind"],
+               "title": plain(figure["title"], "figure title", 240),
+               "caption": plain(figure["caption"], "figure caption", 1800),
+               "note": plain(figure["note"], "figure note", 1800),
+               "source_urls": list(dict.fromkeys(public_url(x) for x in array(figure["source_urls"], "figure sources", 1, 8)))}
+        if figure["kind"] == "bars":
+            if "steps" in figure:
+                raise ValueError("A bar chart cannot contain pipeline steps.")
+            row["unit"] = plain(figure.get("unit"), "chart unit", 40)
+            row["series"] = []
+            for item in array(figure.get("series"), "chart series", 2, 8):
+                fields(item, {"label", "value", "detail"}, {"label", "value", "detail"}, "chart series")
+                n = item["value"]
+                if type(n) not in {int, float} or not 0 <= n <= 1e12:
+                    raise ValueError("Chart values must be finite nonnegative numbers.")
+                row["series"].append({"label": plain(item["label"], "chart label", 240), "value": n,
+                                       "detail": plain(item["detail"], "chart detail", 1200)})
+            maximum = figure.get("maximum", max(x["value"] for x in row["series"]) or 1)
+            if type(maximum) not in {int, float} or not 0 < maximum <= 1e12 or maximum < max(x["value"] for x in row["series"]):
+                raise ValueError("Chart maximum must include every bar and be positive.")
+            row["maximum"] = maximum
+        else:
+            if set(figure) & {"series", "unit", "maximum"}:
+                raise ValueError("A pipeline cannot contain chart values.")
+            row["steps"] = []
+            for step in array(figure.get("steps"), "pipeline steps", 2, 5):
+                fields(step, {"title", "text"}, {"title", "text"}, "pipeline step")
+                row["steps"].append({"title": plain(step["title"], "pipeline title", 160),
+                                      "text": plain(step["text"], "pipeline text", 1000)})
+        result.append(row)
+    if len({x["id"] for x in result}) != len(result):
+        raise ValueError("Figure ids must be unique.")
     return result
 
 
 def validate_edition(value, now=None):
-    fields(value, EDITION_FIELDS, EDITION_FIELDS - {"quiet", "change_note"}, "edition")
+    fields(value, EDITION_FIELDS, EDITION_FIELDS - {"quiet", "change_note", "editorial", "figures"}, "edition")
     if type(value["schema_version"]) is not int or value["schema_version"] != 1:
         raise ValueError("Only schema_version 1 is supported.")
     checked = timestamp(value["checked_at"], now=now)
@@ -233,6 +304,13 @@ def validate_edition(value, now=None):
         raise ValueError("Entry ids must be unique within an edition.")
     if result["quiet"] and any(x["freshness"] == "new" for x in result["entries"]):
         raise ValueError("A quiet edition cannot label a development as new.")
+    source_catalogue = {source["url"] for item in result["entries"] for source in item["sources"]}
+    if "editorial" in value:
+        result["editorial"] = sourced_paragraphs(value["editorial"], "editorial", source_catalogue, minimum=1, maximum=5)
+    if "figures" in value:
+        result["figures"] = figures(value["figures"])
+        if any(not set(figure["source_urls"]) <= source_catalogue for figure in result["figures"]):
+            raise ValueError("Figure sources must appear in the edition's entry sources.")
     focus = value["inference_focus"]
     fields(focus, {"title", "summary", "points"}, {"title", "summary", "points"}, "inference_focus")
     result["inference_focus"] = {"title": plain(focus["title"], "inference focus title", 240),

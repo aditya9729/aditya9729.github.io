@@ -1,14 +1,311 @@
 {
-  "checked_at": "2026-12-14T18:51:52Z",
-  "coverage_note": "Sources checked on 14 December 2026. New means an announcement or paper dated 7–14 December; older and undated material is baseline context. Public sources verify what was reported, not an independent audit of every performance claim. Commercial stages and evidence provenance are labeled separately.",
+  "change_note": "Expanded the issue with manufacturing, logistics and packaging case studies, deeper home/hotel workflows, source-backed inference figures and a completed-trial category. Clarified Sunday’s temporary LiDAR data-collection role and moved the AEON/Telexistence logistics partnership into its primary sector. Previous edition content remains in revision history.",
+  "checked_at": "2026-12-15T02:43:49Z",
+  "coverage_note": "Expanded reference edition for December 14, 2026. The three December 10–11 items marked New development belong to this edition’s December 8–14 coverage window; the ten older or undated cases are clearly marked Earlier baseline. The additional industrial cases deepen coverage rather than claim thirteen new launches today. Sources distinguish customer confirmation, vendor/partner reports and laboratory results. A completed factory trial is retained as historical evidence; planned sites and product configurations are not counted as installed deployments. Sector filters and the sunburst use each entry’s primary sector, so entries are counted once. The inference figures retain their own experimental and publication context.",
   "date": "2026-12-14",
+  "editorial": [
+    {
+      "source_urls": [
+        "https://newsroom.bmwgroup.com/emea/bmw-group-to-deploy-humanoid-robots-in-production-in-germany-for-the-first-time",
+        "https://gxo.com/news_article/gxo-signs-industry-first-multi-year-agreement-with-agility-robotics/",
+        "https://www.fanucamerica.com/case-studies/how-zenni-optical-built-a-faster-smarter-more-scalable-fulfillment-line"
+      ],
+      "text": "Start with the receiving machine. BMW’s trial feeds a welding fixture; Digit bridges mobile transport and conveyors; Zenni’s cell connects an eyewear case to a bagger while retaining its identity. These deployments make the acceptance condition concrete. The engineering lesson is to count outputs that the next process can actually use. Navigation, waiting, placement verification and exception handling then become part of the product’s workload. That is a more informative design brief than asking whether a robot can pick up the same object in a demonstration.",
+      "title": "A good grasp still needs a good handoff"
+    },
+    {
+      "source_urls": [
+        "https://www.sunday.ai/blog/beta",
+        "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/",
+        "https://newsroom.bmwgroup.com/emea/bmw-group-to-deploy-humanoid-robots-in-production-in-germany-for-the-first-time"
+      ],
+      "text": "Read the commercial stage and the source label together. A customer can confirm a trial without publishing its intervention distribution. A vendor can report substantial cumulative work without establishing all-shift availability. Sunday’s autonomy statistic and Mercedes’ partner-reported kitting result use different definitions; they should not sit on a shared performance leaderboard. The comparison desk preserves those distinctions, and the case files explain which missing measurement would most change the assessment.",
+      "title": "The evidence tells several different stories"
+    },
+    {
+      "source_urls": [
+        "https://bostondynamics.com/blog/rapid-recovery-in-the-real-world/",
+        "https://arxiv.org/html/2612.17132v2",
+        "https://robotics.hexagon.com/aeon-perception-capabilities-nvidia-holoscan/"
+      ],
+      "text": "A dropped carton can leave the nominal camera view. A moving object can leave the position captured before policy inference began. A camera pipeline can consume resources before the policy even starts. Stretch’s recovery description, the foresight experiment, and Hexagon’s sensor architecture expose three different parts of that problem. The engineering proposal is to trace one failed job from observation through action and recovery, then optimize the stage responsible for the failure. The fastest model in isolation may not be the change that produces more accepted work.",
+      "title": "Recovery changes what the robot needs to see"
+    }
+  ],
   "entries": [
+    {
+      "company": "BMW Group / Hexagon Robotics",
+      "constraints": [
+        "The pilot has no published per-task throughput, acceptance yield or operator-assistance denominator.",
+        "Battery work was still moving from the Innovation Garage toward factory pilots in the June update.",
+        "An available end-effector interface does not prove automatic tool changing or validated performance with every tool.",
+        "General platform specifications and sensor-pipeline measurements do not identify the exact BMW deployment configuration."
+      ],
+      "deep_dive": [
+        {
+          "source_urls": [
+            "https://newsroom.bmwgroup.com/emea/bmw-group-to-deploy-humanoid-robots-in-production-in-germany-for-the-first-time",
+            "https://www.bmwgroup.com/en/news/general/2026/humanoid-robot-in-leipzig.html"
+          ],
+          "text": "The interesting manufacturing question is whether one mobile platform can serve several workstations without spending its advantage on docking, setup and recovery. BMW describes gradual integration into existing production. Engineering interpretation: evaluate complete station-to-station jobs, including traffic waits, tool setup and output verification. A short successful manipulation clip leaves most of that duty cycle unmeasured.",
+          "title": "Why mobility is useful only with reliable handoffs"
+        },
+        {
+          "source_urls": [
+            "https://robotics.hexagon.com/aeon-perception-capabilities-nvidia-holoscan/"
+          ],
+          "text": "Hexagon moved from sensor links distributed across two compute units to synchronized acquisition and a consolidated transport path. The reported CPU savings concern getting observations ready, not the cost of deciding actions. Engineering interpretation: lower ingestion overhead may improve concurrency or thermal headroom even when the policy’s own forward pass is unchanged; those are separate measurements worth plotting.",
+          "title": "The sensor path is part of the inference budget"
+        },
+        {
+          "source_urls": [
+            "https://robotics.hexagon.com/new-milestone-with-bmw-group-industrial-humanoid-deployment/"
+          ],
+          "text": "Hexagon’s June milestone explicitly paired production work with training and further autonomy improvements. That is useful progress, but it does not supply uptime, an intervention rate or a cost per accepted part. Engineering interpretation: a deployment review should show the tested task envelope, every human handoff and the rate of accepted outputs before extrapolating to an entire shift.",
+          "title": "A pilot is an integration test, not a fleet availability claim"
+        }
+      ],
+      "environments": [
+        "manufacturing"
+      ],
+      "event_date": "2026-10-21",
+      "evidence": "customer",
+      "evidence_note": "BMW confirms the plant pilot. Hexagon’s June update describes production tasks alongside ongoing training, with wider production use still a year-end goal. The October architecture article concerns the AEON platform; the exact computers and policy configuration installed at BMW are unverified.",
+      "form_factor": "Wheeled humanoid with two arms and interchangeable hands, grippers or scanning tools.",
+      "freshness": "baseline",
+      "id": "bmw-hexagon-aeon-manufacturing",
+      "implication": "Engineering interpretation: budget observation freshness before optimizing the policy network. Timestamp capture, synchronized arrival, preprocessing completion, action availability and first command. Offloading camera work can free compute for inference, but only a full latency trace can show whether the robot responds sooner. Validate the exact end-effector, base and workstation configuration that will enter production.",
+      "inference": {
+        "control": "Action-chunk length, policy update rate and servo frequency are not disclosed.",
+        "hardware": "Jetson Thor with a custom receiver and hardware-accelerated MGBE interface, in the separately described sensor architecture.",
+        "latency": "No model forward-pass or observation-to-action P50/P95 measurement is published for the BMW pilot.",
+        "location": "The October platform article routes head sensors to Jetson Thor on the robot; BMW’s complete onboard/cloud split is not disclosed.",
+        "model": "Manufacturing policy checkpoint, model size and numerical precision are not disclosed.",
+        "optimization": "FPGA-aligned sensor acquisition, Holoscan Sensor Bridge, optical transport and elimination of buffer copies in the measured data path.",
+        "unknowns": [
+          "BMW pilot compute configuration",
+          "Total inference and action latency",
+          "Recovery and operator-assistance rates",
+          "Sustained power and thermal limits"
+        ]
+      },
+      "metrics": [
+        {
+          "detail": "Hexagon’s initial sensor-pipeline measurement; no GPU use for camera processing, with some GPU computation for time-of-flight sensors. This is preprocessing, not task-model inference.",
+          "label": "Sensor-stream CPU usage",
+          "value": "<1% per stream"
+        },
+        {
+          "detail": "No published count of accepted production units, intervention-free missions or total attempted cycles for the Leipzig AEON pilot.",
+          "label": "Pilot outcome denominator",
+          "value": "Not disclosed"
+        }
+      ],
+      "robot": "AEON",
+      "sources": [
+        {
+          "date": "2026-09-21",
+          "publisher": "BMW Group",
+          "title": "Leipzig debut: BMW Group introduces humanoid robots – a first in Germany.",
+          "url": "https://www.bmwgroup.com/en/news/general/2026/humanoid-robot-in-leipzig.html"
+        },
+        {
+          "date": "2026-06-15",
+          "publisher": "Hexagon Robotics",
+          "title": "New milestone with BMW Group: industrial humanoid deployment",
+          "url": "https://robotics.hexagon.com/new-milestone-with-bmw-group-industrial-humanoid-deployment/"
+        },
+        {
+          "date": "2026-10-21",
+          "publisher": "Hexagon Robotics",
+          "title": "AEON is making another leap in perception capabilities with NVIDIA Holoscan",
+          "url": "https://robotics.hexagon.com/aeon-perception-capabilities-nvidia-holoscan/"
+        },
+        {
+          "date": "2026-02-27",
+          "publisher": "BMW Group",
+          "title": "BMW Group to deploy humanoid robots in production in Germany for the first time",
+          "url": "https://newsroom.bmwgroup.com/emea/bmw-group-to-deploy-humanoid-robots-in-production-in-germany-for-the-first-time"
+        }
+      ],
+      "stage": "pilot",
+      "summary": "BMW confirms an AEON pilot at Leipzig spanning component production, battery work and material delivery. Separately, Hexagon has published an unusually concrete redesign of AEON’s sensor pipeline around Jetson Thor. The two disclosures explain the application and the computing architecture, but do not establish that the new Thor configuration produced BMW’s pilot results.",
+      "tasks": [
+        "Pilot scope: component manufacturing and high-voltage battery assembly.",
+        "Material delivery within the factory.",
+        "Interchangeable manipulation or inspection tooling, depending on the application."
+      ],
+      "title": "AEON: a factory pilot and a concrete lesson in feeding Thor",
+      "workflow": [
+        {
+          "text": "Resolve the requested part, operation and destination against the plant’s production data. Missing or stale job information should become an explicit exception.",
+          "title": "Receive the factory task"
+        },
+        {
+          "text": "Navigate to the station and establish the relationship between the base, tool and fixture. Measure docking and calibration error separately from grasp error.",
+          "title": "Reach and register the work area"
+        },
+        {
+          "text": "Execute the validated component, battery or inspection task with its matching tool configuration; do not infer one tool’s capability from another.",
+          "title": "Perform the selected operation"
+        },
+        {
+          "text": "Check the required output and signal completion to the production system. Record retries and human help before counting a job as finished.",
+          "title": "Verify and hand back"
+        }
+      ],
+      "workflow_note": "Editorial breakdown of the pilot’s work, not a published autonomous end-to-end sequence. The sources establish application areas; each handoff below is a point to instrument and validate."
+    },
+    {
+      "company": "Vibe Robotics",
+      "constraints": [
+        "The promotional film is explicitly labeled a render; separate footage shows a real robot.",
+        "The company says navigation is autonomous while a remote operator can take over manipulation during pilots.",
+        "No occupied guest-room entry; contact surfaces are cleaned or swapped between dirty-linen and delivery work.",
+        "Transport and full laundry workflows are design claims, not quantified completed-pilot outcomes."
+      ],
+      "deep_dive": [
+        {
+          "source_urls": [
+            "https://www.viberobotics.co/",
+            "https://www.ycombinator.com/companies/vibe-robotics"
+          ],
+          "text": "The product page separates rendered promotion from real towel footage. Its timed examples are demonstrations; the company-authored YC profile reports a pilot at an unnamed Hilton property. Engineering interpretation: demonstrate a complete service shift separately, with completed requests, failed deliveries, waiting and staff work included. Dryer unloading, linen sorting and shelving should remain distinct acceptance tests until the full laundry chain is measured.",
+          "title": "A towel demonstration is one part of a hotel service"
+        },
+        {
+          "source_urls": [
+            "https://www.viberobotics.co/about"
+          ],
+          "text": "Vibe states that navigation is autonomous and a remote operator can take over manipulation during the pilot. It does not publish how often that happens. Engineering interpretation: record assistance per mission and the time until an operator responds, not just whether remote control is available. Measure simultaneous demand from several robots and behavior when connectivity drops. Those results determine whether a service remains useful during a busy shift.",
+          "title": "Human assistance is part of the operating model"
+        },
+        {
+          "source_urls": [
+            "https://www.viberobotics.co/",
+            "https://www.ycombinator.com/companies/vibe-robotics"
+          ],
+          "text": "Vibe presents separate speed-oriented and quality-oriented towel examples. Engineering interpretation: compare accepted folds per elapsed hour, including acquisition, alignment, retries and stacking. For a chunked action policy, test a slipped edge or displaced towel mid-execution and measure how quickly the policy abandons its stale plan. The public material does not disclose that policy’s architecture, inference latency or chunk schedule, so this is a proposed test rather than a description of Vibe’s implementation.",
+          "title": "Faster towel motion is not the same as more finished work"
+        }
+      ],
+      "environments": [
+        "hotels"
+      ],
+      "event_date": null,
+      "evidence": "vendor",
+      "evidence_note": "The company-authored YC profile reports a Hilton-property pilot. No named-property confirmation or pilot outcome report was found in the checked primary sources.",
+      "form_factor": "Wheeled base, lift column, stereo head camera and two seven-joint arms ending in grippers.",
+      "freshness": "baseline",
+      "id": "vibe-01-hotel-pilot",
+      "implication": "Recommended: evaluate delivery, elevator use and folding as separate service modules, then measure an entire shift including handoffs, cleaning transitions and remote assistance.",
+      "inference": {
+        "control": "Policy/servo rates and action chunks not disclosed.",
+        "hardware": "Compute hardware not disclosed.",
+        "latency": "Policy latency not disclosed; towel timings measure task duration.",
+        "location": "Onboard/cloud inference split not disclosed.",
+        "model": "Policy architecture and model size not disclosed.",
+        "optimization": "Training from a few hundred human demonstrations is claimed; inference optimizations undisclosed.",
+        "unknowns": [
+          "Intervention rate",
+          "Operator-to-robot ratio",
+          "Network requirements",
+          "Mission success and uptime"
+        ]
+      },
+      "metrics": [
+        {
+          "detail": "Vendor demonstration timing, not sustained hotel throughput; footage shown at 2× speed.",
+          "label": "Speed-oriented towel example",
+          "value": "23.8 s"
+        },
+        {
+          "detail": "A different operating choice, also shown at 2× speed.",
+          "label": "Quality-oriented towel example",
+          "value": "41.1 s"
+        }
+      ],
+      "robot": "Vibe 01",
+      "sources": [
+        {
+          "date": null,
+          "publisher": "Vibe Robotics",
+          "title": "Vibe 01 product page",
+          "url": "https://www.viberobotics.co/"
+        },
+        {
+          "date": null,
+          "publisher": "Y Combinator — company profile",
+          "title": "Robotics workforce for hotels",
+          "url": "https://www.ycombinator.com/companies/vibe-robotics"
+        },
+        {
+          "date": null,
+          "publisher": "Vibe Robotics",
+          "title": "About — safety and privacy",
+          "url": "https://www.viberobotics.co/about"
+        }
+      ],
+      "stage": "pilot",
+      "summary": "Vibe 01 combines wheels, a lift and two seven-joint arms. The company shows towel folding and proposes guest delivery, linen transport and overnight laundry workflows.",
+      "tasks": [
+        "Vendor-demonstrated towel folding",
+        "Proposed delivery and housekeeping support",
+        "Proposed elevator-button operation"
+      ],
+      "title": "Hotel pilot claims with manipulation assistance disclosed",
+      "workflow": [
+        {
+          "text": "Identify the requested supplies and pickup point. Measure the staff preparation and loading work that the published demonstration does not quantify.",
+          "title": "Receive and prepare the request"
+        },
+        {
+          "text": "The product proposes floor-to-floor delivery, including operating elevator buttons. Waiting, blocked paths and elevator handoffs belong in the mission clock.",
+          "title": "Travel to the destination"
+        },
+        {
+          "text": "Deliver outside the guest’s door or to housekeeping staff. The stated operating boundary excludes entering occupied guest rooms.",
+          "title": "Complete the handoff"
+        },
+        {
+          "text": "Verify delivery, log any operator help and prepare the next service. Dirty-linen work requires a cleaning or contact-surface change before guest deliveries.",
+          "title": "Close the job and reset"
+        }
+      ],
+      "workflow_note": "Illustrative delivery workflow derived from the product’s proposed service model. It is not evidence that the full route has been validated autonomously at a hotel. Folding is a separate demonstrated skill; the broader laundry service remains a proposal."
+    },
     {
       "company": "Sunday",
       "constraints": [
-        "Beta robots used temporary LiDAR.",
-        "Teleoperator interventions remained possible.",
-        "July evaluation excluded socks, bras, underwear and accessories."
+        "Temporary LiDAR collected depth ground truth for later camera-only perception training; its role in the live control loop is not specified.",
+        "Teleoperator intervention remained possible; intervention count and operator-to-robot ratio are not supplied.",
+        "The July evaluation excluded socks, bras, underwear and accessories.",
+        "The July success and speed benchmark and the December household beta are separate evaluations with different denominators."
+      ],
+      "deep_dive": [
+        {
+          "source_urls": [
+            "https://www.sunday.ai/blog/beta",
+            "https://www.sunday.ai/blog/act-2-preview"
+          ],
+          "text": "The beta’s autonomy figure measures time without remote control. The July study instead counts completed folds and separately grades their quality. Engineering interpretation: a robot can spend little time teleoperated while still needing help on many jobs. Report successful garments, complete laundry missions, intervention events and operator minutes together; a single percentage cannot substitute for that service picture.",
+          "title": "Three different questions hide behind the percentages"
+        },
+        {
+          "source_urls": [
+            "https://www.sunday.ai/blog/act-2-preview"
+          ],
+          "text": "The earlier evaluation includes crumpled garments, varied starting positions and recovery examples. Engineering interpretation: cloth changes shape after each grasp, so fast inference helps only if the next action uses a relevant observation. Test dropped edges, double grasps and disturbed stacks. Compare continuous-looking motion with successful recovery and final fold quality; smoothing a trajectory should not preserve a contact assumption that has already failed.",
+          "title": "The difficult part is maintaining a useful cloth state"
+        },
+        {
+          "source_urls": [
+            "https://www.sunday.ai/blog/beta",
+            "https://www.sunday.ai/blog/act-2-preview"
+          ],
+          "text": "Sunday identifies compilation, kernel fusion and quantization, but supplies no numerical inference latency or execution schedule. Engineering interpretation: compare the same frozen task set before and after an optimization, logging observation age, action arrival, recovery, quality and assistance. Also separate zero adaptation in a new home from the in-house training that created the policy; those are different claims about data and deployment effort.",
+          "title": "Compilation gains need a closed-loop check"
+        }
       ],
       "environments": [
         "homes"
@@ -16,6 +313,7 @@
       "event_date": "2026-12-03",
       "evidence": "vendor",
       "evidence_note": "Sunday reports selected-family beta results; public aggregate metrics are not an independent fleet audit.",
+      "form_factor": "Wheeled bimanual home robot with adjustable height and reach for household manipulation.",
       "freshness": "baseline",
       "id": "sunday-memo-beta",
       "implication": "Recommended: pair autonomy-time reporting with mission success, fold quality, intervention events and operator seconds per mission. Test inference optimizations against all four.",
@@ -74,80 +372,659 @@
       "tasks": [
         "Garment folding, sorting and stacking"
       ],
-      "title": "A quantified home laundry beta"
+      "title": "A quantified home laundry beta",
+      "workflow": [
+        {
+          "text": "Acquire one item from the presented pile or basket. Count failed pickups and time spent separating overlapping garments.",
+          "title": "Retrieve a garment"
+        },
+        {
+          "text": "Expose enough of the garment to identify a useful grasp and folding arrangement. Check whether the observation still matches the cloth after it moves.",
+          "title": "Establish the cloth state"
+        },
+        {
+          "text": "Coordinate both hands to align and fold the garment. Treat a slip or changed contact as a new state to recover from.",
+          "title": "Fold and regrasp"
+        },
+        {
+          "text": "Place the result on the stack and assess fold quality. Record autonomous retries and any human help before counting a successful job.",
+          "title": "Stack and assess"
+        }
+      ],
+      "workflow_note": "Editorial decomposition of the reported folding task. The source describes retrieval, folding, stacking and recovery; the checks below are suggested evaluation checkpoints, not a disclosed controller architecture."
     },
     {
-      "company": "Vibe Robotics",
+      "company": "GXO / Agility Robotics",
       "constraints": [
-        "The promotional film is explicitly labeled a render; separate footage shows a real robot.",
-        "The company says navigation is autonomous while a remote operator can take over manipulation during pilots.",
-        "No occupied guest-room entry; contact surfaces are cleaned or swapped between dirty-linen and delivery work.",
-        "Transport and full laundry workflows are design claims, not quantified completed-pilot outcomes."
+        "The published operating example is tote transfer, not arbitrary SKU picking, packaging or assembly.",
+        "The cumulative tote count does not provide a per-robot hourly rate or a denominator for failures and interventions.",
+        "Approximately 98% on-task accuracy is vendor reported; the release does not specify the scoring rule, retries or recovery distribution.",
+        "Statesville and Lebanon deployments are expected in early 2027, initially with Digit 4; Digit 5 capability claims cannot be assigned to the installed fleet.",
+        "GXO does not disclose staffing, operator time per tote, precise working hours, or payback for this task."
+      ],
+      "deep_dive": [
+        {
+          "source_urls": [
+            "https://gxo.com/news_article/gxo-signs-industry-first-multi-year-agreement-with-agility-robotics/"
+          ],
+          "text": "A warehouse can already automate long-distance movement and conveyor transport while retaining a manual transfer between them. GXO’s disclosed job targets that boundary. Engineering interpretation: evaluate the complete transfer, including the time waiting for either neighbor, rather than only a clean pick-and-place clip. The reusable capability for a wheeled bimanual robot is reliable handoff across two automation interfaces; legs are not the evidence that the business process works.",
+          "title": "Why this narrow task is commercially meaningful"
+        },
+        {
+          "source_urls": [
+            "https://gxo.com/news_article/gxo-and-agility-robotics-expand-partnership-to-accelerate-deployment-of-humanoids-in-u-s-operations/",
+            "https://www.sec.gov/Archives/edgar/data/2074973/000121390026100159/ea0305579-425_churchill.htm"
+          ],
+          "text": "The customer’s tote total establishes repeated operation. The vendor’s on-task accuracy is a different measurement. Neither discloses how much of the shift the robot worked, how long a recovery took, or how much assistance it needed. A deployment comparison should therefore retain separate columns for completed transfers, attempts, active hours, downtime and operator time. An impressive total cannot fill those missing columns.",
+          "title": "Read cumulative work, accuracy and uptime separately"
+        },
+        {
+          "source_urls": [
+            "https://www.agilityrobotics.com/content/jonathan-hurst-answers-your-questions-about-building-digit-5",
+            "https://gxo.com/news_article/gxo-and-agility-robotics-expand-partnership-to-accelerate-deployment-of-humanoids-in-u-s-operations/"
+          ],
+          "text": "Agility’s separate Digit 5 engineering Q&A describes cloud fleet orchestration with local task execution and an isolated safety system, so a lost connection does not remove the immediate stop function. This is a next-generation product disclosure, not a measured description of GXO’s installed robots. The transferable engineering lesson is to specify what remains available locally when orchestration is delayed: current-skill execution, bounded recovery and stop handling each need an explicit contract.",
+          "title": "The local/cloud boundary is a design question"
+        }
       ],
       "environments": [
-        "hotels"
+        "logistics"
       ],
-      "event_date": null,
-      "evidence": "vendor",
-      "evidence_note": "The company-authored YC profile reports a Hilton-property pilot. No named-property confirmation or pilot outcome report was found in the checked primary sources.",
+      "event_date": "2026-10-26",
+      "evidence": "customer",
+      "evidence_note": "GXO itself confirms live operation and more than 100,000 cumulative tote moves. Agility separately reports approximately 98% on-task accuracy in a company release filed with the SEC; this is a vendor metric, not an independently audited success rate. The additional North Carolina and Tennessee sites are planned for 2027.",
+      "form_factor": "Bipedal, two-arm mobile manipulator. Included for tote handling and workflow integration lessons transferable to wheeled bimanual robots.",
       "freshness": "baseline",
-      "id": "vibe-01-hotel-pilot",
-      "implication": "Recommended: evaluate delivery, elevator use and folding as separate service modules, then measure an entire shift including handoffs, cleaning transitions and remote assistance.",
+      "id": "gxo-digit-tote-handoff",
+      "implication": "Engineering interpretation: define tote transfer as a complete handoff contract. Measure pickup readiness, grasp and placement confirmation, downstream availability, recovery events and operator seconds. Improving policy inference helps only the time spent waiting for a policy result; it does not remove queues at an AMR or conveyor interface.",
       "inference": {
-        "control": "Policy/servo rates and action chunks not disclosed.",
-        "hardware": "Compute hardware not disclosed.",
-        "latency": "Policy latency not disclosed; towel timings measure task duration.",
-        "location": "Onboard/cloud inference split not disclosed.",
-        "model": "Policy architecture and model size not disclosed.",
-        "optimization": "Training from a few hundred human demonstrations is claimed; inference optimizations undisclosed.",
+        "control": "AMR-to-robot-to-conveyor handoff is documented; servo frequency, action-chunk length and replanning cadence are not.",
+        "hardware": "The Flowery Branch accelerator configuration is not disclosed. IGX Thor appears in the separate Digit 5 product announcement, not as a verified upgrade at this site.",
+        "latency": "No observation-to-action latency, P95 latency or deadline-miss rate is reported.",
+        "location": "GXO confirms cloud-based Arc orchestration. The customer release does not specify the deployed policy’s compute partition.",
+        "model": "Deployed model, checkpoint, model size and precision are not disclosed.",
+        "optimization": "Arc provides workflow integration and fleet management. Compiler, quantization and inference scheduling details for this deployment are not disclosed.",
         "unknowns": [
-          "Intervention rate",
-          "Operator-to-robot ratio",
-          "Network requirements",
-          "Mission success and uptime"
+          "Active time versus waiting, charging, stops and maintenance",
+          "Human intervention events and operator seconds per tote",
+          "Failure, retry and recovery definitions behind on-task accuracy",
+          "Network-loss behavior of the installed configuration"
         ]
       },
       "metrics": [
         {
-          "detail": "Vendor demonstration timing, not sustained hotel throughput; footage shown at 2× speed.",
-          "label": "Speed-oriented towel example",
-          "value": "23.8 s"
+          "detail": "GXO’s 26 October 2026 update for Flowery Branch. Cumulative exposure, not throughput, fleet size or an autonomous-success percentage.",
+          "label": "Customer-confirmed cumulative handling",
+          "value": "100,000+ totes"
         },
         {
-          "detail": "A different operating choice, also shown at 2× speed.",
-          "label": "Quality-oriented towel example",
-          "value": "41.1 s"
+          "detail": "Agility’s 15 September 2026 company release, republished in an SEC filing. The denominator, retry policy and observation interval are not defined; this is not uptime.",
+          "label": "Vendor-reported on-task accuracy",
+          "value": "About 98%"
         }
       ],
-      "robot": "Vibe 01",
+      "robot": "Digit at the Flowery Branch fulfillment center",
       "sources": [
         {
-          "date": null,
-          "publisher": "Vibe Robotics",
-          "title": "Vibe 01 product page",
-          "url": "https://www.viberobotics.co/"
+          "date": "2026-10-26",
+          "publisher": "GXO — customer",
+          "title": "GXO and Agility Robotics expand partnership to accelerate deployment of humanoids in U.S. operations",
+          "url": "https://gxo.com/news_article/gxo-and-agility-robotics-expand-partnership-to-accelerate-deployment-of-humanoids-in-u-s-operations/"
+        },
+        {
+          "date": "2024-06-27",
+          "publisher": "GXO — customer",
+          "title": "GXO signs industry-first multi-year agreement with Agility Robotics",
+          "url": "https://gxo.com/news_article/gxo-signs-industry-first-multi-year-agreement-with-agility-robotics/"
+        },
+        {
+          "date": "2026-09-15",
+          "publisher": "Agility Robotics / SEC filing",
+          "title": "Agility Unveils Digit 5 Humanoid Robot Built for Cooperatively Safe Work at Scale — company release filed under Form 425",
+          "url": "https://www.sec.gov/Archives/edgar/data/2074973/000121390026100159/ea0305579-425_churchill.htm"
         },
         {
           "date": null,
-          "publisher": "Y Combinator — company profile",
-          "title": "Robotics workforce for hotels",
-          "url": "https://www.ycombinator.com/companies/vibe-robotics"
+          "publisher": "Agility Robotics",
+          "title": "Jonathan Hurst answers your questions about building Digit 5",
+          "url": "https://www.agilityrobotics.com/content/jonathan-hurst-answers-your-questions-about-building-digit-5"
+        }
+      ],
+      "stage": "deployed",
+      "summary": "Digit performs a bounded material-handling job at GXO’s Flowery Branch site: transferring totes from existing mobile automation onto conveyors. The customer’s October update confirms substantial cumulative work, while leaving sustained rate, intervention burden and availability undisclosed.",
+      "tasks": [
+        "Receive totes from AMRs or cobots and move them to a conveyor.",
+        "Participate in a workflow orchestrated through the Agility Arc fleet platform."
+      ],
+      "title": "GXO: the useful job between an AMR and a conveyor",
+      "workflow": [
+        {
+          "text": "The reported SPANX workflow integrates existing AMRs or cobots with Digit at the transfer point.",
+          "title": "Mobile automation delivers a tote"
+        },
+        {
+          "text": "The two-arm biped lifts and moves the tote, bridging the handling step between mobile transport and conveyor transport.",
+          "title": "Digit performs the transfer"
+        },
+        {
+          "text": "The tote enters the conveyor workflow. Arc orchestrates the operation; detailed handshakes and confirmation logic are not published.",
+          "title": "Place onto the conveyor"
+        }
+      ],
+      "workflow_note": "Editorial breakdown of the reported physical tote-transfer workflow. Readiness checks and recovery instrumentation below are proposed engineering requirements, not claims about GXO’s unpublished implementation."
+    },
+    {
+      "company": "DHL / Boston Dynamics",
+      "constraints": [
+        "DHL’s 700 cases/hour is an achieved upper rate, not an all-shift average across arbitrary freight.",
+        "The vendor’s newer 1,000 cases/hour maximum depends strongly on carton weight and stacking order; it is not a controlled comparison with DHL’s earlier result.",
+        "An operator positions the robot and performs a safety check in the published Otto Group case. Autonomous unloading does not mean an entirely unstaffed dock.",
+        "Carton handling remains bounded by gripper contact, box condition, payload and destination capacity; the vendor states a 50 lb maximum payload.",
+        "The DHL MOU for more than 1,000 additional units is prospective. Product-level recovery and Gen 2 details do not prove every installed unit has the same release."
+      ],
+      "deep_dive": [
+        {
+          "source_urls": [
+            "https://group.dhl.com/en/media-relations/press-releases/2025/dhl-group-signs-mou-with-boston-dynamics-and-accelerates-cross-business-automation-strategy.html",
+            "https://bostondynamics.com/news/boston-dynamics-stretch-robots-have-autonomously-unloaded-50-million-boxes"
+          ],
+          "text": "DHL’s own deployment report supports commercial operation; the newer cumulative volume is a vendor report across multiple customers. A customer’s earlier achieved maximum and a newer product maximum describe different operating conditions. They should not be turned into a speedup chart. Engineering interpretation: a useful acceptance test reports correctly inducted cartons per paid shift and accounts for setup, blocked conveyors, damaged cartons, recovery and operator time.",
+          "title": "Evidence of work, with three different denominators"
+        },
+        {
+          "source_urls": [
+            "https://bostondynamics.com/blog/rapid-recovery-in-the-real-world/"
+          ],
+          "text": "The technical recovery article explains a specific failure: a dropped box can leave the mast cameras’ view. The earlier routine backed up to obtain a fresh image. The newer behavior uses the base lidar, removes known surrounding surfaces, finds box-like clusters and estimates a recovery grasp from their geometry. Engineering interpretation: faster inference cannot compensate for an object that the current sensors cannot see. For wheeled bimanual robots, design the recovery observation path alongside the nominal policy.",
+          "title": "A recovery policy needs the right observation"
+        },
+        {
+          "source_urls": [
+            "https://bostondynamics.com/case-studies/stretch-enhances-logistics-maintenance-at-otto-group/"
+          ],
+          "text": "At Otto Group/Hermes, the vendor case describes placing cartons with labels facing the scanners and coordinating motion with a telescopic conveyor. That makes the success condition richer than grasping and releasing a box. Engineering interpretation: the policy should preserve identity, place within the receiver’s acceptance envelope, and know when the next machine is ready. Those interfaces are directly relevant to grocery replenishment and packaging cells even when the manipulator has a different body.",
+          "title": "Placement success includes the downstream machine"
+        }
+      ],
+      "environments": [
+        "logistics"
+      ],
+      "event_date": "2026-12-02",
+      "evidence": "customer",
+      "evidence_note": "DHL confirms commercial unloading deployments and reports an achieved upper rate. Boston Dynamics supplies the newer fleet-wide volume claim and technical case studies. Neither the fleet milestone nor a planned 1,000-plus-unit expansion is an independently audited count of robots operating at DHL.",
+      "form_factor": "Wheeled mobile base with one seven-joint arm and a vacuum gripper. An adjacent logistics benchmark, not a bimanual humanoid.",
+      "freshness": "baseline",
+      "id": "dhl-stretch-unloading-recovery",
+      "implication": "Engineering interpretation: optimize how quickly the system regains useful observations and resumes the entire workflow after a disturbance. A dropped carton can demand a different sensor and recovery behavior, while a perfectly successful grasp can still fail the business process if its placement blocks a scanner or conveyor. Measure completed, correctly inducted cases over the whole shift.",
+      "inference": {
+        "control": "Vision plans the next pick while the arm places the current carton; the robot coordinates motion with a telescopic conveyor. Servo and replanning frequencies are undisclosed.",
+        "hardware": "RGB and time-of-flight mast cameras plus base lidar are described. The commercial sources do not identify an inference GPU or CPU model.",
+        "latency": "No end-to-end or P95 inference latency is reported. Cartons per hour measures the physical process, not neural-network execution time.",
+        "location": "The Otto Group technical case documents onboard vision. Exact local/cloud responsibilities and deployed software versions at each DHL site are not disclosed.",
+        "model": "Computer vision, box geometry and motion planning are described. A VLA or foundation-model checkpoint is not disclosed.",
+        "optimization": "A lidar-based recovery path can avoid backing up for a new mast-camera observation. Gen 2 also changes serviceability and onboard computing; fleet-wide rollout details are not published.",
+        "unknowns": [
+          "Throughput including jams, stops, setup, charging and recovery",
+          "Human interventions and operator minutes per unloaded trailer",
+          "Recovery latency distributions and drop frequency",
+          "Compute model, precision, power and exact installed software versions"
+        ]
+      },
+      "metrics": [
+        {
+          "detail": "DHL, 13 May 2025. An achieved upper rate; case mix, interval and all-shift utilization are not specified.",
+          "label": "Customer-reported unloading rate",
+          "value": "Up to 700 cases/hour"
+        },
+        {
+          "detail": "Boston Dynamics, 2 December 2026. Cumulative across commercial customers, not DHL alone and not a robot count.",
+          "label": "Vendor-reported fleet exposure",
+          "value": "50 million+ cases"
+        },
+        {
+          "detail": "Boston Dynamics explicitly conditions this rate on freight and stacking. This is not measured inference speed or a matched upgrade benchmark.",
+          "label": "Current advertised capacity",
+          "value": "Up to 1,000 cases/hour"
+        }
+      ],
+      "robot": "Stretch trailer and container unloading",
+      "sources": [
+        {
+          "date": "2025-05-13",
+          "publisher": "DHL Group — customer",
+          "title": "DHL Group signs MOU with Boston Dynamics for additional 1,000-robot deployment and accelerates cross-business automation strategy",
+          "url": "https://group.dhl.com/en/media-relations/press-releases/2025/dhl-group-signs-mou-with-boston-dynamics-and-accelerates-cross-business-automation-strategy.html"
+        },
+        {
+          "date": "2026-12-02",
+          "publisher": "Boston Dynamics",
+          "title": "Boston Dynamics Stretch Robots Have Autonomously Unloaded 50 Million Boxes",
+          "url": "https://bostondynamics.com/news/boston-dynamics-stretch-robots-have-autonomously-unloaded-50-million-boxes"
         },
         {
           "date": null,
-          "publisher": "Vibe Robotics",
-          "title": "About — safety and privacy",
-          "url": "https://www.viberobotics.co/about"
+          "publisher": "Boston Dynamics",
+          "title": "Rapid Recovery in the Real World",
+          "url": "https://bostondynamics.com/blog/rapid-recovery-in-the-real-world/"
+        },
+        {
+          "date": null,
+          "publisher": "Boston Dynamics — customer case study",
+          "title": "Stretch Enhances Logistics & Maintenance at Otto Group",
+          "url": "https://bostondynamics.com/case-studies/stretch-enhances-logistics-maintenance-at-otto-group/"
+        },
+        {
+          "date": "2026-11-03",
+          "publisher": "Boston Dynamics",
+          "title": "Boston Dynamics Launches Next Generation Stretch Robot",
+          "url": "https://bostondynamics.com/news/boston-dynamics-launches-next-generation-stretch-robot"
+        }
+      ],
+      "stage": "deployed",
+      "summary": "DHL confirms Stretch unloading cartons in commercial operations. Boston Dynamics’ December fleet milestone adds scale, while its technical material exposes the more useful engineering story: onboard box selection, conveyor coordination, and automatic recovery after cartons fall outside the main cameras’ view.",
+      "tasks": [
+        "Remove floor-loaded cartons from a trailer or container and place them on a conveyor.",
+        "Product documentation describes front, top and side grasps and downstream-friendly box orientation.",
+        "A published recovery behavior locates and retrieves fallen cartons using base lidar."
+      ],
+      "title": "Stretch: recovery and conveyor integration are part of the product",
+      "workflow": [
+        {
+          "text": "In the published Otto Group case, an operator drives the robot into the container and completes a safety check.",
+          "title": "Position and check"
+        },
+        {
+          "text": "Onboard vision identifies accessible cartons and selects a suitable grasp face and picking order.",
+          "title": "Perceive and choose a grasp"
+        },
+        {
+          "text": "The arm places a carton on the conveyor while vision prepares the next pick. Robot and telescopic conveyor coordinate their motion.",
+          "title": "Place and coordinate"
+        },
+        {
+          "text": "The documented lidar recovery behavior separates likely fallen boxes from known surrounding surfaces, then plans a recovery pick.",
+          "title": "Recover fallen cartons"
+        }
+      ],
+      "workflow_note": "Editorial diagram assembled from DHL’s deployment confirmation and separate Boston Dynamics product/technical case studies. Conveyor behavior and operator steps are explicitly documented at Otto Group/Hermes; the public record does not establish an identical configuration at every DHL site."
+    },
+    {
+      "company": "Zenni Optical / OSARO / FANUC",
+      "constraints": [
+        "The documented application is protected eyewear in a structured cell, not arbitrary deformable packaging or mixed-SKU case packing.",
+        "Reading identity through translucent plastic required scanner and lighting integration.",
+        "FANUC reports five manual steps reduced to two, but does not identify both remaining tasks or the staffing needed per shift.",
+        "FANUC’s 2026 case study reports 80% throughput growth; an OSARO 2025 release reports 50% fulfillment throughput growth. Baselines, scope and intervals are not reconciled.",
+        "No public full-shift availability, jam rate, misfeed recovery distribution or operator-intervention count is given."
+      ],
+      "deep_dive": [
+        {
+          "source_urls": [
+            "https://www.osaro.com/blog/cognex-brings-scanning-expertise-to-osaro-partners-alliance"
+          ],
+          "text": "OSARO’s technical account identifies a concrete obstacle: the customer barcode had to be read through a translucent blue case. Specialized reader illumination helped make that possible. Engineering interpretation: a manipulation policy may already move the object adequately while the complete process still fails at identification. Camera placement, light transport through packaging, barcode visibility and the order database deserve the same attention as grasp success.",
+          "title": "The perception problem is also a product-design problem"
+        },
+        {
+          "source_urls": [
+            "https://www.fanucamerica.com/case-studies/how-zenni-optical-built-a-faster-smarter-more-scalable-fulfillment-line",
+            "https://www.osaro.com/blog/osaro-named-to-fast-companys-annual-list-of-the-worlds-most-innovative-companies-of-2025"
+          ],
+          "text": "The suppliers report two throughput-uplift figures in different releases, without a shared baseline that explains the difference. That prevents a clean before-and-after performance claim. Separately, OSARO’s 2025 release reports order errors falling from 20 to 0.6 per 100,000 orders. That is an order-level outcome; it should not be equated to barcode first-read accuracy, grasp success or autonomy. A useful deployment report preserves all of those denominators.",
+          "title": "Different percentages describe different things"
+        },
+        {
+          "source_urls": [
+            "https://www.osaro.com/blog/osaro-and-zenni-deploy-robotic-bagging-system",
+            "https://www.fanucamerica.com/case-studies/how-zenni-optical-built-a-faster-smarter-more-scalable-fulfillment-line"
+          ],
+          "text": "This is evidence for a structured workcell, not general packaging autonomy. The transferable design is a verified sequence: acquire the correct item, retain its identity through manipulation, place it within the machine’s acceptance region, then confirm the completed package. Proposed extension: use the second arm for stabilization or presenting difficult items only after measuring whether those actions reduce exceptions. Record bag jams, scan retries and human recovery time before optimizing neural inference in isolation.",
+          "title": "What transfers to a wheeled bimanual packaging robot"
+        }
+      ],
+      "environments": [
+        "packaging",
+        "logistics"
+      ],
+      "event_date": "2026-02-09",
+      "evidence": "vendor",
+      "evidence_note": "OSARO and FANUC document an operating deployment and name Zenni personnel. This is supplier-published evidence with customer quotations, not an independent fleet audit. Published throughput-uplift figures differ across releases and are not reconciled by the sources.",
+      "form_factor": "Fixed industrial arm integrated with cameras, barcode readers and an automated bagger. An adjacent packaging benchmark, not a mobile or bimanual robot.",
+      "freshness": "baseline",
+      "id": "zenni-osaro-bagging-identity",
+      "implication": "Engineering interpretation: packaging completion should require both physical placement and a verified order-to-label association. Profile image processing, grasping, scanning, scan retries, machine readiness, sealing and exceptions separately. A faster VLA is useful only if inference is on the critical path; the bottleneck may instead be lighting, identification or a downstream machine cycle.",
+      "inference": {
+        "control": "Pick, identity verification, placement and packaging are coordinated. Servo rate, observation cadence and machine handshake protocol are not disclosed.",
+        "hardware": "The deployment account names a FANUC M-10 Series arm, Framos cameras, Cognex DataMan readers and a Pregis Sharp bagger; FANUC’s case lists M-10iD/12. AI compute is not specified.",
+        "latency": "No model or end-to-end inference latency is published. The reported 410 orders/hour is a complete workcell capacity claim.",
+        "location": "Per-component local/cloud inference placement is not disclosed for this installation.",
+        "model": "OSARO SightWorks vision and control software is named. Exact network, checkpoint, parameter count and precision are not disclosed.",
+        "optimization": "The documented improvement combines robotics with barcode-reader and illumination selection. Compilation or quantization gains are not disclosed.",
+        "unknowns": [
+          "Inference compute, timing distribution and control frequencies",
+          "Order-release interlocks, scan-retry and reject handling",
+          "Bag stock replenishment, jam recovery and remaining human work",
+          "Comparable denominators behind the different published productivity claims"
+        ]
+      },
+      "metrics": [
+        {
+          "detail": "OSARO, 25 August 2023, per system across picking, scanning, bagging and labeling. A stated maximum, not an all-shift average or inference rate.",
+          "label": "Vendor-reported cell capacity",
+          "value": "Up to 410 orders/hour"
+        },
+        {
+          "detail": "FANUC’s 2026 case study. Fewer manual steps do not imply the same percentage reduction in headcount or operator time.",
+          "label": "Reported manual process steps",
+          "value": "5 → 2"
+        },
+        {
+          "detail": "FANUC, published 9 February 2026. OSARO’s March 2025 release says +50% fulfillment throughput; different measurement bases are not explained.",
+          "label": "FANUC case-study throughput uplift",
+          "value": "+80%"
+        }
+      ],
+      "robot": "Robotic eyewear bagging cell",
+      "sources": [
+        {
+          "date": "2026-02-09",
+          "publisher": "FANUC — supplier case study",
+          "title": "How Zenni Optical Built a Faster, Smarter, More Scalable Fulfillment Line",
+          "url": "https://www.fanucamerica.com/case-studies/how-zenni-optical-built-a-faster-smarter-more-scalable-fulfillment-line"
+        },
+        {
+          "date": "2023-08-25",
+          "publisher": "OSARO",
+          "title": "Cognex Brings Scanning Expertise to OSARO Partners Alliance",
+          "url": "https://www.osaro.com/blog/cognex-brings-scanning-expertise-to-osaro-partners-alliance"
+        },
+        {
+          "date": "2025-03-21",
+          "publisher": "OSARO",
+          "title": "OSARO Named to Fast Company’s Annual List of the World’s Most Innovative Companies of 2025",
+          "url": "https://www.osaro.com/blog/osaro-named-to-fast-companys-annual-list-of-the-worlds-most-innovative-companies-of-2025"
+        },
+        {
+          "date": "2022-06-22",
+          "publisher": "OSARO",
+          "title": "OSARO and Zenni Deploy Robotic Bagging System",
+          "url": "https://www.osaro.com/blog/osaro-and-zenni-deploy-robotic-bagging-system"
+        }
+      ],
+      "stage": "deployed",
+      "summary": "The robot transfers cased eyewear into a packaging line where the correct prescription must remain associated with the correct shipment. The useful deployment detail is the combination of perception, barcode reading, industrial motion and bagger integration—not a claim that one robot arm performs every packaging step.",
+      "tasks": [
+        "Pick a protective eyewear case, present or scan its barcode, then place it into the automated bagging machine.",
+        "The integrated bagger seals and labels the package for the shipping stream; these are machine operations, not demonstrated bag manipulation by the arm."
+      ],
+      "title": "Zenni: when identity verification sets the pace of packing",
+      "workflow": [
+        {
+          "text": "The documented handling unit is a pair of eyeglasses inside its protective case. Upstream feeding details are not fully described.",
+          "title": "Present the protected order"
+        },
+        {
+          "text": "The industrial arm handles the case while vision and barcode equipment establish the shipment identity.",
+          "title": "Pick and verify identity"
+        },
+        {
+          "text": "The arm places the identified case into the automated bagger. This does not establish free-form bag opening or cloth-like manipulation.",
+          "title": "Load the bagging machine"
+        },
+        {
+          "text": "The integrated packaging equipment completes the parcel and sends it into the shipping stream.",
+          "title": "Seal, label and discharge"
+        }
+      ],
+      "workflow_note": "Editorial breakdown of the supplier-documented cell. The arm performs handling and presentation; the bagging equipment performs sealing and labeling. The sources do not fully describe upstream product feeding, consumable replenishment or exception handling, so those are not presented as autonomous capabilities."
+    },
+    {
+      "company": "Mercedes-Benz / Apptronik / Google DeepMind",
+      "constraints": [
+        "Trial count, success unit, evaluation duration and variation across shifts are not published.",
+        "Human intervention frequency and operator time are not reported.",
+        "The report does not quantify performance on unseen brackets, changed bins or production schedules.",
+        "The onboard/cloud split and degraded-network behavior are not disclosed.",
+        "The platform offers multiple bases; this is not evidence of identical learned behavior across those configurations."
+      ],
+      "deep_dive": [
+        {
+          "source_urls": [
+            "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/"
+          ],
+          "text": "The reported separation between workflow reasoning and arm/hand actions is more useful than a generic claim that the robot uses AI. Engineering interpretation: the planner’s state should survive failed grasps, delayed observations and repeated instructions. The action policy then needs only the current manipulation objective plus enough history to recognize a failure. This is a design lesson, not evidence that the public pilot used any particular recovery implementation.",
+          "title": "Useful hierarchy, still a narrow proof-of-concept"
+        },
+        {
+          "source_urls": [
+            "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/"
+          ],
+          "text": "A per-placement result and an entirely correct sequenced tray answer different production questions. A tray with one missing or misplaced part can still demand human inspection or stop later work. Engineering interpretation: request both rates, plus the rate of autonomous recovery and the operator minutes spent resolving exceptions. The published headline alone cannot be converted into labor savings or unattended shift availability.",
+          "title": "Why the success denominator matters"
+        },
+        {
+          "source_urls": [
+            "https://group.mercedes-benz.com/company/production/production-network/mbdfc-humanoid-robots.html",
+            "https://apptronik.com/apollo/apollo-2"
+          ],
+          "text": "Mercedes described employee teleoperation and augmented-reality demonstrations in its earlier Apollo programme. Those are evidence of task-data collection, not a measure of how much assistance the later pilot requires. Apptronik’s Apollo 2 page also describes a broader modular platform and fleet tools. Engineering interpretation: record the actual base, hand, checkpoint and operations software in an evaluation manifest before comparing results across sites or releases.",
+          "title": "Keep the learning programme separate from deployed performance"
+        }
+      ],
+      "environments": [
+        "manufacturing",
+        "logistics"
+      ],
+      "event_date": "2026-11-10",
+      "evidence": "vendor",
+      "evidence_note": "The November performance result comes from the model partner, Google DeepMind, with an Apptronik statement. Mercedes independently describes its earlier Apollo training programme, but that customer source does not audit the later Apollo 2 result. Label this partner-reported pilot evidence, not independently verified production yield.",
+      "form_factor": "Apollo 2 offers wheeled and bipedal configurations; the base used for the reported Mercedes results is not specified in the text.",
+      "freshness": "baseline",
+      "id": "mercedes-apollo2-kitting-pilot",
+      "implication": "Engineering interpretation: make the sequencing specification a checked state, not a free-form instruction. Track the next required part, expected container slot, observed placement and unresolved exceptions. A high-level reasoner can choose the next step while a faster action policy closes the manipulation loop; explicit validation prevents one missed placement from corrupting the remaining sequence.",
+      "inference": {
+        "control": "Action representation, executed chunk length, policy refresh rate and low-level servo timing are not disclosed.",
+        "hardware": "The deployed inference accelerator and concurrent workloads are not disclosed.",
+        "latency": "Model-forward and observation-to-action latency are not disclosed.",
+        "location": "Onboard versus remote execution for the Mercedes pilot is not disclosed.",
+        "model": "Gemini Robotics ER tracks the workflow; Gemini Robotics 2.5 controls hands and arms.",
+        "optimization": "The partner describes post-training progress, but gives no deployment-specific compilation, quantization or kernel benchmark.",
+        "unknowns": [
+          "Success denominator and trial count",
+          "Full-tray and job-level completion",
+          "Operator seconds per job",
+          "Model precision and memory",
+          "Inference tail latency and recovery timing"
+        ]
+      },
+      "metrics": [
+        {
+          "detail": "DeepMind’s automotive kitting proof-of-concept. Trial count, success unit, confidence interval and intervention denominator are not supplied.",
+          "label": "Partner-reported task success",
+          "value": "96%"
+        },
+        {
+          "detail": "No parts/hour, complete trays/hour or sustained shift-level performance is published with the result.",
+          "label": "Production throughput",
+          "value": "Not disclosed"
+        }
+      ],
+      "robot": "Apollo 2 with Gemini Robotics 2.5",
+      "sources": [
+        {
+          "date": "2026-11-10",
+          "publisher": "Google DeepMind",
+          "title": "Gemini Robotics 2.5 accelerates real-world general dexterity",
+          "url": "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/"
+        },
+        {
+          "date": "2025-03-18",
+          "publisher": "Mercedes-Benz Group",
+          "title": "AI and humanoid robots.",
+          "url": "https://group.mercedes-benz.com/company/production/production-network/mbdfc-humanoid-robots.html"
+        },
+        {
+          "date": null,
+          "publisher": "Apptronik",
+          "title": "Meet Apollo 2",
+          "url": "https://apptronik.com/apollo/apollo-2"
         }
       ],
       "stage": "pilot",
-      "summary": "Vibe 01 combines wheels, a lift and two seven-joint arms. The company shows towel folding and proposes guest delivery, linen transport and overnight laundry workflows.",
+      "summary": "Google DeepMind reports an Apollo 2 proof-of-concept on active Mercedes-Benz lines in Kecskemét and Sindelfingen. The robot picks metal brackets from bulk supply and fills sequencing containers. The reported success rate is 96%, but the public account does not give the trial count or define whether a success means one placement, a tray or a complete job.",
       "tasks": [
-        "Vendor-demonstrated towel folding",
-        "Proposed delivery and housekeeping support",
-        "Proposed elevator-button operation"
+        "Pick automotive brackets from bulk bins.",
+        "Place parts into the required sequence in containers.",
+        "Track workflow progress and correct gaps during the reported proof-of-concept."
       ],
-      "title": "Hotel pilot claims with manipulation assistance disclosed"
+      "title": "Apollo 2: a hierarchical policy stack meets automotive kitting",
+      "workflow": [
+        {
+          "text": "Resolve the requested part and destination slot from the production sequence.",
+          "title": "Choose the next kit item"
+        },
+        {
+          "text": "Reach into the supply bin and acquire the selected bracket.",
+          "title": "Pick from bulk supply"
+        },
+        {
+          "text": "Put the bracket into its sequencing container and check the resulting state.",
+          "title": "Place and inspect"
+        },
+        {
+          "text": "Update progress after acceptance; otherwise retry or escalate the unresolved item before advancing the job.",
+          "title": "Advance or recover"
+        }
+      ],
+      "workflow_note": "Editorial breakdown of the described kitting task. The model roles are reported; the suggested validation and exception handling are engineering recommendations, not disclosed implementation details."
+    },
+    {
+      "company": "BMW Group / Figure",
+      "constraints": [
+        "The trial occupied a specific body-shop workflow inside an already highly automated factory.",
+        "Cumulative parts and runtime do not reveal per-shift availability, attempted cycles or the distribution of stoppages.",
+        "The published target accuracy and target intervention rate are not measured trial outcomes.",
+        "BMW reports integration work across factory IT, process management, logistics and occupational safety.",
+        "The completed Figure 02 trial does not establish current Figure 03 production performance."
+      ],
+      "deep_dive": [
+        {
+          "source_urls": [
+            "https://newsroom.bmwgroup.com/emea/bmw-group-to-deploy-humanoid-robots-in-production-in-germany-for-the-first-time"
+          ],
+          "text": "The customer’s cumulative work establishes meaningful exposure to an operating factory. It does not give the number of failed attempts, the time spent waiting for a station or the labor needed to recover. Engineering interpretation: use the same reporting format for a wheeled robot—accepted parts and complete jobs first, then the denominator, elapsed time and assistance needed to achieve them. Avoid deriving a steady hourly rate from rounded cumulative totals.",
+          "title": "The headline count answers only one question"
+        },
+        {
+          "source_urls": [
+            "https://www.figure.ai/news/production-at-bmw"
+          ],
+          "text": "Figure identifies the forearm as its leading hardware failure point and describes a subsequent wrist-electronics redesign. Engineering interpretation: an inference benchmark will miss thermal limits, connector wear and moving-cable failures. Include sustained duty-cycle tests and classify failures by perception, policy, contact, communications and hardware, so software changes are not credited or blamed for unrelated downtime.",
+          "title": "Mechanical reliability can dominate an AI deployment"
+        },
+        {
+          "source_urls": [
+            "https://newsroom.bmwgroup.com/emea/bmw-group-to-deploy-humanoid-robots-in-production-in-germany-for-the-first-time",
+            "https://www.bmwgroup.com/en/news/general/2024/humanoid-robots.html"
+          ],
+          "text": "BMW chose a body shop with substantial existing automation and an experienced workforce. Its earlier trial also emphasized communication with the production system. Engineering interpretation: begin with explicit part presentation and a well-defined acceptance check. Expand variation only after the robot can recover from a missing part, a poor grasp and a rejected placement without silently marking the operation complete.",
+          "title": "A suitable starting cell makes the task easier to learn and assess"
+        }
+      ],
+      "environments": [
+        "manufacturing"
+      ],
+      "event_date": "2025-11-19",
+      "evidence": "customer",
+      "evidence_note": "BMW corroborates the production exposure and work performed. Figure supplies the engineering requirements and retirement statement. The vendor’s accuracy and intervention figures are stated targets, not reported achieved rates; keep them visually distinct from cumulative observed output.",
+      "form_factor": "Bipedal humanoid with two dexterous hands; included for transferable manipulation and factory-integration lessons.",
+      "freshness": "baseline",
+      "id": "bmw-figure02-completed-production-trial",
+      "implication": "Engineering interpretation: design the policy, motion controller and factory handshake around separate budgets. A controller can be smooth while the overall cell misses takt time; a fast pick can still fail final seating. Log accepted parts, attempted cycles, intervention minutes and fixture occupancy together. Those measures expose whether errors consume operator time or stop the downstream process.",
+      "inference": {
+        "control": "The published 84-second cycle and 37-second loading requirements concern factory work, not neural-network latency or servo frequency.",
+        "hardware": "The exact production inference computer and accelerator configuration are not disclosed in these sources.",
+        "latency": "Inference and observation-to-action latency are not disclosed.",
+        "location": "The production retrospective does not specify the deployed onboard/cloud partition.",
+        "model": "The deployed manipulation policy checkpoint is not identified. Later Helix releases cannot be assigned retrospectively to this trial.",
+        "optimization": "Figure reports work on hand–eye coordination and field calibration; no model compilation or quantization result is given for the trial.",
+        "unknowns": [
+          "Achieved cycle-time distribution",
+          "Measured placement yield",
+          "Interventions and operator time per shift",
+          "Policy latency and execution schedule"
+        ]
+      },
+      "metrics": [
+        {
+          "detail": "BMW reports components moved in the 2025 pilot; this is cumulative work, not an attempted-cycle denominator.",
+          "label": "Reported production exposure",
+          "value": "90,000+ parts"
+        },
+        {
+          "detail": "BMW’s total operating time. Scheduled shift length does not establish utilization or availability.",
+          "label": "Reported operation",
+          "value": "About 1,250 hours"
+        },
+        {
+          "detail": "Figure’s stated requirements for the cell. They are not measured average, P95 or worst-case cycle times.",
+          "label": "Factory timing requirement",
+          "value": "84 s cycle / 37 s loading"
+        },
+        {
+          "detail": "Figure targeted cycles with all three parts correctly loaded above 99%, and zero human pauses or resets per shift. Achieved distributions are not published.",
+          "label": "Acceptance goals, not results",
+          "value": ">99% / zero interventions"
+        }
+      ],
+      "robot": "Figure 02",
+      "sources": [
+        {
+          "date": "2026-02-27",
+          "publisher": "BMW Group",
+          "title": "BMW Group to deploy humanoid robots in production in Germany for the first time",
+          "url": "https://newsroom.bmwgroup.com/emea/bmw-group-to-deploy-humanoid-robots-in-production-in-germany-for-the-first-time"
+        },
+        {
+          "date": "2025-11-19",
+          "publisher": "Figure",
+          "title": "F.02 Contributed to the Production of 30,000 Cars at BMW",
+          "url": "https://www.figure.ai/news/production-at-bmw"
+        },
+        {
+          "date": "2024-09-11",
+          "publisher": "BMW Group",
+          "title": "Humanoid Robots for BMW Group Plant Spartanburg",
+          "url": "https://www.bmwgroup.com/en/news/general/2024/humanoid-robots.html"
+        }
+      ],
+      "stage": "completed",
+      "summary": "BMW corroborates more than 90,000 sheet-metal components handled and about 1,250 operating hours in its Spartanburg production pilot. Figure’s November 2025 retrospective says the robot returned to headquarters for retirement. This is evidence of a completed real factory trial, rather than proof that Figure 02 is still operating there today.",
+      "tasks": [
+        "Remove sheet-metal components and position them in welding fixtures.",
+        "Coordinate two-handed manipulation with body movement.",
+        "Hand the prepared fixture to established downstream automation."
+      ],
+      "title": "Figure 02 at BMW: substantial production exposure, now a completed trial",
+      "workflow": [
+        {
+          "text": "Retrieve the required sheet-metal part from the presentation area.",
+          "title": "Pick the component"
+        },
+        {
+          "text": "Coordinate body and arm motion to bring the component into its placement region.",
+          "title": "Approach the fixture"
+        },
+        {
+          "text": "Place the component accurately in the fixture. Verify seating before treating the load as complete.",
+          "title": "Seat the part"
+        },
+        {
+          "text": "The prepared components pass to conventional automation for welding and subsequent production.",
+          "title": "Release the downstream process"
+        }
+      ],
+      "workflow_note": "Editorial reconstruction of the reported sheet-metal-loading workflow. The stages explain the cell handoff; they are not an assertion that every internal check or safety signal was implemented in a particular way."
     },
     {
       "company": "FamilyMart / Telexistence",
@@ -161,6 +1038,7 @@
       "event_date": "2026-11-19",
       "evidence": "customer",
       "evidence_note": "Retailer-confirmed pilot results and rollout plan; broad installation begins January 2027.",
+      "form_factor": "Task-specific beverage replenishment robot with smart shelving.",
       "freshness": "baseline",
       "id": "familymart-tx-ghost-rollout",
       "implication": "Recommended: quantify human shelf-loading time alongside robot output. A constrained workflow can offer a clearer operating baseline for grocery manipulation.",
@@ -207,6 +1085,74 @@
       "title": "Retailer reports pilot savings before a January rollout"
     },
     {
+      "company": "Galbot",
+      "constraints": [
+        "The guide specifies indoor use, no standing water, stable Wi-Fi and 1.5 m personnel clearance.",
+        "Rated eight-hour operation is laboratory-derived, not validated retail-shift uptime.",
+        "Product revisions and deployed site configurations may differ."
+      ],
+      "environments": [
+        "grocery",
+        "general"
+      ],
+      "event_date": null,
+      "evidence": "vendor",
+      "evidence_note": "Manufacturer-reported retail operations on an undated product page; not an independently audited count or a newly dated rollout.",
+      "form_factor": "Wheeled bimanual mobile manipulator.",
+      "freshness": "baseline",
+      "id": "galbot-g1-retail-baseline",
+      "implication": "Recommended: use the documented operating envelope when designing comparisons. Validate model latency under concurrent perception and navigation before treating a hardware rating as deployment evidence.",
+      "inference": {
+        "control": "Policy and servo frequencies not disclosed.",
+        "hardware": "NVIDIA AGX Orin 64 GB; manufacturer rating 275 TOPS.",
+        "latency": "Not disclosed; TOPS does not measure policy latency.",
+        "location": "Onboard accelerator specified; exact workload partition and cloud dependence undisclosed.",
+        "model": "AstraBrain advertised; deployed checkpoint and size not disclosed.",
+        "optimization": "Not disclosed.",
+        "unknowns": [
+          "Model precision",
+          "Shared-workload tail latency",
+          "Network-loss behavior",
+          "Intervention frequency"
+        ]
+      },
+      "metrics": [
+        {
+          "detail": "Undated Space Capsule product-page claim; site count is not robot count.",
+          "label": "Manufacturer's retail footprint",
+          "value": "170+ sites · 40+ cities"
+        },
+        {
+          "detail": "Specified at the wrist center; 10 kg total.",
+          "label": "Nominal payload",
+          "value": "5 kg per arm"
+        }
+      ],
+      "robot": "G1",
+      "sources": [
+        {
+          "date": null,
+          "publisher": "Galbot",
+          "title": "Galbot G1 product page",
+          "url": "https://www.galbot.com/g1/"
+        },
+        {
+          "date": null,
+          "publisher": "Galbot Developer Platform",
+          "title": "Galbot G1 Quick Start Guide V2.0",
+          "url": "https://developer.galbot.com/docs/g1/2.2.4/en/g1/"
+        }
+      ],
+      "stage": "deployed",
+      "summary": "Galbot describes operating retail kiosks and warehouse workflows using G1. The product and developer documentation provide a concrete wheeled bimanual hardware baseline.",
+      "tasks": [
+        "Retail picking and handover",
+        "Inventory and restocking",
+        "Order picking and packing"
+      ],
+      "title": "A retail baseline with a published compute and operating envelope"
+    },
+    {
       "company": "AEON Global SCM / Telexistence",
       "constraints": [
         "New dual-arm system remains development work.",
@@ -214,12 +1160,13 @@
         "Remote monitoring and recovery are part of the service proposal."
       ],
       "environments": [
-        "grocery",
-        "general"
+        "logistics",
+        "packaging"
       ],
       "event_date": "2026-12-10",
       "evidence": "vendor",
       "evidence_note": "Named joint agreement reported by Telexistence; deployment and co-development are prospective.",
+      "form_factor": "Industrial case handling; a dual-arm logistics system remains under joint development.",
       "freshness": "new",
       "id": "aeon-telexistence-partnership",
       "implication": "Recommended: evaluate the installed depalletizer and proposed dual-arm system independently. Include remote recovery cost when comparing automation with staffed operations.",
@@ -273,6 +1220,7 @@
       "event_date": "2026-12-11",
       "evidence": "vendor",
       "evidence_note": "Matic acknowledges the preview in its press roundup; the roadmap still labels manipulation as in development. A founder interview supplies the reported codename.",
+      "form_factor": "Previewed two-arm household robot; final deployment configuration remains undisclosed.",
       "freshness": "new",
       "id": "matic-manipulation-preview",
       "implication": "Recommended: look for a complete find–pick–place–recover sequence across unfamiliar clutter, then ask whether navigation and manipulation share an end-to-end latency budget.",
@@ -332,110 +1280,33 @@
       "title": "A home manipulation preview, with product details still open"
     },
     {
-      "company": "Galbot",
-      "constraints": [
-        "The guide specifies indoor use, no standing water, stable Wi-Fi and 1.5 m personnel clearance.",
-        "Rated eight-hour operation is laboratory-derived, not validated retail-shift uptime.",
-        "Product revisions and deployed site configurations may differ."
-      ],
-      "environments": [
-        "grocery",
-        "general"
-      ],
-      "event_date": null,
-      "evidence": "vendor",
-      "evidence_note": "Manufacturer-reported retail operations on an undated product page; not an independently audited count or a newly dated rollout.",
-      "freshness": "baseline",
-      "id": "galbot-g1-retail-baseline",
-      "implication": "Recommended: use the documented operating envelope when designing comparisons. Validate model latency under concurrent perception and navigation before treating a hardware rating as deployment evidence.",
-      "inference": {
-        "control": "Policy and servo frequencies not disclosed.",
-        "hardware": "NVIDIA AGX Orin 64 GB; manufacturer rating 275 TOPS.",
-        "latency": "Not disclosed; TOPS does not measure policy latency.",
-        "location": "Onboard accelerator specified; exact workload partition and cloud dependence undisclosed.",
-        "model": "AstraBrain advertised; deployed checkpoint and size not disclosed.",
-        "optimization": "Not disclosed.",
-        "unknowns": [
-          "Model precision",
-          "Shared-workload tail latency",
-          "Network-loss behavior",
-          "Intervention frequency"
-        ]
-      },
-      "metrics": [
-        {
-          "detail": "Undated Space Capsule product-page claim; site count is not robot count.",
-          "label": "Manufacturer's retail footprint",
-          "value": "170+ sites · 40+ cities"
-        },
-        {
-          "detail": "Specified at the wrist center; 10 kg total.",
-          "label": "Nominal payload",
-          "value": "5 kg per arm"
-        }
-      ],
-      "robot": "G1",
-      "sources": [
-        {
-          "date": null,
-          "publisher": "Galbot",
-          "title": "Galbot G1 product page",
-          "url": "https://www.galbot.com/g1/"
-        },
-        {
-          "date": null,
-          "publisher": "Galbot Developer Platform",
-          "title": "Galbot G1 Quick Start Guide V2.0",
-          "url": "https://developer.galbot.com/docs/g1/2.2.4/en/g1/"
-        }
-      ],
-      "stage": "deployed",
-      "summary": "Galbot describes operating retail kiosks and warehouse workflows using G1. The product and developer documentation provide a concrete wheeled bimanual hardware baseline.",
-      "tasks": [
-        "Retail picking and handover",
-        "Inventory and restocking",
-        "Order picking and packing"
-      ],
-      "title": "A retail baseline with a published compute and operating envelope"
-    },
-    {
       "company": "WM4VLA research team",
       "constraints": [
-        "Single-arm experiment; mobile bimanual transfer untested."
+        "Research result; customer deployment is not established.",
+        "Full trial counts and timing boundaries appear in the paired plots."
       ],
       "environments": [
         "general"
       ],
       "event_date": "2026-12-10",
       "evidence": "paper",
-      "evidence_note": "Author-reported laboratory study; 50 trials per method, not a commercial deployment.",
+      "evidence_note": "Author-reported research. The figures preserve the experiment’s definitions and sample sizes.",
+      "form_factor": "Single-arm Franka Research 3 in a conveyor-picking experiment.",
       "freshness": "new",
       "id": "wm4vla-inference-foresight",
-      "implication": "Recommended: compare observation staleness and closed-loop task success under matched compute; a faster component alone does not establish a better deployed controller.",
+      "implication": "Proposed test: hold the task and hardware fixed, vary observation delay, and count accepted outcomes alongside deadline misses. A schedule that keeps moving can still act on stale information.",
       "inference": {
-        "control": "20 Hz; 50-action chunks; replan after 16 actions.",
-        "hardware": "One NVIDIA RTX 4090.",
-        "latency": "144.71 ms mean; 157.74 ms P95, observation processing to first corresponding controller action.",
-        "location": "GPU experiment; onboard/remote packaging unspecified.",
-        "model": "π0.5 plus action-conditioned world model.",
-        "optimization": "Distillation, LightVAE, compilation, source-only encoding and selective decoding.",
+        "control": "20 Hz controller; this is not the model-call frequency.",
+        "hardware": "NVIDIA RTX 4090.",
+        "latency": "144.71 ms mean; 157.74 ms P95 for the reported full path.",
+        "location": "Experimental setup; deployment partition unspecified.",
+        "model": "World-model foresight before the action policy.",
+        "optimization": "Distillation and runtime optimization; world model alone: 31.3 ms.",
         "unknowns": [
-          "Edge-GPU performance",
-          "Field intervention rate"
+          "Sustained commercial duty cycle, operator burden and hardware portability."
         ]
       },
-      "metrics": [
-        {
-          "detail": "Warmed isolated forward pass; excludes VLA and controller integration.",
-          "label": "World model alone",
-          "value": "31.3 ms"
-        },
-        {
-          "detail": "RTC baseline: 26/50 (52%), same conveyor protocol.",
-          "label": "Pick-and-place success",
-          "value": "31 / 50 (62%)"
-        }
-      ],
+      "metrics": [],
       "robot": "Franka Research 3",
       "sources": [
         {
@@ -446,80 +1317,190 @@
         }
       ],
       "stage": "research",
-      "summary": "World-model forecasts align visual inputs with the time an asynchronous VLA chunk begins execution.",
+      "summary": "A world model forecasts the observation at the next action-chunk boundary.",
       "tasks": [
-        "Conveyor ball picking into a bowl"
+        "Conveyor pick-and-place in a laboratory."
       ],
       "title": "Predict the observation at action time"
     }
   ],
   "experiment": {
-    "hypothesis": "Reducing observation staleness should improve responses to changed object positions, provided action continuity and output quality are preserved.",
-    "limitation": "A small controlled experiment cannot establish household readiness, safe public operation or commercial labor savings. Forecast accuracy may degrade for independently moving objects.",
+    "hypothesis": "Improving the observation and recovery path can raise accepted output per elapsed hour even when the policy forward-pass time barely changes.",
+    "limitation": "This is a proposed engineering experiment, not a claim that any featured company uses this exact procedure. A small workcell study cannot establish unattended operation across a factory, hotel or home.",
     "steps": [
-      "Choose one repeatable task such as moving grocery items from a bin onto a shelf. Freeze the policy, objects, scoring rules and controller settings.",
-      "Instrument camera timestamps, preprocessing, inference, network transfer, action availability and first commanded execution. Record mission success and assistance.",
-      "Compare the current execution schedule with an asynchronous schedule. Introduce controlled 50, 100 and 200 ms inference delays; keep the local stop and collision handling active.",
-      "Repeat identical conditions, including a moved object and a failed grasp. If a compatible foresight implementation is available, add it as a separately labeled comparison.",
-      "Report P50/P95 latency, observation age, deadline misses, task completion, output quality and operator seconds. Include failures when calculating throughput."
+      "Choose a bounded job: tote-to-conveyor, parts-to-fixture, or a labeled item into a packaging station. Define the receiving process’s acceptance condition before collecting results.",
+      "Write the full state sequence: waiting, acquiring, moving, verifying, handing off, recovering and escalating. Record when the job is actually complete; do not equate chunk completion with success.",
+      "Timestamp acquisition, preprocessing, inference submission, action arrival and first command. Separately log the predicted chunk horizon, executed prefix and low-level control cadence.",
+      "Introduce one controlled disturbance at a time: a displaced item, failed grasp, blocked receiver, unreadable label, delayed model response or interrupted orchestration link. Keep the existing local protective controls active.",
+      "Compare the unchanged baseline with one intervention, such as a recovery camera view, asynchronous scheduling or an improved acceptance check. Hold task set, hardware, success criteria and trial count fixed.",
+      "Report accepted jobs per elapsed hour, attempts, quality errors, autonomous recoveries, operator minutes, waiting time, P50/P95 delay and missed deadlines. Retain failed trials in the operating-time denominator."
     ],
-    "success": "Predeclare a latency budget. Prefer the schedule that meets it with fewer stale-observation failures and no material regression in mission success or output quality.",
-    "title": "Measure latency and recovery on one useful manipulation task"
+    "success": "Predeclare a timing budget and a quality threshold. Prefer the intervention that increases accepted output while reducing or preserving operator burden and output quality; publish the uncertainty and failure breakdown.",
+    "title": "Run one complete handoff, then break it deliberately"
   },
+  "figures": [
+    {
+      "caption": "WM4VLA paper, real-world conveyor experiment. Bars show mean observation-processing-to-first-action latency.",
+      "id": "conveyor-latency",
+      "kind": "bars",
+      "maximum": 400,
+      "note": "Paper-reported measurements. Compare with task outcomes alongside; these are not servo periods or task durations.",
+      "series": [
+        {
+          "detail": "P95: 125.20 ms.",
+          "label": "Synchronous",
+          "value": 109.33
+        },
+        {
+          "detail": "P95: 128.85 ms.",
+          "label": "Naive asynchronous",
+          "value": 106.08
+        },
+        {
+          "detail": "P95: 403.19 ms.",
+          "label": "RTC",
+          "value": 341.18
+        },
+        {
+          "detail": "P95: 157.74 ms.",
+          "label": "WM4VLA",
+          "value": 144.71
+        }
+      ],
+      "source_urls": [
+        "https://arxiv.org/html/2612.17132v2"
+      ],
+      "title": "Request delay: same experiment, four schedules",
+      "unit": "ms"
+    },
+    {
+      "caption": "The same conveyor protocol, 50 trials per method: grasp the moving ball and place it in the bowl.",
+      "id": "conveyor-success",
+      "kind": "bars",
+      "maximum": 100,
+      "note": "Small experimental samples, not commercial reliability estimates. This plot makes no statistical-significance claim.",
+      "series": [
+        {
+          "detail": "23 / 50 successful trials.",
+          "label": "Synchronous",
+          "value": 46
+        },
+        {
+          "detail": "20 / 50 successful trials.",
+          "label": "Naive asynchronous",
+          "value": 40
+        },
+        {
+          "detail": "26 / 50 successful trials.",
+          "label": "RTC",
+          "value": 52
+        },
+        {
+          "detail": "31 / 50 successful trials.",
+          "label": "WM4VLA",
+          "value": 62
+        }
+      ],
+      "source_urls": [
+        "https://arxiv.org/html/2612.17132v2"
+      ],
+      "title": "Faster requests do not guarantee more completed picks",
+      "unit": "%"
+    },
+    {
+      "caption": "Hexagon’s October 21 sensor architecture. The article does not establish the exact configuration installed in BMW’s pilot.",
+      "id": "aeon-sensor-path",
+      "kind": "pipeline",
+      "note": "A sensor-ingestion diagram. It does not provide a policy checkpoint, model latency or control-loop frequency.",
+      "source_urls": [
+        "https://robotics.hexagon.com/aeon-perception-capabilities-nvidia-holoscan/"
+      ],
+      "steps": [
+        {
+          "text": "Acquire observations from different sensor types.",
+          "title": "Camera + depth streams"
+        },
+        {
+          "text": "Coordinate frame capture and prepare data for downstream processing.",
+          "title": "FPGA synchronization"
+        },
+        {
+          "text": "Carry the sensor data through a consolidated connection.",
+          "title": "Holoscan / fiber transport"
+        },
+        {
+          "text": "Receive through the MGBE interface for perception and planning consumers.",
+          "title": "Jetson Thor receiver"
+        }
+      ],
+      "title": "AEON: what happens before policy inference"
+    }
+  ],
   "inference_focus": {
     "points": [
       {
         "source_urls": [
-          "https://arxiv.org/html/2612.17132v2"
+          "https://robotics.hexagon.com/aeon-perception-capabilities-nvidia-holoscan/"
         ],
-        "text": "Log observation capture, preprocessing, inference submission, action arrival and first commanded execution. Report tail latency, observation age and deadline misses separately from task duration.",
-        "title": "Timestamp the complete path"
+        "text": "Hexagon’s sensor design moves synchronization and transport into dedicated components. Proposed evaluation: timestamp acquisition, readiness in accelerator memory and policy submission separately. Resource savings in ingestion can free room for other workloads without changing model-only latency.",
+        "title": "Protect the observation pipeline"
       },
       {
         "source_urls": [
-          "https://www.sunday.ai/blog/beta",
-          "https://www.sunday.ai/blog/act-2-preview",
+          "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/"
+        ],
+        "text": "The Apollo 2 pilot report separates embodied workflow reasoning from the hands-and-arms action model. Proposed evaluation: verify that a failed placement leaves the job incomplete, survives a retry, and never advances a sequencing tray merely because an action chunk finished.",
+        "title": "Keep job state above the action policy"
+      },
+      {
+        "source_urls": [
+          "https://bostondynamics.com/blog/rapid-recovery-in-the-real-world/"
+        ],
+        "text": "Stretch’s lidar recovery addresses cartons that leave the mast cameras’ view. Proposed evaluation: place failures outside the normal task camera’s coverage and measure detection, reacquisition, recovery time and human assistance. Faster execution cannot supply an observation that was never captured.",
+        "title": "Give recovery its own observation path"
+      },
+      {
+        "source_urls": [
+          "https://arxiv.org/html/2612.17132v2"
+        ],
+        "text": "The paired plots below use one conveyor experiment. They show why lower request latency alone is an incomplete selection rule. Proposed evaluation: report task success, observation age, action continuity and controller deadline misses under the same objects, reset procedure and hardware.",
+        "title": "Measure delay and outcomes together"
+      },
+      {
+        "source_urls": [
           "https://www.viberobotics.co/about"
         ],
-        "text": "Report intervention events, operator seconds, completed missions and quality. A time-based autonomy statistic answers a different question from a task-success statistic.",
-        "title": "Keep assistance visible"
+        "text": "Vibe discloses remote manipulation assistance in its pilot. Proposed evaluation: treat operator availability and response as part of the recovery budget, record intervention events and operator minutes, and exercise periods when several robots request help at once.",
+        "title": "Include the operator’s response time"
       },
       {
         "source_urls": [
-          "https://developer.galbot.com/docs/g1/2.2.4/en/g1/",
-          "https://maticrobots.com/"
+          "https://www.osaro.com/blog/cognex-brings-scanning-expertise-to-osaro-partners-alliance",
+          "https://www.fanucamerica.com/case-studies/how-zenni-optical-built-a-faster-smarter-more-scalable-fulfillment-line"
         ],
-        "text": "Record model checkpoint, precision, accelerator, concurrent workloads and power settings. Verify the onboard/cloud split and behavior when connectivity degrades.",
-        "title": "Publish the actual configuration"
-      },
-      {
-        "source_urls": [
-          "https://www.sunday.ai/blog/beta",
-          "https://arxiv.org/html/2612.17132v2"
-        ],
-        "text": "Compare mission completion, output quality and recovery before and after compression or scheduling changes. Include sustained runs so thermal limits and latency tails become visible.",
-        "title": "Evaluate optimizations in closed loop"
+        "text": "Zenni’s packaging workflow includes item identification and machine handoff. Proposed evaluation: tie the policy’s success check to the correct order and the bagger’s acknowledgement. A clean grasp or fast model call cannot establish a correctly shipped package on its own.",
+        "title": "Preserve identity through the motion"
       }
     ],
-    "summary": "Use these as engineering questions. Missing disclosures remain unknown rather than being filled in from a demo, an accelerator specification or another product.",
-    "title": "What to ask before calling inference deployable"
+    "summary": "The source-backed examples below expose different boundaries of a deployed system: sensor ingestion, workflow reasoning, action generation, control scheduling and recovery. Treat each disclosure at its stated boundary. A vendor’s product architecture does not automatically describe the software installed at a named customer site.",
+    "title": "Follow the observation all the way to accepted work"
   },
   "quiet": false,
   "schema_version": 1,
-  "summary": "A home beta, hotel service pilots and structured retail automation reveal useful operating lessons. Three dated developments are paired with four clearly marked baselines, including a concrete study of inference latency.",
+  "summary": "A factory robot must deliver accepted parts. A warehouse robot must complete the handoff. A packaging cell must preserve the order’s identity. This expanded edition follows thirteen cases across manufacturing, logistics, packaging, homes, hotels and grocery, showing the workflow, the evidence and the engineering questions behind each result.",
   "takeaways": [
     {
-      "text": "Track completed missions, intervention events and operator time separately. A high share of time without teleoperation can coexist with failed tasks or occasional long recoveries.",
-      "title": "Define the autonomy denominator"
+      "text": "Follow the item through the whole workflow: fixture acceptance, a conveyor handoff, a complete kit, or the right package. A successful grasp measures only one part of that job.",
+      "title": "The useful unit is an accepted job"
     },
     {
-      "text": "Distinguish a model forward pass, observation-to-action latency, policy updates and the low-level controller. Task cycle time belongs in a separate column.",
-      "title": "Measure the whole inference path"
+      "text": "Customer confirmation can establish that a robot worked at a site while speed, accuracy or future expansion remain vendor claims. Targets, cumulative exposure and achieved rates stay separate.",
+      "title": "A deployment and its metrics need separate evidence"
     },
     {
-      "text": "Ask what humans still prepare, which objects and spaces are supported, and how the robot recovers. Those boundaries determine whether a promising capability becomes a useful service.",
-      "title": "Evaluate the deployed operating envelope"
+      "text": "Observation acquisition, transfer, policy execution, action scheduling and recovery all affect the result. The measured charts and timing lab show why a fast forward pass is only one part of the budget.",
+      "title": "Inference starts before the model call"
     }
   ],
-  "title": "Deployment & Inference — 14 December 2026"
+  "title": "The work beyond the demo — Deployments & Inference"
 }

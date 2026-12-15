@@ -1,0 +1,54 @@
+"""An explicitly illustrative, dependency-free inference budget laboratory."""
+
+
+def latency_lab():
+    """Return the initial accessible lab; inference-lab.js owns interaction.
+
+    Defaults are examples, never vendor measurements. The initial SVG and
+    adjacent table represent the same sequential arithmetic without JavaScript.
+    """
+    return '''<section class="il-lab" id="latency-lab" aria-labelledby="latency-title">
+      <div class="il-heading"><div><p class="eyebrow">Build intuition. Change one assumption.</p><h2 id="latency-title">A prediction has<br><em>an arrival time.</em></h2></div><span class="il-illustrative">ILLUSTRATIVE LAB<br>NO ROBOT BENCHMARK</span></div>
+      <p class="il-intro">A fast model is one part of the journey from an image to an action. Compare when replacement actions arrive with the time your current action prefix runs out.</p>
+      <div class="il-presets" role="group" aria-label="Illustrative timing presets"><span>Try an example</span><button type="button" data-latency-preset="on-device" aria-pressed="false" disabled>On-device <small>Illustrative</small></button><button type="button" data-latency-preset="network" aria-pressed="false" disabled>Network delay <small>Illustrative</small></button><button type="button" data-latency-preset="saturated" aria-pressed="false" disabled>Compute saturation <small>Illustrative</small></button></div>
+      <div class="il-grid"><form class="il-controls" id="latency-controls" aria-label="Illustrative latency assumptions">
+        <p class="il-control-label"><span class="small-label">Your assumptions</span><span id="lab-preset-name">Custom example</span></p>
+        <label for="latency-sensing"><span>Capture + preprocessing <output id="sensing-value" for="latency-sensing">35 ms</output></span><input id="latency-sensing" name="sensing" type="range" min="0" max="150" step="5" value="35" aria-describedby="lab-assumptions" disabled><small>Image capture to model-ready inputs.</small></label>
+        <label for="latency-network"><span>Combined transfer <output id="network-value" for="latency-network">20 ms</output></span><input id="latency-network" name="network" type="range" min="0" max="300" step="5" value="20" aria-describedby="lab-assumptions" disabled><small>All modeled communication on the path.</small></label>
+        <label for="latency-model"><span>Model compute <output id="model-value" for="latency-model">100 ms</output></span><input id="latency-model" name="model" type="range" min="5" max="500" step="5" value="100" aria-describedby="lab-assumptions" disabled><small>Inference after the inputs are available.</small></label>
+        <label for="latency-horizon"><span>Executed action prefix <output id="horizon-value" for="latency-horizon">400 ms</output></span><input id="latency-horizon" name="horizon" type="range" min="50" max="1200" step="25" value="400" aria-describedby="lab-assumptions" disabled><small>Time until replacement actions are needed.</small></label>
+        <label for="latency-jitter" class="il-jitter-control"><span>Extra delay allowance <output id="jitter-value" for="latency-jitter">40 ms</output></span><input id="latency-jitter" name="jitter" type="range" min="0" max="300" step="10" value="40" aria-describedby="lab-assumptions" disabled><small>An assumed tail allowance; not a measured percentile.</small></label>
+        <div class="il-control-footer"><span>Command delivery: fixed 10 ms</span><button type="reset" disabled>Reset assumptions</button></div>
+      </form>
+      <div class="il-results"><div class="il-result-topline"><span class="small-label">One shared clock</span><span>0 ms = observation capture</span></div>
+        <div class="il-totals"><div><span>Nominal action arrival</span><strong><output id="latency-total" for="latency-sensing latency-network latency-model">165</output><small> ms</small></strong></div><div><span>With extra allowance</span><strong><output id="latency-tail-total" for="latency-sensing latency-network latency-model latency-jitter">205</output><small> ms</small></strong></div></div>
+        <figure class="il-chart-figure"><svg id="inference-budget-chart" viewBox="0 0 660 338" role="img" aria-labelledby="il-chart-title il-chart-desc">
+          <title id="il-chart-title">Illustrative action arrival and execution budget</title><desc id="il-chart-desc">Nominal replacement actions arrive at 165 milliseconds. With 40 milliseconds extra delay they arrive at 205 milliseconds, 195 milliseconds before the 400 millisecond action prefix ends.</desc>
+          <defs><pattern id="il-jitter-pattern" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#f4d9ca"/><path d="M-1 1 1-1M0 7 7 0M6 8 8 6" stroke="#a96b52" stroke-width="1"/></pattern></defs>
+          <g class="il-svg-grid" stroke="#cdd7c5" stroke-dasharray="3 5"><path d="M25 58V302M177.5 58V302M330 58V302M482.5 58V302M635 58V302"/></g>
+          <g class="il-svg-label" fill="#173e32" font-family="system-ui,sans-serif" font-size="13"><text x="25" y="47">Executed prefix</text><text x="635" y="47" text-anchor="end">400 ms</text><text x="25" y="127">Nominal inference path</text><text x="635" y="127" text-anchor="end">165 ms</text><text x="25" y="207">Inference + extra allowance</text><text x="635" y="207" text-anchor="end">205 ms</text></g>
+          <rect x="25" y="61" width="610" height="27" rx="4" fill="#d5dfcb"/>
+          <g><rect x="25" y="141" width="53.375" height="27" fill="#7b9d88"/><rect x="78.375" y="141" width="30.5" height="27" fill="#8aaabd"/><rect x="108.875" y="141" width="152.5" height="27" fill="#e5b748"/><rect x="261.375" y="141" width="15.25" height="27" fill="#b895b9"/></g>
+          <rect x="25" y="221" width="251.625" height="27" rx="3" fill="#aab9a6"/><rect x="276.625" y="221" width="61" height="27" fill="url(#il-jitter-pattern)"/>
+          <path d="M635 55V279" stroke="#517147" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <path d="M337.625 265H635M337.625 261V269M635 261V269" stroke="#3d7558" stroke-width="1.5"/>
+          <text x="486.31" y="286" text-anchor="middle" fill="#3d7558" font-family="system-ui,sans-serif" font-size="12">195 ms spare</text>
+          <path d="M25 302H635" stroke="#768d78"/>
+          <g fill="#516954" font-family="system-ui,sans-serif" font-size="12"><text x="25" y="322">0</text><text x="177.5" y="322" text-anchor="middle">100</text><text x="330" y="322" text-anchor="middle">200</text><text x="482.5" y="322" text-anchor="middle">300</text><text x="635" y="322" text-anchor="end">400 ms</text></g>
+        </svg><figcaption>The dashed line is the replacement-action deadline in this example. Both inference rows use the same time scale as the executed prefix.</figcaption></figure>
+        <ul class="il-legend" aria-label="Timing diagram legend"><li><i class="il-sensing"></i>Capture</li><li><i class="il-network"></i>Transfer</li><li><i class="il-model"></i>Compute</li><li><i class="il-command"></i>Delivery</li><li><i class="il-jitter"></i>Allowance</li></ul>
+        <div class="il-verdict" id="lab-verdict"><span class="small-label">Including the extra allowance</span><strong id="budget-margin">195 ms of margin</strong><p id="budget-explanation">Replacement actions arrive before this example’s executed prefix ends. This timing margin alone does not establish successful control.</p></div>
+        <dl class="il-readout"><div><dt>Largest sequential stage</dt><dd id="latency-bottleneck">Model compute · 100 ms</dd></div><div><dt>Nominal margin</dt><dd id="nominal-margin">235 ms</dd></div></dl>
+      </div></div>
+      <details class="il-exact-table" open><summary>Exact values, on the same clock</summary><div class="il-table-wrap"><table><caption class="il-sr-only">Illustrative sequential delays and cumulative arrival times.</caption><thead><tr><th scope="col">Stage</th><th scope="col">Delay</th><th scope="col">Clock after stage</th><th scope="col">Meaning</th></tr></thead><tbody>
+        <tr><th scope="row">Capture + preprocessing</th><td data-lab-delay="sensing">35 ms</td><td data-lab-clock="sensing">35 ms</td><td>Sensor capture through input preparation.</td></tr>
+        <tr><th scope="row">Combined transfer</th><td data-lab-delay="network">20 ms</td><td data-lab-clock="network">55 ms</td><td>Total modeled communication; no additional round trip is silently added.</td></tr>
+        <tr><th scope="row">Model compute</th><td data-lab-delay="model">100 ms</td><td data-lab-clock="model">155 ms</td><td>The model’s computation, excluding the other rows.</td></tr>
+        <tr><th scope="row">Command delivery</th><td data-lab-delay="command">10 ms</td><td data-lab-clock="command">165 ms</td><td>Fixed example delay until corresponding actions are available for execution.</td></tr>
+        <tr class="il-allowance-row"><th scope="row">Extra delay allowance</th><td data-lab-delay="jitter">40 ms</td><td data-lab-clock="jitter">205 ms</td><td>An assumed addition to the nominal total, not an empirical P95 or P99.</td></tr>
+      </tbody></table></div></details>
+      <details class="il-assumptions" id="lab-assumptions"><summary>What this diagram assumes</summary><div class="il-assumption-grid"><div><h3>A prefix is an execution decision</h3><p>The budget is the interval you execute before replacement actions are needed. A policy can predict a longer chunk and execute only a shorter prefix. The full predicted chunk is not automatically the replanning deadline.</p></div><div><h3>This example starts both clocks together</h3><p>Observation capture and the current prefix start at 0 ms. Capture, transfer, compute, and delivery happen sequentially. Real pipelines may overlap work, replan earlier, queue actions, or reserve guard time.</p></div><div><h3>An allowance is an assumption</h3><p>The extra delay slider adds a chosen allowance to the nominal path. It is not a measured tail percentile. Profile the complete running system before using a percentile as a deadline budget.</p></div><div><h3>Servo rate is a different clock</h3><p>The low-level controller tracks actions at its own rate. This diagram does not infer that rate from model latency, and it does not model physical dynamics, tracking error, memory, power, or task success.</p></div></div></details>
+      <p class="il-footnote">Every number in this lab is editable or explicitly fixed for illustration. The presets do not describe a particular robot, chip, model, or deployment.</p>
+      <p class="il-sr-only" id="lab-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+      <noscript><p class="il-no-script">The default example remains readable: 35 + 20 + 100 + 10 = 165 ms; with a 40 ms allowance, arrival is 205 ms against a 400 ms execution budget. Enable JavaScript to change assumptions.</p></noscript>
+    </section>'''

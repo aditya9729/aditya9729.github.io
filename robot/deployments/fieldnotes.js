@@ -22,8 +22,8 @@
   const empty = document.getElementById('empty-results');
   const chartNumber = document.getElementById('sunburst-number');
   const chartCaption = document.getElementById('sunburst-caption');
-  const validEnvironments = new Set(['all', 'homes', 'hotels', 'grocery', 'general']);
-  const validStages = new Set(['all', 'deployed', 'pilot', 'announced', 'demo', 'research']);
+  const validEnvironments = new Set(['all', 'homes', 'hotels', 'grocery', 'manufacturing', 'logistics', 'packaging', 'general']);
+  const validStages = new Set(['all', 'deployed', 'pilot', 'announced', 'demo', 'completed', 'research']);
   const validEvidence = new Set(['all', 'vendor', 'customer', 'independent', 'paper']);
   const params = new URLSearchParams(window.location.search);
   const state = {
@@ -31,9 +31,54 @@
     stage: validStages.has(params.get('stage')) ? params.get('stage') : 'all',
     evidence: validEvidence.has(params.get('evidence')) ? params.get('evidence') : 'all',
     query: (params.get('q') || '').slice(0, 200),
-    view: params.get('view') === 'list' ? 'list' : 'cards',
+    view: params.get('view') === 'cards' ? 'cards' : 'list',
   };
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const comparisonRows = [...document.querySelectorAll('[data-comparison-entry]')];
+  const evidenceCells = [...document.querySelectorAll('[data-evidence-stage][data-evidence-source]')];
+  const envLabels = {all:'All sectors', homes:'Homes', hotels:'Hotels', grocery:'Grocery', manufacturing:'Manufacturing', logistics:'Logistics', packaging:'Packaging', general:'Cross-sector'};
+  const stageLabels = Object.fromEntries([...stageSelect.options].map(o=>[o.value,o.textContent]));
+  const evidenceLabels = Object.fromEntries([...evidenceSelect.options].map(o=>[o.value,o.textContent]));
+
+  function setReadingMode() {
+    list.dataset.view = state.view;
+    for (const card of cards) {
+      const detail = card.querySelector('.entry-detail');
+      if (detail) detail.open = state.view === 'list';
+    }
+  }
+
+  function updateEvidenceMap(baseCards) {
+    const counts = new Map();
+    for (const card of baseCards) {
+      const key = `${card.dataset.stage}/${card.dataset.evidence}`;
+      counts.set(key, (counts.get(key) || 0) + 1);
+    }
+    for (const cell of evidenceCells) {
+      const stage = cell.dataset.evidenceStage, source = cell.dataset.evidenceSource;
+      const count = counts.get(`${stage}/${source}`) || 0;
+      cell.querySelector('[data-evidence-count]').textContent = String(count);
+      cell.dataset.evidenceTotal = String(count);
+      cell.disabled = count === 0;
+      cell.classList.toggle('is-empty', count === 0);
+      cell.setAttribute('aria-pressed', String(state.stage === stage && state.evidence === source));
+      cell.setAttribute('aria-label', `${stageLabels[stage]}; ${evidenceLabels[source]}; ${count} ${count===1?'entry':'entries'}. ${count?'Filter these fieldnotes.':'No entries in this category.'}`);
+      const dots = cell.querySelector('.vs-evidence-dots');
+      if (dots) {
+        dots.replaceChildren(...Array.from({length:Math.min(count,12)},()=>document.createElement('i')));
+        if (count > 12) {const plus=document.createElement('span');plus.className='vs-dot-plus';plus.textContent='+';dots.append(plus);}
+      }
+    }
+    for (const output of document.querySelectorAll('[data-evidence-source-total], [data-evidence-stage-total]')) {
+      const source = output.dataset.evidenceSourceTotal, stage = output.dataset.evidenceStageTotal;
+      const count = baseCards.filter(card=>source ? card.dataset.evidence===source : card.dataset.stage===stage).length;
+      output.textContent=String(count);
+      if(output.parentElement.lastChild?.nodeType===Node.TEXT_NODE) output.parentElement.lastChild.textContent=count===1?' entry':' entries';
+    }
+    for (const row of document.querySelectorAll('[data-evidence-map-row]')) row.classList.toggle('vs-no-entries-row', !baseCards.some(card=>card.dataset.stage===row.dataset.evidenceMapRow));
+    const scope=document.getElementById('evidence-map-scope');
+    if(scope) scope.textContent=`${envLabels[state.environment]}${state.query.trim()?' / current search':''} · ${baseCards.length} ${baseCards.length===1?'entry':'entries'} before maturity/source filters`;
+  }
   let visibleCount = cards.length;
   search.value = state.query;
   stageSelect.value = state.stage;
@@ -44,7 +89,7 @@
       const url = new URL(window.location.href);
       const values = { environment: state.environment, stage: state.stage, evidence: state.evidence, q: state.query.trim(), view: state.view };
       for (const [key, value] of Object.entries(values)) {
-        if (!value || value === 'all' || (key === 'view' && value === 'cards')) url.searchParams.delete(key);
+        if (!value || value === 'all' || (key === 'view' && value === 'list')) url.searchParams.delete(key);
         else url.searchParams.set(key, value);
       }
       window.history.replaceState(null, '', url);
@@ -59,15 +104,27 @@
   function updateFilters(updateHistory = true) {
     const query = state.query.trim().toLocaleLowerCase();
     let count = 0;
+    const visibleIds = new Set();
+    const baseCards = [];
     for (const card of cards) {
-      const match = (state.environment === 'all' || card.dataset.env === state.environment)
+      const baseMatch = (state.environment === 'all' || card.dataset.env === state.environment) && (!query || card.dataset.search.includes(query));
+      if (baseMatch) baseCards.push(card);
+      const match = baseMatch
         && (state.stage === 'all' || card.dataset.stage === state.stage)
         && (state.evidence === 'all' || card.dataset.evidence === state.evidence)
         && (!query || card.dataset.search.includes(query));
       card.hidden = !match;
-      if (match) count += 1;
+      if (match) { count += 1; visibleIds.add(card.dataset.entry); }
     }
     visibleCount = count;
+    for (const row of comparisonRows) row.hidden = !visibleIds.has(row.dataset.comparisonEntry);
+    const comparisonCount = document.getElementById('comparison-result-count');
+    if(comparisonCount) comparisonCount.textContent=`${count} of ${cards.length} ${cards.length===1?'entry':'entries'} / same filters as the case files`;
+    const comparisonEmpty = document.getElementById('comparison-empty');
+    if(comparisonEmpty) comparisonEmpty.hidden=count!==0 || cards.length===0;
+    const context=document.getElementById('filter-context');
+    if(context) context.textContent=[envLabels[state.environment],stageLabels[state.stage],evidenceLabels[state.evidence],query?`Search: ${state.query.trim()}`:''].filter(Boolean).join(' / ');
+    updateEvidenceMap(baseCards);
     const filtered = state.environment !== 'all' || state.stage !== 'all' || state.evidence !== 'all' || !!query;
     countOutput.textContent = filtered ? `${count} of ${cards.length} field notes` : `${count} field note${count === 1 ? '' : 's'}`;
     empty.hidden = count !== 0 || cards.length === 0;
@@ -101,7 +158,7 @@
     state.environment = button.dataset.env; updateFilters();
   });
   for (const button of viewButtons) button.addEventListener('click', () => {
-    state.view = button.dataset.view; updateFilters();
+    state.view = button.dataset.view; setReadingMode(); updateFilters();
   });
   document.getElementById('empty-reset').addEventListener('click', () => { resetFilters(); search.focus(); });
 
@@ -112,7 +169,7 @@
     state.evidence = 'all'; state.query = '';
     search.value = ''; evidenceSelect.value = 'all'; stageSelect.value = state.stage;
     updateFilters();
-    const selected = state.environment === 'all' ? 'all settings' : state.environment === 'general' ? 'cross-sector' : state.environment;
+    const selected = state.environment === 'all' ? 'all settings' : envLabels[state.environment];
     countOutput.textContent = `${visibleCount} field note${visibleCount === 1 ? '' : 's'} in ${selected}. ${state.stage === 'all' ? 'All maturity levels.' : 'Maturity filter applied.'}`;
     document.getElementById('dispatches-title').scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
   }
@@ -131,6 +188,13 @@
     target.addEventListener('pointerleave', restoreChartCenter);
     target.addEventListener('blur', restoreChartCenter);
   }
+
+  for (const cell of evidenceCells) cell.addEventListener('click', () => {
+    state.stage=cell.dataset.evidenceStage; state.evidence=cell.dataset.evidenceSource;
+    stageSelect.value=state.stage; evidenceSelect.value=state.evidence;
+    updateFilters();
+    document.getElementById('comparison-title')?.scrollIntoView({behavior:reduceMotion.matches?'auto':'smooth', block:'start'});
+  });
 
   for (const button of document.querySelectorAll('[data-open-sources]')) {
     button.addEventListener('click', () => {
@@ -182,45 +246,7 @@
     freshness.hidden = false;
   }
 
-  // The timing lab is intentionally simple arithmetic, not an inference service.
-  const controls = document.getElementById('latency-controls');
-  if (controls) {
-    const fields = Object.fromEntries(['sensing', 'network', 'model', 'horizon'].map(key => [key, document.getElementById(`latency-${key}`)]));
-    controls.querySelectorAll('input,button').forEach(element => { element.disabled = false; });
-    let announceTimer;
-    function updateBudget(announce = true) {
-      const values = Object.fromEntries(Object.entries(fields).map(([key, element]) => [key, Number(element.value)]));
-      const command = 10;
-      const total = values.sensing + values.network + values.model + command;
-      const margin = values.horizon - total;
-      for (const [key, value] of Object.entries(values)) {
-        document.getElementById(`${key}-value`).textContent = `${value} ms`;
-        fields[key].setAttribute('aria-valuetext', `${value} milliseconds`);
-      }
-      document.getElementById('latency-total').textContent = String(total);
-      for (const [key, value] of Object.entries({ sensing: values.sensing, network: values.network, model: values.model, command })) {
-        const part = document.querySelector(`[data-latency-part="${key}"]`);
-        if (part) part.style.flexBasis = `${value / total * 100}%`;
-        if (part) part.style.display = value === 0 ? 'none' : '';
-      }
-      document.getElementById('horizon-fill').style.width = `${Math.min(100, total / values.horizon * 100)}%`;
-      document.querySelector('.lab-result').classList.toggle('over-budget', margin < 0);
-      const heading = margin > 0 ? `${margin} ms of margin` : margin === 0 ? 'No timing margin' : `${Math.abs(margin)} ms beyond the horizon`;
-      const explanation = margin > 0 ? 'The next prediction arrives before this illustrative action chunk ends.' : margin === 0 ? 'The prediction arrives exactly as this chunk ends, leaving no room for jitter.' : 'The current chunk would end before the next prediction arrives. Shorter inference, less delay, or a different execution strategy would be needed.';
-      document.getElementById('budget-margin').textContent = heading;
-      document.getElementById('budget-explanation').textContent = explanation;
-      if (announce) {
-        window.clearTimeout(announceTimer);
-        announceTimer = window.setTimeout(() => {
-          document.getElementById('lab-announcement').textContent = `Illustrative sensor-to-action delay: ${total} milliseconds. ${heading}.`;
-        }, 250);
-      }
-    }
-    controls.addEventListener('submit', event => event.preventDefault());
-    controls.addEventListener('input', () => updateBudget());
-    controls.addEventListener('reset', () => window.requestAnimationFrame(() => updateBudget()));
-    updateBudget(false);
-  }
+  setReadingMode();
   updateFilters(false);
   revealHash();
 })();

@@ -10,9 +10,10 @@
 </style>
 </head>
 <body>
-<header><h1>Fieldnotes responsive layout check</h1><label>Viewport width <select id="width"><option value="320">320 px</option><option value="390" selected>390 px</option><option value="768">768 px</option><option value="1180">1180 px</option></select></label><a href="/robot/deployments/">Open the full page</a></header>
-<iframe id="preview" title="Fieldnotes at selected viewport width" src="/robot/deployments/"></iframe>
+<header><h1>Fieldnotes responsive layout check</h1><label>Viewport width <select id="width"><option value="320">320 px</option><option value="390" selected>390 px</option><option value="768">768 px</option><option value="1180">1180 px</option></select></label><label>Section <select id="section"><option value="">Top</option><option value="comparison">Comparison</option><option value="field-reports">Case files</option><option value="inference">Inference</option><option value="latency-lab">Timing lab</option></select></label><a href="/robot/deployments/">Open the full page</a></header>
+<iframe id="preview" title="Fieldnotes at selected viewport width" src="/robot/deployments/?layout=depth-v2"></iframe>
 <script>
+document.getElementById('section').addEventListener('change',event=>{document.getElementById('preview').src='/robot/deployments/?layout=depth-v2'+(event.target.value?'#'+event.target.value:'');});
 document.getElementById('width').addEventListener('change',event=>{document.getElementById('preview').style.width=event.target.value+'px';});
 </script>
 </body>

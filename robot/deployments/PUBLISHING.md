@@ -8,7 +8,7 @@ Fieldnotes is the public robot deployments and inference brief at `/robot/deploy
 
 Start from current `main`. Read the current `latest.json`, recent dated editions, and `SCHEMA.md`. Search current public sources, open the originals, and prepare a complete edition outside the repository. Publish only public information. Do not copy private company plans, correspondence, connected-account data, credentials, raw uploads, or signed download links into the website.
 
-Rank developments relevant to wheeled bimanual robots in homes, hotels, and grocery settings. Keep commercial status separate from evidence strength. Attribute reported numbers, identify teleoperation or supervision where known, and mark missing specifications **Not disclosed**. Distinguish model-only latency, end-to-end delay, policy replanning, action-chunk execution, and servo frequency. An inference paper is a research item, not a commercial deployment.
+Cover manufacturing, warehousing/logistics and packaging as well as homes, hotels and grocery. Keep wheeled bimanual relevance prominent; label the embodiment and transfer limits of bipedal robots, single-arm systems and fixed workcells. Give major cases a source-backed workflow and connected engineering analysis, using the optional depth fields in SCHEMA.md. Keep commercial status separate from evidence strength. Attribute reported numbers, identify teleoperation or supervision where known, and mark missing specifications **Not disclosed**. Distinguish model-only latency, end-to-end delay, policy replanning, action-chunk execution, and servo frequency. An inference paper is a research item, not a commercial deployment.
 
 `checked_at` is the actual completed source-review time with an explicit timezone. `date` is the edition date in America/New_York. Event/source dates remain their original dates. A review today does not make older news new. Use `freshness: "baseline"` for retained context. Never advance the check timestamp after a failed or incomplete search. A completed quiet review may use `quiet: true`, no new entries, and an explicit coverage note; earlier editions remain available.
 
@@ -54,7 +54,7 @@ It never bundles the renderer, template, JavaScript, CSS, instructions, paper li
 
 If the head moved, fetch current `main`, inspect the new state, reapply the saved input, and rebuild the bundle. Never force-push or reuse a stale base tree. An empty bundle is a no-op after the live edition is verified. If the current edition is already newer, retain it and report that the stale update was skipped.
 
-If shell networking is unavailable, use the authorized GitHub connector to read current `main`, its tree, and the required files pinned to that commit. Prepare a temporary folder with `publish.py`, `render.py`, `template.html`, `latest.json`, and all retained edition JSON/HTML/history files. Run `apply` without Git flags, compare the generated outputs with the pinned originals, and construct the same scoped tree bundle using the actual commit and base-tree SHAs. Never invent hashes. A network fallback does not grant access when the connector denies it.
+If shell networking is unavailable, use the authorized GitHub connector to read current `main`, its tree, and the required files pinned to that commit. Prepare a temporary folder with `publish.py`, `render.py`, `visual_sections.py`, `inference_lab.py`, `template.html`, all current CSS/JavaScript assets (used to compute version hashes), `latest.json`, and all retained edition JSON/HTML/history files. Run `apply` without Git flags, compare the generated outputs with the pinned originals, and construct the same scoped tree bundle using the actual commit and base-tree SHAs. Never invent hashes. A network fallback does not grant access when the connector denies it.
 
 ## Authenticated shell publishing
 
@@ -75,7 +75,9 @@ The validator checks structure, dates, source URL shape, and publication scope. 
 ## Focused checks
 
 ```bash
-python3 -m unittest discover -s robot/deployments/tests -p 'test_publish.py' -v
+python3 -m unittest discover -s robot/deployments/tests -v
 ```
 
 Tests use fictional local fixtures. They cover exact retries, retained editions and corrections, stale writes, source/URL validation, future dates, quiet checks, rollback, and scoped bundles. They do not make GitHub writes or validate real research claims.
+
+UI assets are versioned from their content to prevent stale scripts and styles after interface updates. The daily content publisher preserves the UI, including evidence comparison, workflows, source-backed figures and the illustrative timing lab. Rendering existing content does not invent a new source-review timestamp.
