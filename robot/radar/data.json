@@ -1,6 +1,70 @@
 {
-  "checked_at": "2026-12-14T21:04:33Z",
+  "checked_at": "2026-12-15T04:05:01Z",
   "entries": [
+    {
+      "date_note": "December 14 official product blog; company reports availability through Jimeng, with API service planned. No downloadable weights or independent sim2real evaluation verified.",
+      "evidence": "company_report",
+      "first_seen_at": "2026-12-15T04:05:01Z",
+      "id": "seed3d-3-2026-12-14",
+      "kind": "release",
+      "last_seen_at": "2026-12-15T04:05:01Z",
+      "organization": "ByteDance Seed",
+      "source_date": "2026-12-14",
+      "summary": "Seed3D 3.0 adds one-to-six reference views and selective refinement of separated closed meshes while retaining relative part coordinates, useful for articulated digital cousins. Its simulated microwave and bottle demonstration required an agent to configure metric scale, collision shapes, mass, friction and joints after generation; geometric fidelity alone does not establish reliable physical transfer.",
+      "title": "Seed3D 3.0: refine individual watertight parts before physics setup",
+      "topics": [
+        "articulated objects",
+        "digital cousins",
+        "physical validation",
+        "real2sim",
+        "simulation"
+      ],
+      "updated_at": "2026-12-15T04:05:01Z",
+      "url": "https://seed.bytedance.com/zh/blog/introducing-seed3d-3-0-finer-detail-more-control"
+    },
+    {
+      "arxiv_id": "2612.17692",
+      "date_note": "Earlier useful reference; arXiv v1 dated December 10, surfaced in the December 14 listing. Under review according to the project page; author-reported trials.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-15T04:05:01Z",
+      "id": "fast-mosaic-2026-12-10",
+      "kind": "research",
+      "last_seen_at": "2026-12-15T04:05:01Z",
+      "organization": "Carnegie Mellon University · Technion",
+      "related_source": "https://skill-mosaic.github.io/",
+      "source_date": "2026-12-10",
+      "summary": "Fast-MOSAIC samples skill trajectories from independent states, connects them into plans, and certifies them in physics simulation; 16 workers reduced median planning time from 45.6 to 6.7 seconds across 60 simulated layouts. All 14 physical Kinova trials reached their goals, with nine replans taking 3.24 seconds median including synchronization; coordinated mobile bimanual reachability and contact remain untested.",
+      "title": "Fast-MOSAIC: parallelize skill evaluation before connecting plans",
+      "topics": [
+        "6D pose tracking",
+        "failure recovery",
+        "hierarchical planning",
+        "real2sim"
+      ],
+      "updated_at": "2026-12-15T04:05:01Z",
+      "url": "https://arxiv.org/abs/2612.17692v1"
+    },
+    {
+      "date_note": "Official technical blog dated December 2026 (day not specified); discovered December 14 ET. Company-run benchmark, not independently verified; physical demos use stage prompts, and contact-sensitive objects remain difficult. No weights release verified.",
+      "evidence": "company_report",
+      "first_seen_at": "2026-12-15T04:05:01Z",
+      "id": "mochi-2-2026-12",
+      "kind": "research",
+      "last_seen_at": "2026-12-15T04:05:01Z",
+      "organization": "Genmo",
+      "source_date": null,
+      "summary": "Mochi 2 trains a 45B sparse world model on action-free and robot video spanning more than 70 embodiments, then uses an inverse-dynamics head without RGB rendering; its own MolmoSpaces evaluation reports 59.6% zero-shot success. Pipelining committed action chunks hides some latency, but one B200 still takes 1,194 ms median for GPU inference plus transport, excluding camera capture and remaining controller overhead.",
+      "title": "Mochi 2: decode robot actions from a predictive video backbone",
+      "topics": [
+        "action chunks",
+        "inference latency",
+        "pretraining",
+        "WAM inference",
+        "world models"
+      ],
+      "updated_at": "2026-12-15T04:05:01Z",
+      "url": "https://www.genmo.ai/blog/mochi2"
+    },
     {
       "arxiv_id": "2612.18396",
       "date_note": "Original arXiv v1 submission December 11; newly discovered in the December 14 listing. Author-reported physical G1 results, not a wheeled deployment.",
