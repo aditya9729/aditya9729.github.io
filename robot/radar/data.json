@@ -1,6 +1,99 @@
 {
-  "checked_at": "2026-12-16T12:01:54Z",
+  "checked_at": "2026-12-16T20:03:32Z",
   "entries": [
+    {
+      "date_note": "December 16 company technical report and blog; the horizon is a fitted task-progress metric, not uninterrupted autonomous runtime.",
+      "evidence": "company_report",
+      "first_seen_at": "2026-12-16T20:03:32Z",
+      "id": "pi1-2026-12-16",
+      "kind": "research",
+      "last_seen_at": "2026-12-16T20:03:32Z",
+      "organization": "Physical Intelligence",
+      "related_source": "https://www.pi.website/download/pi1.pdf",
+      "source_date": "2026-12-16",
+      "summary": "Pi-1 jointly pretrains a new visual encoder with continuous action and video generation, adds advantage conditioning and runs task-level and motion-level reasoning asynchronously. The company reports a nearly seven-minute 50%-progress horizon versus 39 seconds for Pi-0.7, measured in expert teleoperation duration; complex workflow demonstrations use additional adaptation, and neither open weights nor independent deployment validation is established.",
+      "title": "Pi-1: train perception and actions jointly, then reason at two timescales",
+      "topics": [
+        "data mixtures",
+        "hierarchical planning",
+        "post-training",
+        "pretraining",
+        "recovery",
+        "WAM inference"
+      ],
+      "updated_at": "2026-12-16T20:03:32Z",
+      "url": "https://www.pi.website/blog/pi1"
+    },
+    {
+      "arxiv_id": "2612.25144",
+      "date_note": "arXiv v1 submitted December 15, announced December 16; earlier CoRL 2026 Late Breaking Results presentation per authors, not main-track acceptance.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-16T20:03:32Z",
+      "id": "pokebot-2026-12-15",
+      "kind": "research",
+      "last_seen_at": "2026-12-16T20:03:32Z",
+      "organization": "Johns Hopkins University",
+      "related_source": "https://poke-it-bot.github.io/",
+      "source_date": "2026-12-15",
+      "summary": "PokeBot combines a roughly $20 handheld force probe with phone RGB and LiDAR capture, fitting mass distribution, friction and joint resistance by replaying forces in a simulator. Across 404 held-out pokes the authors report 58–72% lower motion prediction error than VLM-estimated physics and 129 physical robot rollouts; this supports calibrated rigid and articulated twins, but excludes deformable objects and richer friction behaviors.",
+      "title": "PokeBot: measure force rather than guessing the physics of digital twins",
+      "topics": [
+        "articulated objects",
+        "contact",
+        "digital twins",
+        "real2sim",
+        "sim2real",
+        "system identification"
+      ],
+      "updated_at": "2026-12-16T20:03:32Z",
+      "url": "https://arxiv.org/abs/2612.25144v1"
+    },
+    {
+      "arxiv_id": "2612.24826",
+      "date_note": "arXiv v1 submitted December 15, announced December 16; authors identify it as CoRL 2026 work. Earlier conference work, not a new acceptance.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-16T20:03:32Z",
+      "id": "plann3r-2026-12-15",
+      "kind": "research",
+      "last_seen_at": "2026-12-16T20:03:32Z",
+      "organization": "IIIT Hyderabad · Delhi Technological University · University of Adelaide",
+      "related_source": "https://plann3r.github.io/",
+      "source_date": "2026-12-15",
+      "summary": "Plann3r adapts VGGT to predict pixel-level traversable distances and uses them for mapping and learned waypoint control instead of relying on a dense occupancy reconstruction. Its navigation ablation reports average SPL of 48.99 with learned retrieval and oracle stopping versus 24.27 with inferred stopping, exposing a key navigation-to-manipulation handoff gap; unseen goals and loop closure remain limitations.",
+      "title": "Plann3r: learn dense geodesic costmaps from a prior camera traversal",
+      "topics": [
+        "localization",
+        "metric 3D reconstruction",
+        "navigation",
+        "persistent scene state",
+        "task verification"
+      ],
+      "updated_at": "2026-12-16T20:03:32Z",
+      "url": "https://arxiv.org/abs/2612.24826v1"
+    },
+    {
+      "arxiv_id": "2612.24864",
+      "date_note": "arXiv v1 submitted December 15, announced December 16; preprint, no implementation release verified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-16T20:03:32Z",
+      "id": "extra-2026-12-15",
+      "kind": "research",
+      "last_seen_at": "2026-12-16T20:03:32Z",
+      "organization": "Lund University · National University of Singapore",
+      "source_date": "2026-12-15",
+      "summary": "ExTra trains a VLA on achieved positions and learns a small residual to restore the contact offset between commanded and achieved motion, using estimated external joint torques. Across four physical KUKA tasks, Pi-0.5 success rises from 40% to 85% (20 trials per task); transfer requires calibrated compliant control and motor-effort telemetry, not just camera data.",
+      "title": "ExTra: retain commanded-versus-achieved motion as a contact target",
+      "topics": [
+        "action annotations",
+        "bimanual manipulation",
+        "contact",
+        "deployment",
+        "force control",
+        "residual policy learning"
+      ],
+      "updated_at": "2026-12-16T20:03:32Z",
+      "url": "https://arxiv.org/abs/2612.24864v1"
+    },
     {
       "arxiv_id": "2612.23756",
       "date_note": "Preprint v1 submitted December 15; no implementation release verified.",
@@ -2006,14 +2099,14 @@
     {
       "category": "Policy + post-training",
       "evidence": "company_report",
-      "evidence_note": "RL tokens feed small actor/critic networks that edit VLA action chunks. The Ethernet experiment reports 15 minutes of robot data within two hours of training including resets and overhead.",
-      "focus": "Generalist VLAs, compact adaptation interfaces, intervention data and online skill refinement.",
+      "evidence_note": "Company reports nearly seven-minute fitted 50% task-progress horizon, 30.6 successes per hour and greater than 90% progress on relatively simple real tasks across two unseen embodiments. Complex workflow demos use additional adaptation; this is not independent deployment evidence.",
+      "focus": "Action-native multimodal pretraining, joint video/action generation, multiscale reasoning and advantage-conditioned learning; Pi-1 extends evaluation to longer workflows and unseen embodiments.",
       "id": "physical-intelligence",
       "name": "Physical Intelligence",
-      "source_date": "2026-03-19",
-      "source_title": "Precise Manipulation with Efficient Online RL",
-      "source_url": "https://www.pi.website/research/rlt",
-      "watch_for": "Full interaction/reset budgets, contact-rich failure recovery and access to model representations on another embodiment."
+      "source_date": "2026-12-16",
+      "source_title": "Pi-1: Expanding the Horizon of Physical Autonomy",
+      "source_url": "https://www.pi.website/blog/pi1",
+      "watch_for": "Repeatable long-horizon task completion and recovery denominators, mobile base and bimanual transfer, end-to-end inference latency, and actual access to model weights or representations."
     },
     {
       "category": "Simulation + deployment infrastructure",

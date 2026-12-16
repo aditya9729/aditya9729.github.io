@@ -1,0 +1,26 @@
+{
+  "archived_at": "2026-12-16T20:03:32Z",
+  "changed_fields": [
+    "evidence_note",
+    "focus",
+    "source_date",
+    "source_title",
+    "source_url",
+    "watch_for"
+  ],
+  "collection": "landscape",
+  "id": "physical-intelligence",
+  "previous": {
+    "category": "Policy + post-training",
+    "evidence": "company_report",
+    "evidence_note": "RL tokens feed small actor/critic networks that edit VLA action chunks. The Ethernet experiment reports 15 minutes of robot data within two hours of training including resets and overhead.",
+    "focus": "Generalist VLAs, compact adaptation interfaces, intervention data and online skill refinement.",
+    "id": "physical-intelligence",
+    "name": "Physical Intelligence",
+    "source_date": "2026-03-19",
+    "source_title": "Precise Manipulation with Efficient Online RL",
+    "source_url": "https://www.pi.website/research/rlt",
+    "watch_for": "Full interaction/reset budgets, contact-rich failure recovery and access to model representations on another embodiment."
+  },
+  "schema_version": 1
+}
