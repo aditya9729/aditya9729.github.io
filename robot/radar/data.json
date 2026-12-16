@@ -1,6 +1,118 @@
 {
-  "checked_at": "2026-12-16T04:03:41Z",
+  "checked_at": "2026-12-16T12:01:54Z",
   "entries": [
+    {
+      "arxiv_id": "2612.23756",
+      "date_note": "Preprint v1 submitted December 15; no implementation release verified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-16T12:01:54Z",
+      "id": "surgforge-2026-12-15",
+      "kind": "research",
+      "last_seen_at": "2026-12-16T12:01:54Z",
+      "organization": "Chinese University of Hong Kong · Multi-scale Medical Robotics Center · Cornerstone Robotics",
+      "source_date": "2026-12-15",
+      "summary": "SurgForge uses Newton with multiple physics solvers and re-renders saved interaction trajectories for visual diversity across more than 20 surgical tasks. Policies trained on 100 simulated trajectories per task achieved 60% needle picking and 30% peg transfer in 20 physical trials each; the reusable rendering pipeline is relevant to digital cousins, but the instruments and contact geometry differ from household grippers.",
+      "title": "SurgForge: separate multiphysics trajectory generation from visual rendering",
+      "topics": [
+        "deformable manipulation",
+        "digital cousins",
+        "sim2real",
+        "simulation",
+        "trajectory replay"
+      ],
+      "updated_at": "2026-12-16T12:01:54Z",
+      "url": "https://arxiv.org/abs/2612.23756v1"
+    },
+    {
+      "arxiv_id": "2612.24933",
+      "date_note": "Preprint v1 submitted December 15; author-reported benchmark, not independent validation.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-16T12:01:54Z",
+      "id": "hwm-0-2026-12-15",
+      "kind": "research",
+      "last_seen_at": "2026-12-16T12:01:54Z",
+      "organization": "Horizon Robotics",
+      "related_source": "https://horizonrobotics.github.io/HWM/",
+      "source_date": "2026-12-15",
+      "summary": "HWM-0 combines embodied language understanding, future-video prediction and action generation using over 100,000 hours of heterogeneous experience, with end-effector actions expressed in the observation camera frame held fixed across each chunk. The report gives 40.89% terminal success across RoboDojo tasks; its shared coordinate convention is worth testing for wrist-camera data, but wheeled coordination and timing need separate validation.",
+      "title": "HWM-0: use one camera-anchored action space across human and robot experience",
+      "topics": [
+        "action chunks",
+        "data mixtures",
+        "pretraining",
+        "WAM inference",
+        "world models"
+      ],
+      "updated_at": "2026-12-16T12:01:54Z",
+      "url": "https://arxiv.org/abs/2612.24933v1"
+    },
+    {
+      "arxiv_id": "2612.22962",
+      "date_note": "Preprint v1 submitted December 14; candidate safety certificate, not a general safety guarantee.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-16T12:01:54Z",
+      "id": "supersafe-2026-12-14",
+      "kind": "research",
+      "last_seen_at": "2026-12-16T12:01:54Z",
+      "organization": "UC Berkeley",
+      "related_source": "https://supersafe-humanoid.github.io/",
+      "source_date": "2026-12-14",
+      "summary": "SuperSafe learns a budget-conditioned tracking policy using a differentiable dynamics model and adjusts the budget to trade tracking fidelity for obstacle avoidance, reporting 88.8% ball avoidance across 40 motion clips in simulation. The transferable idea is a learned constraint budget for base, torso and arms; its physical Unitree G1 demonstrations do not certify wheeled manipulation safety.",
+      "title": "SuperSafe: learn a tracking-error budget for constrained whole-body control",
+      "topics": [
+        "deployment",
+        "recovery",
+        "RL",
+        "simulation",
+        "whole-body control"
+      ],
+      "updated_at": "2026-12-16T12:01:54Z",
+      "url": "https://arxiv.org/abs/2612.22962v1"
+    },
+    {
+      "arxiv_id": "2612.19612",
+      "date_note": "Preprint v1 submitted December 12; delayed discovery, not a new revision.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-16T12:01:54Z",
+      "id": "pogd-2026-12-12",
+      "kind": "research",
+      "last_seen_at": "2026-12-16T12:01:54Z",
+      "organization": "Xi’an Jiaotong University · Shenzhen University of Advanced Technology · Primotion",
+      "source_date": "2026-12-12",
+      "summary": "A privileged RGB-D teacher supervises observation goals rather than direct actions, allowing a wrist-only student to move toward informative viewpoints before a separate manipulation expert executes. Physical deep-container retrieval improved from 25% to 55% across 40 trials per policy; one arm remained stationary and the student had simulation pretraining, so coordinated bimanual transfer needs testing.",
+      "title": "POGD: train wrist cameras to seek evidence before grasping",
+      "topics": [
+        "bimanual manipulation",
+        "exploration",
+        "hierarchical planning",
+        "recovery",
+        "VLA inference"
+      ],
+      "updated_at": "2026-12-16T12:01:54Z",
+      "url": "https://arxiv.org/abs/2612.19612v1"
+    },
+    {
+      "arxiv_id": "2612.19717",
+      "date_note": "Preprint v1 submitted December 12; delayed discovery, not a new revision.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-16T12:01:54Z",
+      "id": "keytree-2026-12-12",
+      "kind": "research",
+      "last_seen_at": "2026-12-16T12:01:54Z",
+      "organization": "UT Arlington · Temple University · Argonne National Laboratory",
+      "source_date": "2026-12-12",
+      "summary": "KeyTree shares rollout prefixes and their gradients, branching around contact-sensitive moments and injecting noise into learned reward-sensitive regions; the authors report up to 9 times faster GRPO updates on a 1B DROID world model at matched frame and scored-step counts. Policy training in the improved simulator reached 65% physical success versus 40% in its pretrained counterpart, on three single-arm tasks.",
+      "title": "KeyTree: branch world-model RL rollouts at physics-sensitive moments",
+      "topics": [
+        "post-training",
+        "RL",
+        "sim2real",
+        "simulation",
+        "world models"
+      ],
+      "updated_at": "2026-12-16T12:01:54Z",
+      "url": "https://arxiv.org/abs/2612.19717v1"
+    },
     {
       "date_note": "Date is the documented preset verification date, not the initial Steel release date.",
       "evidence": "company_report",
