@@ -1,0 +1,29 @@
+{
+  "slug": "mix-and-match",
+  "title": "Mix and Match: Amplifying Human Demonstrations with Mixed-Embodiment Data",
+  "short": "Mix and Match",
+  "authors": [
+    "Hanzhang Fang",
+    "Omar Rayyan",
+    "Erdem Bıyık",
+    "Yuchen Cui"
+  ],
+  "affiliation": "UCLA and USC",
+  "arxiv": "2612.21253",
+  "published": "2026-12-14",
+  "topics": [
+    "Human demonstrations",
+    "Retargeting",
+    "Bimanual manipulation"
+  ],
+  "embodiments": [
+    "Fixed-base bimanual arms",
+    "Parallel gripper"
+  ],
+  "summary": "Pair human and robot motions in the same episode to bridge embodiment differences.",
+  "concepts": [],
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.21253v1",
+  "venue": "arXiv preprint · v1"
+}

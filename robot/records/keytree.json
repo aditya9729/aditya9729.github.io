@@ -1,0 +1,28 @@
+{
+  "slug": "keytree",
+  "title": "KeyTree: Efficient RL Post-Training for Interactive Robot World Models with Adaptive Prefix Trees",
+  "short": "KeyTree",
+  "authors": [
+    "Wenqi Jia",
+    "Sian Jin",
+    "Sheng Di",
+    "Miao Yin"
+  ],
+  "affiliation": "UT Arlington, Temple University and Argonne National Laboratory",
+  "arxiv": "2612.19717",
+  "published": "2026-12-12",
+  "topics": [
+    "World models",
+    "Reinforcement learning",
+    "Contact"
+  ],
+  "embodiments": [
+    "Single-arm manipulation"
+  ],
+  "summary": "Share world-model rollout prefixes and branch at reward-sensitive moments.",
+  "concepts": [],
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.19717v1",
+  "venue": "arXiv preprint · v1"
+}

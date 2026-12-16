@@ -1,0 +1,27 @@
+{
+  "slug": "material-lagrangians",
+  "title": "Learning Lagrangians as Transferable Material Primitives for Manipulating Flexible Objects",
+  "short": "Material Lagrangians",
+  "authors": [
+    "Lyra Zhornyak",
+    "M. Ani Hsieh"
+  ],
+  "affiliation": "University of Pennsylvania",
+  "arxiv": "2612.19535",
+  "published": "2026-12-12",
+  "topics": [
+    "Deformable manipulation",
+    "Simulation",
+    "System identification"
+  ],
+  "embodiments": [
+    "Single-arm manipulation",
+    "Linear deformables"
+  ],
+  "summary": "Identify local energy and dissipation laws that transfer across geometry and boundary conditions.",
+  "concepts": [],
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.19535v1",
+  "venue": "arXiv preprint · v1"
+}

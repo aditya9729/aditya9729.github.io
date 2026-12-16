@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-16",
+  "reason": "Mix and Match isolates the value of cross-embodiment coordination at fixed data budgets on real bimanual hardware.",
+  "items": [
+    {
+      "slug": "mix-and-match",
+      "problem": "Independent human and robot datasets leave cross-embodiment coordination implicit.",
+      "result": "Across three physical bimanual tasks, substituting mixed episodes at matched arm-trajectory budgets improved success by 35 percentage points on average.",
+      "limitation": "Fixed-base Galaxea A1 pair, calibrated external RGB-D and controlled scenes; moving cameras and mobile-base coordination are untested.",
+      "open": "Study masked ACT supervision and bridge-data collection before scaling more independent demonstrations.",
+      "paper": {
+        "title": "Mix and Match: Amplifying Human Demonstrations with Mixed-Embodiment Data",
+        "short": "Mix and Match",
+        "affiliation": "UCLA and USC",
+        "version": "v1",
+        "published": "2026-12-14",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.21253v1",
+        "topics": [
+          "Human demonstrations",
+          "Retargeting",
+          "Bimanual manipulation"
+        ]
+      }
+    },
+    {
+      "slug": "keytree",
+      "problem": "Physically decisive frames are sparse but autoregressive world-model RL repeatedly generates and differentiates long shared histories.",
+      "result": "A 100-update run fell from 28.4 to 13.2 GPU-hours; pi0.5 trained in the improved model reached 65% physical success versus 40% in the pretrained model.",
+      "limitation": "2D mask rewards miss depth errors; physical results cover three single-arm tasks, not bimanual coordination.",
+      "open": "Inspect the prefix cache, speculative branching and shared backward pass; compare at fixed compute.",
+      "paper": {
+        "title": "KeyTree: Efficient RL Post-Training for Interactive Robot World Models with Adaptive Prefix Trees",
+        "short": "KeyTree",
+        "affiliation": "UT Arlington, Temple University and Argonne National Laboratory",
+        "version": "v1",
+        "published": "2026-12-12",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.19717v1",
+        "topics": [
+          "World models",
+          "Reinforcement learning",
+          "Contact"
+        ]
+      }
+    },
+    {
+      "slug": "material-lagrangians",
+      "problem": "Whole-object dynamics residuals can fail when the same material is used with new boundary conditions.",
+      "result": "From 15 s of simulated video, the material model achieved 0.39 mm RMS error versus DEFORM 0.70 mm on an unseen 20 g payload; 20/30 simulated obstacle courses cleared with a separate 5 g payload.",
+      "limitation": "Elastic strip and simplified contact constraints, preliminary real ruler vibration only; not validated on cloth or gripper friction.",
+      "open": "Study the energy-law parameterization and reusable constraints for deformable digital cousins.",
+      "paper": {
+        "title": "Learning Lagrangians as Transferable Material Primitives for Manipulating Flexible Objects",
+        "short": "Material Lagrangians",
+        "affiliation": "University of Pennsylvania",
+        "version": "v1",
+        "published": "2026-12-12",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.19535v1",
+        "topics": [
+          "Deformable manipulation",
+          "Simulation",
+          "System identification"
+        ]
+      }
+    }
+  ],
+  "method": "Run a matched-budget bimanual towel-folding study: replace 10 human-only and 10 robot-only episodes with 20 paired human–robot episodes, holding arm trajectories, camera setup and policy training fixed. Evaluate held-out towel success, timing, and recovery over identical trials.",
+  "note": "All results are author-reported preprints. KeyTree and Material Lagrangians were submitted December 12 and are earlier work worth reading; no implementation release is claimed."
+}
