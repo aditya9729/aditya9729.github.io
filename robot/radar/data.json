@@ -1,6 +1,111 @@
 {
-  "checked_at": "2026-12-15T20:01:02Z",
+  "checked_at": "2026-12-16T04:03:41Z",
   "entries": [
+    {
+      "date_note": "Date is the documented preset verification date, not the initial Steel release date.",
+      "evidence": "company_report",
+      "first_seen_at": "2026-12-16T04:03:41Z",
+      "id": "steel-robotiq-curl-2026-12-15",
+      "kind": "research",
+      "last_seen_at": "2026-12-16T04:03:41Z",
+      "organization": "Skild AI",
+      "related_source": "https://github.com/skild-ai/steel/blob/main/examples/shelf/06_looped_linkages_contacts/loop_robotiq_curl/presets.toml",
+      "source_date": "2026-12-15",
+      "summary": "A documented four-bar Robotiq gripper scene tests grasp retention during lifting and shaking, with December 15 presets marking Steel and MuJoCo working and Kamino unstable under their respective settings. The useful lesson is to audit loop closure error, pad penetration and slip before comparing throughput; these are company-reported simulated checks, not physical validation.",
+      "title": "Steel solver shelf: validate closed-loop gripper contact before scaling simulation",
+      "topics": [
+        "contact",
+        "grasping",
+        "sim2real",
+        "simulation"
+      ],
+      "updated_at": "2026-12-16T04:03:41Z",
+      "url": "https://steel.skild.ai/examples/loop_robotiq_curl/"
+    },
+    {
+      "arxiv_id": "2612.21340",
+      "date_note": "Preprint v1 submitted December 14; 40 physical trials per task and condition.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-16T04:03:41Z",
+      "id": "tate-2026-12-14",
+      "kind": "research",
+      "last_seen_at": "2026-12-16T04:03:41Z",
+      "organization": "University of Hong Kong · INFIFORCE",
+      "source_date": "2026-12-14",
+      "summary": "Phase-aligned trajectory regression and covariance transport correct reconstructed human end-effector trajectories using only twenty task-specific robot demonstrations for fitting. With twenty robot and eighty ego episodes, PiPER-X mean success rose from 53.13% without transformation to 83.13% with it; the experiments use single arms and one training seed, so coordinated bimanual transfer needs testing.",
+      "title": "TATE: align ego trajectory distributions with unpaired teleoperation",
+      "topics": [
+        "human data",
+        "post-training",
+        "retargeting",
+        "trajectory replay"
+      ],
+      "updated_at": "2026-12-16T04:03:41Z",
+      "url": "https://arxiv.org/abs/2612.21340v1"
+    },
+    {
+      "arxiv_id": "2612.21253",
+      "date_note": "Preprint v1 submitted December 14; 20 physical trials per policy, author-reported.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-16T04:03:41Z",
+      "id": "mix-and-match-2026-12-14",
+      "kind": "research",
+      "last_seen_at": "2026-12-16T04:03:41Z",
+      "organization": "UCLA · University of Southern California",
+      "source_date": "2026-12-14",
+      "summary": "Replacing ten human-only and ten robot-only demonstrations with twenty mixed human-robot episodes preserves the trajectory budget while coupling both embodiments during one execution, improving physical success by 35 percentage points on average. The Galaxea A1 experiments include shirt folding and insertion; fixed external cameras and a stationary base leave mobile transfer untested.",
+      "title": "Mix and Match: collect coupled human-robot demonstrations as bridge data",
+      "topics": [
+        "bimanual manipulation",
+        "deformable manipulation",
+        "human data",
+        "imitation learning"
+      ],
+      "updated_at": "2026-12-16T04:03:41Z",
+      "url": "https://arxiv.org/abs/2612.21253v1"
+    },
+    {
+      "arxiv_id": "2612.20216",
+      "date_note": "Preprint v1 submitted December 12 and discovered in the December 15 listing; IEEE submission is not acceptance.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-16T04:03:41Z",
+      "id": "phabs-2026-12-12",
+      "kind": "research",
+      "last_seen_at": "2026-12-16T04:03:41Z",
+      "organization": "UC San Diego · Artemis AI Labs",
+      "source_date": "2026-12-12",
+      "summary": "A self-grounded handheld interface renders both gripper forces and the internal squeeze between two hands, addressing a force channel that independent grip feedback misses. Ten operators reduced median vase squeeze from 5.81 to 3.02 N with internal-force feedback; the follower was simulated, so physical force fidelity and downstream policy learning remain unvalidated.",
+      "title": "PHABS: render internal bimanual force during demonstration collection",
+      "topics": [
+        "bimanual manipulation",
+        "contact",
+        "human data",
+        "teleoperation"
+      ],
+      "updated_at": "2026-12-16T04:03:41Z",
+      "url": "https://arxiv.org/abs/2612.20216v1"
+    },
+    {
+      "arxiv_id": "2612.19535",
+      "date_note": "Preprint v1 submitted December 12 and discovered in the December 15 listing.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-16T04:03:41Z",
+      "id": "material-lagrangians-2026-12-12",
+      "kind": "research",
+      "last_seen_at": "2026-12-16T04:03:41Z",
+      "organization": "University of Pennsylvania",
+      "source_date": "2026-12-12",
+      "summary": "Learning local energy and dissipation densities rather than whole-object residual dynamics lets a strip model transfer to changed lengths, payloads and roller constraints without retraining. From one simulated fifteen-second video, the learned model cleared 20 of 30 loaded obstacle courses versus fewer than ten for residual baselines; real evidence is limited to ruler vibration, not contact-rich manipulation.",
+      "title": "Transferable material Lagrangians: learn material dynamics separately from configuration",
+      "topics": [
+        "deformable manipulation",
+        "real2sim",
+        "simulation",
+        "system identification"
+      ],
+      "updated_at": "2026-12-16T04:03:41Z",
+      "url": "https://arxiv.org/abs/2612.19535v1"
+    },
     {
       "arxiv_id": "2612.22483",
       "date_note": "Preprint v1 submitted December 14; graded score is not binary success and the reported 91.02 result uses five layouts per task.",
