@@ -46,15 +46,23 @@ The bundle contains `repository`, `branch`, `parent`, `base_tree`, `message`, an
 
 It never bundles the renderer, template, JavaScript, CSS, instructions, paper library, research radar, or unrelated site files. Publish reviewed code/design changes separately.
 
-1. Read the actual current `main` ref. Confirm it still equals the bundle's `parent`.
-2. Use GitHub `create_tree` with that bundle's `base_tree` as `base_tree_sha` and the exact changed `tree_elements`. Preserve the existing repository tree.
-3. Use `create_commit` with the returned tree, the recorded parent, and the recorded message.
-4. Use `update_ref` for `main` with `expected_sha` set to the recorded parent and `force=false`.
-5. Check the live homepage, `latest.json`, and dated edition. Verify the date, source-review timestamp, expected titles, working source links, and assets. A successful commit alone does not establish successful Pages publication.
+Prepare a bounded transfer before making connector writes:
+
+```bash
+python3 robot/deployments/connector_transfer.py prepare /tmp/deployment-publication.json --output /tmp/fieldnotes-transfer
+```
+
+Follow the complete tested recipe in `CONNECTOR_PUBLISHING.md`. It reads the generated chunks inside the tool runtime, uploads each unique blob once, verifies its Git hash, creates a small tree referencing those blobs, and records resumable transfer receipts. Identical homepage/dated HTML and latest/dated JSON share uploaded blobs. Never copy a truncated terminal dump or reconstruct rendered HTML in the model's response.
+
+1. Read the actual current `main` ref. Confirm it still equals the transfer's recorded parent.
+2. Upload the verified unique blobs, then use GitHub `create_tree` on the recorded base tree with exact path/mode/blob-SHA entries. Preserve the existing repository tree.
+3. Use `create_commit` with the returned tree, recorded parent, and message.
+4. Recheck the remote head and use `update_ref` with `expected_sha` equal to the recorded parent and `force=false`. Reconcile a timed-out write against the remote ref before retrying.
+5. Wait for the relevant Pages build and check the live homepage, `latest.json`, and dated edition. Verify the date, source-review timestamp and expected titles. A commit, a local preview, passing renderer tests, or a scheduler's completed status is not proof of live publication.
 
 If the head moved, fetch current `main`, inspect the new state, reapply the saved input, and rebuild the bundle. Never force-push or reuse a stale base tree. An empty bundle is a no-op after the live edition is verified. If the current edition is already newer, retain it and report that the stale update was skipped.
 
-If shell networking is unavailable, use the authorized GitHub connector to read current `main`, its tree, and the required files pinned to that commit. Prepare a temporary folder with `publish.py`, `render.py`, `visual_sections.py`, `inference_lab.py`, `template.html`, all current CSS/JavaScript assets (used to compute version hashes), `latest.json`, and all retained edition JSON/HTML/history files. Run `apply` without Git flags, compare the generated outputs with the pinned originals, and construct the same scoped tree bundle using the actual commit and base-tree SHAs. Never invent hashes. A network fallback does not grant access when the connector denies it.
+If shell networking is unavailable, use the authorized GitHub connector to read current `main`, its tree, and the required files pinned to that commit. Prepare a temporary folder with `publish.py`, `connector_transfer.py`, `render.py`, `visual_sections.py`, `inference_lab.py`, `template.html`, all current CSS/JavaScript assets (used to compute version hashes), `latest.json`, and all retained edition JSON/HTML/history files. Run `apply` without Git flags, compare the generated outputs with the pinned originals, and construct the same scoped tree bundle using the actual commit and base-tree SHAs. Use the bounded connector-transfer route for that bundle. Never invent hashes. A network fallback does not grant access when the connector denies it.
 
 ## Authenticated shell publishing
 
@@ -71,6 +79,10 @@ This requires branch `main`, a clean Git index, the configured website origin, a
 Validation and rendering finish before public files are replaced. A local advisory lock serializes this publisher. Ordinary write errors roll back replaced files; `latest.json` is replaced last. The remote site changes through one Git commit. Source/network/render/publication failure must retain the last successful public edition. Deliver the chat brief if available and report the specific publication limitation instead of claiming the website was refreshed.
 
 The validator checks structure, dates, source URL shape, and publication scope. It cannot independently establish factual truth, site accessibility, DNS destinations, or whether a reported metric was independently measured. Source review remains the researcher's responsibility.
+
+At the start of a scheduled run, check whether today's dated edition is already live. Verify a matching successful publication and finish without generating a duplicate briefing. Otherwise establish the local-file-to-connector bridge before lengthy research. Retain the validated edition input, transfer manifest and receipts until live verification succeeds. Retry a recoverable interrupted transfer from its receipts within the same run; do not restart research or silently substitute a downloadable preview. If publication remains blocked, lead the final result with **Publication failed**, the last live edition date, and the precise failed step.
+
+Permanent dated pages preserve their reporting. Their shared script checks the live manifest and links to a newer edition when available. After 10 a.m. Eastern, the latest page explicitly states when today's edition has not been published; source-review timestamps are never advanced by this check.
 
 ## Focused checks
 

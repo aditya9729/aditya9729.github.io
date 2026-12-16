@@ -246,7 +246,63 @@
     freshness.hidden = false;
   }
 
+  // Permanent editions keep their original reporting. Discover later issues
+  // from the live manifest so yesterday's bookmark is not a dead end.
+  async function checkLatestEdition() {
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 6000);
+    try {
+      const response = await fetch('/robot/deployments/latest.json', {
+        cache: 'no-cache', credentials: 'omit', signal: controller.signal,
+      });
+      if (!response.ok) return;
+      const latest = await response.json();
+      const validDate = value => typeof value === 'string'
+        && /^\d{4}-\d{2}-\d{2}$/.test(value)
+        && Number.isFinite(Date.parse(`${value}T12:00:00Z`))
+        && new Date(`${value}T12:00:00Z`).toISOString().slice(0, 10) === value;
+      if (!validDate(latest.date) || !validDate(brief.date)) return;
+      const formatDate = value => new Intl.DateTimeFormat('en-US', {
+        month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+      }).format(new Date(`${value}T12:00:00Z`));
+      if (latest.date > brief.date) {
+        const path = `/robot/deployments/editions/${latest.date}/`;
+        const notice = document.createElement('p');
+        notice.id = 'latest-edition-notice';
+        notice.className = 'archive-banner';
+        notice.setAttribute('role', 'status');
+        notice.append(document.createTextNode(`A newer edition is available: ${formatDate(latest.date)}.`));
+        const link = document.createElement('a');
+        link.href = `${path}#brief`;
+        link.textContent = 'Read the latest edition →';
+        notice.append(link);
+        document.getElementById('brief')?.prepend(notice);
+        if (editionSelect && ![...editionSelect.options].some(option => option.value === path)) {
+          const option = document.createElement('option');
+          option.value = path;
+          option.textContent = `${formatDate(latest.date)} · latest`;
+          editionSelect.prepend(option);
+        }
+      } else if (latest.date === brief.date && freshness) {
+        const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/New_York', year: 'numeric', month: '2-digit',
+          day: '2-digit', hour: '2-digit', hourCycle: 'h23',
+        }).formatToParts(new Date()).map(part => [part.type, part.value]));
+        const today = `${parts.year}-${parts.month}-${parts.day}`;
+        if (latest.date < today && Number(parts.hour) >= 10) {
+          freshness.textContent = `The latest available edition is ${formatDate(latest.date)}. An edition dated ${formatDate(today)} has not been published yet.`;
+          freshness.hidden = false;
+        }
+      }
+    } catch {
+      // The dated report and its source-review timestamp remain readable offline.
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  }
+
   setReadingMode();
   updateFilters(false);
   revealHash();
+  checkLatestEdition();
 })();
