@@ -1,0 +1,824 @@
+{
+  "checked_at": "2026-12-16T01:20:34Z",
+  "coverage_note": "Reviewed on December 15, Eastern time. Two recent releases are marked new: ThorInfer on December 15 and ALLEX-02 on December 14. Six earlier or already completed developments are retained as explicit baselines. VOYAH’s factory report was available on December 12 before a December 14 repost; JD’s December 14 account describes an already completed upgrade; the MESH expansion was announced by December 3. Publication date alone does not establish a new installation. Today’s selection emphasizes manufacturing, logistics, packaging and inference; the December 14 archive retains the detailed home, hotel and grocery cases.",
+  "date": "2026-12-15",
+  "editorial": [
+    {
+      "source_urls": [
+        "https://forums.developer.nvidia.com/t/open-source-thorinfer-native-sm110-fp8-runtime-for-openpi-0-5-on-jetson-agx-thor-27-8-ms-36-0-hz-in-maxn/392418",
+        "https://arxiv.org/pdf/2612.12567v1",
+        "https://jdcorporateblog.com/jd-com-upgrades-warehouse-automation-in-germany-to-support-joybuys-double-11-delivery-service/"
+      ],
+      "text": "Engineering interpretation: use separate clocks for the computation, the action that follows it, and the completed job. The first helps locate expensive kernels and copies. The second exposes stale observations and discontinuous commands. The third reveals whether retries or a blocked receiving station consume the apparent speedup. A good report connects these clocks through timestamps and outcome identifiers, so a change in one stage can be traced to its effect on accepted work.",
+      "title": "Three clocks, three engineering questions"
+    },
+    {
+      "source_urls": [
+        "https://www.hj.cn/content/2026-12/12/content_20268754.html",
+        "https://arxiv.org/pdf/2612.16123",
+        "https://www.newswire.com/newsroom/en/industrial-and-manufacturing/mesh-automation-expands-macpac-and-macpal-robotic-cells-into-mail-order-fulf-1548930"
+      ],
+      "text": "Engineering interpretation: an execution system needs a way to say that its current evidence is inadequate. That could request a new view, check whether a grasp exists, wait for a machine acknowledgement or ask a person for help. These states should be logged as part of the mission. Otherwise a scheduler can issue more predictions while making no measurable progress. The case studies below suggest concrete places to put those checks and ways to evaluate their cost.",
+      "title": "Give observation and recovery explicit actions"
+    }
+  ],
+  "entries": [
+    {
+      "company": "ThorInfer open-source project",
+      "constraints": [
+        "Fixed shapes and batch size one; portability to another fine-tuned checkpoint requires validation.",
+        "Two-image mode removes a zero-padded third slot; it is not evidence that a real camera can be discarded.",
+        "No physical-robot deployment or sustained thermal result is established. Reported latency percentiles are for the short policy-call benchmark, not a complete sensing/control loop."
+      ],
+      "deep_dive": [
+        {
+          "source_urls": [
+            "https://github.com/VeryHappyBeaver/ThorInfer"
+          ],
+          "text": "Engineering interpretation: a benchmark this specific is valuable because it can be falsified on another board. It answers how quickly a particular computation runs under a stated configuration. A deployment engineer still needs a second timeline for image acquisition, preprocessing, transfers, queuing and command delivery. If a smaller model call merely exposes a longer camera or middleware delay, the next useful optimization moves to that stage. Keep the benchmark and robot timelines side by side rather than folding every delay into a single inference label.",
+          "title": "What the headline number can answer"
+        },
+        {
+          "source_urls": [
+            "https://github.com/VeryHappyBeaver/ThorInfer",
+            "https://forums.developer.nvidia.com/t/open-source-thorinfer-native-sm110-fp8-runtime-for-openpi-0-5-on-jetson-agx-thor-27-8-ms-36-0-hz-in-maxn/392418"
+          ],
+          "text": "Proposed experiment: replay a held-out observation set through the original and optimized runtimes with controlled randomness. Inspect errors by action dimension, especially gripper transitions and small motions near contact. Then run the same manipulation episodes while the navigation and perception processes compete for compute. Record missed deadlines, observation age, completed jobs and recovery events. A high aggregate action similarity can hide a small but consequential error exactly when the fingers close; acceptance should therefore include event-level behavior as well as an average numerical score.",
+          "title": "A practical acceptance gate"
+        }
+      ],
+      "environments": [
+        "general"
+      ],
+      "event_date": "2026-12-15",
+      "evidence": "vendor",
+      "evidence_note": "Developer-reported release and benchmarks. An announcement on NVIDIA's forum is not NVIDIA validation or a customer deployment.",
+      "form_factor": "Inference software evaluated on an embedded GPU; task outcomes are from LIBERO simulation.",
+      "freshness": "new",
+      "id": "thorinfer-pi05-thor-runtime-release",
+      "implication": "Proposed transfer test: first preserve the checkpoint, observation shape, calibration and action contract, then replace one component at a time. Time camera arrival through controller acceptance under the robot's other workloads.",
+      "inference": {
+        "control": "LIBERO evaluation uses replan_steps=5. Reciprocal inference latency is not a servo frequency.",
+        "hardware": "Jetson AGX Thor, stock MAXN; reported L4T R39.2 and CUDA 13.0.",
+        "latency": "Reported 200-iteration mean policy_e2e: 32.158 ms with three image slots and 27.793 ms with two; P95: 32.716 ms and 29.600 ms respectively. These are policy-call measurements.",
+        "location": "Local Jetson inference.",
+        "model": "pi05_libero, FP8, ten Euler denoising steps, action_horizon=10.",
+        "optimization": "CuTe DSL / Triton Gluon kernels, fused operations, dual-stream scheduling and CUDA Graph execution.",
+        "unknowns": [
+          "End-to-end physical sensor-to-actuator latency.",
+          "Behavior under simultaneous navigation, perception and planning loads.",
+          "Quality after replacing the checkpoint, cameras, normalizers or action convention."
+        ]
+      },
+      "metrics": [
+        {
+          "detail": "Project-reported average over two runs of four suites, ten tasks per suite and fifty initial states per task; simulated outcomes.",
+          "label": "Three-image LIBERO result",
+          "value": "96.43%"
+        }
+      ],
+      "robot": "π0.5 pi05_libero on Jetson AGX Thor",
+      "sources": [
+        {
+          "date": "2026-12-15",
+          "publisher": "ThorInfer developer, NVIDIA Developer Forums",
+          "title": "ThorInfer release announcement",
+          "url": "https://forums.developer.nvidia.com/t/open-source-thorinfer-native-sm110-fp8-runtime-for-openpi-0-5-on-jetson-agx-thor-27-8-ms-36-0-hz-in-maxn/392418"
+        },
+        {
+          "date": null,
+          "publisher": "VeryHappyBeaver / ThorInfer",
+          "title": "ThorInfer source and benchmark methodology",
+          "url": "https://github.com/VeryHappyBeaver/ThorInfer"
+        },
+        {
+          "date": null,
+          "publisher": "VeryHappyBeaver / ThorInfer",
+          "title": "ThorInfer benchmark data",
+          "url": "https://github.com/VeryHappyBeaver/ThorInfer/blob/master/showcase/benchmarks.json"
+        }
+      ],
+      "stage": "research",
+      "summary": "A December 15 release supplies specialized FP8 kernels and reproducible benchmark assets for one π0.5 configuration. Its useful contribution is a concrete optimization target whose inputs and measurement conditions can be inspected.",
+      "tasks": [
+        "Action-chunk inference for pi05_libero; simulated manipulation evaluation."
+      ],
+      "title": "ThorInfer: a new Thor runtime, with a carefully bounded latency claim",
+      "workflow": [
+        {
+          "text": "Use the specified model, image slots and action dimensions.",
+          "title": "Freeze the input contract"
+        },
+        {
+          "text": "Measure the configured FP8 runtime at the declared power mode.",
+          "title": "Run the optimized policy"
+        },
+        {
+          "text": "Compare numerical outputs and closed-loop outcomes before changing the robot interface.",
+          "title": "Check task behavior"
+        }
+      ],
+      "workflow_note": "Editorial validation sequence motivated by the release; it is not a demonstrated deployment workflow."
+    },
+    {
+      "company": "VOYAH",
+      "constraints": [
+        "The report’s 100% accuracy claim lacks a test count, defect prevalence, false-negative rate and intervention denominator.",
+        "A future sorting application is a plan, not an established capability.",
+        "No sustained-shift availability or recovery-rate measurement is published."
+      ],
+      "deep_dive": [
+        {
+          "source_urls": [
+            "https://kjj.wuhan.gov.cn/xwzx_8/kjspxw/202612/t20261214_2893430.html"
+          ],
+          "text": "Engineering interpretation: inference quality depends on the observation that reaches the model. A useful experiment would hold the classifier fixed and compare a fixed camera-and-light pose with a short observation-improvement routine. Score missed defects, false alarms and complete inspection time. If the extra movement reduces repeated inspections, a slower individual decision could still produce more accepted work. Treat the lighting or viewpoint action as part of the policy’s responsibility, while keeping the task decision and low-level motion control separately observable.",
+          "title": "Active perception changes the optimization target"
+        },
+        {
+          "source_urls": [
+            "https://www.hj.cn/content/2026-12/12/content_20268754.html"
+          ],
+          "text": "Proposed measurement: start the clock when a new workpiece is available and stop when its inspection result can be consumed by the next process. Record registration, movement, image acquisition, inference and review as separate intervals. A mean inference time hides missed viewpoints, repeated captures and the slowest vehicle variants. For a wheeled manipulator, test small base-position errors deliberately: the perception system should either recover a usable view or return a clear exception, rather than silently passing an incomplete observation set downstream.",
+          "title": "A station deadline needs a complete timing trace"
+        }
+      ],
+      "environments": [
+        "manufacturing"
+      ],
+      "event_date": "2026-12-12",
+      "evidence": "independent",
+      "evidence_note": "An on-site Changjiang Daily / Dawuhan report describes operation, with factory staff supplying performance claims. A December 12 copy predates the December 14 government republication. Neither publication provides a defect-level validation dataset.",
+      "form_factor": "Wheeled upper body with two arms carrying illumination equipment; this application establishes inspection, not bimanual object handling.",
+      "freshness": "baseline",
+      "id": "voyah-xiaolan-inspection",
+      "implication": "Engineering interpretation: add an observation-quality gate before requesting another action prediction. A robot can spend additional time changing viewpoint or illumination yet reduce total recovery time. Test that tradeoff with fixed model weights and explicit accepted-output criteria.",
+      "inference": {
+        "control": "Policy cadence, action chunks and servo rates are not disclosed.",
+        "hardware": "Accelerator and memory are not disclosed.",
+        "latency": "Model and observation-to-action delay are not disclosed; inspection duration is a physical task measure.",
+        "location": "Onboard versus external processing is not disclosed.",
+        "model": "Image recognition, laser-based registration and route planning are described; model architecture and precision are not disclosed.",
+        "optimization": "Task-specific illumination and calibration; no measured model-runtime optimization is disclosed.",
+        "unknowns": [
+          "Defect-level recall and false alarms",
+          "Interventions per vehicle",
+          "Processing placement and latency distribution"
+        ]
+      },
+      "metrics": [
+        {
+          "detail": "Factory-report figure for one vehicle inspection; no duration distribution.",
+          "label": "Reported inspection duration",
+          "value": "40+ seconds"
+        },
+        {
+          "detail": "Reported line allocation, not inference time or an achieved maximum rate.",
+          "label": "Station allowance",
+          "value": "87 seconds"
+        }
+      ],
+      "robot": "Xiaolan",
+      "sources": [
+        {
+          "date": "2026-12-12",
+          "publisher": "Hanjiang Net, republishing Dawuhan / Changjiang Daily",
+          "title": "Xiaolan’s factory inspection deployment, reported from a December 8 visit",
+          "url": "https://www.hj.cn/content/2026-12/12/content_20268754.html"
+        },
+        {
+          "date": "2026-12-14",
+          "publisher": "Wuhan Science and Technology Bureau, republishing Changjiang Daily",
+          "title": "VOYAH humanoid robot Xiaolan starts work",
+          "url": "https://kjj.wuhan.gov.cn/xwzx_8/kjspxw/202612/t20261214_2893430.html"
+        }
+      ],
+      "stage": "deployed",
+      "summary": "Xiaolan inspects chassis fasteners at VOYAH’s Wuhan factory. It arrived in October and reportedly entered use in December; the exact commissioning day is unspecified. Its two arms position lights to improve the camera’s view. This is a recently reported operating inspection system, with an earlier publication date than the December 14 repost.",
+      "tasks": [
+        "Inspect chassis fastener identity and placement.",
+        "Display inspection results for people to review."
+      ],
+      "title": "Xiaolan: improve the image before asking for a better prediction",
+      "workflow": [
+        {
+          "text": "Reported first stage. Proposed checkpoint: reject unknown variants before committing to an inspection route.",
+          "title": "Identify the vehicle"
+        },
+        {
+          "text": "Align the observations to the workpiece. Proposed checkpoint: log viewpoint error and whether each target is actually visible.",
+          "title": "Register and illuminate"
+        },
+        {
+          "text": "Collect the task evidence. Proposed checkpoint: separate capture, processing and travel time instead of assigning the entire station cycle to inference.",
+          "title": "Inspect the required locations"
+        },
+        {
+          "text": "Human review is part of the reported flow. Proposed checkpoint: count accepted inspections, retries and unresolved defects separately.",
+          "title": "Review the result"
+        }
+      ],
+      "workflow_note": "Editorial decomposition of the reported inspection job. The proposed checkpoints are evaluation suggestions, not a description of the robot’s undocumented software or autonomous recovery logic."
+    },
+    {
+      "company": "JINGDONG Logistics",
+      "constraints": [
+        "Published capacities do not establish average throughput, intervention-free operation or per-robot performance.",
+        "The number of devices includes multiple equipment types.",
+        "A product-family description does not prove every optional capability is installed at this site."
+      ],
+      "deep_dive": [
+        {
+          "source_urls": [
+            "https://jdcorporateblog.com/jd-com-upgrades-warehouse-automation-in-germany-to-support-joybuys-double-11-delivery-service/"
+          ],
+          "text": "Engineering interpretation: output depends on how well adjacent stages cooperate. A robot arriving with the right item while the receiver is unavailable adds waiting time; a receiver ready for an item that has not been identified adds another kind of delay. A useful integration test should vary both conditions. Record the duration and reason for every blocked handoff, then decide whether the next improvement belongs in perception, scheduling, transport or the workstation interface. A single robot’s motion benchmark cannot answer that allocation question.",
+          "title": "Optimize the receiving station as well as the robot"
+        },
+        {
+          "source_urls": [
+            "https://jdcorporateblog.com/from-fixed-capacity-to-elastic-fulfillment-how-jingdong-logistics-langzutech-goods-to-person-system-redefines-smart-warehousing/"
+          ],
+          "text": "The earlier LangzuTech overview describes an architecture that combines retrieval robots, workstations, tote returns and charging. Engineering interpretation: these are state transitions that a deployment controller must reconcile with the order record. Proposed evaluation: introduce a missing item, a delayed workstation and an incorrect identity read, then verify that the system preserves inventory state and produces an actionable exception. For a wheeled bimanual platform, the transferable problem is reliable participation in this loop; the warehouse’s aggregate capacity is not a manipulation-policy benchmark.",
+          "title": "Define the closed loop at the order level"
+        }
+      ],
+      "environments": [
+        "logistics",
+        "packaging"
+      ],
+      "event_date": "2026-12-14",
+      "evidence": "customer",
+      "evidence_note": "JD is both the warehouse operator and the technology supplier. Its December 14 post confirms an already completed upgrade, but gives no exact commissioning date or independent performance audit. This is retained deployment context, not a new installation counted on December 14.",
+      "form_factor": "Warehouse shuttles, AGVs, storage and packing/sorting equipment; not a fleet of humanoid or bimanual manipulators.",
+      "freshness": "baseline",
+      "id": "jd-langzutech-oberhausen",
+      "implication": "Engineering interpretation: benchmark a mobile manipulator as a participant in the material-flow system. Measure waiting, identity verification, downstream readiness and exception handling alongside manipulation. A fast pick can still leave the receiving station idle or create a blocked queue.",
+      "inference": {
+        "control": "Robot servo rates and learned-policy update rates are not disclosed.",
+        "hardware": "Deployment accelerators and memory are not disclosed.",
+        "latency": "No per-decision or observation-to-action latency distribution is published.",
+        "location": "Warehouse control coordinates retrieval; the per-component compute and cloud partition are not disclosed.",
+        "model": "A control and scheduling system is described; named learned policies and model sizes are not disclosed.",
+        "optimization": "Goods-to-person operation and coordinated material flow are disclosed. Model compilation, quantization and caching are not.",
+        "unknowns": [
+          "Queue and handoff delays",
+          "Availability and recovery denominators",
+          "Sustained throughput by order mix"
+        ]
+      },
+      "metrics": [
+        {
+          "detail": "Operator-reported installation; not 700 humanoid robots.",
+          "label": "Automation equipment",
+          "value": "700+ devices"
+        },
+        {
+          "detail": "Operator claim across inbound and outbound work; not orders or measured sustained autonomous output.",
+          "label": "Combined processing capacity",
+          "value": "Up to 350,000 items/day"
+        }
+      ],
+      "robot": "LangzuTech warehouse automation",
+      "sources": [
+        {
+          "date": "2026-12-14",
+          "publisher": "JD Corporate Blog",
+          "title": "JD.com upgrades warehouse automation in Germany to support Joybuy’s Double 11 delivery service",
+          "url": "https://jdcorporateblog.com/jd-com-upgrades-warehouse-automation-in-germany-to-support-joybuys-double-11-delivery-service/"
+        },
+        {
+          "date": "2026-01-28",
+          "publisher": "JD Corporate Blog",
+          "title": "From fixed capacity to elastic fulfillment: LangzuTech goods-to-person system",
+          "url": "https://jdcorporateblog.com/from-fixed-capacity-to-elastic-fulfillment-how-jingdong-logistics-langzutech-goods-to-person-system-redefines-smart-warehousing/"
+        }
+      ],
+      "stage": "deployed",
+      "summary": "JD’s Oberhausen warehouse uses goods-to-person automation for Joybuy orders. People still verify order information and choose packaging, while machines handle retrieval, transport, packing and sorting. The useful deployment lesson is the interface between those responsibilities.",
+      "tasks": [
+        "Retrieve and transport goods to picking stations.",
+        "Support order preparation, packaging and destination sorting."
+      ],
+      "title": "Oberhausen: the handoff between automation and people determines throughput",
+      "workflow": [
+        {
+          "text": "The warehouse controller selects the required items. Proposed checkpoint: carry order and item identities through every subsequent handoff.",
+          "title": "Resolve the order"
+        },
+        {
+          "text": "Shuttles and AGVs move goods to workstations. Proposed checkpoint: measure queue time separately from movement time.",
+          "title": "Retrieve and transport"
+        },
+        {
+          "text": "People verify order information and select packaging; automated equipment completes packing.",
+          "title": "Verify and pack"
+        },
+        {
+          "text": "Sorting sends parcels toward the required destination. Proposed checkpoint: count successful downstream acceptance rather than only completed robot motion.",
+          "title": "Route the parcel"
+        }
+      ],
+      "workflow_note": "Editorial rendering of JD’s reported Oberhausen flow. Proposed timing and acceptance checks are additional evaluation suggestions. The separate January product description provides system context, not a list of confirmed Oberhausen options."
+    },
+    {
+      "company": "MESH Automation",
+      "constraints": [
+        "MACPal OF specifies cases presented on pallets in consistent patterns, with throughput dependent on products and customer requirements.",
+        "Optional vision, labeling and material-handling modules require a specific configured cell.",
+        "A catalogue’s maximum rate is not a customer’s sustained output or an inference measurement."
+      ],
+      "deep_dive": [
+        {
+          "source_urls": [
+            "https://meshautomationinc.com/pre_eng_sol/macpac/",
+            "https://meshautomationinc.com/pre_eng_sol/macpal-of/"
+          ],
+          "text": "Engineering interpretation: a recipe is more than a motion sequence. It should specify what product variation is supported, how the item is presented and what the receiving machine considers acceptable. For a bimanual robot, vary one boundary at a time: package stiffness, initial orientation, fill level or destination geometry. Log whether each failure began with perception, contact, placement or machine rejection. This gives a useful expansion plan for the policy’s operating envelope instead of attributing every unsuccessful order to the grasp model.",
+          "title": "Recipes encode an operating envelope"
+        },
+        {
+          "source_urls": [
+            "https://meshautomationinc.com/pre_eng_sol/macpal-of/"
+          ],
+          "text": "Proposed architecture test: let a slower reasoning component choose the next operation, while a local execution layer checks the current machine state before admitting motion. A prediction made while a conveyor was ready may be stale when the action arrives. Deliberately delay readiness signals and reject a package after placement; verify that the controller neither duplicates the order nor starts the next operation prematurely. This tests state continuity across inference and industrial control without assuming that the advertised products use a particular learned model.",
+          "title": "The model must respect the machine’s state"
+        }
+      ],
+      "environments": [
+        "packaging",
+        "logistics",
+        "manufacturing"
+      ],
+      "event_date": "2026-12-03",
+      "evidence": "vendor",
+      "evidence_note": "The December 14 trade item explicitly identifies itself as supplier-submitted content. A December 3 MESH press release already announced the expansion. Product specifications are vendor disclosures; no named customer deployment or field-performance dataset is supplied for this expansion.",
+      "form_factor": "Fixed industrial robot cells; MACPal OF adds linear-rail travel. These are structured workcells, not freely navigating bimanual robots.",
+      "freshness": "baseline",
+      "id": "mesh-macpac-macpal-fulfillment",
+      "implication": "Engineering interpretation: start with a precise contract at each machine boundary—item identity, accepted pose, ready/busy state and failure response. A learned manipulation policy can be evaluated inside that contract before broadening the product and presentation envelope.",
+      "inference": {
+        "control": "Servo frequency and any learned-policy cadence are not disclosed.",
+        "hardware": "Industrial controls and supported robot brands are listed; inference accelerators are not disclosed.",
+        "latency": "Observation-to-action latency is not published. Case-forming and transfer rates measure physical operations.",
+        "location": "Industrial PLC/HMI and robot controls are specified; any cloud dependence is not disclosed.",
+        "model": "Recipe-based cell control and optional vision are described; no VLA or WAM checkpoint is identified.",
+        "optimization": "Product presentation, task-specific tooling and recipe changeovers; no matched model-runtime speedup is reported.",
+        "unknowns": [
+          "Recovery from jams or damaged packages",
+          "Accepted-order throughput by product mix",
+          "Vision latency and failure handling in a specific installation"
+        ]
+      },
+      "metrics": [
+        {
+          "detail": "Vendor specification dependent on rail length; not an unrestricted mixed-object picking claim.",
+          "label": "MACPal OF product lanes",
+          "value": "10 or more"
+        },
+        {
+          "detail": "Catalogue maximum for case forming; filling speed depends on the product. Not completed-order or policy throughput.",
+          "label": "MACPac forming capacity",
+          "value": "Up to 15 cases/min"
+        }
+      ],
+      "robot": "MACPac / MACPal OF",
+      "sources": [
+        {
+          "date": "2026-12-03",
+          "publisher": "MESH Automation via Newswire",
+          "title": "MESH Automation expands MACPac and MACPal robotic cells into mail order fulfillment",
+          "url": "https://www.newswire.com/newsroom/en/industrial-and-manufacturing/mesh-automation-expands-macpac-and-macpal-robotic-cells-into-mail-order-fulf-1548930"
+        },
+        {
+          "date": "2026-12-14",
+          "publisher": "Healthcare Packaging / MESH Automation",
+          "title": "Packing and palletizing cells — supplier-submitted product article",
+          "url": "https://www.healthcarepackaging.com/machinery/robotics-automation/product/22980017/mesh-automation-inc-packing-and-palletizing-cells"
+        },
+        {
+          "date": null,
+          "publisher": "MESH Automation",
+          "title": "MACPac automated packing cell — product specifications",
+          "url": "https://meshautomationinc.com/pre_eng_sol/macpac/"
+        },
+        {
+          "date": null,
+          "publisher": "MESH Automation",
+          "title": "MACPal OF robotic order fulfillment palletizing cell — product specifications",
+          "url": "https://meshautomationinc.com/pre_eng_sol/macpal-of/"
+        }
+      ],
+      "stage": "announced",
+      "summary": "MESH is extending its packing and palletizing cells into mail-order fulfillment. The December 14 article is a later publication of an existing announcement. MACPac handles case operations; MACPal OF builds mixed-product pallets. The family exposes useful boundaries between robot motion, product presentation, recipes and the surrounding machines.",
+      "tasks": [
+        "MACPac: case forming, filling and sealing.",
+        "MACPal OF: pick cases from product lanes and assemble order pallets."
+      ],
+      "title": "Packaging: product presentation and machine interfaces constrain the policy",
+      "workflow": [
+        {
+          "text": "Specify the product, destination and configured tooling. Proposed checkpoint: reject incompatible combinations before motion starts.",
+          "title": "Select the recipe"
+        },
+        {
+          "text": "Perform the configured packing or palletizing operation. Proposed checkpoint: check identity and placement acceptance independently of motion completion.",
+          "title": "Present and handle the product"
+        },
+        {
+          "text": "Treat closure, labeling or pallet handling as separate configured functions. Proposed checkpoint: confirm the receiving equipment is ready.",
+          "title": "Complete the machine operation"
+        },
+        {
+          "text": "Proposed evaluation stage: preserve order state during a jam, failed grasp or rejected package, and make the required human action explicit.",
+          "title": "Accept or recover"
+        }
+      ],
+      "workflow_note": "Conceptual boundaries across the MACPac/MACPal product family, not evidence that both systems are installed together. The final acceptance/recovery checks are editorial proposals; published exception-handling performance is missing."
+    },
+    {
+      "company": "The Chinese University of Hong Kong",
+      "constraints": [
+        "One task and checkpoint.",
+        "Compute-kit input energy includes outstanding work after stopping; arm-motor energy is excluded.",
+        "The comparison changes the execution schedule, not just whether a GPU call overlaps motion."
+      ],
+      "deep_dive": [
+        {
+          "source_urls": [
+            "https://arxiv.org/pdf/2612.12567v1"
+          ],
+          "text": "Engineering interpretation: there are two ways for an overlap scheme to help. It can reduce the time a computer remains powered between useful actions, and it can change how many calls are needed to finish. Those effects should be measured independently. A faster retry loop may also spend more energy repeatedly attempting a grasp that has no chance of succeeding from the current pose. The useful control objective is therefore progress toward an accepted outcome, with explicit handling for a task that has stopped progressing.",
+          "title": "The energy question needs a workload denominator"
+        },
+        {
+          "source_urls": [
+            "https://arxiv.org/pdf/2612.12567v1"
+          ],
+          "text": "Proposed experiment: keep the policy fixed and compare the current schedule with a version that checks whether object pose, grasp state or distance to the goal has changed after each attempt. A persistent lack of progress should trigger a bounded recovery action, a new viewpoint or an operator request. Log the monitor's false alarms as well as rescued failures. Report the complete distribution of energy and completion time, then repeat with compiled inference: speeding up the model can change both the opportunity to overlap and the cost of an unproductive retry.",
+          "title": "Test a progress monitor before adding more policy calls"
+        }
+      ],
+      "environments": [
+        "general"
+      ],
+      "event_date": "2026-12-08",
+      "evidence": "paper",
+      "evidence_note": "Preregistered author experiment; 246 analyzed pairs.",
+      "form_factor": "Single fixed tabletop arm.",
+      "freshness": "baseline",
+      "id": "cuhk-thor-asynchronous-energy-study",
+      "implication": "Proposed deployment metric: divide all compute energy, including failures and recovery, by accepted completed jobs. Track operator work separately; do not remove difficult attempts from the denominator.",
+      "inference": {
+        "control": "50 ms action period; 50 predicted actions, 30 executed per adoption.",
+        "hardware": "Jetson AGX Thor developer kit, 120 W mode.",
+        "latency": "Request submission to result: 0.38 s median, 0.42 s maximum.",
+        "location": "Local inference.",
+        "model": "Fine-tuned π0.5; uncompiled PyTorch.",
+        "optimization": "Request ten steps early; skip elapsed rows.",
+        "unknowns": [
+          "Whole-robot energy and behavior on longer mobile-manipulation missions."
+        ]
+      },
+      "metrics": [
+        {
+          "detail": "95% interval 0.815–1.039, including one; a mean saving across all attempts was not established.",
+          "label": "Total-energy ratio: asynchronous / blocking",
+          "value": "0.923"
+        },
+        {
+          "detail": "Both execution methods; 120-second timeouts remain in the energy accounting.",
+          "label": "Autonomous completions",
+          "value": "204 / 246 each"
+        }
+      ],
+      "robot": "π0.5 / SO101",
+      "sources": [
+        {
+          "date": "2026-12-08",
+          "publisher": "Ruiyang Zhang, Tinghua Zhang and Wu Yuan / arXiv",
+          "title": "Task-Level Compute Energy of Asynchronous VLA Execution: A Preregistered Real-Robot Study",
+          "url": "https://arxiv.org/pdf/2612.12567v1"
+        }
+      ],
+      "stage": "research",
+      "summary": "The result changes how an inference optimization should be scored: successful attempts and failures consume the same deployment budget. A shorter typical attempt does not, by itself, establish lower average energy across the workload.",
+      "tasks": [
+        "Cube-to-bowl pick-and-place."
+      ],
+      "title": "Asynchronous inference: count the expensive failed attempts too",
+      "workflow": [
+        {
+          "text": "Request the next chunk during motion.",
+          "title": "Overlap"
+        },
+        {
+          "text": "Discard rows whose execution times have passed.",
+          "title": "Adopt aligned actions"
+        },
+        {
+          "text": "A bowl load cell detects completion; failures still count.",
+          "title": "Score the whole attempt"
+        }
+      ],
+      "workflow_note": "Reported experiment, editorial decomposition."
+    },
+    {
+      "company": "IGAC research team",
+      "constraints": [
+        "Three tasks, twenty trials each per method.",
+        "Code promised upon acceptance."
+      ],
+      "deep_dive": [
+        {
+          "source_urls": [
+            "https://arxiv.org/pdf/2612.16123"
+          ],
+          "text": "Engineering interpretation: uncertainty over predicted actions and evidence about the physical outcome answer different questions. Several candidate trajectories can agree while the fingers have closed around empty space. For a mobile bimanual robot, the useful monitoring state should distinguish approaching, closing, holding, slipping and releasing. The next action can then depend on whether the expected transition actually happened. A reasonable first implementation is a small monitor whose signals and errors can be inspected, before increasing the number of policy samples.",
+          "title": "A coherent prediction can still describe an empty grasp"
+        },
+        {
+          "source_urls": [
+            "https://arxiv.org/pdf/2612.16123"
+          ],
+          "text": "Proposed test: allow longer execution during unobstructed transport, then shorten the prefix around grasp closure, placement or a suspected loss of contact. Charge the monitor and every extra policy candidate to the same inference budget. If the new schedule gains a successful grasp but makes the replacement chunk arrive too late, it has traded one failure mechanism for another. Compare matched task starts and report both the outcome count and the end-to-end timing distribution. Joint evaluation is especially important when the base and two arms share the accelerator.",
+          "title": "Spend the added compute where feedback matters"
+        }
+      ],
+      "environments": [
+        "general"
+      ],
+      "event_date": "2026-12-10",
+      "evidence": "paper",
+      "evidence_note": "Author preprint; laboratory evidence.",
+      "form_factor": "Single tabletop arm.",
+      "freshness": "baseline",
+      "id": "igac-interaction-guided-action-chunking",
+      "implication": "Proposed transfer test: compare a cheap grasp-state monitor with multi-candidate sampling under the same wall-clock budget. Score recovery and completed jobs, not only inference-call count.",
+      "inference": {
+        "control": "Adapts the executed prefix; preserves sampled actions.",
+        "hardware": "H100 timing benchmark; physical inference packaging unspecified.",
+        "latency": "69.0 ms per original-policy call versus 177.5 ms for IGAC with ten candidates on H100.",
+        "location": "Laboratory GPU.",
+        "model": "Fine-tuned GR00T N1.5, then frozen.",
+        "optimization": "Candidate disagreement plus gripper/wrist evidence feeds a hidden semi-Markov state model.",
+        "unknowns": [
+          "Embedded overhead; bimanual transfer."
+        ]
+      },
+      "metrics": [],
+      "robot": "GR00T N1.5 / AgileX PiPER",
+      "sources": [
+        {
+          "date": "2026-12-10",
+          "publisher": "Ruoyu Wang and colleagues / arXiv",
+          "title": "How Far Next: Interaction-Guided Adaptive Action Chunking for Vision-Language-Action Policies",
+          "url": "https://arxiv.org/pdf/2612.16123"
+        }
+      ],
+      "stage": "research",
+      "summary": "An execution horizon is a control decision. This study asks how much of an action chunk to execute before obtaining fresh evidence, making interaction state part of that decision.",
+      "tasks": [
+        "Cup stacking, banana placement and cube stacking."
+      ],
+      "title": "Replan when interaction evidence changes",
+      "workflow": [
+        {
+          "text": "Measure disagreement across predicted action chunks.",
+          "title": "Generate candidates"
+        },
+        {
+          "text": "Combine gripper feedback and wrist-view features.",
+          "title": "Update interaction state"
+        },
+        {
+          "text": "Replan sooner when mismatch evidence rises.",
+          "title": "Choose an execution prefix"
+        }
+      ],
+      "workflow_note": "Reported scheduling method, editorial decomposition."
+    },
+    {
+      "company": "WIRobotics",
+      "constraints": [
+        "South Korean orders are planned from 2027; initial U.S. supply is research upper-body and dual-arm systems. The production model is planned for 2028.",
+        "No measured mission success, intervention burden or shift availability is disclosed."
+      ],
+      "environments": [
+        "general"
+      ],
+      "event_date": "2026-12-14",
+      "evidence": "vendor",
+      "evidence_note": "Company release ahead of CES 2027; performance and availability are vendor claims.",
+      "form_factor": "Wheeled bimanual platform with a variable-height body and dexterous hands.",
+      "freshness": "new",
+      "id": "wirobotics-allex02-mobile-announcement",
+      "implication": "Engineering interpretation: mechanical support and contact sensing can reduce what software must handle after a power or communication interruption. A useful acceptance test would combine loaded reach, contact detection and a controlled stop at several body heights, with the operating envelope declared in advance.",
+      "inference": {
+        "control": "Whole-body force awareness is claimed; policy and servo rates are not disclosed.",
+        "hardware": "Inference accelerator not disclosed.",
+        "latency": "Not disclosed.",
+        "location": "Not disclosed.",
+        "model": "Not disclosed.",
+        "optimization": "Mechanical gravity compensation addresses posture under power loss; it does not establish inference performance.",
+        "unknowns": [
+          "Task policy, runtime, action timing and recovery behavior."
+        ]
+      },
+      "metrics": [
+        {
+          "detail": "Manufacturer specification; not a measured task-completion result.",
+          "label": "Announced arm payload",
+          "value": "Up to 3 kg per arm"
+        }
+      ],
+      "robot": "ALLEX-02",
+      "sources": [
+        {
+          "date": "2026-12-14",
+          "publisher": "WIRobotics / PR Newswire",
+          "title": "WIRobotics to Debut ALLEX-02 Mobile Humanoid at CES 2027",
+          "url": "https://www.prnewswire.com/news-releases/wirobotics-to-debut-allex-02-mobile-humanoid-at-ces-2027-302966177.html"
+        }
+      ],
+      "stage": "announced",
+      "summary": "WIRobotics announced a January demonstration of ALLEX-02. The architecture combines omnidirectional motion, force awareness and mechanical gravity compensation. These are useful design disclosures, while task reliability remains an open question.",
+      "tasks": [
+        "Planned full-body interaction demonstrations; customer production work is not established."
+      ],
+      "title": "ALLEX-02: a mobile manipulation platform with a staged availability plan"
+    },
+    {
+      "company": "Geekplus",
+      "constraints": [
+        "No named receiving site, installed fleet count, autonomous operating hours or intervention denominator.",
+        "The 24/7 Warehouse Autonomy Plan is a program objective, not measured 24/7 reliability."
+      ],
+      "environments": [
+        "logistics"
+      ],
+      "event_date": "2026-12-09",
+      "evidence": "vendor",
+      "evidence_note": "The December 9 company announcement confirms claimed shipments and describes future warehouse validation; customers and quantities are unnamed.",
+      "form_factor": "Humanoid warehouse platform; this release does not establish each shipped configuration.",
+      "freshness": "baseline",
+      "id": "geekplus-gino1-validation-shipments",
+      "implication": "Proposed evaluation: define the receiving system's acceptance signal, then count completed handoffs across product variation, congestion and interrupted work. A warehouse robot may execute its motion correctly while delivering the wrong item, reaching a blocked station or waiting for another machine. Those conditions belong in the deployment report because they determine useful throughput.",
+      "inference": {
+        "control": "Not disclosed.",
+        "hardware": "Not disclosed.",
+        "latency": "Not disclosed.",
+        "location": "Not disclosed.",
+        "model": "Embodied AI models mentioned without deployed model/version details.",
+        "optimization": "Field feedback is intended to improve the models; no measured optimization result.",
+        "unknowns": [
+          "Actual job definition, runtime partition, assistance model and recovery."
+        ]
+      },
+      "metrics": [],
+      "robot": "Gino 1",
+      "sources": [
+        {
+          "date": "2026-12-09",
+          "publisher": "Geekplus / EQS Newswire",
+          "title": "Geekplus Gino 1 Humanoid Robot Ships in Batches Less Than Five Months After Debut",
+          "url": "https://www.eqs-news.com/news/corporate/geekplus-gino-1-humanoid-robot-ships-in-batches-less-than-five-months-after-debut/9c2886c8-3c65-4bab-8ac2-5823621eeb40_en"
+        }
+      ],
+      "stage": "announced",
+      "summary": "Geekplus reports batch shipments for validation at customers' live warehouses. The useful next evidence is what these installations achieve within a complete warehouse workflow.",
+      "tasks": [
+        "Flexible manipulation and complex manual operations are the announced scope; task-level acceptance data is absent."
+      ],
+      "title": "Gino 1 shipment is a validation milestone, with operating results still to come"
+    }
+  ],
+  "experiment": {
+    "hypothesis": "An execution loop that recognizes stalled progress can improve accepted output and reduce wasted compute even when its model is unchanged.",
+    "limitation": "This proposed experiment does not establish commercial autonomy or safety. Results depend on the policy, task, disturbances and acceptance definition; a single arm or simulated benchmark cannot establish transfer to a mobile bimanual system.",
+    "steps": [
+      "Select one repeatable pick-and-handoff task. Define correct item, accepted placement and receiver acknowledgement before testing. Keep the policy, reset conditions and protective controller fixed.",
+      "Compare the current execution loop, an asynchronous loop, and the asynchronous loop with a bounded progress monitor. Predeclare the executed prefix, available latency budget and recovery allowance.",
+      "Introduce matched disturbances: a failed grasp, a displaced object and a delayed receiving station. Randomize configuration order and record every attempt, including timeouts.",
+      "Timestamp capture, preprocessing, request submission, result arrival, first command and downstream acceptance. Record observation age and the duration of waiting, motion, recovery and human assistance.",
+      "Measure completed jobs, quality failures, deadline misses and total compute energy including queued work after stopping. If measuring whole-robot power is possible, report it separately from compute-kit energy.",
+      "Inspect the worst cases before choosing a winner. Check whether a claimed speedup came from a shorter useful job or from stopping and counting failures differently."
+    ],
+    "success": "Predeclare a quality threshold and timing budget. Prefer the loop that improves accepted jobs per elapsed hour without worsening output quality or human burden; report uncertainty, all failed attempts and energy per accepted job.",
+    "title": "Compare three execution loops on one accepted job"
+  },
+  "figures": [
+    {
+      "caption": "Developer-reported mean policy_e2e latency: Jetson AGX Thor, stock MAXN, pi05_libero, three image slots, ten denoising steps, action horizon ten, 200 iterations.",
+      "id": "thorinfer-matched-three-slot-latency",
+      "kind": "bars",
+      "maximum": 60,
+      "note": "These are policy-call timings, not sensor-to-actuator measurements or physical-task results. The faster two-image variant removes a padded slot and is excluded here to retain shape parity.",
+      "series": [
+        {
+          "detail": "Project’s local baseline; policy-call P95 52.677 ms. Not an independent reproduction.",
+          "label": "Local TensorRT FP8 baseline",
+          "value": 52.13
+        },
+        {
+          "detail": "Same reported input shape and power setting; policy-call P95 32.716 ms.",
+          "label": "ThorInfer FP8, three slots",
+          "value": 32.158
+        }
+      ],
+      "source_urls": [
+        "https://github.com/VeryHappyBeaver/ThorInfer",
+        "https://github.com/VeryHappyBeaver/ThorInfer/blob/master/showcase/benchmarks.json"
+      ],
+      "title": "A matched-shape Thor runtime comparison",
+      "unit": "ms"
+    },
+    {
+      "caption": "Paper-reported results: frozen GR00T N1.5 on PiPER; three tasks, twenty trials per task and method.",
+      "id": "igac-physical-task-outcomes",
+      "kind": "bars",
+      "maximum": 60,
+      "note": "One additional success over AutoHorizon; no statistical-significance claim. Added per-call compute remains a separate cost.",
+      "series": [
+        {
+          "detail": "Combined task count.",
+          "label": "Original execution",
+          "value": 39
+        },
+        {
+          "detail": "Combined task count.",
+          "label": "AAC",
+          "value": 46
+        },
+        {
+          "detail": "Combined task count.",
+          "label": "AutoHorizon",
+          "value": 47
+        },
+        {
+          "detail": "Combined task count.",
+          "label": "IGAC",
+          "value": 48
+        }
+      ],
+      "source_urls": [
+        "https://arxiv.org/pdf/2612.16123"
+      ],
+      "title": "Adaptive execution: count the physical outcomes",
+      "unit": "successes / 60"
+    }
+  ],
+  "inference_focus": {
+    "points": [
+      {
+        "source_urls": [
+          "https://forums.developer.nvidia.com/t/open-source-thorinfer-native-sm110-fp8-runtime-for-openpi-0-5-on-jetson-agx-thor-27-8-ms-36-0-hz-in-maxn/392418"
+        ],
+        "text": "Proposed acceptance test: freeze checkpoint, camera slots, image transforms, action dimensions, normalization, denoising steps and execution prefix before replacing a runtime. Report any change in those settings alongside the result.",
+        "title": "Compile against a declared action contract"
+      },
+      {
+        "source_urls": [
+          "https://arxiv.org/pdf/2612.16123"
+        ],
+        "text": "Proposed acceptance test: measure the extra cost of interaction monitoring and additional policy candidates. Prefer the configuration that improves physical outcomes within the allowed replacement-action deadline, rather than treating the monitor as free.",
+        "title": "Charge monitoring to the same timing budget"
+      },
+      {
+        "source_urls": [
+          "https://arxiv.org/pdf/2612.12567v1"
+        ],
+        "text": "Proposed acceptance test: compare ordinary asynchronous execution with a bounded response to stalled progress. Distinguish an informative recovery from repeatedly spending compute on an unchanged failed state.",
+        "title": "Keep the execution layer aware of progress"
+      },
+      {
+        "source_urls": [
+          "https://jdcorporateblog.com/jd-com-upgrades-warehouse-automation-in-germany-to-support-joybuys-double-11-delivery-service/",
+          "https://www.newswire.com/newsroom/en/industrial-and-manufacturing/mesh-automation-expands-macpac-and-macpal-robotic-cells-into-mail-order-fulf-1548930"
+        ],
+        "text": "Proposed acceptance test: use the receiving process’s acknowledgement to close the job. Preserve identity and completion state across delays, rejected items and retried motions. This is a suggested system interface, not a disclosed VLA architecture for the featured industrial cells.",
+        "title": "Verify downstream acceptance"
+      }
+    ],
+    "summary": "The two charts below answer different questions within their own experiments. The Thor chart compares policy runtimes under matched reported conditions. The action-scheduling chart compares physical task outcomes. Do not divide numbers from different checkpoints, action shapes or timing boundaries to manufacture a cross-study speedup.",
+    "title": "Choose the execution contract before choosing the fastest number"
+  },
+  "quiet": false,
+  "schema_version": 1,
+  "summary": "A new π0.5 runtime for Jetson Thor leads this edition. Factory inspection, warehouse handoffs, packaging cells and two physical-robot studies show why faster prediction needs better observations, clear acceptance checks and bounded recovery. Eight cases connect the model call to useful work.",
+  "takeaways": [
+    {
+      "text": "A specialized runtime can reduce policy-call time. Deployment acceptance still needs camera-to-command timing, concurrent workloads, action continuity and completed jobs.",
+      "title": "Measure the model call and the job separately"
+    },
+    {
+      "text": "A useful next action can be a better view, a lighting adjustment or a verification step. Repeating a prediction on the same inadequate observation can waste both time and energy.",
+      "title": "Use the robot to improve its evidence"
+    },
+    {
+      "text": "Count retries, timeouts, waiting and human assistance. A successful motion or a fast typical attempt does not determine the cost of finishing all assigned work.",
+      "title": "Keep failures in the operating budget"
+    }
+  ],
+  "title": "Seeing, deciding, and finishing the job — December 15"
+}

@@ -1,5 +1,12 @@
 [
   {
+    "checked_at": "2026-12-16T01:20:34Z",
+    "date": "2026-12-15",
+    "summary": "A new π0.5 runtime for Jetson Thor leads this edition. Factory inspection, warehouse handoffs, packaging cells and two physical-robot studies show why faster prediction needs better observations, clear acceptance checks and bounded recovery. Eight cases connect the model call to useful work.",
+    "title": "Seeing, deciding, and finishing the job — December 15",
+    "url": "/robot/deployments/editions/2026-12-15/"
+  },
+  {
     "checked_at": "2026-12-15T02:43:49Z",
     "date": "2026-12-14",
     "summary": "A factory robot must deliver accepted parts. A warehouse robot must complete the handoff. A packaging cell must preserve the order’s identity. This expanded edition follows thirteen cases across manufacturing, logistics, packaging, homes, hotels and grocery, showing the workflow, the evidence and the engineering questions behind each result.",
