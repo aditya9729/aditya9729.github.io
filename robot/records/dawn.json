@@ -1,0 +1,31 @@
+{
+  "slug": "dawn",
+  "title": "Worlds Teach, Actions Execute: Decoupled World-to-Action Distillation for Robot Manipulation",
+  "short": "DAWN",
+  "authors": [
+    "Yajie Li",
+    "Bozhou Zhang",
+    "Chun Gu",
+    "Xiaofei Wei",
+    "Nan Song",
+    "Xiatian Zhu",
+    "Li Zhang"
+  ],
+  "affiliation": "Fudan University, Shanghai Innovation Institute, University of Surrey",
+  "arxiv": "2612.23828",
+  "published": "2026-12-15",
+  "topics": [
+    "World models",
+    "Pretraining",
+    "Inference"
+  ],
+  "embodiments": [
+    "Bimanual manipulation"
+  ],
+  "summary": "Distill predictive dynamics into a standalone action policy; discard the video teacher at inference.",
+  "concepts": [],
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.23828v1",
+  "venue": "arXiv preprint · v1"
+}

@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-17",
+  "reason": "DAWN offers a practical route to physical pretraining without an expensive video backbone during robot inference.",
+  "items": [
+    {
+      "slug": "dawn",
+      "problem": "Learn from a video world model without paying its inference cost.",
+      "result": "79.6 ms versus 148.5 ms with the world model on RTX 4090; 72.5% mean physical success across six tasks.",
+      "limitation": "Fixed-base arms; 300 demonstrations per task, no verified embedded latency or code release.",
+      "open": "A training-only world model and the appearance separation ablation.",
+      "paper": {
+        "title": "Worlds Teach, Actions Execute: Decoupled World-to-Action Distillation for Robot Manipulation",
+        "short": "DAWN",
+        "affiliation": "Fudan University, Shanghai Innovation Institute, University of Surrey",
+        "version": "v1",
+        "published": "2026-12-15",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.23828v1",
+        "topics": [
+          "World models",
+          "Pretraining",
+          "Inference"
+        ]
+      }
+    },
+    {
+      "slug": "nav2manip",
+      "problem": "Earlier work worth reading: coordinate navigation and manipulation rather than handing off between unrelated policies.",
+      "result": "45.6% versus 25.8% violation-free simulated success with detailed instructions; 58/100 physical trials succeeded.",
+      "limitation": "Only right-arm manipulation, route-level instructions and no verified released benchmark.",
+      "open": "Asymmetric memory, correlated action initialization and decoupled physics/rendering.",
+      "paper": {
+        "title": "Nav2Manip: Bridging Long-Horizon Navigation and Physical Manipulation with a Unified Model",
+        "short": "Nav2Manip",
+        "affiliation": "Peking University, Tsinghua University, Galbot",
+        "version": "v1",
+        "published": "2026-12-13",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.20732v1",
+        "topics": [
+          "Navigation",
+          "Whole-body control",
+          "Sim2real"
+        ]
+      }
+    },
+    {
+      "slug": "act2see",
+      "problem": "Convert interaction evidence into persistent articulated scene state.",
+      "result": "5/5 drawer and 4/5 door openings in fixed setups; 4.23 s reconstruction processing only.",
+      "limitation": "Small qualitative evaluation; URDF lacks mass/friction and moving-base support.",
+      "open": "Joint-axis estimation, object-state memory and the probe-update-act loop.",
+      "paper": {
+        "title": "Act to See: Evolving Articulated Memory for Vision-Language Manipulation",
+        "short": "Act2See",
+        "affiliation": "MIT, Harvard, HKUST, TU Eindhoven, Cambridge, Caltech",
+        "version": "v1",
+        "published": "2026-12-16",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.27082v1",
+        "topics": [
+          "Real2sim",
+          "Tracking",
+          "Scene memory"
+        ]
+      }
+    }
+  ],
+  "method": "Test a matched action-only versus world-model-distilled policy on one bimanual cloth task, with identical demonstrations; compare held-out success, recovery and p95 sensor-to-command latency.",
+  "note": "Author-reported evidence; preprints, not confirmed main-conference acceptances. Nav2Manip is earlier work worth reading."
+}

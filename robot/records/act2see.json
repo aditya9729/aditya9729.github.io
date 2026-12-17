@@ -1,0 +1,35 @@
+{
+  "slug": "act2see",
+  "title": "Act to See: Evolving Articulated Memory for Vision-Language Manipulation",
+  "short": "Act2See",
+  "authors": [
+    "Yifeng Liu",
+    "Yuzhen Chen",
+    "Bingyang Wang",
+    "Chengqi Li",
+    "Jingyi Lu",
+    "Han Li",
+    "Yuelei Li",
+    "Mazeyu Ji",
+    "KC Zhou",
+    "Mengyu Wang",
+    "Fangneng Zhan"
+  ],
+  "affiliation": "MIT, Harvard, HKUST, TU Eindhoven, Cambridge, Caltech",
+  "arxiv": "2612.27082",
+  "published": "2026-12-16",
+  "topics": [
+    "Real2sim",
+    "Tracking",
+    "Scene memory"
+  ],
+  "embodiments": [
+    "Single-arm manipulation"
+  ],
+  "summary": "Probe articulated objects and retain their estimated joint structure as persistent URDF memory.",
+  "concepts": [],
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.27082v1",
+  "venue": "arXiv preprint · v1"
+}

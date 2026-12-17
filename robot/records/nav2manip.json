@@ -1,0 +1,36 @@
+{
+  "slug": "nav2manip",
+  "title": "Nav2Manip: Bridging Long-Horizon Navigation and Physical Manipulation with a Unified Model",
+  "short": "Nav2Manip",
+  "authors": [
+    "Jiahang Liu",
+    "Tianyu Xu",
+    "Wenbo Cui",
+    "Renshuo Chi",
+    "Zhiyong Wang",
+    "Lu Yue",
+    "Minghan Li",
+    "Jiawei Chen",
+    "Ruochen Xu",
+    "Zhizheng Zhang",
+    "He Wang"
+  ],
+  "affiliation": "Peking University, Tsinghua University, Galbot",
+  "arxiv": "2612.20732",
+  "published": "2026-12-13",
+  "topics": [
+    "Navigation",
+    "Whole-body control",
+    "Sim2real"
+  ],
+  "embodiments": [
+    "Wheeled mobile manipulation",
+    "Single-arm manipulation"
+  ],
+  "summary": "Coordinate base, torso and arm commands with asymmetric memory and correlated flow noise.",
+  "concepts": [],
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.20732v1",
+  "venue": "arXiv preprint · v1"
+}
