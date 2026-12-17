@@ -1,6 +1,94 @@
 {
-  "checked_at": "2026-12-17T04:01:26Z",
+  "checked_at": "2026-12-17T12:07:40Z",
   "entries": [
+    {
+      "arxiv_id": "2612.27229",
+      "date_note": "Original arXiv v1 preprint; code and models are described as forthcoming.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-17T12:07:40Z",
+      "id": "cardea-2026-12-16",
+      "kind": "research",
+      "last_seen_at": "2026-12-17T12:07:40Z",
+      "organization": "University of Massachusetts Amherst",
+      "source_date": "2026-12-16",
+      "summary": "Cardea trains a world-action model at the two endpoints of an attention gate and learns a small state-conditioned gate policy from task success on the frozen backbone. Physical success increases from 6/20 with full imagination to 9/20 with adaptive gating, suggesting selective reliance on predicted futures, although the method still incurs almost the full joint model inference cost.",
+      "title": "Cardea: learn how strongly actions should attend to imagined futures",
+      "topics": [
+        "action chunks",
+        "post-training",
+        "RL",
+        "WAM inference",
+        "world models"
+      ],
+      "updated_at": "2026-12-17T12:07:40Z",
+      "url": "https://arxiv.org/abs/2612.27229v1"
+    },
+    {
+      "arxiv_id": "2612.27082",
+      "date_note": "Original arXiv v1 preprint; no verified conference acceptance or implementation download.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-17T12:07:40Z",
+      "id": "act2see-2026-12-16",
+      "kind": "research",
+      "last_seen_at": "2026-12-17T12:07:40Z",
+      "organization": "MIT · Harvard · HKUST · TU Eindhoven · Cambridge · Caltech",
+      "source_date": "2026-12-16",
+      "summary": "Act2See uses short physical probes and tracked 3D part motion to estimate joint type and axis, updating a URDF alongside task progress and empirical operating bounds. Its authors report five successful drawer openings in five trials and four of five door openings, motivating reusable articulated scene memory, but the fixed single-arm RGB-D setup and qualitative scoring do not establish mobile or bimanual generalization.",
+      "title": "Act2See: store interaction-derived joint axes in persistent articulated memory",
+      "topics": [
+        "articulated objects",
+        "hierarchical planning",
+        "object tracking",
+        "persistent scene state",
+        "real2sim"
+      ],
+      "updated_at": "2026-12-17T12:07:40Z",
+      "url": "https://arxiv.org/abs/2612.27082v1"
+    },
+    {
+      "arxiv_id": "2612.22942",
+      "date_note": "Original arXiv v1 preprint, discovered within the overlap; implementation availability not verified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-17T12:07:40Z",
+      "id": "tam-2026-12-14",
+      "kind": "research",
+      "last_seen_at": "2026-12-17T12:07:40Z",
+      "organization": "KAIST AI · Queen Mary University of London",
+      "source_date": "2026-12-14",
+      "summary": "TAM adapts a pretrained 3D point tracker to forecast scene motion and decode end-effector trajectories from task-relevant motion features, using only synthetic training demonstrations for its zero-shot policy. Joint track and action supervision yields 19/20 physical grounding successes versus 5/20 with action-only training, motivating metric motion supervision, but the reported single-arm open-loop policy requires a calibrated RGB-D view.",
+      "title": "Track Action Model: retain dense 3D tracking supervision when learning actions",
+      "topics": [
+        "metric 3D reconstruction",
+        "point tracking",
+        "policy learning",
+        "sim2real",
+        "synthetic data"
+      ],
+      "updated_at": "2026-12-17T12:07:40Z",
+      "url": "https://arxiv.org/abs/2612.22942v1"
+    },
+    {
+      "arxiv_id": "2612.20732",
+      "date_note": "Earlier work worth reading, outside the 72-hour overlap by less than a day; original arXiv v1, no verified conference acceptance. Benchmark, data and model announced as forthcoming.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-17T12:07:40Z",
+      "id": "nav2manip-2026-12-13",
+      "kind": "research",
+      "last_seen_at": "2026-12-17T12:07:40Z",
+      "organization": "Peking University · Tsinghua University · Galbot",
+      "source_date": "2026-12-13",
+      "summary": "Nav2Manip routes historical context through current visual representations and learns an observation-conditioned full-covariance noise distribution for flow matching across base and manipulator actions. Simulation-only training produces 58 successes in 100 physical navigation-to-grasp trials, motivating coordinated base positioning and recovery demonstrations, although the Galbot G1 evaluation uses only its right arm and route-level instructions.",
+      "title": "Nav2Manip: train navigation and grasping together with correlated action noise",
+      "topics": [
+        "navigation",
+        "recovery",
+        "scene memory",
+        "sim2real",
+        "whole-body control"
+      ],
+      "updated_at": "2026-12-17T12:07:40Z",
+      "url": "https://arxiv.org/abs/2612.20732v1"
+    },
     {
       "date_note": "Public repository revision dated December 16; training and architecture implementation inspected, but gated weight downloads and peer-review status not verified.",
       "evidence": "code",
