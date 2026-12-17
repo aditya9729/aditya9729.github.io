@@ -1,6 +1,95 @@
 {
-  "checked_at": "2026-12-17T12:07:40Z",
+  "checked_at": "2026-12-17T19:58:39Z",
   "entries": [
+    {
+      "arxiv_id": "2612.26920",
+      "date_note": "Original arXiv v1 preprint; no verified conference acceptance or implementation download.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-17T19:58:39Z",
+      "id": "trustintervene-2026-12-16",
+      "kind": "research",
+      "last_seen_at": "2026-12-17T19:58:39Z",
+      "organization": "Central South University · Nanyang Technological University · Nanjing University",
+      "source_date": "2026-12-16",
+      "summary": "TrustIntervene predicts task-role masks, metric depth and progress to screen proposed corrections before adding them to real-robot RL experience. Across six Franka tasks, mean success is 93.8% versus 89.6% for UniIntervene and human intervention falls from 22.6% to 13.6%; test whether this geometric filter transfers to bimanual recovery rather than assuming certified physical safety.",
+      "title": "TrustIntervene: check recovery actions against imagined task-role geometry",
+      "topics": [
+        "contact",
+        "recovery",
+        "RL",
+        "task verification",
+        "world models"
+      ],
+      "updated_at": "2026-12-17T19:58:39Z",
+      "url": "https://arxiv.org/abs/2612.26920v1"
+    },
+    {
+      "arxiv_id": "2612.26909",
+      "date_note": "Original arXiv v1 preprint; no verified conference acceptance or implementation download.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-17T19:58:39Z",
+      "id": "knowing-not-acting-2026-12-16",
+      "kind": "research",
+      "last_seen_at": "2026-12-17T19:58:39Z",
+      "organization": "Shanghai Jiao Tong University",
+      "source_date": "2026-12-16",
+      "summary": "In matched pi0.5 low-rank adaptations, dense geometric supervision improves held-out arm-state probe R² from 0.698 to 0.727 but reduces closed-loop success from 72.04% to 62.37% across 372 displaced starts. Select checkpoints using perturbed closed-loop rollouts rather than geometry probes or action loss alone; evidence is simulation-only and largely single-seed.",
+      "title": "Knowing Is Not Acting: better geometry probes can select worse robot policies",
+      "topics": [
+        "geometry",
+        "policy evaluation",
+        "post-training",
+        "pretraining",
+        "recovery"
+      ],
+      "updated_at": "2026-12-17T19:58:39Z",
+      "url": "https://arxiv.org/abs/2612.26909v1"
+    },
+    {
+      "arxiv_id": "2612.26913",
+      "date_note": "Original arXiv v1 preprint; no verified conference acceptance or implementation download.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-17T19:58:39Z",
+      "id": "cam-grip-2026-12-16",
+      "kind": "research",
+      "last_seen_at": "2026-12-17T19:58:39Z",
+      "organization": "Siemens Research and Predevelopment · Technical University of Munich",
+      "source_date": "2026-12-16",
+      "summary": "Cam-GRIP transforms visual attention queries, keys and values using relative projective camera geometry instead of merely concatenating absolute ray features. Its ACT policy outperforms RGB-only and Plücker baselines under camera shifts in simulation, motivating calibrated head/wrist fusion and camera-cousin ablations; severe all-camera shifts still degrade performance and fisheye transfer is untested.",
+      "title": "Cam-GRIP: encode relative camera frustums directly in policy attention",
+      "topics": [
+        "camera calibration",
+        "geometry",
+        "multi-camera",
+        "policy learning",
+        "real2real"
+      ],
+      "updated_at": "2026-12-17T19:58:39Z",
+      "url": "https://arxiv.org/abs/2612.26913v1"
+    },
+    {
+      "arxiv_id": "2612.23728",
+      "date_note": "Original arXiv v1 preprint; no verified conference acceptance or implementation download. Delayed discovery.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-17T19:58:39Z",
+      "id": "physics-dogma-2026-12-15",
+      "kind": "research",
+      "last_seen_at": "2026-12-17T19:58:39Z",
+      "organization": "Jinu Jeong · Mingyo Seo",
+      "related_source": "https://physics-dogma.github.io/",
+      "source_date": "2026-12-15",
+      "summary": "Physics Dogma combines reduced-order multiphysics, contact-triggered solves and differentiable parameter fitting, reporting faster-than-real-time physics in 14 of 16 task types without rendering. Yet its 7,200-triangle cotton fold takes 17 minutes for 14.5 seconds of motion, motivating separate cloth-contact fidelity and throughput tests before using such twins for large-scale bimanual training.",
+      "title": "Physics Dogma: benchmark cloth self-contact separately from fast multiphysics",
+      "topics": [
+        "contact",
+        "deformable manipulation",
+        "deformable simulation",
+        "real2sim",
+        "system identification"
+      ],
+      "updated_at": "2026-12-17T19:58:39Z",
+      "url": "https://arxiv.org/abs/2612.23728v1"
+    },
     {
       "arxiv_id": "2612.27229",
       "date_note": "Original arXiv v1 preprint; code and models are described as forthcoming.",
