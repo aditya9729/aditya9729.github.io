@@ -1,0 +1,27 @@
+{
+  "archived_at": "2026-12-17T04:01:26Z",
+  "changed_fields": [
+    "category",
+    "evidence_note",
+    "focus",
+    "source_date",
+    "source_title",
+    "source_url",
+    "watch_for"
+  ],
+  "collection": "landscape",
+  "id": "amazon-far",
+  "previous": {
+    "category": "Perception + navigation policy",
+    "evidence": "company_report",
+    "evidence_note": "The report combines navigation-video pretraining, curated expert/recovery supervision and GRPO. It reports ten benchmark tasks and simulated trajectories across multiple embodiments using a 90° pinhole camera.",
+    "focus": "Shared visual/geometry representations, goal-conditioned navigation, exploration and on-policy refinement.",
+    "id": "amazon-far",
+    "name": "Amazon Frontier AI & Robotics",
+    "source_date": "2026-12-11",
+    "source_title": "FAR-1 Navigation: an open-world generalist navigator",
+    "source_url": "https://far.amazon/blog/far-1-navigation/",
+    "watch_for": "Real wheeled-platform validation and navigation-to-grasp handoffs; fisheye/LiDAR assumptions differ."
+  },
+  "schema_version": 1
+}

@@ -1,6 +1,115 @@
 {
-  "checked_at": "2026-12-16T20:03:32Z",
+  "checked_at": "2026-12-17T04:01:26Z",
   "entries": [
+    {
+      "date_note": "Public repository revision dated December 16; training and architecture implementation inspected, but gated weight downloads and peer-review status not verified.",
+      "evidence": "code",
+      "first_seen_at": "2026-12-17T04:01:26Z",
+      "id": "optimist-2026-12-16",
+      "kind": "release",
+      "last_seen_at": "2026-12-17T04:01:26Z",
+      "organization": "Carnegie Mellon University",
+      "related_source": "https://github.com/MaxSobolMark/Optimist/blob/main/docs/release/architecture.md",
+      "source_date": "2026-12-16",
+      "summary": "Optimist adapts LTX-2.5 on robot, ego and UMI video, then trains action and IQL value experts on frozen video features; the action expert predicts three seconds of wrist-relative bimanual targets. Authors report 70% T-shirt folding and 45% packing success on unseen xArm hardware, motivating cross-embodiment tests with calibrated grippers, although base control and checkpoint downloads remain unverified.",
+      "title": "Optimist: learn visual futures, metric actions and their value separately",
+      "topics": [
+        "cross-embodiment",
+        "pretraining",
+        "reinforcement learning",
+        "UMI",
+        "WAM inference"
+      ],
+      "updated_at": "2026-12-17T04:01:26Z",
+      "url": "https://github.com/MaxSobolMark/Optimist"
+    },
+    {
+      "date_note": "First-party technical blog and evaluation dashboard dated December 16; benchmark examples and duration reported by Amazon, not independently reproduced.",
+      "evidence": "company_report",
+      "first_seen_at": "2026-12-17T04:01:26Z",
+      "id": "far-manipulation-2026-12-16",
+      "kind": "deployment",
+      "last_seen_at": "2026-12-17T04:01:26Z",
+      "organization": "Amazon Frontier AI & Robotics",
+      "related_source": "https://far.amazon/blog/far-1-manipulation/artifacts/agentic-eval-report/evals/index.html",
+      "source_date": "2026-12-16",
+      "summary": "Amazon reports four barcode-scanning stations running nearly four hours across more than a thousand products, with examples of reasoning that preserves the giving grasp until the receiver secures the object and resolves occluded barcodes. This motivates contact-state checks and exception routing in continuous manipulation benchmarks, but it is a company-run stationary-workcell evaluation with human replenishment and hardware maintenance, not independent mobile deployment validation.",
+      "title": "FAR-1 Manipulation: reason about failed handovers and barcode occlusion",
+      "topics": [
+        "bimanual manipulation",
+        "contact",
+        "failure recovery",
+        "post-training"
+      ],
+      "updated_at": "2026-12-17T04:01:26Z",
+      "url": "https://far.amazon/blog/far-1-manipulation/"
+    },
+    {
+      "date_note": "Repository commit dated December 15, publicly discussed December 16; implementation inspected on December 16 Eastern time. Reported control rate is not independent end-to-end latency evidence.",
+      "evidence": "code",
+      "first_seen_at": "2026-12-17T04:01:26Z",
+      "id": "ora-2026-12-16",
+      "kind": "release",
+      "last_seen_at": "2026-12-17T04:01:26Z",
+      "organization": "Amazon Frontier AI & Robotics",
+      "related_source": "https://github.com/amazon-far/Ora/blob/main/scripts/playground.sh",
+      "source_date": "2026-12-15",
+      "summary": "Ora integrates reasoning and action tokens in a 9B model with a claimed million-token context, using speculative decoding and concurrent execution to target a 167 ms step budget. Its actual inference launcher and 29-task simulation evaluation offer a way to benchmark long-context recovery against short-history policies, but training code, full technical report, weight downloads and mobile-base transfer remain unverified.",
+      "title": "Ora (ROMA): interleave reasoning and actions in a long-context policy",
+      "topics": [
+        "failure recovery",
+        "post-training",
+        "scene memory",
+        "WAM inference"
+      ],
+      "updated_at": "2026-12-17T04:01:26Z",
+      "url": "https://github.com/amazon-far/Ora"
+    },
+    {
+      "arxiv_id": "2612.23828",
+      "date_note": "Original preprint submitted December 15; no conference acceptance or released implementation verified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-17T04:01:26Z",
+      "id": "dawn-2026-12-15",
+      "kind": "research",
+      "last_seen_at": "2026-12-17T04:01:26Z",
+      "organization": "Fudan University · Shanghai Innovation Institute · University of Surrey",
+      "related_source": "https://logosintelligencelab.github.io/DAWN/",
+      "source_date": "2026-12-15",
+      "summary": "A frozen video teacher supervises a standalone action policy while an auxiliary appearance branch absorbs texture and background information; both teacher and appearance branch are discarded at deployment. Reported RTX 4090 latency drops from 148.5 to 79.6 ms versus retaining the world model, with similar simulated success; physical towel and cloth tests use stationary dual-arm rigs and 300 demonstrations per task.",
+      "title": "DAWN: distill future dynamics and discard the video backbone at inference",
+      "topics": [
+        "deformable manipulation",
+        "policy learning",
+        "pretraining",
+        "WAM inference"
+      ],
+      "updated_at": "2026-12-17T04:01:26Z",
+      "url": "https://arxiv.org/abs/2612.23828v1"
+    },
+    {
+      "arxiv_id": "2612.21930",
+      "date_note": "December 14 technical preprint; delayed discovery. Collision and calibration source code inspected; asset downloads not independently verified, and the dataset card says trajectories are not yet included.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-17T04:01:26Z",
+      "id": "inspatio-r2s2r-2026-12-14",
+      "kind": "research",
+      "last_seen_at": "2026-12-17T04:01:26Z",
+      "organization": "InSpatio",
+      "related_source": "https://github.com/inspatio/InSpatio-R2S2R",
+      "source_date": "2026-12-14",
+      "summary": "Calibrated dual-arm workcells generate successful physics trajectories before appearance rendering; at 4,400 demonstrations, combining physics and appearance randomization increases real lighting-shift success from 40.9% to 88.6%. Refining the expert with collision checks and in-hand replanning improves held-out-object success from 47.5% to 80%, but the stationary PiPER workcell covers single-object pick-and-place rather than coordinated contact-rich tasks.",
+      "title": "InSpatio-R2S2R: improve physics-checked experts before rendering demonstrations",
+      "topics": [
+        "contact",
+        "digital cousins",
+        "real2sim",
+        "sim2real",
+        "synthetic data"
+      ],
+      "updated_at": "2026-12-17T04:01:26Z",
+      "url": "https://arxiv.org/abs/2612.21930v1"
+    },
     {
       "date_note": "December 16 company technical report and blog; the horizon is a fitted task-progress metric, not uninterrupted autonomous runtime.",
       "evidence": "company_report",
@@ -2073,18 +2182,6 @@
       "watch_for": "Independent workflow trials, failure/reset denominators, controller details and transferable code; this remains a company report."
     },
     {
-      "category": "Perception + navigation policy",
-      "evidence": "company_report",
-      "evidence_note": "The report combines navigation-video pretraining, curated expert/recovery supervision and GRPO. It reports ten benchmark tasks and simulated trajectories across multiple embodiments using a 90° pinhole camera.",
-      "focus": "Shared visual/geometry representations, goal-conditioned navigation, exploration and on-policy refinement.",
-      "id": "amazon-far",
-      "name": "Amazon Frontier AI & Robotics",
-      "source_date": "2026-12-11",
-      "source_title": "FAR-1 Navigation: an open-world generalist navigator",
-      "source_url": "https://far.amazon/blog/far-1-navigation/",
-      "watch_for": "Real wheeled-platform validation and navigation-to-grasp handoffs; fisheye/LiDAR assumptions differ."
-    },
-    {
       "category": "Policy + deployment",
       "evidence": "company_report",
       "evidence_note": "A recent company analysis connects FlowDPG policy improvement to fixed-base bimanual experiments and warehouse throughput. The linked paper predates this post; reported cooking progress is distinct from full-task success.",
@@ -2095,6 +2192,18 @@
       "source_title": "Self-Improvement in the Physical World",
       "source_url": "https://www.skild.ai/blogs/self-improvement-physical-world",
       "watch_for": "Mobile-base evaluation, actual deployment interaction budgets and separately measured recovery rates."
+    },
+    {
+      "category": "Policy + perception + deployment research",
+      "evidence": "company_report",
+      "evidence_note": "Amazon reports four stationary stations processing more than a thousand products over nearly four hours, with human replenishment and hardware repairs. The blog links an evaluation dashboard; this is company-run evidence, not independent deployment validation.",
+      "focus": "FAR-1 supports navigation and manipulation research; the December 16 manipulation report emphasizes reasoning during contact-rich logistics tasks and hardware-controller co-design, alongside the separate Ora long-context policy implementation.",
+      "id": "amazon-far",
+      "name": "Amazon Frontier AI & Robotics",
+      "source_date": "2026-12-16",
+      "source_title": "FAR-1 Manipulation: Toward Scalable and Deployable Physical AI",
+      "source_url": "https://far.amazon/blog/far-1-manipulation/",
+      "watch_for": "Measure successful scans, exceptions, handover failures and human interventions per hour; verify mobile-base handoffs, end-to-end latency and reproducible policy access."
     },
     {
       "category": "Policy + post-training",
