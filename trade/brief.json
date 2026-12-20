@@ -1,91 +1,73 @@
 {
-  "asOf": "2026-12-18T08:29:52-05:00",
-  "headline": "Micron's record earnings meet selling; Ether outperforms Bitcoin, but no confirmed speculative entry",
-  "summary": "Friday premarket, December 18. December 17 S&P 500 +3.19%, Nasdaq +4.14%; 4,305 securities advanced and 1,240 declined in GoLong's broad snapshot, yet only 31.3% were above their 50-day averages. Treasury 2-year and 10-year par yields were 4.81% and 4.99% on December 17. Bank of Japan raised its policy rate to 1.5%, effective December 21. Coinbase BTC spot $44,264.19 at 8:01:38 a.m. ET, ETH $1,429.69 at 8:22 a.m. ET. December 17 ETF flows BTC -$89.4M and ETH +$49.2M; subject to revisions. Watch Friday's closing confirmation and December 23 PCE inflation. No confirmed speculative purchase.",
+  "asOf": "2026-12-20T08:15:18-05:00",
+  "headline": "Weekend: stocks rebound, Ether leads crypto, Carnival enters the watchlist",
+  "summary": "Sunday December 20, 8:15 a.m. ET. US equities closed until Monday. Friday S&P 500 closed 7,301.33 (+1.46%); VIX 17.39; Treasury 10-year par yield 4.98%. Coinbase BTC $46,471.78 at 7:51:44 a.m. ET; ETH $1,568.75 at 8:10:24 a.m. ET. December 18 ETF flows: BTC +$12.6M and ETH +$43M per Farside. December 23 PCE and GDP are key catalysts. No unconditional speculative buy.",
   "ideas": [
     {
       "symbol": "SGOV",
-      "action": "Buy / hold for cash management",
-      "why": "December 17 closing price and 4 p.m. NAV $100.58; December 16 SEC yield 3.99%.",
-      "trigger": "Compare live NAV and alternatives; avoid paying more than 0.05% above NAV.",
-      "exit": "Reassess when cash is needed or a better alternative is available.",
-      "risk": "Variable yield, price movements and opportunity cost; not FDIC insured.",
+      "action": "Buy / hold for liquidity",
+      "why": "Friday 4 p.m. close $100.29, NAV $100.28; December 17 SEC yield 3.99%. December 18 was ex-distribution ($0.334192/share).",
+      "trigger": "Compare current NAV and cash alternatives when trading resumes; avoid premium above 0.05%.",
+      "exit": "Reassess when liquidity is needed or a superior alternative is available.",
+      "risk": "Variable yield, small price risk, not FDIC insured.",
       "sources": [
         {
-          "label": "iShares fund data",
-          "url": "https://www.ishares.com/us/products/overview-v3-ishares-fund-data?portfolioId=314116&seoSlug=ishares-0-3-month-Treasu"
+          "label": "iShares fund data and distributions",
+          "url": "https://www.ishares.com/us/products/314116/ishares-core-sp-500-etf"
         },
         {
-          "label": "Treasury daily rates",
-          "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_=&type=daily_treasury_yield_curve"
+          "label": "US Treasury rates",
+          "url": "https://home.treasury.gov/"
+        }
+      ]
+    },
+    {
+      "symbol": "CCL",
+      "action": "Conditional buy watch",
+      "why": "Friday close $31.25 (+6.51%); FY2027 adjusted EPS guidance about $2.50, debt reduced to $23.1B. Do not chase the earnings gap.",
+      "trigger": "After December 23 data, require an orderly retest and completed daily close above $29.96, then entry $30.00–30.30 only if available; review December 31.",
+      "exit": "Daily close below $28.61 or deteriorating bookings/guidance; targets $31.77 then $34.03 (52-week high).",
+      "risk": "Fuel costs, debt, discretionary demand, holiday liquidity and gaps; no confirmed fill.",
+      "sources": [
+        {
+          "label": "Carnival December 18 SEC earnings exhibit",
+          "url": "https://www.sec.gov/Archives/edgar/data/815097/000081509726000121/a20264qearningsrelease8-k.htm"
+        },
+        {
+          "label": "CCL historical prices",
+          "url": "https://stockanalysis.com/stocks/ccl/history/"
+        },
+        {
+          "label": "CCL 52-week range",
+          "url": "https://stockanalysis.com/stocks/ccl/"
         }
       ]
     },
     {
       "symbol": "MU",
-      "action": "Wait / avoid earnings dip chase",
-      "why": "December 17 close $859.81; December 18 premarket $809.68 at 6:32 a.m. ET. Record $63.61B revenue and $36.52B adjusted free cash flow; export restrictions and demand risks remain.",
-      "trigger": "Require completed regular-session recovery above $811.11 followed by a stable higher low; review December 23.",
-      "exit": "Abandon preliminary screen on completed close below $738.27 or deterioration in demand guidance; no validated entry or target.",
-      "risk": "Memory cyclicality, export restrictions, capacity investments and extreme recent price volatility.",
+      "action": "Wait / avoid chasing dip",
+      "why": "Friday close $806.37 (-6.22%); record quarter but cyclical and export risks remain.",
+      "trigger": "Completed regular-session close above $811.11 and stable higher low; review December 23.",
+      "exit": "Abandon on completed close below $738.27 or weaker demand guidance.",
+      "risk": "Extreme volatility and uncertain normalized margins.",
       "sources": [
         {
           "label": "Micron December 17 earnings",
           "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/"
         },
         {
-          "label": "Micron historical prices",
+          "label": "MU historical prices",
           "url": "https://stockanalysis.com/stocks/mu/history/"
-        }
-      ]
-    },
-    {
-      "symbol": "AVGO",
-      "action": "Wait",
-      "why": "December 17 close $389.05 (+7.87%); December 18 premarket $384.05 at 6:16 a.m. ET. Breakout occurred before Micron results.",
-      "trigger": "Require post-earnings close above $368.52 and orderly retest; do not chase.",
-      "exit": "Review original watch December 18; retire if not confirmed. New screen needs independent review.",
-      "risk": "High valuation, customer concentration, correlated semiconductor exposure and large price swings.",
-      "sources": [
-        {
-          "label": "Broadcom earnings SEC exhibit",
-          "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm"
-        },
-        {
-          "label": "Broadcom historical prices",
-          "url": "https://stockanalysis.com/stocks/avgo/history/"
-        },
-        {
-          "label": "Micron December 17 earnings",
-          "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/"
-        }
-      ]
-    },
-    {
-      "symbol": "DG",
-      "action": "Wait / retire expiring setup",
-      "why": "December 17 close $140.44; low $136.50 missed previous $133–135 zone. At closing price the old final target offers only 0.37:1 modeled reward-to-risk after illustrative 0.15% round-trip costs.",
-      "trigger": "Avoid chasing; prior setup expires December 18, fresh research needed afterward.",
-      "exit": "Historical $130 closing invalidation and $141.89/$144.61 targets; no confirmed entry.",
-      "risk": "Cash conversion, capital expenditure, consumer demand and poor payoff at current reference.",
-      "sources": [
-        {
-          "label": "Dollar General earnings",
-          "url": "https://investor.dollargeneral.com/news-detail/dollar-general-corporation-reports-third-quarter-2026-results/7c1a8c7e-01ff-48d3-ad86-95c0b7c1198c"
-        },
-        {
-          "label": "Dollar General historical prices",
-          "url": "https://stockanalysis.com/stocks/dg/history/"
         }
       ]
     },
     {
       "symbol": "BTC",
       "action": "Wait",
-      "why": "December 17 UTC close $44,770.85 after $46,444.44 high; six consecutive ETF net outflow sessions totaled $1.153B.",
-      "trigger": "Completed UTC close above $46,130.48 and higher-low retest.",
-      "exit": "Cancel screen on completed UTC close below $43,628.88; review December 23.",
-      "risk": "ETF redemptions, leverage, weekend liquidity and volatility.",
+      "why": "December 19 UTC close $47,045.29 cleared $46,130.48; Sunday spot $46,471.78 at 7:51:44 a.m. ET. Weekend volume was lower; weekly ETF flows remain negative.",
+      "trigger": "Require confirmed higher-low retest above $46,130.48 and acceptable payoff after fees.",
+      "exit": "Cancel existing screen on completed UTC close below $43,628.88; review December 23.",
+      "risk": "Weekend liquidity, fund redemptions and leverage.",
       "sources": [
         {
           "label": "Coinbase BTC/USD via ChartExchange",
@@ -99,11 +81,11 @@
     },
     {
       "symbol": "ETH",
-      "action": "Wait; priority crypto watch",
-      "why": "December 17 UTC close $1,435.58 (+5.66%) and ETF net inflow $49.2M; December 18 8:22 a.m. ET spot $1,429.69.",
-      "trigger": "Closing breakout above $1,421.82 achieved; require successful retest and favorable reward-to-risk.",
-      "exit": "Cancel preliminary screen below $1,350.19 on completed UTC close; review December 23.",
-      "risk": "Volatility, correlated crypto exposure, regulatory and technical uncertainty; no confirmed purchase.",
+      "action": "Wait / priority crypto watch",
+      "why": "December 19 UTC close $1,563.08; Sunday spot $1,568.75 at 8:10:24 a.m. ET. Two positive ETF sessions.",
+      "trigger": "Require orderly retest of reclaimed $1,540 and adequate payoff; do not chase.",
+      "exit": "Original watch cancellation remains completed UTC close below $1,350.19; review December 23.",
+      "risk": "Extended rebound, crypto correlation and poor payoff using distant support.",
       "sources": [
         {
           "label": "Coinbase ETH/USD via ChartExchange",
@@ -112,42 +94,34 @@
         {
           "label": "Farside ETH ETF flows",
           "url": "https://farside.co.uk/eth/"
-        },
-        {
-          "label": "SEC staff statement on onchain lending pools",
-          "url": "https://www.sec.gov/newsroom/speeches-statements/corpfin-statement-onchain-lending-pools-121626"
         }
       ]
     }
   ],
   "sources": [
     {
-      "label": "iShares fund data",
-      "url": "https://www.ishares.com/us/products/overview-v3-ishares-fund-data?portfolioId=314116&seoSlug=ishares-0-3-month-Treasu"
+      "label": "iShares fund data and distributions",
+      "url": "https://www.ishares.com/us/products/314116/ishares-core-sp-500-etf"
+    },
+    {
+      "label": "US Treasury rates",
+      "url": "https://home.treasury.gov/"
+    },
+    {
+      "label": "Carnival December 18 SEC earnings exhibit",
+      "url": "https://www.sec.gov/Archives/edgar/data/815097/000081509726000121/a20264qearningsrelease8-k.htm"
+    },
+    {
+      "label": "CCL historical prices",
+      "url": "https://stockanalysis.com/stocks/ccl/history/"
     },
     {
       "label": "Micron December 17 earnings",
       "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/"
     },
     {
-      "label": "Micron historical prices",
+      "label": "MU historical prices",
       "url": "https://stockanalysis.com/stocks/mu/history/"
-    },
-    {
-      "label": "Broadcom earnings SEC exhibit",
-      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm"
-    },
-    {
-      "label": "Broadcom historical prices",
-      "url": "https://stockanalysis.com/stocks/avgo/history/"
-    },
-    {
-      "label": "Dollar General earnings",
-      "url": "https://investor.dollargeneral.com/news-detail/dollar-general-corporation-reports-third-quarter-2026-results/7c1a8c7e-01ff-48d3-ad86-95c0b7c1198c"
-    },
-    {
-      "label": "Dollar General historical prices",
-      "url": "https://stockanalysis.com/stocks/dg/history/"
     },
     {
       "label": "Coinbase BTC/USD via ChartExchange",
@@ -166,44 +140,32 @@
       "url": "https://farside.co.uk/eth/"
     },
     {
-      "label": "SEC staff statement on onchain lending pools",
-      "url": "https://www.sec.gov/newsroom/speeches-statements/corpfin-statement-onchain-lending-pools-121626"
+      "label": "BEA economic release schedule",
+      "url": "https://www.bea.gov/news/schedule?full=1"
     },
     {
-      "label": "Treasury daily rates",
-      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_=&type=daily_treasury_yield_curve"
+      "label": "NYSE trading calendar",
+      "url": "https://www.nyse.com/trade/hours-calendars"
     },
     {
-      "label": "Bank of Japan December 18 decision",
-      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf"
+      "label": "Reuters Friday global markets",
+      "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-18/"
     },
     {
-      "label": "Reuters December 17 market recap",
-      "url": "https://www.reuters.com/business/wall-st-futures-rise-chips-extend-rally-micron-results-awaited-2026-12-17/"
-    },
-    {
-      "label": "Reuters December 18 futures",
-      "url": "https://www.reuters.com/business/us-stock-futures-dip-chip-rally-pauses-micron-nike-slide-after-results-2026-12-18/"
-    },
-    {
-      "label": "GoLong broader market snapshot",
-      "url": "https://golong.si/market/"
-    },
-    {
-      "label": "BEA release schedule",
-      "url": "https://www.bea.gov/news/schedule/full"
+      "label": "Cboe VIX",
+      "url": "https://www.cboe.com/tradable-products/vix"
     }
   ],
   "community": [
     {
-      "label": "BitcoinMarkets December 18",
-      "note": "Debate over tighter liquidity versus long-term accumulation. Forecasts and claims of carry-trade causation are unverified.",
-      "url": "https://www.reddit.com/r/BitcoinMarkets/comments/1ynn5xi/daily_discussion_friday_december_18_2026/"
+      "label": "BitcoinMarkets December 19",
+      "note": "Debate over repeated resistance and whether the cycle low is in; individual forecasts are not validated.",
+      "url": "https://www.reddit.com/r/BitcoinMarkets/comments/1yoflbo/daily_discussion_saturday_december_19_2026/"
     },
     {
-      "label": "Stocktwits Micron December 17",
-      "note": "Pre-earnings discussion included expectations of a beat followed by selling. Qualitative sample, not representative.",
-      "url": "https://stocktwits.com/discussions/micron-mu-reports-earnings-after-the-close-today-how-does-the-stock-react/671887173"
+      "label": "Wallstreetbets December 18",
+      "note": "Some expected Micron to rebound despite its earnings selloff; Friday closed lower. Qualitative sample only.",
+      "url": "https://www.reddit.com/r/wallstreetbets/comments/1ynsxeb/daily_discussion_thread_for_december_18_2026/"
     }
   ]
 }
