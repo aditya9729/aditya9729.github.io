@@ -1,36 +1,32 @@
 {
-  "asOf": "2026-12-20T08:15:18-05:00",
-  "headline": "Weekend: stocks rebound, Ether leads crypto, Carnival enters the watchlist",
-  "summary": "Sunday December 20, 8:15 a.m. ET. US equities closed until Monday. Friday S&P 500 closed 7,301.33 (+1.46%); VIX 17.39; Treasury 10-year par yield 4.98%. Coinbase BTC $46,471.78 at 7:51:44 a.m. ET; ETH $1,568.75 at 8:10:24 a.m. ET. December 18 ETF flows: BTC +$12.6M and ETH +$43M per Farside. December 23 PCE and GDP are key catalysts. No unconditional speculative buy.",
+  "asOf": "2026-12-21T08:06:47-05:00",
+  "headline": "Holiday week: stocks recover, crypto retests weaken; no speculative buy yet",
+  "summary": "Monday December 21, 8:06 a.m. ET, before the regular U.S. equity session. Friday S&P 500 closed at 7,301.33 (+1.46%), VIX 17.39. Coinbase BTC $45,087.71 at 7:46:33 a.m. ET and ETH $1,489.94 at 7:48:47 a.m. ET; both below their recent breakout levels intraday. Wednesday PCE and GDP are key risks. Equity prices below are Friday closes unless stated otherwise. Monday ETF flows not yet reported.",
   "ideas": [
     {
       "symbol": "SGOV",
-      "action": "Buy / hold for liquidity",
-      "why": "Friday 4 p.m. close $100.29, NAV $100.28; December 17 SEC yield 3.99%. December 18 was ex-distribution ($0.334192/share).",
-      "trigger": "Compare current NAV and cash alternatives when trading resumes; avoid premium above 0.05%.",
-      "exit": "Reassess when liquidity is needed or a superior alternative is available.",
-      "risk": "Variable yield, small price risk, not FDIC insured.",
+      "action": "Conditional buy / hold for liquidity",
+      "why": "Friday close $100.29, NAV $100.28; Dec 17 SEC yield 3.99%. Short Treasury maturities limit rate sensitivity.",
+      "trigger": "Compare current NAV and alternatives; avoid paying more than 0.05% premium.",
+      "exit": "Reassess when cash is needed or a better alternative exists.",
+      "risk": "Variable yield, small market-price risk; not FDIC insured.",
       "sources": [
         {
-          "label": "iShares fund data and distributions",
-          "url": "https://www.ishares.com/us/products/314116/ishares-core-sp-500-etf"
-        },
-        {
-          "label": "US Treasury rates",
-          "url": "https://home.treasury.gov/"
+          "label": "iShares fund data",
+          "url": "https://www.ishares.com/us/products/overview-v3-ishares-fund-data?portfolioId=314116&seoSlug=ishares-0-3-month-Treasu"
         }
       ]
     },
     {
       "symbol": "CCL",
-      "action": "Conditional buy watch",
-      "why": "Friday close $31.25 (+6.51%); FY2027 adjusted EPS guidance about $2.50, debt reduced to $23.1B. Do not chase the earnings gap.",
-      "trigger": "After December 23 data, require an orderly retest and completed daily close above $29.96, then entry $30.00–30.30 only if available; review December 31.",
-      "exit": "Daily close below $28.61 or deteriorating bookings/guidance; targets $31.77 then $34.03 (52-week high).",
-      "risk": "Fuel costs, debt, discretionary demand, holiday liquidity and gaps; no confirmed fill.",
+      "action": "Wait / conditional buy watch",
+      "why": "Friday close $31.25; annual adjusted EPS guidance $2.50 and reduced leverage. Fuel and discretionary demand remain risks.",
+      "trigger": "After Dec 23 data, require orderly retest and completed daily close above $29.96, then entry $30.00–30.30 only if available; expires Dec 31.",
+      "exit": "Abandon on daily close below $28.61 or material guidance deterioration; references $31.77 and $34.03.",
+      "risk": "Oil, debt, holiday liquidity and gap risk. No confirmed fill.",
       "sources": [
         {
-          "label": "Carnival December 18 SEC earnings exhibit",
+          "label": "Carnival SEC earnings exhibit",
           "url": "https://www.sec.gov/Archives/edgar/data/815097/000081509726000121/a20264qearningsrelease8-k.htm"
         },
         {
@@ -45,14 +41,14 @@
     },
     {
       "symbol": "MU",
-      "action": "Wait / avoid chasing dip",
-      "why": "Friday close $806.37 (-6.22%); record quarter but cyclical and export risks remain.",
-      "trigger": "Completed regular-session close above $811.11 and stable higher low; review December 23.",
-      "exit": "Abandon on completed close below $738.27 or weaker demand guidance.",
-      "risk": "Extreme volatility and uncertain normalized margins.",
+      "action": "Wait",
+      "why": "Friday close $806.37; Monday premarket $807.35 at 8:05 a.m. ET. Record earnings but uncertain through-cycle margins.",
+      "trigger": "Completed close above $811.11 and stable higher low; review Dec 23.",
+      "exit": "Abandon below $738.27 on a completed close or deteriorating demand guidance.",
+      "risk": "High volatility, export restrictions and cyclical supply.",
       "sources": [
         {
-          "label": "Micron December 17 earnings",
+          "label": "Micron earnings",
           "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/"
         },
         {
@@ -63,11 +59,11 @@
     },
     {
       "symbol": "BTC",
-      "action": "Wait",
-      "why": "December 19 UTC close $47,045.29 cleared $46,130.48; Sunday spot $46,471.78 at 7:51:44 a.m. ET. Weekend volume was lower; weekly ETF flows remain negative.",
-      "trigger": "Require confirmed higher-low retest above $46,130.48 and acceptable payoff after fees.",
-      "exit": "Cancel existing screen on completed UTC close below $43,628.88; review December 23.",
-      "risk": "Weekend liquidity, fund redemptions and leverage.",
+      "action": "Wait / avoid chasing",
+      "why": "Sunday UTC close $46,402.85; Monday spot $45,087.71 at 7:46:33 a.m. ET. Weekend breakout is under pressure.",
+      "trigger": "Reclaim $46,130.48 on a completed UTC close and confirm a retest; review Dec 23.",
+      "exit": "Cancel existing watch on completed UTC close below $43,628.88.",
+      "risk": "Weak institutional demand, leverage and holiday liquidity.",
       "sources": [
         {
           "label": "Coinbase BTC/USD via ChartExchange",
@@ -81,15 +77,15 @@
     },
     {
       "symbol": "ETH",
-      "action": "Wait / priority crypto watch",
-      "why": "December 19 UTC close $1,563.08; Sunday spot $1,568.75 at 8:10:24 a.m. ET. Two positive ETF sessions.",
-      "trigger": "Require orderly retest of reclaimed $1,540 and adequate payoff; do not chase.",
-      "exit": "Original watch cancellation remains completed UTC close below $1,350.19; review December 23.",
-      "risk": "Extended rebound, crypto correlation and poor payoff using distant support.",
+      "action": "Wait",
+      "why": "Sunday UTC close $1,540.26; Monday spot $1,489.94 at 7:48:47 a.m. ET. Stronger recent relative performance but retest weakening.",
+      "trigger": "Reclaim $1,540 on a completed UTC close and establish a durable retest with acceptable payoff; review Dec 23.",
+      "exit": "Original broader screen cancels on completed UTC close below $1,350.19.",
+      "risk": "Volatility, correlated crypto exposure and incomplete fund demand evidence.",
       "sources": [
         {
           "label": "Coinbase ETH/USD via ChartExchange",
-          "url": "https://chartexchange.com/symbol/crypto-ethusd/historical/?exchange=coinbase"
+          "url": "https://chartexchange.com/symbol/crypto-ethusd/historical?exchange=coinbase"
         },
         {
           "label": "Farside ETH ETF flows",
@@ -100,15 +96,11 @@
   ],
   "sources": [
     {
-      "label": "iShares fund data and distributions",
-      "url": "https://www.ishares.com/us/products/314116/ishares-core-sp-500-etf"
+      "label": "iShares fund data",
+      "url": "https://www.ishares.com/us/products/overview-v3-ishares-fund-data?portfolioId=314116&seoSlug=ishares-0-3-month-Treasu"
     },
     {
-      "label": "US Treasury rates",
-      "url": "https://home.treasury.gov/"
-    },
-    {
-      "label": "Carnival December 18 SEC earnings exhibit",
+      "label": "Carnival SEC earnings exhibit",
       "url": "https://www.sec.gov/Archives/edgar/data/815097/000081509726000121/a20264qearningsrelease8-k.htm"
     },
     {
@@ -116,7 +108,11 @@
       "url": "https://stockanalysis.com/stocks/ccl/history/"
     },
     {
-      "label": "Micron December 17 earnings",
+      "label": "CCL 52-week range",
+      "url": "https://stockanalysis.com/stocks/ccl/"
+    },
+    {
+      "label": "Micron earnings",
       "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/"
     },
     {
@@ -129,7 +125,7 @@
     },
     {
       "label": "Coinbase ETH/USD via ChartExchange",
-      "url": "https://chartexchange.com/symbol/crypto-ethusd/historical/?exchange=coinbase"
+      "url": "https://chartexchange.com/symbol/crypto-ethusd/historical?exchange=coinbase"
     },
     {
       "label": "Farside BTC ETF flows",
@@ -140,32 +136,35 @@
       "url": "https://farside.co.uk/eth/"
     },
     {
-      "label": "BEA economic release schedule",
-      "url": "https://www.bea.gov/news/schedule?full=1"
+      "label": "BEA release schedule",
+      "url": "https://www.bea.gov/news/schedule"
     },
     {
-      "label": "NYSE trading calendar",
+      "label": "NYSE trading schedule",
       "url": "https://www.nyse.com/trade/hours-calendars"
-    },
-    {
-      "label": "Reuters Friday global markets",
-      "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-18/"
     },
     {
       "label": "Cboe VIX",
       "url": "https://www.cboe.com/tradable-products/vix"
+    },
+    {
+      "label": "Reuters Monday global markets",
+      "url": "https://www.reuters.com/world/africa/dollar-off-highs-supported-traders-prepare-stand-down-holidays-2026-12-21/"
+    },
+    {
+      "label": "AP Friday market close",
+      "url": "https://apnews.com/article/d4b680a5fa081093dd08a4b022ae55ac"
+    },
+    {
+      "label": "Vistra SEC filing",
+      "url": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126048913/ef20088225_8k.htm"
     }
   ],
   "community": [
     {
-      "label": "BitcoinMarkets December 19",
-      "note": "Debate over repeated resistance and whether the cycle low is in; individual forecasts are not validated.",
-      "url": "https://www.reddit.com/r/BitcoinMarkets/comments/1yoflbo/daily_discussion_saturday_december_19_2026/"
-    },
-    {
-      "label": "Wallstreetbets December 18",
-      "note": "Some expected Micron to rebound despite its earnings selloff; Friday closed lower. Qualitative sample only.",
-      "url": "https://www.reddit.com/r/wallstreetbets/comments/1ynsxeb/daily_discussion_thread_for_december_18_2026/"
+      "label": "Wallstreetbets December 21",
+      "note": "Some participants expect a further Nvidia recovery; this is speculative and does not establish an edge.",
+      "url": "https://www.reddit.com/r/wallstreetbets/comments/1yq4711/daily_discussion_thread_for_december_21_2026/"
     }
   ]
 }
