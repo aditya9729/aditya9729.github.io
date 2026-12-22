@@ -1,6 +1,113 @@
 {
-  "checked_at": "2026-12-17T19:58:39Z",
+  "checked_at": "2026-12-22T12:00:50Z",
   "entries": [
+    {
+      "arxiv_id": "2612.35292",
+      "date_note": "arXiv v1, submitted 21 December; IEEE submission, not verified acceptance. Project page lists code as forthcoming.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-22T12:00:50Z",
+      "id": "flowcloth-2026-12-21",
+      "kind": "research",
+      "last_seen_at": "2026-12-22T12:00:50Z",
+      "organization": "IRI (CSIC-UPC) · TU Darmstadt · hessian.AI",
+      "related_source": "https://flow-cloth.github.io/",
+      "source_date": "2026-12-21",
+      "summary": "Four-step conditional flow matching reconstructs a cloth mesh from partial depth, and fold-specific MuJoCo training plus a size-aware template reduces visible-surface Chamfer error to 5.8 mm versus 12.1 mm for a graph baseline on 40 real rollouts. Use it to motivate fold-state verification and corner tracking; it requires depth and known cloth dimensions, and hidden-layer correctness remains unverified from a single overhead view.",
+      "title": "FlowCloth: reconstruct cloth folds, not merely visible surface geometry",
+      "topics": [
+        "Cloth state estimation",
+        "Deformable manipulation",
+        "Sim2real",
+        "Tracking"
+      ],
+      "updated_at": "2026-12-22T12:00:50Z",
+      "url": "https://arxiv.org/abs/2612.35292v1"
+    },
+    {
+      "arxiv_id": "2612.32913",
+      "date_note": "arXiv v1, submitted 20 December; venue acceptance not verified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-22T12:00:50Z",
+      "id": "force-regime-2026-12-20",
+      "kind": "research",
+      "last_seen_at": "2026-12-22T12:00:50Z",
+      "organization": "University of York · Westlake University · Friedrich Schiller University Jena · Kyushu Institute of Technology",
+      "source_date": "2026-12-20",
+      "summary": "In a controlled bimanual stopper-removal experiment, ACT trained at 18 N nominal resistance achieved 97% success at that resistance while 12 N training achieved 0%, despite both transferring well to easier settings. Stratify synthetic and real demonstrations by contact load rather than appearance alone; the strongest results use fingertip force and torque observations, and the evidence is specific to extraction.",
+      "title": "Train Harder, Transfer Easier: physical data diversity beyond appearances",
+      "topics": [
+        "Bimanual manipulation",
+        "Contact",
+        "Data mixtures",
+        "Sim2real"
+      ],
+      "updated_at": "2026-12-22T12:00:50Z",
+      "url": "https://arxiv.org/abs/2612.32913v1"
+    },
+    {
+      "arxiv_id": "2612.32619",
+      "date_note": "arXiv v1 submitted 19 December; training entry point inspected, but air-hockey dataset download is listed as forthcoming and checkpoint availability was not verified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-22T12:00:50Z",
+      "id": "slotworld-2026-12-19",
+      "kind": "research",
+      "last_seen_at": "2026-12-22T12:00:50Z",
+      "organization": "New York University · Tsinghua University",
+      "related_source": "https://github.com/slotworld/slotworld",
+      "source_date": "2026-12-19",
+      "summary": "Jointly learned object slots and action-conditioned dynamics yielded a policy that won 18 of 20 physical air-hockey games after 29 seconds of imagination RL against a video-world-model policy trained for 15.6 GPU hours. Test compact latent dynamics for recovery planning before expensive video rollout; the timing excludes world-model training, and general mobile bimanual contact transfer remains unverified.",
+      "title": "SlotWorld: compact predictive slots make imagination-based RL practical",
+      "topics": [
+        "Bimanual manipulation",
+        "Inference latency",
+        "Reinforcement learning",
+        "World models"
+      ],
+      "updated_at": "2026-12-22T12:00:50Z",
+      "url": "https://arxiv.org/abs/2612.32619v1"
+    },
+    {
+      "arxiv_id": "2612.31577",
+      "date_note": "arXiv v1 submitted 18 December; listed in the 22 December robotics announcements; acceptance and implementation release not verified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-22T12:00:50Z",
+      "id": "cores-2026-12-18",
+      "kind": "research",
+      "last_seen_at": "2026-12-22T12:00:50Z",
+      "organization": "Stanford University · Princeton University",
+      "source_date": "2026-12-18",
+      "summary": "CORES trains an embodiment-conditioned pi0.5 on 1.4 million synthetic demonstrations from 86,000 generated robot designs plus other robot data, reaching 72% zero-shot success on a physical YAM arm. For robot cousins, encode joint axes, inertia, servo gains and action rate rather than randomizing appearance alone; the demonstrated embodiment family is single-arm, with fixed or holonomic bases, not coordinated bimanual torsos.",
+      "title": "CORES: scale physically consistent robot embodiments and condition on control parameters",
+      "topics": [
+        "Embodiment transfer",
+        "Mobile manipulation",
+        "Pretraining",
+        "Real2sim"
+      ],
+      "updated_at": "2026-12-22T12:00:50Z",
+      "url": "https://arxiv.org/abs/2612.31577v1"
+    },
+    {
+      "arxiv_id": "2612.31513",
+      "date_note": "Earlier useful reference: arXiv abstract and HTML both report 18 November 2026, despite appearance in the 22 December listing. No later version or code release verified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-22T12:00:50Z",
+      "id": "nedo-2026-11-18",
+      "kind": "research",
+      "last_seen_at": "2026-12-22T12:00:50Z",
+      "organization": "Dalian University of Technology · NVIDIA",
+      "source_date": "2026-11-18",
+      "summary": "NeDO learns iterative updates to the implicit-Euler objective and interleaves collision truncation with smoothed Coulomb friction, reporting a residual two orders lower than vertex block descent in matched wall time. Benchmark fold contact and solver convergence rather than rendering fidelity; the simulated Franka folding example is not a physical transfer study, and low iteration budgets can still cause divergence.",
+      "title": "Neural Deformable Optimizer: learn solver updates while preserving physical constraints",
+      "topics": [
+        "Cloth",
+        "Contact",
+        "Deformable simulation",
+        "Physics solvers"
+      ],
+      "updated_at": "2026-12-22T12:00:50Z",
+      "url": "https://arxiv.org/abs/2612.31513v1"
+    },
     {
       "arxiv_id": "2612.26920",
       "date_note": "Original arXiv v1 preprint; no verified conference acceptance or implementation download.",
