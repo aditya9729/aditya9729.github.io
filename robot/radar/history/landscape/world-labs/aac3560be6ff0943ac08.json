@@ -1,0 +1,26 @@
+{
+  "archived_at": "2026-12-22T20:03:29Z",
+  "changed_fields": [
+    "evidence_note",
+    "focus",
+    "source_date",
+    "source_title",
+    "source_url",
+    "watch_for"
+  ],
+  "collection": "landscape",
+  "id": "world-labs",
+  "previous": {
+    "category": "3D reconstruction + world models",
+    "evidence": "company_report",
+    "evidence_note": "The undated official notice specifies January 8, 2027 for Marble and Marble API shutdown and February 28, 2027 for the end of direct asset URL availability. It does not establish new model weights or a physics solver release.",
+    "focus": "Atlas is replacing Marble for generation and reconstruction workflows; existing Marble world and API asset users need a migration plan.",
+    "id": "world-labs",
+    "name": "World Labs",
+    "source_date": null,
+    "source_title": "Marble discontinuation notice",
+    "source_url": "https://marble.worldlabs.ai/pricing",
+    "watch_for": "Export existing splats, meshes and other assets before January 8; evaluate Atlas migration, metric geometry, collision meshes and material identification separately."
+  },
+  "schema_version": 1
+}

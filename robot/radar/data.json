@@ -1,6 +1,133 @@
 {
-  "checked_at": "2026-12-22T12:00:50Z",
+  "checked_at": "2026-12-22T20:03:29Z",
   "entries": [
+    {
+      "date_note": "December 21 first-party technical blog; technical report and downloadable implementation not verified, no physics validation claimed.",
+      "evidence": "company_report",
+      "first_seen_at": "2026-12-22T20:03:29Z",
+      "id": "martel-2026-12-21",
+      "kind": "research",
+      "last_seen_at": "2026-12-22T20:03:29Z",
+      "organization": "World Labs",
+      "source_date": "2026-12-21",
+      "summary": "Martel generates a coarse voxel layout, jointly refines neighboring gravity-aligned blocks and then produces either Gaussian splats or relightable meshes, allowing a scene region to be edited without regenerating the entire world. This is useful for visual and layout cousins, but generated geometry, collision surfaces, mass and friction still require independent validation before trajectory replay or physics training.",
+      "title": "Martel: generate persistent geometry before rendering scene appearance",
+      "topics": [
+        "3D reconstruction",
+        "Real2sim",
+        "Scene cousins",
+        "Splatting"
+      ],
+      "updated_at": "2026-12-22T20:03:29Z",
+      "url": "https://worldlabs.ai/blog/martel"
+    },
+    {
+      "arxiv_id": "2612.34071",
+      "date_note": "Original arXiv v1, submitted December 21; venue acceptance not verified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-22T20:03:29Z",
+      "id": "cosit-2026-12-21",
+      "kind": "research",
+      "last_seen_at": "2026-12-22T20:03:29Z",
+      "organization": "NTU S-Lab · ACE Robotics",
+      "related_source": "https://cyw-3d.github.io/projects/CoSiT/",
+      "source_date": "2026-12-21",
+      "summary": "A VLM builds a physics scene, a video diffusion renderer turns contact-aware proxy rollouts into realistic observations, and a fixed agent carries successful and failed trial records into physical execution. Across four tasks, the record reduced action segments by 62% and active execution time by 39.7%, but one run per condition per task cannot establish repeatability or bimanual transfer.",
+      "title": "CoSiT: carry a simulated trial record into real-robot execution",
+      "topics": [
+        "Real2sim",
+        "Recovery",
+        "Sim2real",
+        "World models"
+      ],
+      "updated_at": "2026-12-22T20:03:29Z",
+      "url": "https://arxiv.org/abs/2612.34071v1"
+    },
+    {
+      "arxiv_id": "2612.35234",
+      "date_note": "Original arXiv v1, submitted December 21; simulation evidence, not deployment.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-22T20:03:29Z",
+      "id": "asyncrua-2026-12-21",
+      "kind": "research",
+      "last_seen_at": "2026-12-22T20:03:29Z",
+      "organization": "National University of Singapore",
+      "related_source": "https://suhzhang.github.io/AsyncRUA/",
+      "source_date": "2026-12-21",
+      "summary": "Speculative command forecasting, correction using new observations and early motion blending cut mean simulated episode time by 1.28–1.45x across three LIBERO benchmarks with comparable success. For coordinated low-DOF grippers, test the same overlap only during continuous free-space motion, with explicit contact and release barriers; physical latency and bimanual safety were not validated.",
+      "title": "AsyncRUA: forecast commands and blend motion before the next inference completes",
+      "topics": [
+        "Action chunks",
+        "Control",
+        "Inference latency",
+        "Recovery"
+      ],
+      "updated_at": "2026-12-22T20:03:29Z",
+      "url": "https://arxiv.org/abs/2612.35234v1"
+    },
+    {
+      "arxiv_id": "2612.31771",
+      "date_note": "Original arXiv v1 submitted December 19 UTC; listed December 22. No physical robot or embedded latency evidence.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-22T20:03:29Z",
+      "id": "cadencekv-2026-12-19",
+      "kind": "research",
+      "last_seen_at": "2026-12-22T20:03:29Z",
+      "organization": "University of Texas at Arlington",
+      "source_date": "2026-12-19",
+      "summary": "A training-free scheduler predicts which history tokens upcoming layers need and reuses selections across denoising steps, reducing LingBot-VA GPU history-cache memory by 64% with 77/100 simulated successes versus 75/100 originally. Benchmark cache retrieval and stale-context errors around grasp or release events; host archives grow substantially and unified-memory hardware may not realize discrete-GPU transfer savings.",
+      "title": "CadenceKV: predict history-cache demand before attention needs it",
+      "topics": [
+        "Action chunks",
+        "Inference latency",
+        "Memory",
+        "WAM and VLA inference"
+      ],
+      "updated_at": "2026-12-22T20:03:29Z",
+      "url": "https://arxiv.org/abs/2612.31771v1"
+    },
+    {
+      "arxiv_id": "2612.31736",
+      "date_note": "Original arXiv v1 submitted December 18; listed December 22. ICLR 2027 is listed by authors; acceptance not independently verified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-22T20:03:29Z",
+      "id": "canonical-observation-2026-12-18",
+      "kind": "research",
+      "last_seen_at": "2026-12-22T20:03:29Z",
+      "organization": "New York University",
+      "source_date": "2026-12-18",
+      "summary": "Multi-view RGB pretraining with rotation supervision learns features that can be warped into a canonical frame, yielding 78% success on novel LIBERO-Goal viewpoints versus 50% for the strongest compared multi-view baseline. Test rotation-aware features against invariant features for camera-placement cousins; physical xArm tests used external cameras, so moving fisheye wrists and translation shifts remain distinct challenges.",
+      "title": "Canonical Observation Pretraining: preserve viewpoint as a recoverable latent",
+      "topics": [
+        "Camera calibration",
+        "Human demonstrations",
+        "Pretraining",
+        "Real2real"
+      ],
+      "updated_at": "2026-12-22T20:03:29Z",
+      "url": "https://arxiv.org/abs/2612.31736v1"
+    },
+    {
+      "arxiv_id": "2612.31680",
+      "date_note": "Original arXiv v1 submitted December 18; listed December 22, delayed discovery overlap. Mapped versus map-free inputs differ; not a universal model ranking.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-22T20:03:29Z",
+      "id": "alpamayo-nav2-2026-12-18",
+      "kind": "research",
+      "last_seen_at": "2026-12-22T20:03:29Z",
+      "organization": "Mondragon University · Simula Research Laboratory",
+      "source_date": "2026-12-18",
+      "summary": "Across 120 matched default-camera simulated cases per approach, mapped Nav2 achieved 76.7% collision-free arrival versus 6.7% for zero-shot Alpamayo, and adding a reactive LiDAR shield further degraded the learned controller. Retain a mapped baseline and test camera alignment and safety integration separately; the G1 and Go2 experiments are legged, not wheeled physical trials.",
+      "title": "Alpamayo versus Nav2: compare collision-free arrivals and camera sensitivity",
+      "topics": [
+        "Collision avoidance",
+        "Control",
+        "Exploration and navigation",
+        "Simulation evaluation"
+      ],
+      "updated_at": "2026-12-22T20:03:29Z",
+      "url": "https://arxiv.org/abs/2612.31680v1"
+    },
     {
       "arxiv_id": "2612.35292",
       "date_note": "arXiv v1, submitted 21 December; IEEE submission, not verified acceptance. Project page lists code as forthcoming.",
@@ -2420,14 +2547,14 @@
     {
       "category": "3D reconstruction + world models",
       "evidence": "company_report",
-      "evidence_note": "The undated official notice specifies January 8, 2027 for Marble and Marble API shutdown and February 28, 2027 for the end of direct asset URL availability. It does not establish new model weights or a physics solver release.",
-      "focus": "Atlas is replacing Marble for generation and reconstruction workflows; existing Marble world and API asset users need a migration plan.",
+      "evidence_note": "December 21 technical blog describes coarse-to-fine voxel generation followed by splats or relightable meshes; it does not establish calibrated collision dynamics or public model weights. Prior Marble migration notice is retained in history.",
+      "focus": "Atlas supports reconstruction and generation; Martel extends this research into persistent native 3D voxel layouts with localized editing and generated appearance.",
       "id": "world-labs",
       "name": "World Labs",
-      "source_date": null,
-      "source_title": "Marble discontinuation notice",
-      "source_url": "https://marble.worldlabs.ai/pricing",
-      "watch_for": "Export existing splats, meshes and other assets before January 8; evaluate Atlas migration, metric geometry, collision meshes and material identification separately."
+      "source_date": "2026-12-21",
+      "source_title": "Martel: A Persistent 3D World Generator",
+      "source_url": "https://worldlabs.ai/blog/martel",
+      "watch_for": "Verify metric scale, collision meshes, semantic object boundaries and material identification separately before using generated cousins for physics-based manipulation; retain the earlier Marble asset migration plan."
     },
     {
       "category": "Hardware + human-data pipeline",
