@@ -1,6 +1,131 @@
 {
-  "checked_at": "2026-12-23T12:03:40Z",
+  "checked_at": "2026-12-23T20:05:03Z",
   "entries": [
+    {
+      "arxiv_id": "2612.37522",
+      "date_note": "Original arXiv v1 submitted December 22, 2026; author-reported preprint, not a verified implementation release.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-23T20:05:03Z",
+      "id": "whole-body-coordination-survey-2026-12-22",
+      "kind": "research",
+      "last_seen_at": "2026-12-23T20:05:03Z",
+      "organization": "Wuhan University · Fudan · HKU · UW–Madison · NUS · Tongji · Tsinghua",
+      "source_date": "2026-12-22",
+      "summary": "This survey separates planning, acting and control responsibilities across wheeled, legged and hybrid mobile manipulation systems, and finds only seven of 42 reviewed benchmarks measure collisions. Its taxonomy motivates paired tests of initial base positioning, concurrent arm-base motion and recovery under perturbation, rather than treating aggregate task success as proof of effective coordination.",
+      "title": "Whole-body coordination survey: measure base-arm coupling separately",
+      "topics": [
+        "Deployment and recovery",
+        "Evaluation",
+        "Exploration and navigation",
+        "Whole-body control"
+      ],
+      "updated_at": "2026-12-23T20:05:03Z",
+      "url": "https://arxiv.org/abs/2612.37522v1"
+    },
+    {
+      "arxiv_id": "2612.36781",
+      "date_note": "Original arXiv v1 submitted December 22, 2026; author-reported preprint, not a verified implementation release.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-23T20:05:03Z",
+      "id": "mira-action-2026-12-22",
+      "kind": "research",
+      "last_seen_at": "2026-12-23T20:05:03Z",
+      "organization": "HKU · CUHK Shenzhen · VAST · SUSTech",
+      "source_date": "2026-12-22",
+      "summary": "Mira-Action predicts canonical robot-surface coordinate maps alongside RGB and decodes them through robot-specific geometry or learned decoders, increasing five-embodiment simulated success from 2.0% to 33.2% on one task. Its small physical study is promising, but using the representation for wrist-only bimanual data requires reliable visible geometry, camera calibration and an appropriate decoder.",
+      "title": "Mira-Action: pixel-aligned canonical surfaces as a shared action interface",
+      "topics": [
+        "Action representation",
+        "Pretraining",
+        "Retargeting",
+        "WAM and VLA inference"
+      ],
+      "updated_at": "2026-12-23T20:05:03Z",
+      "url": "https://arxiv.org/abs/2612.36781v1"
+    },
+    {
+      "arxiv_id": "2612.36514",
+      "date_note": "Original arXiv v1 submitted December 22, 2026; author-reported preprint, not a verified implementation release.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-23T20:05:03Z",
+      "id": "hingetrace-2026-12-22",
+      "kind": "research",
+      "last_seen_at": "2026-12-23T20:05:03Z",
+      "organization": "Zhejiang University · HKUST",
+      "source_date": "2026-12-22",
+      "summary": "HingeForge combines real photographs and controllable hinged assets to supervise 3D part-keypoint motion without robot actions; conditioning ACT on the resulting predictor raises RLBench success from 28.80% to 43.47% over 375 episodes. This suggests a separate geometric guidance channel for doors and lids, but the experiments do not establish real contact or mobile base coordination.",
+      "title": "HingeTrace: learn 3D articulated-part motion without robot actions",
+      "topics": [
+        "3D reconstruction",
+        "Articulated objects",
+        "Pretraining",
+        "Real2sim"
+      ],
+      "updated_at": "2026-12-23T20:05:03Z",
+      "url": "https://arxiv.org/abs/2612.36514v1"
+    },
+    {
+      "arxiv_id": "2612.37427",
+      "date_note": "Original arXiv v1 submitted December 22, 2026; author-reported preprint, not a verified implementation release.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-23T20:05:03Z",
+      "id": "guided-tour-perception-memory-2026-12-22",
+      "kind": "research",
+      "last_seen_at": "2026-12-23T20:05:03Z",
+      "organization": "IIT Kanpur · IIT Madras",
+      "source_date": "2026-12-22",
+      "summary": "A single guided tour builds a graph of panoramic place descriptions with directional exit images, allowing language-grounded route planning without a metric global map. The authors report 100 successes in 128 physical navigation tasks, without a matched baseline or dynamic-layout testing; use this as a semantic layer above metric collision avoidance and precise manipulation-ready docking.",
+      "title": "Guided-tour perception memory: attach exit views to topological edges",
+      "topics": [
+        "Deployment and recovery",
+        "Exploration and navigation",
+        "Tracking and scene memory"
+      ],
+      "updated_at": "2026-12-23T20:05:03Z",
+      "url": "https://arxiv.org/abs/2612.37427v1"
+    },
+    {
+      "arxiv_id": "2612.36576",
+      "date_note": "Original arXiv v1 submitted December 22, 2026; author-reported preprint, not a verified implementation release.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-23T20:05:03Z",
+      "id": "comebench-2026-12-22",
+      "kind": "research",
+      "last_seen_at": "2026-12-23T20:05:03Z",
+      "organization": "NUDT · UCAS · BUPT · Noetix Robotics · NWPU",
+      "source_date": "2026-12-22",
+      "summary": "CoMeBench represents skills by entry conditions, execution invariants and required outcomes, evaluating 13 policies on 20 physical Unitree G1 tasks while recording first memory-dependent choices and achieved goals. For wheeled mobile manipulation, the same annotations can separate an incorrect destination from a dropped object during transport, although the legged controller and dexterous hands do not directly transfer.",
+      "title": "CoMeBench: score the first broken skill contract, not just final success",
+      "topics": [
+        "Deployment and recovery",
+        "Evaluation",
+        "Memory",
+        "Task and subtask annotations"
+      ],
+      "updated_at": "2026-12-23T20:05:03Z",
+      "url": "https://arxiv.org/abs/2612.36576v1"
+    },
+    {
+      "arxiv_id": "2612.37738",
+      "date_note": "Original arXiv v1 submitted December 22, 2026; author-reported preprint, not a verified implementation release.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-23T20:05:03Z",
+      "id": "at-rope-2026-12-22",
+      "kind": "research",
+      "last_seen_at": "2026-12-23T20:05:03Z",
+      "organization": "University of Macau · USTC · CAS · Soochow University · HK PolyU",
+      "source_date": "2026-12-22",
+      "summary": "AT-RoPE composes learned rotations conditioned on noisy candidate actions in execution order rather than encoding only their temporal indices, with modest improvements across bimanual RoboTwin backbones. Fast-WAM still achieves just 3.3% in randomized scenes versus 80.1% in clean scenes, so this is a useful action-head ablation rather than a solution to domain generalization.",
+      "title": "AT-RoPE: encode ordered candidate actions inside generative chunks",
+      "topics": [
+        "Action chunks",
+        "Action representation",
+        "Real2real",
+        "WAM and VLA inference"
+      ],
+      "updated_at": "2026-12-23T20:05:03Z",
+      "url": "https://arxiv.org/abs/2612.37738v1"
+    },
     {
       "arxiv_id": "2612.37438",
       "date_note": "Original December 22 preprint; venue acceptance and implementation availability not established.",
