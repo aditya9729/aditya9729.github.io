@@ -1,6 +1,111 @@
 {
-  "checked_at": "2026-12-22T20:03:29Z",
+  "checked_at": "2026-12-23T04:05:03Z",
   "entries": [
+    {
+      "arxiv_id": "2612.35168",
+      "date_note": "Original December 21 preprint; conference acceptance and implementation availability not established.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-23T04:05:03Z",
+      "id": "visual-signal-deficit-2026-12-21",
+      "kind": "research",
+      "last_seen_at": "2026-12-23T04:05:03Z",
+      "organization": "University of Hong Kong · Tsinghua University",
+      "source_date": "2026-12-21",
+      "summary": "Visual Signal Deficit accumulates calibrated shortfalls in the contribution of visual tokens along the overall action-representation update, without fitting an additional neural detector. On 56 held-out physical box-opening rollouts with a pi0.5 bimanual policy it reports 90.5% balanced failure-detection accuracy; measure warning lead time and false alarms before triggering low-DOF gripper recovery.",
+      "title": "Visual Signal Deficit: monitor whether visual evidence still drives actions",
+      "topics": [
+        "Action chunks",
+        "failure detection",
+        "Recovery",
+        "VLA inference"
+      ],
+      "updated_at": "2026-12-23T04:05:03Z",
+      "url": "https://arxiv.org/abs/2612.35168v1"
+    },
+    {
+      "arxiv_id": "2612.33920",
+      "date_note": "Original December 21 preprint; conference acceptance and implementation availability not established.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-23T04:05:03Z",
+      "id": "twin-dagger-2026-12-21",
+      "kind": "research",
+      "last_seen_at": "2026-12-23T04:05:03Z",
+      "organization": "Peking University · AI2 Robotics · Shanghai Jiao Tong University",
+      "source_date": "2026-12-21",
+      "summary": "Twin-DAgger allocates synthetic trajectories to failure-prone workspace regions and perturbs trajectories near the onset of human corrections, preserving subsequent corrective motion. With six real corrections and 100 synthetic trajectories, the authors report 85% physical pi0 pick-and-place success versus 55% for equal-budget uniform augmentation; test this selection strategy before scaling bimanual cloth corrections, which remain unvalidated.",
+      "title": "Twin-DAgger: amplify corrections where and when policies fail",
+      "topics": [
+        "post-training",
+        "Real2sim",
+        "Recovery",
+        "trajectory replay"
+      ],
+      "updated_at": "2026-12-23T04:05:03Z",
+      "url": "https://arxiv.org/abs/2612.33920v1"
+    },
+    {
+      "arxiv_id": "2612.34614",
+      "date_note": "Original December 21 preprint; conference acceptance and implementation availability not established.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-23T04:05:03Z",
+      "id": "rewriteslam-2026-12-21",
+      "kind": "research",
+      "last_seen_at": "2026-12-23T04:05:03Z",
+      "organization": "Tsinghua University · Harbin Institute of Technology · Shanghai Jiao Tong University",
+      "source_date": "2026-12-21",
+      "summary": "A pose-conditioned transformer updates stored DINOv2 features from sparse new observations, removing obsolete geometry while retaining the frozen SLAM backbone. Across real office revisits it retains 81 rather than 224 motion keyframes, but absolute trajectory error is worse than full accumulation, motivating separate map-freshness and localization gates for mobile manipulation.",
+      "title": "RewriteSLAM: revise stale visual memory rather than append every revisit",
+      "topics": [
+        "3D reconstruction",
+        "localization",
+        "navigation",
+        "scene memory"
+      ],
+      "updated_at": "2026-12-23T04:05:03Z",
+      "url": "https://arxiv.org/abs/2612.34614v1"
+    },
+    {
+      "arxiv_id": "2612.35371",
+      "date_note": "Original December 21 preprint; conference acceptance and implementation availability not established.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-23T04:05:03Z",
+      "id": "garlic-2026-12-21",
+      "kind": "research",
+      "last_seen_at": "2026-12-23T04:05:03Z",
+      "organization": "Princeton University",
+      "source_date": "2026-12-21",
+      "summary": "An invertible equivariant flow preserves source-distribution equivariance error, motivating end-effector-anchored translation noise and uniformly sampled rotations instead of a fixed world-origin Gaussian for absolute poses. GARLIC beats two baselines on four physical Franka tasks with ten held-out poses each; compare absolute and relative action parameterizations before adapting the method to coordinated bimanual control.",
+      "title": "GARLIC: make the flow source transform with the scene",
+      "topics": [
+        "action representation",
+        "flow matching",
+        "geometry",
+        "Pretraining"
+      ],
+      "updated_at": "2026-12-23T04:05:03Z",
+      "url": "https://arxiv.org/abs/2612.35371v1"
+    },
+    {
+      "arxiv_id": "2612.35510",
+      "date_note": "Original December 21 preprint; conference acceptance and implementation availability not established.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-23T04:05:03Z",
+      "id": "adaptability-tamp-2026-12-21",
+      "kind": "research",
+      "last_seen_at": "2026-12-23T04:05:03Z",
+      "organization": "National University of Singapore",
+      "source_date": "2026-12-21",
+      "summary": "Parallel Monte Carlo trials approximate observation-conditioned repairs to rank nominally feasible plans by expected execution cost, not simply visibility or robustness. In preliminary Isaac Sim mobile-manipulation experiments, refinement reaches 77.5% success against 55% for visibility refinement over 40 trials per method; validate planning overhead and repair feasibility with coordinated physical arms.",
+      "title": "Adaptability-aware TAMP: rank plans by their ability to recover",
+      "topics": [
+        "hierarchical planning",
+        "Mobile manipulation",
+        "navigation",
+        "Recovery"
+      ],
+      "updated_at": "2026-12-23T04:05:03Z",
+      "url": "https://arxiv.org/abs/2612.35510v1"
+    },
     {
       "date_note": "December 21 first-party technical blog; technical report and downloadable implementation not verified, no physics validation claimed.",
       "evidence": "company_report",
