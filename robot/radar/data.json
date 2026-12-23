@@ -1,6 +1,113 @@
 {
-  "checked_at": "2026-12-23T04:05:03Z",
+  "checked_at": "2026-12-23T12:03:40Z",
   "entries": [
+    {
+      "arxiv_id": "2612.37438",
+      "date_note": "Original December 22 preprint; venue acceptance and implementation availability not established.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-23T12:03:40Z",
+      "id": "roll-jepa-2026-12-22",
+      "kind": "research",
+      "last_seen_at": "2026-12-23T12:03:40Z",
+      "organization": "Tianjin University · HKUST · Shenzhen University of Advanced Technology",
+      "source_date": "2026-12-22",
+      "summary": "Roll-JEPA predicts future latents in short action-conditioned blocks while supervising actions at both observation times, reducing effective feature rank without an explicit anti-collapse objective. The paper reports a 79% rank reduction on LIBERO and physical precision-task success of 72% versus 61% without future prediction; test a small predictive encoder for task-specific control, not as evidence of generalist language or mobile-base capability.",
+      "title": "Roll-JEPA: compact action-supervised predictive representations",
+      "topics": [
+        "policy learning",
+        "pretraining",
+        "VLA inference",
+        "world models"
+      ],
+      "updated_at": "2026-12-23T12:03:40Z",
+      "url": "https://arxiv.org/abs/2612.37438v1"
+    },
+    {
+      "arxiv_id": "2612.37657",
+      "date_note": "Original December 22 preprint; venue acceptance and implementation availability not established.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-23T12:03:40Z",
+      "id": "pipekv-2026-12-22",
+      "kind": "research",
+      "last_seen_at": "2026-12-23T12:03:40Z",
+      "organization": "Southeast University · Northeastern University · Harbin Institute of Technology",
+      "source_date": "2026-12-22",
+      "summary": "PipeKV overlaps observation encoding and action generation by refreshing historical KV caches layer by layer, adapting the action expert to mixed-age conditioning during training. It reports 27.9% lower p95 model latency for pi0.5 and 83.33% versus 60% success on physical dynamic placement, but 90% versus 93.33% on block storage; measure sensor-to-actuator timing and stale-context errors on embedded hardware.",
+      "title": "PipeKV: start denoising on stale context and progressively refresh layers",
+      "topics": [
+        "action chunks",
+        "inference latency",
+        "VLA inference",
+        "WAM inference"
+      ],
+      "updated_at": "2026-12-23T12:03:40Z",
+      "url": "https://arxiv.org/abs/2612.37657v1"
+    },
+    {
+      "arxiv_id": "2612.37531",
+      "date_note": "Original December 22 preprint; venue acceptance and implementation availability not established.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-23T12:03:40Z",
+      "id": "per-2026-12-22",
+      "kind": "research",
+      "last_seen_at": "2026-12-23T12:03:40Z",
+      "organization": "Chinese Academy of Sciences · University of Chinese Academy of Sciences",
+      "source_date": "2026-12-22",
+      "summary": "PER predicts arm roles and gripper-relative viewpoints at each action-chunk step, allowing an otherwise idle wrist to observe a manipulation target. On four physical tasks, mean clean/randomized success is 45.25%/28.00% versus 41.50%/26.50% for the strongest baseline; test cooperative observation during single-arm stages, noting that the evaluated policy also uses a head camera and absolute success remains modest.",
+      "title": "PER: allocate the idle arm to active wrist-camera observation",
+      "topics": [
+        "action chunks",
+        "active perception",
+        "annotations",
+        "bimanual manipulation"
+      ],
+      "updated_at": "2026-12-23T12:03:40Z",
+      "url": "https://arxiv.org/abs/2612.37531v1"
+    },
+    {
+      "arxiv_id": "2612.37691",
+      "date_note": "Original December 22 preprint; venue acceptance and implementation availability not established.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-23T12:03:40Z",
+      "id": "kit-2026-12-22",
+      "kind": "research",
+      "last_seen_at": "2026-12-23T12:03:40Z",
+      "organization": "Stanford University · Rovo Labs",
+      "source_date": "2026-12-22",
+      "summary": "KIT uses object-relative contact patches to constrain human reconstruction, robot retargeting and differentiable world-model training; on simulated suitcase transport, both KIT and OmniRetarget deliver in 98.1% of trials, but only 92.5% versus 17.2% also satisfy the demonstrated grasp checks. This motivates scoring grasp geometry separately from task completion; physical demonstrations use legged G1, dexterous hands and external tracking.",
+      "title": "KIT: preserve intended contact from generated human video to robot policy",
+      "topics": [
+        "contact",
+        "human demonstrations",
+        "retargeting",
+        "sim2real",
+        "task verification"
+      ],
+      "updated_at": "2026-12-23T12:03:40Z",
+      "url": "https://arxiv.org/abs/2612.37691v1"
+    },
+    {
+      "arxiv_id": "2612.37085",
+      "date_note": "Original December 22 preprint; venue acceptance and implementation availability not established.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-23T12:03:40Z",
+      "id": "force-steer-2026-12-22",
+      "kind": "research",
+      "last_seen_at": "2026-12-23T12:03:40Z",
+      "organization": "University of Science and Technology of China · Southern Illinois University Edwardsville · Tianyi Transportation Technology",
+      "source_date": "2026-12-22",
+      "summary": "ForceSteer conditions latent noise steering on recent wrench measurements and uses a separate adaptive compliance controller during chunk execution, with the base VLA frozen. Across five physical assembly tasks, author-reported mean success rises from 47.3% to 81.3%; the sensing and control requirements include six-axis flange force/torque sensors, so vision-only transfer and moving-base operation remain untested.",
+      "title": "ForceSteer: separate force-aware policy exploration from fast compliance",
+      "topics": [
+        "action chunks",
+        "bimanual manipulation",
+        "contact",
+        "post-training",
+        "RL"
+      ],
+      "updated_at": "2026-12-23T12:03:40Z",
+      "url": "https://arxiv.org/abs/2612.37085v1"
+    },
     {
       "arxiv_id": "2612.35168",
       "date_note": "Original December 21 preprint; conference acceptance and implementation availability not established.",
