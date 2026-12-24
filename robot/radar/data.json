@@ -1,6 +1,112 @@
 {
-  "checked_at": "2026-12-24T12:03:50Z",
+  "checked_at": "2026-12-24T19:58:13Z",
   "entries": [
+    {
+      "arxiv_id": "2612.38769",
+      "date_note": "Original arXiv v1, December 23, 2026. Author-reported results; ICLR 2027 listing not independently verified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-24T19:58:13Z",
+      "id": "recycle-2026-12-23",
+      "kind": "research",
+      "last_seen_at": "2026-12-24T19:58:13Z",
+      "organization": "NEC Laboratories America · Stony Brook · Northeastern · CMU · UC San Diego",
+      "source_date": "2026-12-23",
+      "summary": "Coupling inverse and forward dynamics lets unlabeled video constrain latent actions, but naive cycle loss reduces RoboCasa success from 73.75% to 40.30% before curriculum and latent mixing restore it to 79.17%. On three single-arm Stretch tasks the full method improves mean physical success by 18.3 points; test transition-matched human video before scaling bimanual mixtures.",
+      "title": "ReCycle: supervise latent actions with action-free video cycles",
+      "topics": [
+        "data mixtures",
+        "human demonstrations",
+        "pretraining",
+        "world models"
+      ],
+      "updated_at": "2026-12-24T19:58:13Z",
+      "url": "https://arxiv.org/abs/2612.38769v1"
+    },
+    {
+      "arxiv_id": "2612.39576",
+      "date_note": "Original arXiv v1, December 23, 2026. Author-reported sensor calibration and physical manipulation; implementation availability not verified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-24T19:58:13Z",
+      "id": "printtac-2026-12-23",
+      "kind": "research",
+      "last_seen_at": "2026-12-24T19:58:13Z",
+      "organization": "Westlake University",
+      "source_date": "2026-12-23",
+      "summary": "A printed compliant mechanism and magnetometers replace cast tactile elastomers, with a force regressor trained on one unit transferring to a second at 0.705 N normal and 0.202 N shear mean absolute error. The two-unit calibration test and smartphone-synchronized UMI prototype motivate interchangeable gripper pads, but durability, cloth slippage sensitivity and fleet-scale variation remain untested.",
+      "title": "PrintTac: calibrate reproducible magnetic fingertips across units",
+      "topics": [
+        "contact",
+        "human demonstrations",
+        "tactile sensing",
+        "UMI"
+      ],
+      "updated_at": "2026-12-24T19:58:13Z",
+      "url": "https://arxiv.org/abs/2612.39576v1"
+    },
+    {
+      "arxiv_id": "2612.38887",
+      "date_note": "Original arXiv v1, December 23, 2026. Submitted to RA-L, not accepted; author-reported physical trials.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-24T19:58:13Z",
+      "id": "latch-2026-12-23",
+      "kind": "research",
+      "last_seen_at": "2026-12-24T19:58:13Z",
+      "organization": "DGIST",
+      "source_date": "2026-12-23",
+      "summary": "A scripted simulator teacher deliberately jams cable terminals, retaining the visual and force history but masking the commands that caused failure; recovery training raises physical latching from 1/15 to 15/15 predefined failure trials. For two-arm assembly, generate matched failure and recovery demonstrations with calibrated contact forces, noting that this experiment used a single arm with jaw force sensing rather than wrist RGB alone.",
+      "title": "LATCH: simulate contact failures but imitate only their corrections",
+      "topics": [
+        "annotations",
+        "contact",
+        "deformable manipulation",
+        "recovery",
+        "sim2real"
+      ],
+      "updated_at": "2026-12-24T19:58:13Z",
+      "url": "https://arxiv.org/abs/2612.38887v1"
+    },
+    {
+      "arxiv_id": "2612.39328",
+      "date_note": "Original arXiv v1, December 23, 2026. Author-reported LIBERO and single-arm Piper experiments.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-24T19:58:13Z",
+      "id": "beyond-representation-collapse-2026-12-23",
+      "kind": "research",
+      "last_seen_at": "2026-12-24T19:58:13Z",
+      "organization": "Zhejiang University",
+      "source_date": "2026-12-23",
+      "summary": "On 450 matched simulated trials, tuning a JEPA projector raises target contacts from 193 to 404, whereas full encoder tuning raises completions to 442; retaining Gaussian regularization improves distribution fit but hurts control. Evaluate frozen, projector-only and end-to-end adaptation by grasp, lift and completion rather than embedding statistics alone, with bimanual transfer still untested.",
+      "title": "JEPA adaptation: contact acquisition and completion need different features",
+      "topics": [
+        "contact",
+        "policy evaluation",
+        "post-training",
+        "pretraining"
+      ],
+      "updated_at": "2026-12-24T19:58:13Z",
+      "url": "https://arxiv.org/abs/2612.39328v1"
+    },
+    {
+      "arxiv_id": "2612.38679",
+      "date_note": "Original arXiv v1, December 23, 2026. Author-reported simulation only; 400-episode budget per task.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-24T19:58:13Z",
+      "id": "agent-guided-rl-2026-12-23",
+      "kind": "research",
+      "last_seen_at": "2026-12-24T19:58:13Z",
+      "organization": "UC San Diego · UT Austin · Amazon · Northeastern · University of Washington",
+      "source_date": "2026-12-23",
+      "summary": "A reasoning agent retrospectively proposes corrective action chunks for failed episodes, asynchronously adding them as actor imitation targets while the critic learns only from executed interactions. Across ten simulated LIBERO tasks, normalized success throughput is 0.96 versus 0.14 for the strongest pure RL baseline and 0.71 for proposal imitation, motivating an ablation on bimanual recovery without assuming physical transfer.",
+      "title": "Agent-guided RL: treat proposed corrections as soft targets, not transitions",
+      "topics": [
+        "action chunks",
+        "post-training",
+        "recovery",
+        "RL"
+      ],
+      "updated_at": "2026-12-24T19:58:13Z",
+      "url": "https://arxiv.org/abs/2612.38679v1"
+    },
     {
       "arxiv_id": "2612.38122",
       "date_note": "Original arXiv v1 submitted December 23, 2026. Author-reported simulated manipulation results; physical bimanual transfer not established.",
