@@ -1,6 +1,138 @@
 {
-  "checked_at": "2026-12-23T20:05:03Z",
+  "checked_at": "2026-12-24T04:08:36Z",
   "entries": [
+    {
+      "arxiv_id": "2612.36350",
+      "date_note": "Original arXiv v1 submitted December 22, 2026. Author-reported simulation and physical single-arm RL results; no mobile or deformable transfer established.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-24T04:08:36Z",
+      "id": "visual-reward-learning-2026-12-22",
+      "kind": "research",
+      "last_seen_at": "2026-12-24T04:08:36Z",
+      "organization": "Peking University",
+      "source_date": "2026-12-22",
+      "summary": "Controlled reward transformations preserve offline ranking scores while changing downstream reinforcement learning, and physical Franka experiments also show that higher temporal correlation need not produce better policies. For bimanual recovery or folding, evaluate learned progress rewards against sparse success and explicit contact-stage rewards under matched interaction budgets rather than selecting a reward model using offline correlation alone.",
+      "title": "Visual reward rankings can disagree with actual RL improvement",
+      "topics": [
+        "Evaluation",
+        "Recovery",
+        "Reinforcement learning",
+        "reward models"
+      ],
+      "updated_at": "2026-12-24T04:08:36Z",
+      "url": "https://arxiv.org/abs/2612.36350v1"
+    },
+    {
+      "arxiv_id": "2612.36421",
+      "date_note": "Original arXiv v1 submitted December 22, 2026. Author-reported fixed-base SO-101 trials and simulation ablations; no additional deployment parameters for the alignment objective.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-24T04:08:36Z",
+      "id": "slova-2026-12-22",
+      "kind": "research",
+      "last_seen_at": "2026-12-24T04:08:36Z",
+      "organization": "Kyushu University · MiraiX",
+      "source_date": "2026-12-22",
+      "summary": "A training-only contrastive objective aligns visual features with encoded future action chunks, improving physical single-arm success from 74.4% without alignment to 82.5% with it over 160 trials. The objective also increases camera-pose sensitivity unless mitigated, making a matched camera-perturbation and re-rendering test essential before using the approach for wrist-camera bimanual policies.",
+      "title": "SLOVA: separate visually similar states that require different actions",
+      "topics": [
+        "Action chunks",
+        "Action representation",
+        "Camera calibration",
+        "imitation learning",
+        "Real2real"
+      ],
+      "updated_at": "2026-12-24T04:08:36Z",
+      "url": "https://arxiv.org/abs/2612.36421v1"
+    },
+    {
+      "arxiv_id": "2612.37619",
+      "date_note": "Original arXiv v1 submitted December 22, 2026. Author-reported preprint; compute is measured in model forward passes, not sensor-to-actuator latency.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-24T04:08:36Z",
+      "id": "rap-2026-12-22",
+      "kind": "research",
+      "last_seen_at": "2026-12-24T04:08:36Z",
+      "organization": "University of Central Florida · University of Virginia · Amazon",
+      "source_date": "2026-12-22",
+      "summary": "The authors show that repeated optimization can exploit persistent world-model error, so their stopping rule compares predicted gains against an estimated resolution limit rather than blindly using the full search budget. In simulated Meta-World Reach, adaptive search succeeds on 127 of 200 episodes versus 96 with the default, using 43% of forward passes; test this trade-off separately for mobile navigation and contact planning.",
+      "title": "RAP: stop world-model planning when predicted gains fall below resolution",
+      "topics": [
+        "Evaluation",
+        "Exploration and navigation",
+        "Inference latency",
+        "trajectory optimization",
+        "World models"
+      ],
+      "updated_at": "2026-12-24T04:08:36Z",
+      "url": "https://arxiv.org/abs/2612.37619v1"
+    },
+    {
+      "arxiv_id": "2612.36361",
+      "date_note": "Original arXiv v1 submitted December 22, 2026. The authors describe the toolkit and assets; the benchmark evaluation implementation and downloadable dataset files were not independently verified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-24T04:08:36Z",
+      "id": "raiden-2026-12-22",
+      "kind": "research",
+      "last_seen_at": "2026-12-24T04:08:36Z",
+      "organization": "Toyota Research Institute",
+      "related_source": "https://tri-ml.github.io/raiden/",
+      "source_date": "2026-12-22",
+      "summary": "Across 3,150 matched real and simulated bimanual trials, hand-calibrated station twins reproduce the ordering of five policies by pooled rubric progress, with mean per-task correlations of 0.82 in distribution and 0.86 out of distribution. Absolute success remains lower in simulation, making matched initial conditions and stage-level scoring especially useful for checkpoint selection before testing mobile-base or cloth-folding transfer.",
+      "title": "Raiden: validate digital twins by policy ranking, not absolute success",
+      "topics": [
+        "Bimanual manipulation",
+        "digital twins",
+        "Real2sim",
+        "Sim2real",
+        "Simulation evaluation"
+      ],
+      "updated_at": "2026-12-24T04:08:36Z",
+      "url": "https://arxiv.org/abs/2612.36361v1"
+    },
+    {
+      "arxiv_id": "2612.37604",
+      "date_note": "Original arXiv v1 submitted December 22, 2026. Author-reported preliminary legged experiments; not a general deployment validation or verified code release.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-24T04:08:36Z",
+      "id": "body-of-thought-2026-12-22",
+      "kind": "research",
+      "last_seen_at": "2026-12-24T04:08:36Z",
+      "organization": "Carnegie Mellon University · University of Toronto · UC Berkeley · Fujitsu",
+      "source_date": "2026-12-22",
+      "summary": "A modular ROS2 system lets coding agents revise skill logic and simulated disturbances after observing real execution failures while keeping perception and routing fixed. Two agents reach four successes in five Unitree G1 trials within four refinement rounds on a box-obstruction task, motivating failure-conditioned regression tests for wheeled robots; the small hardware study uses privileged motion capture and supplied legged controllers.",
+      "title": "Body-of-Thought: turn physical failures into simulator stress tests",
+      "topics": [
+        "Deployment and recovery",
+        "Evaluation",
+        "Real2sim",
+        "Sim2real",
+        "Whole-body control"
+      ],
+      "updated_at": "2026-12-24T04:08:36Z",
+      "url": "https://arxiv.org/abs/2612.37604v1"
+    },
+    {
+      "arxiv_id": "2612.36281",
+      "date_note": "Original arXiv v1 submitted December 22, 2026. Author-reported fixed-base experiments; the geometric signal is not a direct measurement of forces or slip.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-24T04:08:36Z",
+      "id": "4dtac-2026-12-22",
+      "kind": "research",
+      "last_seen_at": "2026-12-24T04:08:36Z",
+      "organization": "Arizona State University · Neural Motion Inc. · Physical AI Stealth Startup",
+      "source_date": "2026-12-22",
+      "summary": "The method trains a world-action model with synthetic pad-frame contact maps and reconstructs those inputs from camera-derived geometry and robot kinematics at deployment. A digital-twin-trained UR5 policy improves from 38 to 44 successes in 60 physical trials, a non-significant difference by itself; compare geometric contact supervision with an equal-capacity baseline before treating it as a substitute for tactile sensors.",
+      "title": "4DTac: infer pad-frame contact geometry without tactile hardware",
+      "topics": [
+        "3D reconstruction",
+        "Contact",
+        "Sim2real",
+        "tactile sensing",
+        "World models"
+      ],
+      "updated_at": "2026-12-24T04:08:36Z",
+      "url": "https://arxiv.org/abs/2612.36281v1"
+    },
     {
       "arxiv_id": "2612.37522",
       "date_note": "Original arXiv v1 submitted December 22, 2026; author-reported preprint, not a verified implementation release.",
