@@ -1,84 +1,84 @@
 {
-  "asOf": "2026-12-24T08:09:37-05:00",
-  "headline": "Christmas Eve: a trade truce lifts markets, but the shortened session favors patience",
-  "summary": "Dec 23 regular close: S&P 500 7,378.44 (+0.8%), VIX 15.68. November PCE inflation 3.8% year over year; core 3.4%; third-quarter GDP 4.3% annualized. U.S.-China tariff truce extended through July 10, but chip-export uncertainty remains. NYSE closes 1 p.m. ET today and reopens Dec 28. Coinbase snapshots: BTC $48,588.68 at 8:01 a.m. ET and ETH $1,568.93 at 7:58 a.m. ET, not synchronized. No unconditional speculative entry.",
+  "asOf": "2026-12-25T08:45:54-05:00",
+  "headline": "Christmas Day: equities closed, crypto tests resistance after expiry",
+  "summary": "December 24 1 p.m. ET equity close: S&P 500 7,430.93 (+0.71%). VIX 14.82. Markets reopen December 28. Coinbase spot snapshots on December 25: BTC $49,580.93 at 8:20 a.m. ET and ETH $1,585.65 at 8:41 a.m. ET, not synchronized. December 24 ETF flows turned positive for both. Chip export legislation remains a risk. No unconditional speculative purchase; holiday liquidity warrants caution.",
   "ideas": [
     {
       "symbol": "SGOV",
       "action": "Conditional buy / hold",
-      "why": "Dec 23 close $100.33; NAV $100.32; Dec 22 SEC yield 4.02%. Short Treasury bill maturities reduce rate sensitivity.",
-      "trigger": "Check current NAV and spread; avoid premium over 0.05%. Compare cash and direct bills.",
-      "exit": "Reassess when liquidity is needed or net yield is unattractive.",
-      "risk": "Variable yield, market price risk; not FDIC insured.",
+      "why": "December 24 close $100.37, NAV $100.36; December 23 SEC yield 4.03%. Short Treasury maturities limit duration risk.",
+      "trigger": "On reopening, verify current NAV and spread; avoid a premium greater than 0.05%.",
+      "exit": "Reassess if cash is needed or competing net yields are superior.",
+      "risk": "Variable yield, market price risk, not FDIC insured.",
       "sources": [
         {
           "label": "iShares SGOV",
-          "url": "https://www.ishares.com/us/products/314116/ishares"
+          "url": "https://www.ishares.com/us/products/314116/ishares-0-3-month-Treasury-bond-etf"
         },
         {
-          "label": "SGOV market prices",
-          "url": "https://stockanalysis.com/etf/sgov/history/"
+          "label": "Treasury yield curve",
+          "url": "https://m.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve"
         }
       ]
     },
     {
       "symbol": "CCL",
-      "action": "Conditional buy watch",
-      "why": "Dec 23 low $30.22, close $30.40. Earnings-gap retest reached the entry area; bookings and debt reduction support thesis.",
-      "trigger": "Only a subsequent $30.00–30.30 price with orderly support; do not chase. Expires Dec 31.",
-      "exit": "Completed daily close below $28.61 or material guidance deterioration; reference targets $31.77 and $34.03.",
-      "risk": "Fuel, leverage, demand, holiday liquidity and gap risk.",
+      "action": "Wait / conditional buy",
+      "why": "December 24 close $30.51, low $30.43; no new qualifying pullback. Record bookings and lower debt support earnings recovery.",
+      "trigger": "Only consider an orderly return to $30–30.30 after the December 23 closing confirmation; expires December 31.",
+      "exit": "Completed daily close below $28.61 or worsening guidance; references $31.77 and $34.03.",
+      "risk": "Fuel, consumer demand, leverage and gaps.",
       "sources": [
         {
           "label": "Carnival SEC earnings release",
           "url": "https://www.sec.gov/Archives/edgar/data/815097/000081509726000121/a20264qearningsrelease8-k.htm"
         },
         {
-          "label": "CCL daily prices",
+          "label": "Carnival historical prices",
           "url": "https://stockanalysis.com/stocks/ccl/history/"
-        },
-        {
-          "label": "BEA November PCE",
-          "url": "https://bea.gov/news/2026/personal-income-and-outlays-november-2026"
         }
       ]
     },
     {
       "symbol": "MU",
-      "action": "Wait / retire prior watch",
-      "why": "Dec 23 close $771.03, fourth lower close since earnings; prior $811.11 confirmation not achieved.",
-      "trigger": "No active entry. Require a new base and reassessed normalized earnings before a fresh plan.",
-      "exit": "Retire the old watch; prior cancellation was a completed close below $738.27.",
-      "risk": "Memory-cycle normalization and export risk.",
+      "action": "Avoid new dip buying",
+      "why": "December 24 close $760.19; five lower closes since the December 17 earnings release despite strong profits.",
+      "trigger": "Require a fresh base, normalized earnings analysis and improved export-policy visibility.",
+      "exit": "Abandon recovery thesis on materially deteriorating demand; previous technical watch expired.",
+      "risk": "Memory-cycle normalization and export restrictions.",
       "sources": [
         {
-          "label": "Micron investor relations",
-          "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx"
+          "label": "Micron earnings release",
+          "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/"
         },
         {
-          "label": "MU daily prices",
+          "label": "Micron historical prices",
           "url": "https://stockanalysis.com/stocks/mu/history/"
+        },
+        {
+          "label": "Reuters market recap",
+          "url": "https://www.reuters.com/world/china/global-markets-update-1-2026-12-24/"
         }
       ]
     },
     {
       "symbol": "BTC",
-      "action": "Wait / no chase",
-      "why": "Dec 23 UTC close $47,002.85; Farside reported +$19.8m ETF flows, after two negative sessions. Price has rallied into resistance.",
-      "trigger": "Require a new confirmed support retest and attractive payoff after holiday expiry; no active buy.",
-      "exit": "Abandon a recovery thesis if support fails; reassess after Dec 25 expiry.",
-      "risk": "Thin liquidity, volatility and derivatives settlement.",
+      "action": "Wait",
+      "why": "December 24 UTC close $49,181.35; $281.7m ETF inflows. December 25 spot $49,580.93 at 8:20 a.m. ET is near resistance.",
+      "trigger": "Look for a completed daily close above $51,134 and an orderly retest, or a new support structure with adequate payoff; not an active order.",
+      "exit": "Abandon a new breakout watch if the retest fails; reassess by January 5.",
+      "risk": "Thin holiday liquidity, volatility and post-expiry positioning.",
       "sources": [
         {
-          "label": "Coinbase BTC daily prices via ChartExchange",
-          "url": "https://chartexchange.com/symbol/crypto-btcusd/historical?exchange=coinbase"
+          "label": "Coinbase BTC price history via ChartExchange",
+          "url": "https://chartexchange.com/symbol/crypto-btcusd/historical/?exchange=coinbase"
         },
         {
-          "label": "Coinbase market overview",
-          "url": "https://www.coinbase.com/explore"
+          "label": "Coinbase Bitcoin",
+          "url": "https://www.coinbase.com/price/bitcoin"
         },
         {
-          "label": "Farside Bitcoin flows",
+          "label": "Farside BTC flows",
           "url": "https://farside.co.uk/btc/"
         },
         {
@@ -90,78 +90,70 @@
     {
       "symbol": "ETH",
       "action": "Wait",
-      "why": "Dec 23 UTC close $1,524.34 below $1,540, despite morning recovery; ETF flows −$13.7m.",
-      "trigger": "Require completed close above $1,540, retest and improved trade economics.",
-      "exit": "Retire the previous incomplete watch; reassess if support breaks or demand weakens.",
-      "risk": "Volatility, correlated BTC exposure and issuance/withdrawal uncertainty.",
+      "why": "December 24 UTC close $1,559.99 and $36.4m ETF inflows. December 25 spot $1,585.65 at 8:41 a.m. ET.",
+      "trigger": "Require a completed break above $1,602.44 and a confirmed retest with adequate payoff; not an active order.",
+      "exit": "Abandon if retest fails or completed close falls below $1,519.53; reassess by January 5.",
+      "risk": "Correlated BTC risk, issuance and liquidity uncertainty.",
       "sources": [
         {
-          "label": "Coinbase ETH daily prices via ChartExchange",
-          "url": "https://chartexchange.com/symbol/crypto-ethusd/historical?exchange=coinbase"
+          "label": "Coinbase ETH price history via ChartExchange",
+          "url": "https://chartexchange.com/symbol/crypto-ethusd/historical/?exchange=coinbase"
         },
         {
-          "label": "Coinbase market overview",
-          "url": "https://www.coinbase.com/explore"
+          "label": "Coinbase Ethereum",
+          "url": "https://www.coinbase.com/price/ethereum"
         },
         {
-          "label": "Farside Ethereum flows",
-          "url": "https://farside.co.uk/ETH/"
-        },
-        {
-          "label": "Ethereum staking withdrawals",
-          "url": "https://ethereum.org/staking/withdrawals/"
+          "label": "Farside ETH flows",
+          "url": "https://farside.co.uk/eth/"
         }
       ]
     }
   ],
   "sources": [
     {
-      "label": "BEA November PCE",
-      "url": "https://bea.gov/news/2026/personal-income-and-outlays-november-2026"
+      "label": "NYSE holiday calendar",
+      "url": "https://www.nyse.com/trade/hours-calendars"
     },
     {
-      "label": "BEA third-quarter GDP",
-      "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd"
+      "label": "Federal Reserve calendar",
+      "url": "https://www.federalreserve.gov/newsevents/calendar.htm"
     },
     {
-      "label": "NYSE holiday hours",
-      "url": "https://www.nyse.com/trade/hours-calendars?os=a"
-    },
-    {
-      "label": "December 23 market recap",
-      "url": "https://www.nasdaq.com/articles/stock-market-news-dec-24-2026"
-    },
-    {
-      "label": "Reuters trade truce and markets",
+      "label": "Reuters market recap",
       "url": "https://www.reuters.com/world/china/global-markets-update-1-2026-12-24/"
     },
     {
+      "label": "Treasury yield curve",
+      "url": "https://m.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve"
+    },
+    {
       "label": "iShares SGOV",
-      "url": "https://www.ishares.com/us/products/314116/ishares"
+      "url": "https://www.ishares.com/us/products/314116/ishares-0-3-month-Treasury-bond-etf"
     },
     {
       "label": "Carnival SEC earnings release",
       "url": "https://www.sec.gov/Archives/edgar/data/815097/000081509726000121/a20264qearningsrelease8-k.htm"
     },
     {
-      "label": "Micron investor relations",
-      "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx"
+      "label": "Micron earnings release",
+      "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/"
     },
     {
-      "label": "Coinbase BTC daily prices via ChartExchange",
-      "url": "https://chartexchange.com/symbol/crypto-btcusd/historical?exchange=coinbase"
+      "label": "Coinbase BTC price history via ChartExchange",
+      "url": "https://chartexchange.com/symbol/crypto-btcusd/historical/?exchange=coinbase"
     },
     {
-      "label": "Coinbase ETH daily prices via ChartExchange",
-      "url": "https://chartexchange.com/symbol/crypto-ethusd/historical?exchange=coinbase"
+      "label": "Coinbase ETH price history via ChartExchange",
+      "url": "https://chartexchange.com/symbol/crypto-ethusd/historical/?exchange=coinbase"
     },
     {
-      "label": "Farside Bitcoin flows",
+      "label": "Farside BTC flows",
       "url": "https://farside.co.uk/btc/"
     },
     {
-      "label": "Farside Ethereum flows",
-      "url": "https://farside.co.uk/ETH/"
+      "label": "Farside ETH flows",
+      "url": "https://farside.co.uk/eth/"
     },
     {
       "label": "Deribit expiry policy",
@@ -170,14 +162,9 @@
   ],
   "community": [
     {
-      "label": "BitcoinMarkets Dec 24",
-      "note": "Participants debate a support retest versus thin-volume holiday volatility; not a validated signal.",
-      "url": "https://www.reddit.com/r/BitcoinMarkets/comments/1ysdepu/daily_discussion_thursday_december_24_2026/"
-    },
-    {
-      "label": "CryptoCurrency Dec 23",
-      "note": "Wide disagreement over whether a bottom has formed; price predictions lack substantiation.",
-      "url": "https://www.reddit.com/r/CryptoCurrency/comments/1yrky3i/daily_crypto_discussion/"
+      "label": "WallStreetBets December 24",
+      "note": "Discussion includes semiconductor policy worries and speculative index targets; no demonstrated directional edge.",
+      "url": "https://www.reddit.com/r/wallstreetbets/comments/1ysj7qc/daily_discussion_thread_for_december_24_2026/"
     }
   ]
 }
