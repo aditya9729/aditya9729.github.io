@@ -1,0 +1,27 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Context • The News Magazine</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1150px;padding:20px 5%;background:#faf6ea;color:#122d30;font:19px/1.5 Georgia,serif}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,small,button,select,footer{font:700 12px/1.5 Arial;letter-spacing:.08em;text-transform:uppercase}header{border-top:5px solid;padding-top:10px}h1{font:900 clamp(64px,15vw,164px)/.96 Georgia;text-align:center;letter-spacing:-.075em;margin:8px 0 22px}i,small,summary{color:#ae3823}nav{border-block:1px solid;padding:8px 0;justify-content:center;gap:4px}button,select{background:none;color:inherit;border:none;padding:10px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#12393a;color:white}select{border:1px solid;border-radius:0}a{color:inherit;text-underline-offset:4px}main{display:grid;grid-template-columns:repeat(2,1fr);gap:0 28px}article{border-bottom:1px solid;padding:25px 0;min-width:0}article:first-child{grid-column:1/-1;background:#12393a;color:#fff8e8;padding:5%;margin-top:20px;position:relative;isolation:isolate;overflow:hidden}article:first-child:after{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 95% 10%,transparent 0 12px,#ffffff15 12px 13px);z-index:-1}article:first-child small,article:first-child summary{color:#ffb398}h2{font-size:34px;line-height:1.07;letter-spacing:-.035em;margin:13px 0}article:first-child h2{font-size:clamp(36px,5.5vw,69px);max-width:23ch}p{max-width:60ch;margin:15px 0}summary{font:bold 15px Arial;cursor:pointer;padding:13px 0}details[open]{border-block:1px dotted;margin:12px 0}article:has(details[open]){grid-column:1/-1}li{margin-bottom:14px}footer{padding:25px 0}article a{font:700 15px Arial}#date{text-align:center;font-style:italic;margin:16px auto} @media(max-width:680px){main{display:block}button{padding:9px 6px;font-size:11px}body{font-size:18px}h2{font-size:29px}header{font-size:10px}}
+</style>
+<header>Independent reading • News<select aria-label="Edition date"></select></header><h1>Context<i>.</i></h1>
+<nav aria-label="Sections"></nav><div id=date role=status>Opening the latest issue…</div><main></main>
+<footer><a href="../">Context home</a><a href="../archive/">All editions ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s),pick=$('select'),region={all:'Front page',world:'World',us:'U.S.',india:'India'};
+function add(parent,tag,value){let e=document.createElement(tag);e.textContent=value;parent.append(e);return e}
+async function json(path){let r=await fetch('../'+path,{cache:'no-store'});if(!r.ok)throw Error();return r.json()}
+function fail(){$('main').replaceChildren();$('#date').textContent='Issue unavailable. Try the archive below.'}
+async function openIssue(){
+let day=pick.value,path='editions/'+day+'/';$('main').replaceChildren();$('nav').replaceChildren();$('#date').textContent='Opening issue…';
+try{let d=await json(path+'edition.json');if(pick.value!==day)return;if(d.date!==day)throw Error();
+let today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/New_York'});
+$('#date').textContent=(today===day?'Today’s issue':pick.selectedIndex===0?'Latest published issue':'From the archive')+'  ·  '+new Date(day+'T12:00Z').toLocaleDateString('en-US',{dateStyle:'full',timeZone:'UTC'});
+function show(k){let main=$('main');main.replaceChildren();for(let b of $('nav').children)b.setAttribute('aria-pressed',b.textContent===region[k]);
+let list=d.stories.filter(s=>k==='all'||s.region===k).sort((a,b)=>Number(b.lead)-Number(a.lead));
+list.forEach((s,n)=>{let a=add(main,'article','');add(a,'small',String(n+1).padStart(2,'0')+' / '+region[s.region]+' • '+s.topic);add(a,'h2',s.headline);add(a,'p',s.dek);
+let points=add(a,'details','');add(points,'summary',s.key_points.length+' key points');let ol=add(points,'ol','');for(let p of s.key_points){let li=add(ol,'li','');add(li,'strong',p.title+' ');li.append(p.text)}
+let body=add(a,'details','');add(body,'summary','Read the story');for(let t of s.sections){add(body,'h3',t.title);for(let p of t.paragraphs)add(body,'p',p)}
+add(a,'a','Full coverage & sources ↗').href='../'+path+'#story-'+encodeURIComponent(s.id)})}
+for(let k in region)add($('nav'),'button',region[k]).onclick=()=>show(k);show('all')
+}catch{if(pick.value===day)fail()}}
+pick.onchange=openIssue;json('archive.json').then(rows=>{for(let r of rows)if(/^\d{4}-\d\d-\d\d$/.test(r.date))pick.add(new Option(r.date,r.date));return openIssue()}).catch(fail)
+</script></html>
