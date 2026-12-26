@@ -1,0 +1,35 @@
+{
+  "slug": "wam-vs-vla",
+  "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+  "short": "WAM vs VLA",
+  "affiliation": "Peking University, SUSTech, National University of Singapore",
+  "arxiv": "2612.41454",
+  "topics": [
+    "World models",
+    "Policy learning",
+    "Pretraining",
+    "Inference latency"
+  ],
+  "embodiments": [
+    "Fixed-base arm",
+    "Fixed-base bimanual arms"
+  ],
+  "summary": "Compare video-supervised and action-only policies with matched experts and demonstrations.",
+  "venue": "arXiv preprint / v1",
+  "authors": [
+    "Ying Wu",
+    "Boxuan Dong",
+    "Heshuai Li",
+    "Xuanchen Liu",
+    "Yuanhao Guo",
+    "Junyi Hu",
+    "Weijia Wu",
+    "Zhenxiong Tan",
+    "Weihao Yu"
+  ],
+  "published": "2026-12-24",
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.41454v1",
+  "concepts": []
+}

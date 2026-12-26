@@ -1,0 +1,27 @@
+{
+  "slug": "looprua",
+  "title": "LoopRUA: A Self-Improving Robot-Use Agent: the Winning Solution to PhyRC 2027 Phase 1",
+  "short": "LoopRUA",
+  "affiliation": "Dexmate, National University of Singapore",
+  "arxiv": "2612.40549",
+  "topics": [
+    "Deformable simulation",
+    "Whole-body control",
+    "Bimanual manipulation",
+    "Policy recovery"
+  ],
+  "embodiments": [
+    "Mobile robot",
+    "Wheeled bimanual"
+  ],
+  "summary": "Gate agent-written garment manipulation code with fresh-layout full-episode verification.",
+  "venue": "arXiv v1 / ICRA 2027 competition report, not main-track acceptance",
+  "authors": [
+    "Jiaming Wang"
+  ],
+  "published": "2026-12-24",
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.40549v1",
+  "concepts": []
+}
