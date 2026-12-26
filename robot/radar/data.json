@@ -1,6 +1,139 @@
 {
-  "checked_at": "2026-12-24T19:58:13Z",
+  "checked_at": "2026-12-26T12:00:20Z",
   "entries": [
+    {
+      "arxiv_id": "2612.41454",
+      "date_note": "Original arXiv v1, December 24, 2026; author-reported simulation ablation and GPU inference measurements. Rechecked from the unpublished December 25 candidate batch.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-26T12:00:20Z",
+      "id": "wam-vs-vla-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-26T12:00:20Z",
+      "organization": "Peking University · SUSTech · National University of Singapore",
+      "source_date": "2026-12-24",
+      "summary": "Matched action experts and demonstrations isolate video supervision: on expanded LIBERO-Plus, training with a future-frame loss raised success from 73.04% to 87.17% while retaining roughly 83 ms action-chunk inference on RTX 5090. Joint video-action generation reached 90.31% at 400 ms, motivating training-only video prediction before measuring actual sensor-to-actuator latency on mobile bimanual hardware.",
+      "title": "Controlled WAM comparison: video supervision need not slow inference",
+      "topics": [
+        "Action chunks",
+        "inference latency",
+        "pretraining",
+        "WAM and VLA inference",
+        "World models"
+      ],
+      "updated_at": "2026-12-26T12:00:20Z",
+      "url": "https://arxiv.org/abs/2612.41454v1"
+    },
+    {
+      "arxiv_id": "2612.40558",
+      "date_note": "Original arXiv v1, December 24, 2026; author-reported experiments on fixed-workspace robots with Xense visuotactile grippers.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-26T12:00:20Z",
+      "id": "sutar-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-26T12:00:20Z",
+      "organization": "Shiyue Technology · Beijing Institute of Technology",
+      "source_date": "2026-12-24",
+      "summary": "A training-only surrogate proposes hidden-feature corrections, and the actual flow policy verifies improvements before using them as tactile-adapter targets. Across three physical tasks, mean success rose from 49.3% with ordinary tactile residual training to 62.7%; bimanual cable mating still succeeded only 36% of the time, motivating explicit correction targets while acknowledging the visuotactile hardware requirement.",
+      "title": "SuTaR: supervise the tactile residual inside the action expert",
+      "topics": [
+        "Bimanual manipulation",
+        "flow matching",
+        "Post-training",
+        "residual policy learning",
+        "tactile sensing"
+      ],
+      "updated_at": "2026-12-26T12:00:20Z",
+      "url": "https://arxiv.org/abs/2612.40558v1"
+    },
+    {
+      "arxiv_id": "2612.40948",
+      "date_note": "Original arXiv v1, December 24, 2026; author-reported AAAI 2027 acceptance not independently confirmed. Rechecked from the unpublished December 25 candidate batch.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-26T12:00:20Z",
+      "id": "splatworlds-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-26T12:00:20Z",
+      "organization": "East China Normal University",
+      "source_date": "2026-12-24",
+      "summary": "Separating static Gaussian-splat backgrounds from physics-grounded robot-object trajectories allows offline recomposition without repeating motion planning and simulation. Adding synthetic visual cousins to real demonstrations raised physical bimanual pi0.5 success from 72.2% to 91.1%, but synthetic-only transfer scored 18.9%, so rerun physics for changed contacts and geometry rather than treating appearance augmentation as physical validation.",
+      "title": "SplatWorlds: replay validated interactions across visual cousins",
+      "topics": [
+        "Bimanual manipulation",
+        "Scene cousins",
+        "Sim2real",
+        "Splatting and 3D reconstruction",
+        "trajectory replay"
+      ],
+      "updated_at": "2026-12-26T12:00:20Z",
+      "url": "https://arxiv.org/abs/2612.40948v1"
+    },
+    {
+      "arxiv_id": "2612.41434",
+      "date_note": "Original arXiv v1, December 24, 2026; corrected simulator scores include three author-reviewed scoring changes, and physical evaluation comprised 15 trials.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-26T12:00:20Z",
+      "id": "prodigi-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-26T12:00:20Z",
+      "organization": "Proception AI",
+      "source_date": "2026-12-24",
+      "summary": "An agent writes and tests perception and motion tools before receiving a task, then plans short movements from camera and joint feedback; removing preparation reduced corrected simulated success from 94.2% to 75.8%. Two wrist cameras matched all three views in simulation, but median agent wait was 4.5 minutes per episode, and the dexterous hands and movable waist differ from low-DOF wheeled hardware.",
+      "title": "ProDigi: prepare embodiment-specific tools before task execution",
+      "topics": [
+        "active perception",
+        "Bimanual manipulation",
+        "Embodiment transfer",
+        "hierarchical planning",
+        "inference latency"
+      ],
+      "updated_at": "2026-12-26T12:00:20Z",
+      "url": "https://arxiv.org/abs/2612.41434v1"
+    },
+    {
+      "arxiv_id": "2612.40549",
+      "date_note": "Original arXiv v1; official ICRA 2027 PhyRC Phase 1 simulation results were posted December 16, 2026. Physical evaluation is planned for 2027; no physical dressing result is established.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-26T12:00:20Z",
+      "id": "looprua-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-26T12:00:20Z",
+      "organization": "Dexmate · National University of Singapore",
+      "related_source": "https://emprise.cs.cornell.edu/phyrc/challenge-2027/",
+      "source_date": "2026-12-24",
+      "summary": "A development-time coding agent tests modifications to a camera-driven garment controller; fresh-layout verification rejected seven of fifteen proposed changes despite promising preliminary evidence. The official PhyRC simulation leaderboard confirms full dressing on three hidden layouts, but scaling shirt size by minus five percent cut local full-score success to 38%, motivating garment-size regression tests before physical transfer to one dual-arm base.",
+      "title": "LoopRUA: verify garment-control changes on fresh layouts",
+      "topics": [
+        "Deformable manipulation",
+        "Mobile manipulation",
+        "Recovery",
+        "Simulation evaluation",
+        "task verification"
+      ],
+      "updated_at": "2026-12-26T12:00:20Z",
+      "url": "https://arxiv.org/abs/2612.40549v1"
+    },
+    {
+      "arxiv_id": "2612.40954",
+      "date_note": "Original arXiv v1, December 24, 2026; reported controller timing and simulation evidence. Rechecked from the unpublished December 25 candidate batch.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-26T12:00:20Z",
+      "id": "embodiedperf-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-26T12:00:20Z",
+      "organization": "Columbia University · Georgia Tech · Harvard University",
+      "source_date": "2026-12-24",
+      "summary": "Policy Backbone prioritizes pending control work and removes intermediate host synchronization by submitting each update once, reducing controller P99 response time up to 5.8-fold on Jetson Thor compared with uncoordinated execution. The simulated humanoid landing test is not wheeled manipulation validation; benchmark concurrent perception, action inference and base-arm control against deadline misses rather than isolated model throughput.",
+      "title": "EmbodiedPerf: benchmark shared-GPU controller tail latency",
+      "topics": [
+        "Deployment and recovery",
+        "edge deployment",
+        "Inference latency",
+        "WAM and VLA inference",
+        "Whole-body control"
+      ],
+      "updated_at": "2026-12-26T12:00:20Z",
+      "url": "https://arxiv.org/abs/2612.40954v1"
+    },
     {
       "arxiv_id": "2612.38769",
       "date_note": "Original arXiv v1, December 23, 2026. Author-reported results; ICLR 2027 listing not independently verified.",
