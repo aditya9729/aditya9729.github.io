@@ -1,6 +1,114 @@
 {
-  "checked_at": "2026-12-26T12:00:20Z",
+  "checked_at": "2026-12-26T20:04:26Z",
   "entries": [
+    {
+      "arxiv_id": "2612.40520",
+      "date_note": "Original arXiv v1, December 24; progress is fractional subgoal completion, not full-task success. Author-reported hardware results.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-26T20:04:26Z",
+      "id": "semi-supervised-idm-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-26T20:04:26Z",
+      "organization": "Config · KAIST · Seoul National University",
+      "source_date": "2026-12-24",
+      "summary": "A robot-trained wrist-view inverse dynamics teacher pseudo-labels human handheld-gripper videos so a student can learn from wrist and front views across embodiments. Human-labeled fine-tuning reaches 70% towel-folding subgoal progress versus 81.7% with robot demonstrations; test wrist-only versus multi-view labeling and calibrate achieved motion to commanded motion before transferring to a mobile base.",
+      "title": "Semi-supervised IDM: use wrist-view teachers to label human video",
+      "topics": [
+        "action annotations",
+        "Bimanual manipulation",
+        "human demonstrations",
+        "pretraining",
+        "UMI"
+      ],
+      "updated_at": "2026-12-26T20:04:26Z",
+      "url": "https://arxiv.org/abs/2612.40520v1"
+    },
+    {
+      "arxiv_id": "2612.41439",
+      "date_note": "Original arXiv v1, December 24; author-reported offline benchmark results, not robot deployment evidence.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-26T20:04:26Z",
+      "id": "seasoned-place-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-26T20:04:26Z",
+      "organization": "Seoul National University · KAIST",
+      "source_date": "2026-12-24",
+      "summary": "Across 180 sessions in two rooms, the benchmark tracks object identities and event-linked changes; when timestamps no longer predict events, adding event information raises changed-object receptacle prediction accuracy from 39.5% to 79.9%. Store event-conditioned placement histories alongside metric maps and test whether they reduce wasted searches, rather than treating these offline predictions as demonstrated navigation success.",
+      "title": "Seasoned Place: index persistent object memory by events",
+      "topics": [
+        "Exploration and navigation",
+        "object tracking",
+        "Tracking and scene memory"
+      ],
+      "updated_at": "2026-12-26T20:04:26Z",
+      "url": "https://arxiv.org/abs/2612.41439v1"
+    },
+    {
+      "arxiv_id": "2612.41448",
+      "date_note": "Original arXiv v1, December 24; author-reported fixed-base physical experiments. No claim of downloadable hardware-policy weights.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-26T20:04:26Z",
+      "id": "motion-world-models-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-26T20:04:26Z",
+      "organization": "Stony Brook University",
+      "related_source": "https://lostxine.github.io/MWMs/",
+      "source_date": "2026-12-24",
+      "summary": "A shared video backbone tiles camera views with future RGB, motion and relative depth, then reads intermediate features to predict action chunks without iterative video decoding. Fixed-base Galaxea A1X pot placement succeeds in 3 of 10 trials versus 0 of 10 for RGB-only world models; promising geometry supervision, but absolute success is low and moving-base transfer remains untested.",
+      "title": "Motion World Models: predict motion and depth alongside RGB",
+      "topics": [
+        "action chunks",
+        "Bimanual manipulation",
+        "geometry",
+        "WAM and VLA inference",
+        "World models"
+      ],
+      "updated_at": "2026-12-26T20:04:26Z",
+      "url": "https://arxiv.org/abs/2612.41448v1"
+    },
+    {
+      "arxiv_id": "2612.41122",
+      "date_note": "Original arXiv v1, December 24; author-reported dataset benchmarks. Code availability not asserted.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-26T20:04:26Z",
+      "id": "hyvigs-slam-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-26T20:04:26Z",
+      "organization": "Beihang University",
+      "source_date": "2026-12-24",
+      "summary": "Classical visual-inertial tracking runs independently of batched geometry prediction and Gaussian map optimization, with 2.36 to 3.02 times the reported frame rates of comparison systems across three ORI sequences. This motivates reserving predictable compute for base localization while updating dense maps asynchronously; dataset rendering results do not establish dynamic obstacle handling or shared-GPU control deadlines.",
+      "title": "HyViGS-SLAM: separate localization from asynchronous splat mapping",
+      "topics": [
+        "Inference latency",
+        "Localization",
+        "sensor fusion",
+        "SLAM",
+        "Splatting and 3D reconstruction"
+      ],
+      "updated_at": "2026-12-26T20:04:26Z",
+      "url": "https://arxiv.org/abs/2612.41122v1"
+    },
+    {
+      "arxiv_id": "2612.38641",
+      "date_note": "Original arXiv v1, December 23; delayed publication of a previously unpublished candidate, reverified today. Hardware results are author-reported.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-26T20:04:26Z",
+      "id": "role-guided-acclimation-2026-12-23",
+      "kind": "research",
+      "last_seen_at": "2026-12-26T20:04:26Z",
+      "organization": "Stanford University · University of Waterloo · NVIDIA",
+      "source_date": "2026-12-23",
+      "summary": "Role-conditioned object priors prioritize inspections and memory retention without changing the manipulation policy; across hardware experiments with Franka DROID and Galaxea R1 Pro, role-guided exploration completed 41 of 84 tasks versus 9 of 86 after random exploration. For mobile manipulation, compare inspection utility per travel minute against coverage, since most simulated experiments abstract away physical navigation.",
+      "title": "Role-guided acclimation: explore for future decisions, not coverage",
+      "topics": [
+        "deployment",
+        "Exploration and navigation",
+        "hierarchical planning",
+        "scene memory"
+      ],
+      "updated_at": "2026-12-26T20:04:26Z",
+      "url": "https://arxiv.org/abs/2612.38641v1"
+    },
     {
       "arxiv_id": "2612.41454",
       "date_note": "Original arXiv v1, December 24, 2026; author-reported simulation ablation and GPU inference measurements. Rechecked from the unpublished December 25 candidate batch.",
