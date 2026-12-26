@@ -1,0 +1,5 @@
+# The Embodied Review
+
+A static magazine view of the existing published research, served at /robot/magazine/. It reads /robot/radar/data.json on load and selects research, release, and idea entries only (not deployment news). Editions group by New York date of first publication in the radar; original source dates remain separately displayed. Search covers the archive when Latest is selected; choose a specific edition to narrow search. Bookmarks are local to the reader's browser. Latest complete notebook lessons and their archive are fetched from the notebook homepage and edition JSON separately. The cover is a conceptual illustration, not a figure or a claimed experiment.
+
+The existing Radar and Notebook publishers require no additional steps. A new radar commit updates the magazine data when Pages deploys; the magazine does not generate new paper summaries or independently verify existing feed claims. Each story retains the original source link and evidence note. Keep the radar schema and stable IDs backward compatible.
