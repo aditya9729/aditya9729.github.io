@@ -1,6 +1,91 @@
 {
-  "checked_at": "2026-12-27T04:01:24Z",
+  "checked_at": "2026-12-27T12:06:39Z",
   "entries": [
+    {
+      "arxiv_id": "2612.41192",
+      "date_note": "December 24 v1 preprint, recovered in the discovery overlap; author-reported experiments.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-27T12:06:39Z",
+      "id": "keypoint-retargeting-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-27T12:06:39Z",
+      "organization": "Beijing Institute of Technology · National University of Singapore",
+      "source_date": "2026-12-24",
+      "summary": "One demonstration is transferred by asking a VLM discrete keypoint questions, solving metric pose from depth, refining registration and using admittance control; a physical UR3 succeeds in 34 of 50 trials. Test the discrete answers offline before replaying a skill on a new fixture, but note that the advantage varies by VLM and neither bimanual coordination nor moving-base execution is validated.",
+      "title": "Keypoint retargeting: audit semantic choices before physical replay",
+      "topics": [
+        "Contact",
+        "Evaluation",
+        "Real2real",
+        "Retargeting",
+        "Trajectory replay"
+      ],
+      "updated_at": "2026-12-27T12:06:39Z",
+      "url": "https://arxiv.org/abs/2612.41192v1"
+    },
+    {
+      "arxiv_id": "2612.40588",
+      "date_note": "December 24 v1 preprint, recovered in the discovery overlap; author-reported benchmark, no physical mobile bimanual claim.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-27T12:06:39Z",
+      "id": "jasper-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-27T12:06:39Z",
+      "organization": "Sentience Inc. · Independent researcher",
+      "source_date": "2026-12-24",
+      "summary": "JASPER trains its encoder, action-free future predictor and action policy jointly, using reweighted latent losses and a stop-gradient on the noised input to prevent collapse. Across 40 manipulation tasks, masking imagined futures reduces average success from 36.1% to 35.1%, with larger task-specific effects, so benchmark the inference cost and benefit per task rather than assuming future prediction always helps physical bimanual execution.",
+      "title": "JASPER: test whether imagined latents actually improve control",
+      "topics": [
+        "Evaluation",
+        "Latent world models",
+        "Pretraining",
+        "WAM and VLA inference"
+      ],
+      "updated_at": "2026-12-27T12:06:39Z",
+      "url": "https://arxiv.org/abs/2612.40588v1"
+    },
+    {
+      "arxiv_id": "2612.40603",
+      "date_note": "December 24 v1 preprint, recovered in the discovery overlap; author-reported results.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-27T12:06:39Z",
+      "id": "gram-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-27T12:06:39Z",
+      "organization": "HKUST · XPENG Robotics",
+      "source_date": "2026-12-24",
+      "summary": "Simply adding geometric features to a visual-goal policy barely improves simulated performance under a 10 cm table-height reduction (31.0% to 35.5%), whereas GRAM's supervised actor, target, relation and proposal tokens reach 69.0%. Use feature-swapping and height-shift tests to detect geometry-blind shortcuts before transferring the policy to a wheeled base; physical experiments use the IRON humanoid, not mobile bimanual navigation.",
+      "title": "GRAM: force geometry to participate in action generation",
+      "topics": [
+        "Evaluation",
+        "Metric geometry",
+        "Spatial generalization",
+        "WAM and VLA inference"
+      ],
+      "updated_at": "2026-12-27T12:06:39Z",
+      "url": "https://arxiv.org/abs/2612.40603v1"
+    },
+    {
+      "arxiv_id": "2612.38632",
+      "date_note": "Useful earlier reference just outside the 72-hour overlap; December 23 v1 preprint, not a new release.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-27T12:06:39Z",
+      "id": "memor-2026-12-23",
+      "kind": "research",
+      "last_seen_at": "2026-12-27T12:06:39Z",
+      "organization": "Meta · Carnegie Mellon University",
+      "source_date": "2026-12-23",
+      "summary": "Memor freezes a pose-and-geometry pretrained memory and trains task-specific query decoders for tracking, grounding and waypoint generation, reaching 90.4% indoor PointBench success without navigation RL. A shared memory could reduce duplicated perception work, but its unordered scene tokens require a separate timestamped recent-view history and odometry for scale; embedded latency and mobile bimanual manipulation remain unvalidated.",
+      "title": "Memor: reuse a geometric scene memory for tracking and navigation",
+      "topics": [
+        "Exploration and navigation",
+        "Pretraining",
+        "Splatting and 3D reconstruction",
+        "Tracking and scene memory"
+      ],
+      "updated_at": "2026-12-27T12:06:39Z",
+      "url": "https://arxiv.org/abs/2612.38632v1"
+    },
     {
       "arxiv_id": "2612.40741",
       "date_note": "December 24 v1 preprint, recovered within the overlap; author-reported AGIBot G2 experiment.",
