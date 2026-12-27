@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-27",
+  "reason": "R3M-WAM isolates a supervision failure that can make policies ignore the history needed for correct recovery and task completion.",
+  "items": [
+    {
+      "slug": "r3m-wam",
+      "problem": "Make action choices depend on interaction history rather than just the current view.",
+      "result": "55/56 versus 33/56 physical tissue-extraction trials; 107.60 versus 87.58 ms per inference on RTX 5090.",
+      "limitation": "One stationary humanoid task; sequence versus chunk sampling differs, and timing excludes acquisition and execution.",
+      "open": "Direct prediction gradients to recurrent memory and the Press Button ablation.",
+      "paper": {
+        "title": "R3M-WAM: Rethinking End-to-End Memory Supervision for History-Dependent Robotic Manipulation",
+        "short": "R3M-WAM",
+        "affiliation": "Peking University, Beihang University, UCAS, BIT, Renmin University, QYRO",
+        "version": "v1",
+        "published": "2026-12-24",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.40741v1",
+        "topics": [
+          "World models",
+          "Policy learning",
+          "Scene memory",
+          "Policy recovery"
+        ]
+      }
+    },
+    {
+      "slug": "exo-umi",
+      "problem": "Capture contact during demonstrations and correct future actions without retraining the semantic planner.",
+      "result": "18/20 versus 13/20 physical soft-cube stacking successes; 1,407 demonstrations collected in 479 minutes.",
+      "limitation": "Single-arm collection and physical tests; fingertip arrays required, full ACTE implementation and weights not verified.",
+      "open": "Plan-conditioned tactile prediction, calibration and immutable action prefixes.",
+      "paper": {
+        "title": "Exo-UMI: An In-the-Wild Robot Teaching System with Exoskeleton Tracking and the Action-Conditioned Tactile Expert",
+        "short": "Exo-UMI",
+        "affiliation": "Tsinghua Shenzhen International Graduate School, Actibot Intelligence",
+        "version": "v1",
+        "published": "2026-12-23",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.38187v1",
+        "topics": [
+          "UMI & retargeting",
+          "Contact",
+          "Policy recovery",
+          "Action chunks"
+        ]
+      }
+    }
+  ],
+  "method": "Compare current-frame, recurrent action-only, and recurrent predictive-supervision policies on paired visually similar bimanual task states. Match data exposure and compute; measure branch accuracy, exact completion, failed-grasp recovery and p95 sensor-to-actuator latency.",
+  "note": "Author-reported preprints submitted December 23–24; no conference acceptance established. Collection code for Exo-UMI inspected; full ACTE release not verified."
+}

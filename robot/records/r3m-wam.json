@@ -1,0 +1,33 @@
+{
+  "slug": "r3m-wam",
+  "title": "R3M-WAM: Rethinking End-to-End Memory Supervision for History-Dependent Robotic Manipulation",
+  "short": "R3M-WAM",
+  "affiliation": "Peking University, Beihang University, UCAS, BIT, Renmin University, QYRO",
+  "arxiv": "2612.40741",
+  "topics": [
+    "World models",
+    "Policy learning",
+    "Scene memory",
+    "Policy recovery"
+  ],
+  "embodiments": [
+    "Stationary humanoid",
+    "Bimanual"
+  ],
+  "summary": "Train recurrent policy memory with direct latent-action and future-feature prediction, not denoising alone.",
+  "venue": "arXiv preprint / v1",
+  "authors": [
+    "Yiqi Deng",
+    "Jiafeng Xu",
+    "Haoming Xu",
+    "Xiaowen Chang",
+    "Xiurui Guo",
+    "Yaqing Xu",
+    "Hao Dong"
+  ],
+  "published": "2026-12-24",
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.40741v1",
+  "concepts": []
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "exo-umi",
+  "title": "Exo-UMI: An In-the-Wild Robot Teaching System with Exoskeleton Tracking and the Action-Conditioned Tactile Expert",
+  "short": "Exo-UMI",
+  "affiliation": "Tsinghua Shenzhen International Graduate School, Actibot Intelligence",
+  "arxiv": "2612.38187",
+  "topics": [
+    "UMI & retargeting",
+    "Contact",
+    "Policy recovery",
+    "Action chunks"
+  ],
+  "embodiments": [
+    "Single arm",
+    "Human demonstration",
+    "Parallel gripper"
+  ],
+  "summary": "Collect synchronized wrist and touch data; correct only the unsubmitted portion of a planned action chunk.",
+  "venue": "arXiv preprint / v1",
+  "authors": [
+    "Pengyu An",
+    "Yancong Wei",
+    "Yu Zhang",
+    "Sicheng Liu",
+    "Kangkang Dong",
+    "Houde Liu"
+  ],
+  "published": "2026-12-23",
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.38187v1",
+  "concepts": []
+}
