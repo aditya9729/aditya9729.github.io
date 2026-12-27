@@ -1,6 +1,92 @@
 {
-  "checked_at": "2026-12-27T12:06:39Z",
+  "checked_at": "2026-12-27T20:04:54Z",
   "entries": [
+    {
+      "arxiv_id": "2612.41035",
+      "date_note": "December 24 v1 preprint; recovered in the 72-hour discovery overlap. Author-reported results.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-27T20:04:54Z",
+      "id": "wsp4vla-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-27T20:04:54Z",
+      "organization": "Seoul National University",
+      "source_date": "2026-12-24",
+      "summary": "Matching a visual projection on perturbed images to its clean-image output raises SmolVLA camera-rotation success from 59.6% to 77.7% with task-specific calibration, whereas transferring another task’s edit yields 58%. Use paired real2real observations to test small visual adapters, reporting clean-view skill retention separately; evidence is from simulated single-arm benchmarks.",
+      "title": "WSP4VLA: reuse the calibration rule, not necessarily its weight update",
+      "topics": [
+        "Evaluation",
+        "Perception",
+        "Post-training",
+        "Real2real"
+      ],
+      "updated_at": "2026-12-27T20:04:54Z",
+      "url": "https://arxiv.org/abs/2612.41035v1"
+    },
+    {
+      "arxiv_id": "2612.41437",
+      "date_note": "December 24 v1 preprint; recovered in the 72-hour discovery overlap. Author-reported results.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-27T20:04:54Z",
+      "id": "rua-r1-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-27T20:04:54Z",
+      "organization": "Tsinghua University · collaborators",
+      "source_date": "2026-12-24",
+      "summary": "Adding two RoboDojo tasks to LIBERO training narrows the matched in-domain versus perturbed-task success gap from 6.4 to 1.2 points at 65 RL updates, despite fewer LIBERO samples per batch. The shared metric grasp interface enables heterogeneous training, motivating controlled cross-solver cousins; task, camera and embodiment variation are confounded, and mobile-base transfer is unestablished.",
+      "title": "RUA-R1: diversify simulators before scaling target-domain rollouts",
+      "topics": [
+        "Evaluation",
+        "Pretraining",
+        "Real2sim",
+        "Reinforcement learning",
+        "Sim2real"
+      ],
+      "updated_at": "2026-12-27T20:04:54Z",
+      "url": "https://arxiv.org/abs/2612.41437v1"
+    },
+    {
+      "arxiv_id": "2612.41181",
+      "date_note": "December 24 v1 preprint; recovered in the 72-hour discovery overlap. Author-reported results.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-27T20:04:54Z",
+      "id": "rua-forget-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-27T20:04:54Z",
+      "organization": "Harbin Institute of Technology, Shenzhen · University of Science and Technology of China",
+      "source_date": "2026-12-24",
+      "summary": "In matched simulated grasp continuations, clearing dialogue improves recovery after slips by 44.3 points but reduces intact-grasp success by 42 points, masking the tradeoff in aggregate. A frozen visual verifier comparing current views with a confirmed-grasp anchor motivates separate grasp-loss and normal-execution tests for each arm; physical sensing and timing remain unvalidated.",
+      "title": "Selective forgetting: clear stale plans only after a verified slip",
+      "topics": [
+        "Contact",
+        "Evaluation",
+        "Memory",
+        "Recovery"
+      ],
+      "updated_at": "2026-12-27T20:04:54Z",
+      "url": "https://arxiv.org/abs/2612.41181v1"
+    },
+    {
+      "arxiv_id": "2612.41331",
+      "date_note": "December 24 v1 preprint; recovered in the 72-hour discovery overlap. Author-reported results.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-27T20:04:54Z",
+      "id": "groundedrua-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-27T20:04:54Z",
+      "organization": "Westlake University",
+      "source_date": "2026-12-24",
+      "summary": "A frozen reasoning model gains local reachability checks, stall diagnosis and progress-preserving arm holds; removing grounding and continuity reduces matched 20-task BEHAVIOR completion from 75% to 30%. Physical R1 Lite traces show both wrists reaching their targets while only one lifts cloth, motivating effect-specific recovery rather than replaying both arms; hardware evidence is qualitative.",
+      "title": "GroundedRUA: verify physical effects, not controller completion",
+      "topics": [
+        "Bimanual manipulation",
+        "Contact",
+        "Deployment",
+        "Navigation",
+        "Recovery"
+      ],
+      "updated_at": "2026-12-27T20:04:54Z",
+      "url": "https://arxiv.org/abs/2612.41331v1"
+    },
     {
       "arxiv_id": "2612.41192",
       "date_note": "December 24 v1 preprint, recovered in the discovery overlap; author-reported experiments.",
