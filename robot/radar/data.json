@@ -1,6 +1,116 @@
 {
-  "checked_at": "2026-12-26T20:04:26Z",
+  "checked_at": "2026-12-27T04:01:24Z",
   "entries": [
+    {
+      "arxiv_id": "2612.40741",
+      "date_note": "December 24 v1 preprint, recovered within the overlap; author-reported AGIBot G2 experiment.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-27T04:01:24Z",
+      "id": "r3m-wam-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-27T04:01:24Z",
+      "organization": "Peking University · QYRO · Beihang University · UCAS · BIT · Renmin University of China",
+      "source_date": "2026-12-24",
+      "summary": "R3M-WAM trains a fixed-size recurrent memory using future-feature and latent-action prediction, and reports 55 of 56 correct tissue-counting trials versus 33 of 56 without memory. This motivates separate memory-loss ablations for visually ambiguous repeated subtasks; the physical comparison uses different sequence sampling, so equal optimizer updates do not guarantee matched compute or data exposure.",
+      "title": "R3M-WAM: supervise recurrent memory beyond action denoising",
+      "topics": [
+        "latent actions",
+        "Memory",
+        "post-training",
+        "stage annotations",
+        "WAM inference"
+      ],
+      "updated_at": "2026-12-27T04:01:24Z",
+      "url": "https://arxiv.org/abs/2612.40741v1"
+    },
+    {
+      "arxiv_id": "2612.41128",
+      "date_note": "December 24 v1 preprint, recovered within the overlap; physical evaluation uses 20 trials per task.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-27T04:01:24Z",
+      "id": "mf-opd-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-27T04:01:24Z",
+      "organization": "CASIA · GigaAI · HKUST (Guangzhou) · UCAS · Tsinghua University",
+      "source_date": "2026-12-24",
+      "summary": "MF-OPD distills specialist flow policies on a buffer of observations visited by the student, with uncertain teacher outputs downweighted; a single policy reaches 80.0% across three physical tasks versus 51.7% with expert-observation distillation. This favors consolidating separately improved skills using their actual failure states, although hardware evidence is single-arm and bimanual results are simulated.",
+      "title": "MF-OPD: merge task specialists using student-visited observations",
+      "topics": [
+        "bimanual manipulation",
+        "data mixtures",
+        "flow matching",
+        "post-training",
+        "recovery"
+      ],
+      "updated_at": "2026-12-27T04:01:24Z",
+      "url": "https://arxiv.org/abs/2612.41128v1"
+    },
+    {
+      "arxiv_id": "2612.40583",
+      "date_note": "December 24 v1 preprint, recovered within the overlap; preliminary simulation evidence, not physical deployment.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-27T04:01:24Z",
+      "id": "leanretarget-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-27T04:01:24Z",
+      "organization": "UC Berkeley · Tsinghua University · Stanford University",
+      "source_date": "2026-12-24",
+      "summary": "LeanRetarget first solves collision-aware kinematics and then optimizes actuator commands before learning contact corrections; on 50 simulated hand-object sequences, replacing the actuator-aware reference with desired positions drops success from 100% to 81.8%. Test command replay before adding contact curricula, but the Sharpa Wave hand results do not establish transfer to low-DOF grippers or moving bases.",
+      "title": "LeanRetarget: compensate actuator dynamics before residual RL",
+      "topics": [
+        "contact",
+        "residual RL",
+        "retargeting",
+        "sim2real",
+        "trajectory replay"
+      ],
+      "updated_at": "2026-12-27T04:01:24Z",
+      "url": "https://arxiv.org/abs/2612.40583v1"
+    },
+    {
+      "arxiv_id": "2612.40440",
+      "date_note": "December 24 v1 preprint, recovered within the overlap; author-reported single-arm UR3e experiments.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-27T04:01:24Z",
+      "id": "forte-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-27T04:01:24Z",
+      "organization": "OMRON SINIC X · University of Osaka · AIST",
+      "source_date": "2026-12-24",
+      "summary": "FORTE separates force magnitude from predicted motion and uses measured-force feedback at execution; on a heavy box, its 25-newton target yields 15/15 pivots, while the same target wrench without the execution layer yields 0/15. This suggests decoupling force setpoints from learned trajectories, but transfer requires calibrated force feedback and compliant control, plus bimanual internal-force validation.",
+      "title": "FORTE: expose contact force as a separate execution target",
+      "topics": [
+        "action representation",
+        "bimanual manipulation",
+        "contact",
+        "deployment",
+        "force control"
+      ],
+      "updated_at": "2026-12-27T04:01:24Z",
+      "url": "https://arxiv.org/abs/2612.40440v1"
+    },
+    {
+      "arxiv_id": "2612.41209",
+      "date_note": "December 24 v1 preprint, recovered within the overlap; reported validation covers four tasks and two policies.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-27T04:01:24Z",
+      "id": "awkn-mark-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-27T04:01:24Z",
+      "organization": "EngineAI · Nankai University · Harvard University · CASIA · PKU · Tsinghua · Fudan · HKU",
+      "source_date": "2026-12-24",
+      "summary": "AWKN-Mark isolates image and command replay during calibration, then reports a 0.902 Pearson correlation over eight real/sim policy-task scores even though simulation underestimates seven scores. Use stage-level criteria and policy ranking alongside absolute success for twin validation, noting that the comparison spans only two legged policies and the benchmark provides stage instructions externally.",
+      "title": "AWKN-Mark: calibrate real-to-sim rankings with stage-level replay",
+      "topics": [
+        "policy evaluation",
+        "real2sim",
+        "stage annotations",
+        "trajectory replay",
+        "whole-body control"
+      ],
+      "updated_at": "2026-12-27T04:01:24Z",
+      "url": "https://arxiv.org/abs/2612.41209v1"
+    },
     {
       "arxiv_id": "2612.40520",
       "date_note": "Original arXiv v1, December 24; progress is fractional subgoal completion, not full-task success. Author-reported hardware results.",
