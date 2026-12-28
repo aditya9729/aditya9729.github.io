@@ -1,58 +1,62 @@
 {
-  "asOf": "2026-12-27T08:48:41-05:00",
-  "headline": "Bitcoin tests $50,000 again; holiday volume fades ahead of Fed minutes",
-  "summary": "Sunday: U.S. equities closed until Monday Dec 28, 9:30 a.m. ET. Last regular session Dec 24 ended at 1 p.m. ET; S&P 500 7,430.92 (+0.71%), 10-year Treasury par yield 5.04%. Coinbase BTC/USD $49,850.22 at 8:24:17 a.m. ET and ETH/USD $1,576.99 at 8:42:23 a.m. ET Dec 27 (not synchronized). Saturday spot volume dropped 44% for BTC and 49% for ETH versus Friday on Coinbase. Neither completed its breakout. No new speculative buy at current references. Fed minutes Dec 30 at 2 p.m. ET.",
+  "asOf": "2026-12-28T08:35:59-05:00",
+  "headline": "Risk-off reopening: cruise stocks and chips fall; crypto breaks weekend support",
+  "summary": "Monday premarket, 8:35 a.m. ET cutoff. Last completed U.S. equity session Dec 24 at 1 p.m.; S&P 500 7,430.93. Reuters at 8:05 a.m. ET reports S&P futures down 0.60%, Nasdaq 100 futures down 0.99%, following renewed chip-export concerns and U.S. strikes on Cuba. Coinbase BTC/USD $48,309.77 at 8:13 a.m., ETH/USD $1,538.71 at 8:30 a.m. ET Dec 28; not synchronized. No new speculative trade recommended. Fed minutes Dec 30 at 2 p.m. ET; today's 8:30 Census release result not verified.",
   "ideas": [
     {
       "symbol": "SGOV",
       "action": "Conditional buy / hold",
-      "why": "Dec 24 close $100.37, NAV $100.36; Dec 23 30-day SEC yield 4.03%. Short Treasury maturities reduce interest-rate sensitivity.",
-      "trigger": "At reopening compare NAV, spread and competing cash yields; avoid premiums above 0.05%.",
-      "exit": "Reassess when funds are needed or alternatives offer better net yields.",
-      "risk": "Variable income, settlement and market-price risk; not FDIC insured.",
+      "why": "Dec 24 close $100.37 and NAV $100.36; Dec 23 SEC yield 4.03%. Short Treasury maturities limit duration exposure.",
+      "trigger": "During normal session check current NAV, spread and alternatives; avoid paying over 0.05% above estimated NAV.",
+      "exit": "Reassess when cash is needed or a better net yield is available.",
+      "risk": "Variable income, settlement and price risk; not FDIC insured.",
       "sources": [
         {
           "label": "iShares fund",
-          "url": "https://www.ishares.com/us/products/314116/ishares"
+          "url": "https://www.ishares.com/us/products/314116/ishares-0-3-month-Treasury-bond-etf"
         },
         {
           "label": "U.S. Treasury daily rates",
-          "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_t"
+          "url": "https://home.treasury.gov/"
         }
       ]
     },
     {
       "symbol": "CCL",
-      "action": "Wait / conditional buy",
-      "why": "Dec 24 close $30.51; Dec 18 earnings show stronger bookings and lower debt, but 2027 capital expenditure is expected to rise.",
-      "trigger": "Orderly return to $30–30.30 following Dec 23 closing confirmation, before Dec 31; do not chase.",
-      "exit": "Abandon on completed daily close below $28.61 or material guidance deterioration; prior resistance targets $31.77 and $34.03.",
-      "risk": "Fuel costs, debt, consumer spending and gaps.",
+      "action": "Wait — suspend new entry",
+      "why": "Dec 24 close $30.51; Dec 28 8:26 a.m. premarket $29.22. The gap below the earlier $30–30.30 zone amid travel-sector weakness warrants renewed confirmation despite improved earnings and lower debt.",
+      "trigger": "Require a fresh regular-session close above $29.96 and subsequent orderly entry $30–30.30 before Dec 31. Do not buy a falling price just because it passes through the zone.",
+      "exit": "Abandon if completed close below $28.61, material guidance deterioration, or deadline without eligible entry. Historical targets $31.77 and $34.03.",
+      "risk": "Geopolitical escalation, fuel prices, debt, consumer demand and gaps.",
       "sources": [
         {
-          "label": "SEC earnings exhibit",
+          "label": "Carnival SEC earnings exhibit",
           "url": "https://www.sec.gov/Archives/edgar/data/815097/000081509726000121/a20264qearningsrelease8-k.htm"
         },
         {
-          "label": "CCL historical prices",
+          "label": "CCL historical and premarket prices",
           "url": "https://stockanalysis.com/stocks/ccl/history/"
+        },
+        {
+          "label": "Reuters morning market report",
+          "url": "https://www.reuters.com/business/us-stock-futures-fall-cuba-strikes-looming-chip-curbs-sap-risk-appetite-2026-12-28/"
         }
       ]
     },
     {
       "symbol": "XLV",
-      "action": "New watch only",
-      "why": "Dec 24 close $181.48; health-care exposure diversifies sector research, but the fund is not cheap and has rallied.",
-      "trigger": "Review an orderly pullback to $178.50–179.50 with a completed close above $178.33; require adequate reward-to-risk and fresh entry after confirmation.",
-      "exit": "Abandon if daily close below $176.22 or no viable entry by Jan 8; $185 is a provisional resistance reference, not a forecast.",
-      "risk": "Health policy, drug pricing, concentration and equity-market risk.",
+      "action": "Watch only",
+      "why": "Dec 24 close $181.48; Dec 28 8:25 a.m. premarket $181.65. Fund forecast P/E 21.58 as of Dec 24. Diversification research, not a bargain claim.",
+      "trigger": "Orderly pullback to $178.50–179.50, completed close above $178.33, then eligible entry with adequate payoff; review Jan 8.",
+      "exit": "Cancel on completed close below $176.22 or failed retest; provisional target $185.",
+      "risk": "Drug pricing, reimbursement, concentrated sector risk.",
       "sources": [
         {
-          "label": "State Street XLV",
+          "label": "State Street XLV fund",
           "url": "https://www.ssga.com/us/en/intermediary/etfs/state-street-health-care-select-sector-spdr-etf-xlv"
         },
         {
-          "label": "XLV daily history",
+          "label": "XLV history",
           "url": "https://stockanalysis.com/etf/xlv/history/"
         }
       ]
@@ -60,35 +64,35 @@
     {
       "symbol": "MU",
       "action": "Avoid new dip buying",
-      "why": "Dec 24 close $760.19, five consecutive lower closes since Dec 17 earnings. Strong reported earnings need cycle-normalized assessment.",
-      "trigger": "Require a fresh base, revised earnings sensitivity and export-policy clarity.",
-      "exit": "Prior watch expired untriggered; do not reactivate. Abandon new research if demand weakens materially.",
-      "risk": "Memory cyclicality, new capacity and export licensing.",
+      "why": "Dec 24 close $760.19; Dec 28 8:22 a.m. premarket $737.51. Export concerns and cyclical earnings risk remain despite record results.",
+      "trigger": "Require a fresh base and revised normalized earnings and export exposure assessment.",
+      "exit": "Earlier watch expired; no reactivation. Abandon new research on demand deterioration.",
+      "risk": "Memory cycle, regulation, price gaps.",
       "sources": [
         {
           "label": "Micron earnings",
           "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/"
         },
         {
-          "label": "MU prices",
-          "url": "https://stockanalysis.com/stocks/mu/history/?p=yearly"
+          "label": "MU history",
+          "url": "https://stockanalysis.com/stocks/mu/history/"
         },
         {
           "label": "Enrolled export-control bill",
-          "url": "https://www.govinfo.gov/app/details/BILLS-119s6088enr"
+          "url": "https://www.govinfo.gov/app/details/BILLS-119s6088enr/related"
         }
       ]
     },
     {
       "symbol": "BTC",
       "action": "Wait",
-      "why": "Dec 26 UTC close $49,303.86; Dec 27 8:24:17 a.m. ET Coinbase spot $49,850.22. Saturday volume 5,460 BTC, lower than Friday.",
-      "trigger": "Completed UTC close above $51,134.41 and successful retest; require better payoff than current example. Review Jan 5.",
-      "exit": "Abandon on failed retest or deadline without viable entry.",
-      "risk": "Holiday liquidity, leverage, high volatility; no guaranteed loss cap.",
+      "why": "Dec 27 UTC close $49,249.08; Dec 28 8:13 a.m. Coinbase spot $48,309.77. Weekend support broke intraday and closing breakout remains unmet.",
+      "trigger": "Completed UTC close above $51,134.41 and successful retest with attractive payoff; review Jan 5.",
+      "exit": "Abandon failed retest or no viable setup at review. No approved target or order.",
+      "risk": "High volatility, liquidity, correlated risk and leverage elsewhere in market.",
       "sources": [
         {
-          "label": "Coinbase BTC/USD candles via ChartExchange",
+          "label": "Coinbase BTC/USD history via ChartExchange",
           "url": "https://chartexchange.com/symbol/crypto-btcusd/historical/?exchange=coinbase"
         },
         {
@@ -104,21 +108,21 @@
     {
       "symbol": "ETH",
       "action": "Wait",
-      "why": "Dec 26 UTC close $1,578.12; Dec 27 8:42:23 a.m. ET Coinbase spot $1,576.99. Breakout not confirmed.",
-      "trigger": "Completed UTC close above $1,602.44 plus support retest and adequate payoff; review Jan 5.",
-      "exit": "Abandon on failed retest or completed UTC close below $1,519.53.",
-      "risk": "BTC correlation, staking liquidity and volatility.",
+      "why": "Dec 27 UTC close $1,577.69; Dec 28 8:30 a.m. Coinbase spot $1,538.71. Today's partial low $1,520.53 is near the cancellation level.",
+      "trigger": "Completed UTC close above $1,602.44, stable retest and better payoff; review Jan 5.",
+      "exit": "Abandon on completed UTC close below $1,519.53 or failed retest.",
+      "risk": "Correlated BTC risk, staking liquidity, volatility.",
       "sources": [
         {
-          "label": "Coinbase ETH/USD candles via ChartExchange",
+          "label": "Coinbase ETH/USD history via ChartExchange",
           "url": "https://chartexchange.com/symbol/crypto-ethusd/historical/?exchange=coinbase"
         },
         {
-          "label": "Ethereum withdrawals",
+          "label": "Ethereum withdrawal documentation",
           "url": "https://ethereum.org/staking/withdrawals/"
         },
         {
-          "label": "Farside flows",
+          "label": "Farside ETH flows",
           "url": "https://farside.co.uk/eth/"
         }
       ]
@@ -126,24 +130,28 @@
   ],
   "sources": [
     {
-      "label": "NYSE calendar",
-      "url": "https://www.nyse.com/trade/hours-calendars?os=a"
+      "label": "Reuters morning market report",
+      "url": "https://www.reuters.com/business/us-stock-futures-fall-cuba-strikes-looming-chip-curbs-sap-risk-appetite-2026-12-28/"
     },
     {
-      "label": "Federal Reserve December calendar",
-      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+      "label": "Enrolled export-control bill",
+      "url": "https://www.govinfo.gov/app/details/BILLS-119s6088enr/related"
     },
     {
       "label": "U.S. Treasury daily rates",
-      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_t"
+      "url": "https://home.treasury.gov/"
     },
     {
-      "label": "BEA November PCE",
-      "url": "https://bea.gov/news/2026/personal-income-and-outlays-november-2026"
+      "label": "Federal Reserve calendar",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
     },
     {
-      "label": "Reuters Christmas Eve recap",
-      "url": "https://www.reuters.com/world/china/us-stock-futures-edge-higher-us-china-trade-truce-lifts-sentiment-2026-12-24/"
+      "label": "Census release calendar",
+      "url": "https://www.census.gov/economic-indicators/calendar-listview-2026.html"
+    },
+    {
+      "label": "NYSE calendar",
+      "url": "https://www.nyse.com/trade/hours-calendars"
     },
     {
       "label": "CoinGlass open interest",
@@ -152,19 +160,19 @@
   ],
   "community": [
     {
-      "label": "r/CryptoCurrency Dec 27",
-      "note": "Conflicting price predictions; not evidence of a trading edge.",
-      "url": "https://www.reddit.com/r/CryptoCurrency/comments/1yujz39/daily_crypto_discussion/"
+      "label": "r/BitcoinMarkets Dec 28",
+      "note": "Debate over whether geopolitical headlines have lasting price effects; unvalidated opinion.",
+      "url": "https://www.reddit.com/r/BitcoinMarkets/comments/1yvcw3g/daily_discussion_monday_december_28_2026/"
     },
     {
-      "label": "r/BitcoinMarkets Dec 26",
-      "note": "ETF short-squeeze speculation; reported short interest not independently verified.",
-      "url": "https://www.reddit.com/r/BitcoinMarkets/comments/1ytsg0y/daily_discussion_saturday_december_26_2026/"
+      "label": "r/stocks Dec 28",
+      "note": "Early reaction to weaker futures; no validated directional thesis.",
+      "url": "https://www.reddit.com/r/stocks/comments/1yvjrxd/rstocks_daily_discussion_monday_dec_28_2026/"
     },
     {
-      "label": "Stocktwits Dec 26",
-      "note": "Reported strategist warning about elevated yields and crypto weakness. Cross-asset predictive claim not established; original X post inaccessible.",
-      "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoins-slide-stocks-lower-treasury-yields-highest-mcglone-warns/cNdAGSlRaBK"
+      "label": "Stocktwits Dec 28",
+      "note": "Reports crypto-equity selling began before geopolitical news; timing alone does not establish causation.",
+      "url": "https://stocktwits.com/news-articles/markets/equity/bitcoin-stocks-erase-christmas-gains-50k-us-strikes-cuba/cNdM0NORa9m"
     }
   ]
 }
