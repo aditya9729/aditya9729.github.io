@@ -1,6 +1,88 @@
 {
-  "checked_at": "2026-12-28T04:07:10Z",
+  "checked_at": "2026-12-28T12:10:17Z",
   "entries": [
+    {
+      "arxiv_id": "2612.40651",
+      "date_note": "Useful earlier reference: December 24 v1, listed December 25; not a new submission in this check. Author-reported experiments.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-28T12:10:17Z",
+      "id": "intelx-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-28T12:10:17Z",
+      "organization": "University of Texas at Dallas · Cornell University · University of Florida",
+      "source_date": "2026-12-24",
+      "summary": "IntelX learns a dense coverage-gain field from occupancy images and uses its angular peaks to identify junctions, visiting weak dead-end branches before onward corridors. On the medium simulated office map it reaches 99% coverage in 546 meters versus 688 for MapEx; compare this frontier-ranking strategy with a live occupancy planner because the experiments use privileged full-map A* routing.",
+      "title": "IntelX: predict coverage gain instead of hallucinating unseen maps",
+      "topics": [
+        "Exploration and navigation",
+        "Navigation",
+        "Simulation evaluation"
+      ],
+      "updated_at": "2026-12-28T12:10:17Z",
+      "url": "https://arxiv.org/abs/2612.40651v1"
+    },
+    {
+      "arxiv_id": "2612.40013",
+      "date_note": "Useful earlier reference: December 23 v1, listed December 25; not a new submission in this check. Author-reported experiments.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-28T12:10:17Z",
+      "id": "virtual-hand-2026-12-23",
+      "kind": "research",
+      "last_seen_at": "2026-12-28T12:10:17Z",
+      "organization": "Xi’an Jiaotong-Liverpool University · University of New South Wales",
+      "source_date": "2026-12-23",
+      "summary": "Virtual Hand renders a nominal gripper pose in a reconstructed twin while mapping the policy actions to the actual grasp, addressing policies that follow gripper geometry rather than part geometry. The authors report 90.8% success over 120 physical insertion episodes with pi0.5; test this for rigid parts with parallel grippers, noting the fixed-grasp estimator and unvalidated mobile-base transfer.",
+      "title": "Virtual Hand: canonicalize the grasp in the twin, then remap actions",
+      "topics": [
+        "6D pose tracking",
+        "Calibration",
+        "Real2sim",
+        "Sim2real"
+      ],
+      "updated_at": "2026-12-28T12:10:17Z",
+      "url": "https://arxiv.org/abs/2612.40013v1"
+    },
+    {
+      "arxiv_id": "2612.39999",
+      "date_note": "Useful earlier reference: December 23 v1, listed December 25; not a new submission in this check. Author-reported experiments.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-28T12:10:17Z",
+      "id": "budgetmix-2026-12-23",
+      "kind": "research",
+      "last_seen_at": "2026-12-28T12:10:17Z",
+      "organization": "Arizona State University",
+      "source_date": "2026-12-23",
+      "summary": "BudgetMix fits a probabilistic response model to past training and evaluation rounds, then selects the next demonstration mixture according to target shortfalls and collection costs. On a Unitree G1, adaptive collection order improved banana pick-and-place from 2/6 to 5/6 trials at the same total data count, but neither schedule met both task targets; test the allocation rule on mobile bimanual tasks.",
+      "title": "BudgetMix: allocate demonstration budgets by measured task learning curves",
+      "topics": [
+        "Data mixtures",
+        "Evaluation",
+        "Post-training"
+      ],
+      "updated_at": "2026-12-28T12:10:17Z",
+      "url": "https://arxiv.org/abs/2612.39999v1"
+    },
+    {
+      "arxiv_id": "2612.40092",
+      "date_note": "Useful earlier reference: December 23 v1, listed December 25; not a new submission in this check. Author-reported experiments.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-28T12:10:17Z",
+      "id": "blink-2026-12-23",
+      "kind": "research",
+      "last_seen_at": "2026-12-28T12:10:17Z",
+      "organization": "University of Michigan · Nanyang Technological University",
+      "source_date": "2026-12-23",
+      "summary": "Blink uses CPU video motion vectors and pixel tracks to select and interpolate sparse GPU SLAM anchors, reporting 7.9–11.8x fewer GPU hours at matched pose-label accuracy across five ego datasets. This suggests a cheaper head-camera labeling pipeline for human demonstrations, but downstream folding results measure held-out human prediction errors rather than robot success, and sustained camera motion remains a transfer gap.",
+      "title": "Blink: spend SLAM compute on motion-adaptive anchor frames",
+      "topics": [
+        "Annotations",
+        "Human demonstrations",
+        "Pretraining",
+        "SLAM"
+      ],
+      "updated_at": "2026-12-28T12:10:17Z",
+      "url": "https://arxiv.org/abs/2612.40092v1"
+    },
     {
       "arxiv_id": "2612.40532",
       "date_note": "December 24 v1; author-run physical benchmark, not independent deployment evidence.",
