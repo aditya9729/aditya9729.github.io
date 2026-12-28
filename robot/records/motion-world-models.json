@@ -1,0 +1,31 @@
+{
+  "slug": "motion-world-models",
+  "title": "Motion World Models for Robot Control",
+  "short": "MWMs",
+  "affiliation": "Stony Brook University",
+  "arxiv": "2612.41448",
+  "topics": [
+    "World models",
+    "Tracking",
+    "Pretraining",
+    "Inference latency"
+  ],
+  "embodiments": [
+    "Fixed-base arms",
+    "Bimanual manipulation"
+  ],
+  "summary": "Use tiled RGB, motion and depth prediction to train a single-pass action policy.",
+  "authors": [
+    "Xiang Li",
+    "Yichi Zhang",
+    "Kanchana Ranasinghe",
+    "Ryan Burgert",
+    "Michael S. Ryoo"
+  ],
+  "venue": "arXiv preprint / v1",
+  "published": "2026-12-24",
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.41448v1",
+  "concepts": []
+}

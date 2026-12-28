@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-28",
+  "reason": "MF-OPD offers a practical way to consolidate strong task specialists while teaching recovery on student-visited states.",
+  "items": [
+    {
+      "slug": "mf-opd",
+      "problem": "Merge strong specialist policies without losing recovery behavior on states visited by the student.",
+      "result": "80.0% physical mean success versus 46.7% joint SFT and 51.7% off-policy distillation; RoboTwin Hard 80.3% versus 71.8% off-policy.",
+      "limitation": "Physical evidence is single-arm; requires trained specialists and repeated student collection. Total physical interaction budget and public implementation unverified.",
+      "open": "Student-state buffers, stochastic flow distillation, and teacher confidence.",
+      "paper": {
+        "title": "MF-OPD: On-Policy Distillation for Multi-Task Flow VLAs",
+        "short": "MF-OPD",
+        "affiliation": "CASIA, GigaAI, HKUST (Guangzhou), UCAS, Tsinghua University",
+        "version": "v1",
+        "published": "2026-12-24",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.41128v1",
+        "topics": [
+          "Policy learning",
+          "Post-training",
+          "Policy recovery"
+        ]
+      }
+    },
+    {
+      "slug": "motion-world-models",
+      "problem": "Teach predictive features about motion and geometry without decoding a future video during control.",
+      "result": "Galaxea A1X pot placement: 3/10 versus 0/10 RGB-only and 1/10 pi0.5. CALVIN MWMs-Plus averages 4.74 of 5 tasks.",
+      "limitation": "Small stationary physical study; relative depth and normalized flow do not establish metric geometry. 97 ms per plan is model-only RTX 5090 timing.",
+      "open": "Tiled multimodal prediction and discrete action decoding; public CALVIN implementation and weights.",
+      "paper": {
+        "title": "Motion World Models for Robot Control",
+        "short": "MWMs",
+        "affiliation": "Stony Brook University",
+        "version": "v1",
+        "published": "2026-12-24",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.41448v1",
+        "topics": [
+          "World models",
+          "Tracking",
+          "Pretraining",
+          "Inference latency"
+        ]
+      }
+    },
+    {
+      "slug": "hyvigs-slam",
+      "problem": "Keep localization responsive while constructing dense appearance maps.",
+      "result": "10.32 system FPS and 8.91 GiB peak VRAM versus 3.42 FPS and 31.64 GiB for VIGS-SLAM on ORI R03–R05.",
+      "limitation": "Dataset replay; map batches can lag by seconds. Dynamic objects, fisheye/LiDAR fusion and collision geometry need separate validation; code forthcoming.",
+      "open": "Metric scale alignment, batch-based density control and loop-closure map correction.",
+      "paper": {
+        "title": "HyViGS-SLAM: Hybrid Gaussian Splatting SLAM with Classical Visual-Inertial Estimation and Geometric Foundation Model",
+        "short": "HyViGS-SLAM",
+        "affiliation": "Beihang University",
+        "version": "v1",
+        "published": "2026-12-24",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.41122v1",
+        "topics": [
+          "3D reconstruction",
+          "Navigation",
+          "Scene memory"
+        ]
+      }
+    }
+  ],
+  "method": "Distill separate bimanual skill specialists into one flow policy using matched demonstration-only and student-visited observation buffers. Compare task success, failed-grasp recovery and physical collection time; include teacher confidence as an ablation.",
+  "note": "All three are December 24 v1 preprints, announced December 25; conference acceptance is not independently established. Results are author-reported."
+}

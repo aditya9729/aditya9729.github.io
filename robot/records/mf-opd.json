@@ -1,0 +1,35 @@
+{
+  "slug": "mf-opd",
+  "title": "MF-OPD: On-Policy Distillation for Multi-Task Flow VLAs",
+  "short": "MF-OPD",
+  "affiliation": "CASIA, GigaAI, HKUST (Guangzhou), UCAS, Tsinghua University",
+  "arxiv": "2612.41128",
+  "topics": [
+    "Policy learning",
+    "Post-training",
+    "Policy recovery"
+  ],
+  "embodiments": [
+    "Fixed-base arm",
+    "Bimanual simulation"
+  ],
+  "summary": "Consolidate task-specific flow policies using student-visited observations and confidence-weighted teacher targets.",
+  "authors": [
+    "Yifan Chang",
+    "Jiangnan Shao",
+    "Xiaofeng Wang",
+    "Guosheng Zhao",
+    "Xinyu Zhou",
+    "Hengtao Li",
+    "Boyuan Wang",
+    "Guan Huang",
+    "Zheng Zhu",
+    "Xingang Wang"
+  ],
+  "venue": "arXiv preprint / v1",
+  "published": "2026-12-24",
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.41128v1",
+  "concepts": []
+}

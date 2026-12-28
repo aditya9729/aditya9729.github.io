@@ -1,0 +1,27 @@
+{
+  "slug": "hyvigs-slam",
+  "title": "HyViGS-SLAM: Hybrid Gaussian Splatting SLAM with Classical Visual-Inertial Estimation and Geometric Foundation Model",
+  "short": "HyViGS-SLAM",
+  "affiliation": "Beihang University",
+  "arxiv": "2612.41122",
+  "topics": [
+    "3D reconstruction",
+    "Navigation",
+    "Scene memory"
+  ],
+  "embodiments": [
+    "Camera system",
+    "Mobile robot"
+  ],
+  "summary": "Decouple metric visual-inertial tracking from batched Gaussian mapping.",
+  "authors": [
+    "Junxiang Pang",
+    "Lipu Zhou"
+  ],
+  "venue": "arXiv preprint / v1",
+  "published": "2026-12-24",
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.41122v1",
+  "concepts": []
+}
