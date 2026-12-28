@@ -1,6 +1,92 @@
 {
-  "checked_at": "2026-12-28T12:10:17Z",
+  "checked_at": "2026-12-28T20:01:27Z",
   "entries": [
+    {
+      "date_note": "December 28 release; public safetensors and normalization files listed under Apache-2.0. Full checkpoint download and execution not tested; metrics are company-reported.",
+      "evidence": "weights",
+      "first_seen_at": "2026-12-28T20:01:27Z",
+      "id": "dm1-flash-2026-12-28",
+      "kind": "release",
+      "last_seen_at": "2026-12-28T20:01:27Z",
+      "organization": "Dexmal",
+      "related_source": "https://github.com/dexmal/opendm",
+      "source_date": "2026-12-28",
+      "summary": "Dexmal released a 5B policy with both reasoning and direct-action modes, reporting 336 successes in 534 physical trials with reasoning versus 54.87% success without it. The published checkpoint enables controlled mode comparisons, but the unseen SO-101/NexArm setup reached only 23.08% and the documented vLLM path outputs dual-arm TCP targets without collision checking or base control.",
+      "title": "DM1-Flash: compare explicit reasoning with direct action on the same policy",
+      "topics": [
+        "Embodiment transfer",
+        "Evaluation",
+        "Recovery",
+        "VLA inference"
+      ],
+      "updated_at": "2026-12-28T20:01:27Z",
+      "url": "https://huggingface.co/Dexmal/DM1-Flash"
+    },
+    {
+      "arxiv_id": "2612.39884",
+      "date_note": "Useful earlier reference: December 23 v1, listed December 25; venue acceptance not independently established.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-28T20:01:27Z",
+      "id": "swiftrtc-2026-12-23",
+      "kind": "research",
+      "last_seen_at": "2026-12-28T20:01:27Z",
+      "organization": "Peking University",
+      "source_date": "2026-12-23",
+      "summary": "SwiftRTC identifies video features independent of action guidance, restricts the backward pass to action queries and overlaps it with the next video step while preserving the original guidance update. On stationary dual-arm PiPER conveyor trials, success was 13/15 versus 8/15 for naive asynchronous switching and 2/15 for ordinary RTC; moving-base and embedded-GPU deadlines remain untested.",
+      "title": "SwiftRTC: remove unnecessary backward work from real-time chunking",
+      "topics": [
+        "Action chunks",
+        "Bimanual manipulation",
+        "Inference latency",
+        "WAM inference"
+      ],
+      "updated_at": "2026-12-28T20:01:27Z",
+      "url": "https://arxiv.org/abs/2612.39884v1"
+    },
+    {
+      "arxiv_id": "2612.39800",
+      "date_note": "Useful earlier reference: December 23 v1, listed December 25; generated physical attributes are behavioral priors, not measurements; venue status not independently verified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-28T20:01:27Z",
+      "id": "parts-to-sim-2026-12-23",
+      "kind": "research",
+      "last_seen_at": "2026-12-28T20:01:27Z",
+      "organization": "Fudan University · Shanghai AI Laboratory · Tongji University and collaborators",
+      "source_date": "2026-12-23",
+      "summary": "The authors generate detailed geometric components, rigid-link groupings and joint dynamics separately, reporting that asset-specific damping and stiffness rescue procedural collection on representative tasks that fail with default dynamics. Their simulation-only policy training transfers to physical articulated objects on a fixed Franka arm, motivating independent joint-response checks before using generated cousins as physical twins.",
+      "title": "From Parts to Sim: separate visible components from physical links",
+      "topics": [
+        "Articulated objects",
+        "Real2sim",
+        "Scene cousins",
+        "Sim2real",
+        "Trajectory replay"
+      ],
+      "updated_at": "2026-12-28T20:01:27Z",
+      "url": "https://arxiv.org/abs/2612.39800v1"
+    },
+    {
+      "arxiv_id": "2612.39984",
+      "date_note": "Useful earlier reference: December 23 v1, listed December 25; venue acceptance not independently established.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-28T20:01:27Z",
+      "id": "o2rflow-2026-12-23",
+      "kind": "research",
+      "last_seen_at": "2026-12-28T20:01:27Z",
+      "organization": "University of Maryland, College Park",
+      "source_date": "2026-12-23",
+      "summary": "O2RFlow transfers object motion from a human RGB-D demonstration and predicts 3D motion of the robot gripper surface, then recovers executable poses geometrically. On an unseen three-finger gripper the authors report 75% towel-fold success versus 40% for direct pose prediction across 20 trials each; synchronized bimanual contact and wrist-only metric reconstruction still need validation.",
+      "title": "O2RFlow: predict gripper surface motion rather than wrist pose",
+      "topics": [
+        "Action representation",
+        "Cloth",
+        "Embodiment transfer",
+        "Human demonstrations",
+        "Retargeting"
+      ],
+      "updated_at": "2026-12-28T20:01:27Z",
+      "url": "https://arxiv.org/abs/2612.39984v1"
+    },
     {
       "arxiv_id": "2612.40651",
       "date_note": "Useful earlier reference: December 24 v1, listed December 25; not a new submission in this check. Author-reported experiments.",
