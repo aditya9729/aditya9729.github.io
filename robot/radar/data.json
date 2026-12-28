@@ -1,6 +1,93 @@
 {
-  "checked_at": "2026-12-27T20:04:54Z",
+  "checked_at": "2026-12-28T04:07:10Z",
   "entries": [
+    {
+      "arxiv_id": "2612.40532",
+      "date_note": "December 24 v1; author-run physical benchmark, not independent deployment evidence.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-28T04:07:10Z",
+      "id": "wedex-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-28T04:07:10Z",
+      "organization": "WorldEngine AI",
+      "source_date": "2026-12-24",
+      "summary": "Across 33 real bimanual tasks, frontier-model controllers repeatedly stalled at tool use or insertion even after successful pickup; removing calibration in the depth-free harness reduced success by 13.1 percentage points. Step-level failure tags and matched calibration ablations could expose analogous bottlenecks with parallel grippers, although the reported tests use five-finger hands and a stationary robot.",
+      "title": "WEDex: score contact-stage failures and calibration, not only task success",
+      "topics": [
+        "Bimanual manipulation",
+        "Calibration",
+        "Failure analysis",
+        "Stage annotations"
+      ],
+      "updated_at": "2026-12-28T04:07:10Z",
+      "url": "https://arxiv.org/abs/2612.40532v1"
+    },
+    {
+      "arxiv_id": "2612.40286",
+      "date_note": "December 24 v1; earlier submission recovered from the December 25 announcement batch.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-28T04:07:10Z",
+      "id": "robot-reconfiguration-cost-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-28T04:07:10Z",
+      "organization": "Hanyang University and collaborators",
+      "source_date": "2026-12-24",
+      "summary": "Across two matched sequences of 27 pick-and-place jobs, imitation learning reduced active operator time by 63% but increased total changeover time by 38% because training blocked the cell. For mobile manipulation deployments, track demonstration, compute and acceptance-test time separately; the reported comparison uses one fixed arm, known fixtures and three consecutive successes as its readiness threshold.",
+      "title": "Repeated robot reconfiguration: measure operator time separately from downtime",
+      "topics": [
+        "Deployment",
+        "Evaluation",
+        "Imitation learning",
+        "Post-training"
+      ],
+      "updated_at": "2026-12-28T04:07:10Z",
+      "url": "https://arxiv.org/abs/2612.40286v1"
+    },
+    {
+      "arxiv_id": "2612.40964",
+      "date_note": "Preprint v1 submitted December 24; discovered after the previous check. The repository documents gated adapters with territorial restrictions; access and execution were not verified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-28T04:07:10Z",
+      "id": "mora-world-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-28T04:07:10Z",
+      "organization": "Morphi",
+      "related_source": "https://github.com/morphi-ai/MoRA-World",
+      "source_date": "2026-12-24",
+      "summary": "A hybrid simulator couples PhysX state updates to an action-conditioned video renderer for synchronized head and wrist observations; synthetic fine-tuning enabled 4/10 tipped-bin recovery-and-deposit trials versus 0/10 for the base policy. The mobile bimanual result supports testing physically checked recovery trajectories separately from appearance generation, but deformable contacts and policy ranking across checkpoints remain unvalidated.",
+      "title": "MoRA-World: validate motion in physics, then generate synchronized views",
+      "topics": [
+        "Mobile manipulation",
+        "Real2sim",
+        "Recovery",
+        "Sim2real",
+        "Trajectory replay"
+      ],
+      "updated_at": "2026-12-28T04:07:10Z",
+      "url": "https://arxiv.org/abs/2612.40964v1"
+    },
+    {
+      "arxiv_id": "2612.40531",
+      "date_note": "December 24 v1; authors report RA-L acceptance, not independently confirmed.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-28T04:07:10Z",
+      "id": "constrained-chunking-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-28T04:07:10Z",
+      "organization": "University of Chinese Academy of Sciences · Chinese Academy of Sciences",
+      "source_date": "2026-12-24",
+      "summary": "A reward critic selects action chunks and a separate contact-cost critic refines them before execution, then replay trains the policy on corrected behavior. On fixed-base Franka USB insertion, removing refinement raised peak force from 10.4 to 17.4 N while reducing success from 100% to 75%; transferring requires calibrated force estimates, bimanual constraints and independent hardware limits.",
+      "title": "Constrained Chunking: learn from force-aware corrections before executing chunks",
+      "topics": [
+        "Action chunks",
+        "Contact",
+        "Post-training",
+        "Recovery",
+        "Reinforcement learning"
+      ],
+      "updated_at": "2026-12-28T04:07:10Z",
+      "url": "https://arxiv.org/abs/2612.40531v1"
+    },
     {
       "arxiv_id": "2612.41035",
       "date_note": "December 24 v1 preprint; recovered in the 72-hour discovery overlap. Author-reported results.",
