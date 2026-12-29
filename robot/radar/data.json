@@ -1,6 +1,71 @@
 {
-  "checked_at": "2026-12-28T20:01:27Z",
+  "checked_at": "2026-12-29T04:13:12Z",
   "entries": [
+    {
+      "date_note": "December 25 framework release documented by the OpenETA repository; implementation files inspected, not executed. Hardware metrics are author-reported; weight files were not independently verified.",
+      "evidence": "code",
+      "first_seen_at": "2026-12-29T04:13:12Z",
+      "id": "openeta-rl-2026-12-25",
+      "kind": "release",
+      "last_seen_at": "2026-12-29T04:13:12Z",
+      "organization": "Shanghai Innovation Institute · OpenMOSS",
+      "related_source": "https://github.com/OpenMOSS/OpenETA",
+      "source_date": "2026-12-25",
+      "summary": "OpenETA-RL trains a tool-using agent with simulation rewards and no human demonstrations, reporting 79.3% success across 438 simulation tasks; its public repository includes RL loss and training-step implementations. The unseen dual-arm PiPER results vary sharply (70%, 20%, 20% across three tasks), motivating separate tests of planning, contact control and mobile-base transfer rather than assuming simulation success generalizes.",
+      "title": "OpenETA-RL: train the robot-use agent on verifiable outcomes",
+      "topics": [
+        "Bimanual manipulation",
+        "Evaluation",
+        "Recovery",
+        "Reinforcement learning",
+        "Sim2real"
+      ],
+      "updated_at": "2026-12-29T04:13:12Z",
+      "url": "https://github.com/OpenMOSS/OpenETA-RL"
+    },
+    {
+      "arxiv_id": "2612.40194",
+      "date_note": "Useful earlier reference: December 24 v1 preprint; no later revision shown. No physical deployment or released implementation verified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-29T04:13:12Z",
+      "id": "voxwam-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-29T04:13:12Z",
+      "organization": "University of Macau · Meituan · Northwestern University",
+      "source_date": "2026-12-24",
+      "summary": "VoxWAM learns calibrated RGB-to-occupancy perception and supervises both voxel changes and object displacement, reporting 92.3% randomized RoboTwin success and 184 ms median inference on RTX 5090 D without decoding future frames. For bimanual systems this offers a geometry-first alternative to video supervision, but the evaluations are simulated, require calibrated views and do not demonstrate unseen-kinematics or moving-base transfer.",
+      "title": "VoxWAM: predict vacated space and object displacement in metric occupancy",
+      "topics": [
+        "Action representation",
+        "Bimanual manipulation",
+        "Simulation evaluation",
+        "Splatting and 3D reconstruction",
+        "WAM inference"
+      ],
+      "updated_at": "2026-12-29T04:13:12Z",
+      "url": "https://arxiv.org/abs/2612.40194v1"
+    },
+    {
+      "arxiv_id": "2612.40204",
+      "date_note": "Useful earlier reference: December 24 v1 preprint; no later revision shown. Data download not independently verified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-29T04:13:12Z",
+      "id": "neuroam-2026-12-24",
+      "kind": "research",
+      "last_seen_at": "2026-12-29T04:13:12Z",
+      "organization": "Northeastern University · University of Michigan",
+      "source_date": "2026-12-24",
+      "summary": "NeuROAM tests five robots across 14 building floors and shows that collaborative SLAM can distort maps even with exact odometry: 932 of 1,692 intra-robot LiDAR loop closures in one configuration connect different floors. Persistent mobile-manipulation maps should gate loop closure with floor-transition state and independent evidence; the paper evaluates navigation sensors, not manipulation or wrist-camera localization.",
+      "title": "NeuROAM: reject false loop closures between look-alike floors",
+      "topics": [
+        "Evaluation",
+        "Exploration and navigation",
+        "SLAM",
+        "Tracking and scene memory"
+      ],
+      "updated_at": "2026-12-29T04:13:12Z",
+      "url": "https://arxiv.org/abs/2612.40204v1"
+    },
     {
       "date_note": "December 28 release; public safetensors and normalization files listed under Apache-2.0. Full checkpoint download and execution not tested; metrics are company-reported.",
       "evidence": "weights",
