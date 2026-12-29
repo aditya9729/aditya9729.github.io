@@ -1,6 +1,134 @@
 {
-  "checked_at": "2026-12-29T12:02:17Z",
+  "checked_at": "2026-12-29T20:05:28Z",
   "entries": [
+    {
+      "arxiv_id": "2612.44096",
+      "date_note": "December 28 v1 preprint; surfaced in the December 29 arXiv listing. Author-reported results; release access not asserted.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-29T20:05:28Z",
+      "id": "standready-2026-12-28",
+      "kind": "research",
+      "last_seen_at": "2026-12-29T20:05:28Z",
+      "organization": "Shenzhen University · Guangdong Laboratory of Artificial Intelligence and Digital Economy (SZ)",
+      "source_date": "2026-12-28",
+      "summary": "StandReady learns where to stop from reference manipulation trajectories, scoring base and arm feasibility rather than only proximity to a target. On six physical tasks with an XR-1 policy, it completed 32 of 54 trials versus 29 for the strongest autonomous baseline; extend the feasibility score to simultaneous dual-arm reachability and collisions.",
+      "title": "StandReady: choose the base stop pose by downstream arm feasibility",
+      "topics": [
+        "bimanual manipulation",
+        "navigation",
+        "sim2real",
+        "trajectory replay"
+      ],
+      "updated_at": "2026-12-29T20:05:28Z",
+      "url": "https://arxiv.org/abs/2612.44096v1"
+    },
+    {
+      "arxiv_id": "2612.44153",
+      "date_note": "December 28 v1; manuscript states ICLR 2027 acceptance, not independently confirmed. Author-reported results; code access not verified.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-29T20:05:28Z",
+      "id": "rrtc-2026-12-28",
+      "kind": "research",
+      "last_seen_at": "2026-12-29T20:05:28Z",
+      "organization": "Peking University · JD Logistics · Rutgers · HKUST (Guangzhou) · collaborators",
+      "source_date": "2026-12-28",
+      "summary": "Relative action chunks can agree numerically yet target different physical poses after controller tracking error, so RRTC transforms the overlapping prefix to the measured anchor and trains with synthetic tracking errors. Single-arm UMI-trained board wiping reached 86.7% success versus 66.7% for the best baseline; evaluate dual-arm synchronization and moving-base frame transforms separately.",
+      "title": "RRTC: re-anchor overlapping relative actions to the measured wrist pose",
+      "topics": [
+        "action chunks",
+        "contact",
+        "deployment",
+        "UMI",
+        "VLA inference"
+      ],
+      "updated_at": "2026-12-29T20:05:28Z",
+      "url": "https://arxiv.org/abs/2612.44153v1"
+    },
+    {
+      "arxiv_id": "2612.44596",
+      "date_note": "December 28 v1 preprint; surfaced in the December 29 arXiv listing. Author-reported results; release access not asserted.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-29T20:05:28Z",
+      "id": "roboncap-2026-12-28",
+      "kind": "research",
+      "last_seen_at": "2026-12-29T20:05:28Z",
+      "organization": "Bosch Corporate Research",
+      "source_date": "2026-12-28",
+      "summary": "In simulated hand-interference scenarios, all 594 eligible encounters across eight unshielded VLAs involved contact, whereas a distance brake eliminated attributable contacts in 270 encounters across two tested policies. Proximity alone missed hazards mediated by appliances, motivating separate stop, resume and task-effect tests with simulated human proxies before physical validation.",
+      "title": "RoboNCAP: test safe recovery and indirect hazards independently of task success",
+      "topics": [
+        "contact",
+        "deployment",
+        "policy evaluation",
+        "recovery"
+      ],
+      "updated_at": "2026-12-29T20:05:28Z",
+      "url": "https://arxiv.org/abs/2612.44596v1"
+    },
+    {
+      "arxiv_id": "2612.44304",
+      "date_note": "December 28 v1 preprint; surfaced in the December 29 arXiv listing. Author-reported results; release access not asserted.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-29T20:05:28Z",
+      "id": "paidex-2026-12-28",
+      "kind": "research",
+      "last_seen_at": "2026-12-29T20:05:28Z",
+      "organization": "Primotion Team",
+      "source_date": "2026-12-28",
+      "summary": "Dense hand-specific interaction captions can encode accidental shortcuts: shuffling description order at inference cut target-selection pass rate from 25.57% to 10.61% after fixed-order training, but only from 23.94% to 22.21% after randomized-order training. Apply the paired prompt test to bimanual annotations; dexterous-hand action transfer still needs gripper-specific validation.",
+      "title": "Paidex: randomize annotation order to prevent hand-selection shortcuts",
+      "topics": [
+        "bimanual manipulation",
+        "Goal, task and subtask annotations",
+        "human demonstrations",
+        "pretraining"
+      ],
+      "updated_at": "2026-12-29T20:05:28Z",
+      "url": "https://arxiv.org/abs/2612.44304v1"
+    },
+    {
+      "arxiv_id": "2612.44619",
+      "date_note": "December 28 v1 preprint; surfaced in the December 29 arXiv listing. Author-reported results; release access not asserted.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-29T20:05:28Z",
+      "id": "inverse-forcing-2026-12-28",
+      "kind": "research",
+      "last_seen_at": "2026-12-29T20:05:28Z",
+      "organization": "Fudan University · Meituan",
+      "source_date": "2026-12-28",
+      "summary": "Inverse Forcing adds a backward reconstruction objective to WAM post-training, using predicted futures and actions with stopped gradients, at roughly 3% additional training compute on average and no extra inference work. Physical bimanual out-of-distribution success remained only 8.3% versus zero for the unmodified OpenWAM, so compare robustness rather than assuming solved physical generalization.",
+      "title": "Inverse Forcing: supervise the present from predicted action-conditioned futures",
+      "topics": [
+        "bimanual manipulation",
+        "post-training",
+        "WAM inference",
+        "world models"
+      ],
+      "updated_at": "2026-12-29T20:05:28Z",
+      "url": "https://arxiv.org/abs/2612.44619v1"
+    },
+    {
+      "arxiv_id": "2612.45318",
+      "date_note": "December 28 v1 preprint; surfaced in the December 29 arXiv listing. Author-reported results; release access not asserted.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-29T20:05:28Z",
+      "id": "abot-sim-0-2026-12-28",
+      "kind": "research",
+      "last_seen_at": "2026-12-29T20:05:28Z",
+      "organization": "AMAP CV Lab",
+      "source_date": "2026-12-28",
+      "summary": "In matched shelf-stocking simulations, replacing detailed collision surfaces with convex approximations raised a real-data-trained policy from 51.67% to 76.67% success, closer to its 90% hardware result; the authors attribute this partly to missing material compliance. Test collision geometry against physical grasp outcomes rather than mesh fidelity alone; the Galaxea R1 Pro and Gento Skye experiments kept their bases stationary.",
+      "title": "ABot-Sim 0: simpler contact geometry can better predict real grasp reliability",
+      "topics": [
+        "contact",
+        "digital cousins",
+        "policy evaluation",
+        "real2sim",
+        "sim2real"
+      ],
+      "updated_at": "2026-12-29T20:05:28Z",
+      "url": "https://arxiv.org/abs/2612.45318v1"
+    },
     {
       "arxiv_id": "2612.44077",
       "date_note": "Original preprint submitted 2026-12-28; listed in the December 29 arXiv robotics announcement. No peer-reviewed venue established.",
