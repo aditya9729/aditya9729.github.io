@@ -1,6 +1,112 @@
 {
-  "checked_at": "2026-12-29T04:13:12Z",
+  "checked_at": "2026-12-29T12:02:17Z",
   "entries": [
+    {
+      "arxiv_id": "2612.44077",
+      "date_note": "Original preprint submitted 2026-12-28; listed in the December 29 arXiv robotics announcement. No peer-reviewed venue established.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-29T12:02:17Z",
+      "id": "simfoundry-2026-12-28",
+      "kind": "research",
+      "last_seen_at": "2026-12-29T12:02:17Z",
+      "organization": "University of Macau · Westlake University · Tianjin University of Science and Technology · National University of Singapore",
+      "source_date": "2026-12-28",
+      "summary": "SimFoundry reconstructs objects with explicit contact regions and interaction axes, then alternates static multimodal program review with simulator-based failure diagnosis. Across 52 bimanual tasks it raises author-reported success from 64% to 73% with 28.3% fewer simulator invocations; test the same review gate on new object cousins, while treating the small Galbot G1 downstream trial as preliminary.",
+      "title": "SimFoundry: review executable programs before spending simulator rollouts",
+      "topics": [
+        "Bimanual manipulation",
+        "Real2sim",
+        "Simulation generation",
+        "Trajectory replay"
+      ],
+      "updated_at": "2026-12-29T12:02:17Z",
+      "url": "https://arxiv.org/abs/2612.44077v1"
+    },
+    {
+      "arxiv_id": "2612.44065",
+      "date_note": "Original preprint submitted 2026-12-28; listed in the December 29 arXiv robotics announcement. No peer-reviewed venue established. Public demonstration took place in August 2025; this is author-reported evidence, not a new deployment.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-29T12:02:17Z",
+      "id": "progressive-motion-fluency-2026-12-28",
+      "kind": "research",
+      "last_seen_at": "2026-12-29T12:02:17Z",
+      "organization": "Hitachi · Waseda University",
+      "source_date": "2026-12-28",
+      "summary": "MPC executes time-compressed reference motions within hardware limits, then continual imitation training incorporates successful fast executions into the policy. A 2025 public garment-folding trial logged 4,530 attempts at 90% mean success; after manual selection of 88 good trials, success rose from 83% to 95.8%, motivating speed-versus-quality sweeps rather than blindly compressing action chunks.",
+      "title": "Progressive Motion Fluency: learn faster motions from successful MPC executions",
+      "topics": [
+        "Deformables",
+        "Deployment",
+        "Inference latency",
+        "MPC",
+        "Post-training"
+      ],
+      "updated_at": "2026-12-29T12:02:17Z",
+      "url": "https://arxiv.org/abs/2612.44065v1"
+    },
+    {
+      "arxiv_id": "2612.43849",
+      "date_note": "Original preprint submitted 2026-12-27; listed in the December 29 arXiv robotics announcement. No peer-reviewed venue established.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-29T12:02:17Z",
+      "id": "regain-2026-12-27",
+      "kind": "research",
+      "last_seen_at": "2026-12-29T12:02:17Z",
+      "organization": "Tsinghua University · Renmin University of China · Peking University · Shanghai Qizhi Institute",
+      "source_date": "2026-12-27",
+      "summary": "REGAIN pairs failed and corrective continuations from identical simulator states in 12,368 records, separating streaming alarms, local repair and downstream completion. In paired RoboTwin trials one recovery system rescued eight episodes but spoiled four otherwise successful ones; evaluate intervention net benefit and handoff latency on both arms, since the physical Franka tests do not establish moving-base recovery.",
+      "title": "REGAIN: score recovery by rescues minus harms",
+      "topics": [
+        "Bimanual manipulation",
+        "Failure detection",
+        "Policy evaluation",
+        "Recovery annotations"
+      ],
+      "updated_at": "2026-12-29T12:02:17Z",
+      "url": "https://arxiv.org/abs/2612.43849v1"
+    },
+    {
+      "arxiv_id": "2612.41737",
+      "date_note": "Original preprint submitted 2026-12-25; listed in the December 29 arXiv robotics announcement. No peer-reviewed venue established. Earlier submission discovered in the new listing.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-29T12:02:17Z",
+      "id": "wareverse-2026-12-25",
+      "kind": "research",
+      "last_seen_at": "2026-12-29T12:02:17Z",
+      "organization": "Georgia Institute of Technology · University of California, Riverside",
+      "source_date": "2026-12-25",
+      "summary": "WareVerse refines camera poses and extrinsics against LiDAR, reconstructs metric object meshes, then jointly estimates mass, friction, motor strength and command delay with a differentiable contact model. Three simulated interactions reduced unseen pushing and carrying prediction errors by 73% and 58%; test these identification steps separately on wheeled grippers because real interaction calibration remains unvalidated.",
+      "title": "WareVerse: calibrate physics after metric reconstruction",
+      "topics": [
+        "Metric reconstruction",
+        "Real2sim",
+        "Splatting",
+        "System identification"
+      ],
+      "updated_at": "2026-12-29T12:02:17Z",
+      "url": "https://arxiv.org/abs/2612.41737v1"
+    },
+    {
+      "arxiv_id": "2612.42007",
+      "date_note": "Original preprint submitted 2026-12-25; listed in the December 29 arXiv robotics announcement. No peer-reviewed venue established. Earlier submission discovered in the new listing.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-29T12:02:17Z",
+      "id": "clarim-2026-12-25",
+      "kind": "research",
+      "last_seen_at": "2026-12-29T12:02:17Z",
+      "organization": "Nanjing University · Chinese Academy of Sciences · NUAA · CUHK Shenzhen · Beijing Institute of Technology",
+      "source_date": "2026-12-25",
+      "summary": "CLARiM projects candidate and reference-object point clouds jointly into possible wrist views, then revises scene-graph hypotheses when a visual relation check fails. Physical pick-and-place success under ambiguous incomplete views improved from 28.95% to 63.16%; test joint framing before grasp selection on two arms, noting the authors use one arm, RGB-D, a parked base and remote inference.",
+      "title": "CLARiM: frame reference objects before selecting the grasp target",
+      "topics": [
+        "Active perception",
+        "Navigation",
+        "Object grounding",
+        "Scene graphs"
+      ],
+      "updated_at": "2026-12-29T12:02:17Z",
+      "url": "https://arxiv.org/abs/2612.42007v1"
+    },
     {
       "date_note": "December 25 framework release documented by the OpenETA repository; implementation files inspected, not executed. Hardware metrics are author-reported; weight files were not independently verified.",
       "evidence": "code",
