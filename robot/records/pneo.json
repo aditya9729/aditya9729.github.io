@@ -1,0 +1,29 @@
+{
+  "slug": "pneo",
+  "title": "PNEO: Pairwise Neural Energy Operators for Scalable Collision Dynamics of 3D Deformable Objects",
+  "short": "PNEO",
+  "affiliation": "University of Cambridge, University of Oxford",
+  "arxiv": "2612.40383",
+  "topics": [
+    "Deformable simulation",
+    "Contact",
+    "Simulation"
+  ],
+  "embodiments": [
+    "Cross-embodiment"
+  ],
+  "summary": "Compose learned pairwise energy and dissipation terms over changing contact graphs.",
+  "authors": [
+    "Yixiong Jing",
+    "Ziyang Sun",
+    "Qizhen Ying",
+    "Guangming Wang",
+    "Brian Sheil"
+  ],
+  "venue": "arXiv v1 / ICLR 2027 stated in manuscript; independent acceptance unverified",
+  "published": "2026-12-24",
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.40383v1",
+  "concepts": []
+}

@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-29",
+  "reason": "ABot-Sim 0 directly tests how simulation asset and collision choices affect policies on dual-arm wheeled robot hardware.",
+  "items": [
+    {
+      "slug": "abot-sim-0",
+      "problem": "Evaluate synthetic demonstrations and physically meaningful asset representations on two dual-arm wheeled platforms.",
+      "result": "Strict physical pen-holder success: 28.33% real-only, 55.00% synthetic-only, 73.33% mixed; 60 trials per configuration.",
+      "limitation": "Bases stationary; rigid tasks dominate; asset portal available but full bulk download and generator code not verified.",
+      "open": "Table 8 data mixtures and Table 12 collision geometry versus real-policy ranking.",
+      "paper": {
+        "title": "ABot-Sim 0: From Sim-Ready 3D Assets to Real-World Robotic Manipulation",
+        "short": "ABot-Sim 0",
+        "affiliation": "AMAP CV Lab",
+        "version": "v1",
+        "published": "2026-12-28",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.45318v1",
+        "topics": [
+          "Real2sim",
+          "Sim2real",
+          "Digital twins",
+          "Bimanual manipulation"
+        ]
+      }
+    },
+    {
+      "slug": "hybrid-contact-rl",
+      "problem": "Remove long free-space repositioning from sparse-reward RL exploration.",
+      "result": "Reached 90% training success in 6/6 runs versus 1/6 pure RL and 0/6 OmniReset; 9/10 physical cylinder pushes.",
+      "limitation": "Only three actuated planar KUKA joints with Vicon object pose; no moving-base or dual-arm validation.",
+      "open": "Figure 2, Table I and the independent evaluator versus PPO value ablation.",
+      "paper": {
+        "title": "Hybrid Reinforcement Learning and Planning for Whole-Body Contact-Rich Manipulation",
+        "short": "Hybrid Contact RL",
+        "affiliation": "University of Naples Federico II (PRISMA Lab), University of Edinburgh",
+        "version": "v1",
+        "published": "2026-12-28",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.45315v1",
+        "topics": [
+          "Whole-body control",
+          "Reinforcement learning",
+          "Contact"
+        ]
+      }
+    },
+    {
+      "slug": "s2ctrl",
+      "problem": "Keep slow VLM reasoning off the action critical path while avoiding stale or harmful corrections.",
+      "result": "LIBERO-Pro: 62.50% to 65.81% over 8000 paired episodes; 197 to 19 harmful interventions in a 2000-pair ablation.",
+      "limitation": "Simulation-only; calibrated fixed camera and support planes, single initial grounding query.",
+      "open": "Figure 2 counterfactual gate, Table 2 harm ablation and Table B.2 delay sensitivity.",
+      "paper": {
+        "title": "S²Ctrl: Speculative Steering for Non-Blocking VLA Control",
+        "short": "S²Ctrl",
+        "affiliation": "Wuhan University, HKUST, Xidian University",
+        "version": "v1",
+        "published": "2026-12-28",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.45130v1",
+        "topics": [
+          "Inference latency",
+          "Policy recovery",
+          "Action chunks",
+          "Hierarchical planning"
+        ]
+      }
+    },
+    {
+      "slug": "pneo",
+      "problem": "Learn collision dynamics in small scenes and reuse the same interaction model in larger deformable scenes.",
+      "result": "Five-object RE@24: 0.0970 versus 0.1686 for TIE (normalized object-length units); two-object training generalizes to 50 objects.",
+      "limitation": "Spring-mass normal-penalty contacts only; friction, sticking, sustained grasp and real-robot control unvalidated.",
+      "open": "Figure 2 energy composition and Tables 1–2 object-count generalization.",
+      "paper": {
+        "title": "PNEO: Pairwise Neural Energy Operators for Scalable Collision Dynamics of 3D Deformable Objects",
+        "short": "PNEO",
+        "affiliation": "University of Cambridge, University of Oxford",
+        "version": "v1",
+        "published": "2026-12-24",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.40383v1",
+        "topics": [
+          "Deformable simulation",
+          "Contact",
+          "Simulation"
+        ]
+      }
+    }
+  ],
+  "method": "Hold policy checkpoints and initial conditions fixed; compare original SDF, convex-hull and calibrated compliant collision representations against physical stage success, slip and policy-ranking correlation before scaling synthetic demonstrations.",
+  "note": "Author-reported evidence; three December 28 manuscripts and one December 24 manuscript. PNEO lists ICLR 2027 in the manuscript; acceptance not independently confirmed."
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "hybrid-contact-rl",
+  "title": "Hybrid Reinforcement Learning and Planning for Whole-Body Contact-Rich Manipulation",
+  "short": "Hybrid Contact RL",
+  "affiliation": "University of Naples Federico II (PRISMA Lab), University of Edinburgh",
+  "arxiv": "2612.45315",
+  "topics": [
+    "Whole-body control",
+    "Reinforcement learning",
+    "Contact"
+  ],
+  "embodiments": [
+    "Fixed-base arm"
+  ],
+  "summary": "Learn the contact phase with PPO and use an independently trained success evaluator to invoke geometric planning.",
+  "authors": [
+    "Francesco Cufino",
+    "Marina Y. Aoyama",
+    "João Moura",
+    "Sethu Vijayakumar"
+  ],
+  "venue": "arXiv v1 / submitted to IEEE, not accepted",
+  "published": "2026-12-28",
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.45315v1",
+  "concepts": []
+}

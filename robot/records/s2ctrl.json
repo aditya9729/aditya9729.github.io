@@ -1,0 +1,32 @@
+{
+  "slug": "s2ctrl",
+  "title": "S²Ctrl: Speculative Steering for Non-Blocking VLA Control",
+  "short": "S²Ctrl",
+  "affiliation": "Wuhan University, HKUST, Xidian University",
+  "arxiv": "2612.45130",
+  "topics": [
+    "Inference latency",
+    "Policy recovery",
+    "Action chunks",
+    "Hierarchical planning"
+  ],
+  "embodiments": [
+    "Fixed-base arm"
+  ],
+  "summary": "Use asynchronous semantic anchors and a learned gate to intervene only when a frozen action policy benefits.",
+  "authors": [
+    "Chujie Wang",
+    "Yuhao Pan",
+    "Sibo He",
+    "Zien Wang",
+    "Wenchao Xu",
+    "Xi Chen",
+    "Chu He"
+  ],
+  "venue": "arXiv v1 preprint",
+  "published": "2026-12-28",
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.45130v1",
+  "concepts": []
+}
