@@ -1,6 +1,90 @@
 {
-  "checked_at": "2026-12-29T20:05:28Z",
+  "checked_at": "2026-12-30T04:15:32Z",
   "entries": [
+    {
+      "arxiv_id": "2612.45018",
+      "date_note": "December 28 v1 preprint, listed December 29; author-reported results, not an independently verified deployment or code release.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-30T04:15:32Z",
+      "id": "warm-2026-12-28",
+      "kind": "research",
+      "last_seen_at": "2026-12-30T04:15:32Z",
+      "organization": "Sun Yat-sen University · Shenzhen Loop Area Institute · Yuling Technology · Tsinghua University · ETH Zurich",
+      "source_date": "2026-12-28",
+      "summary": "WARM predicts the required scene change from episode history, retrieves demonstrations by their recorded effects, and gates both flow initialization and conditioning when a retrieved motion is unsuitable. Battery Try success rose from 41% to 65% against MemoryWAM in simulation; physical tests used a single PiPER gripper arm, and recorded-input replanning took 473.4 ms on H100.",
+      "title": "WARM: retrieve demonstrations by required effects, not just visual similarity",
+      "topics": [
+        "Memory",
+        "recovery",
+        "trajectory replay",
+        "WAM inference"
+      ],
+      "updated_at": "2026-12-30T04:15:32Z",
+      "url": "https://arxiv.org/abs/2612.45018v1"
+    },
+    {
+      "arxiv_id": "2612.45387",
+      "date_note": "December 28 v1 preprint, listed December 29; manuscript lists ICLR 2027, not independently confirmed. Simulation only.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-30T04:15:32Z",
+      "id": "look-ahead-together-2026-12-28",
+      "kind": "research",
+      "last_seen_at": "2026-12-30T04:15:32Z",
+      "organization": "National Taiwan University · NVIDIA",
+      "source_date": "2026-12-28",
+      "summary": "A shared network predicts future multi-view 3D features and sends residual guidance to independently adapted action experts rather than generating all robot actions centrally. On four simulated RoboTwin tasks, mean success was 73.5% versus 55% for the decentralized baseline; compare shared guidance with joint action decoding under wrist occlusion and synchronization errors before physical deployment.",
+      "title": "Look Ahead Together: share predictive geometry while keeping arm experts modular",
+      "topics": [
+        "bimanual manipulation",
+        "geometry",
+        "policy learning",
+        "world models"
+      ],
+      "updated_at": "2026-12-30T04:15:32Z",
+      "url": "https://arxiv.org/abs/2612.45387v1"
+    },
+    {
+      "arxiv_id": "2612.45315",
+      "date_note": "December 28 v1 preprint, listed December 29; author-reported hardware trial with external pose sensing.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-30T04:15:32Z",
+      "id": "hybrid-contact-rl-2026-12-28",
+      "kind": "research",
+      "last_seen_at": "2026-12-30T04:15:32Z",
+      "organization": "University of Naples Federico II · University of Edinburgh",
+      "source_date": "2026-12-28",
+      "summary": "A learned evaluator hands control between a contact-phase RL policy trained near the object and an asynchronous collision-free planner, avoiding sparse-reward exploration of approach motions. The full pipeline exceeded 94% success on two simulated pushing tasks and completed nine of ten cylinder trials on a fixed KUKA arm with motion capture; test the handoff separately for moving-base and bimanual contact.",
+      "title": "Hybrid contact RL: learn the interaction, plan the approach",
+      "topics": [
+        "contact",
+        "recovery",
+        "RL",
+        "whole-body control"
+      ],
+      "updated_at": "2026-12-30T04:15:32Z",
+      "url": "https://arxiv.org/abs/2612.45315v1"
+    },
+    {
+      "arxiv_id": "2612.41623",
+      "date_note": "Useful earlier reference: December 25 v1, surfaced in December 29 arXiv listings. Author-reported simulated point prediction; no physical policy success or public implementation asserted.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-30T04:15:32Z",
+      "id": "3dprogramworld-2026-12-25",
+      "kind": "research",
+      "last_seen_at": "2026-12-30T04:15:32Z",
+      "organization": "Huawei Noah’s Ark Lab · Queen’s University",
+      "source_date": "2026-12-25",
+      "summary": "An LLM iteratively writes and diagnoses a standalone dynamics program using recorded trajectories and targeted simulator experiments; the frozen predictor runs without an LLM. In simulated RoboTwin evaluation, moving-point error was 25% lower than UNITAS using about 1,900 versus 27,000 episodes, motivating a CPU geometric baseline for replay validation before testing noisy real-world reconstruction.",
+      "title": "3DProgramWorld: fit explicit action-conditioned point dynamics before scaling neural predictors",
+      "topics": [
+        "metric 3D reconstruction",
+        "simulation",
+        "trajectory replay",
+        "world models"
+      ],
+      "updated_at": "2026-12-30T04:15:32Z",
+      "url": "https://arxiv.org/abs/2612.41623v1"
+    },
     {
       "arxiv_id": "2612.44096",
       "date_note": "December 28 v1 preprint; surfaced in the December 29 arXiv listing. Author-reported results; release access not asserted.",
