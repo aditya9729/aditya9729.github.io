@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-30",
+  "reason": "MixWorld directly tests whether synthetic interaction diversity makes learned world models more useful for real policy evaluation and action selection.",
+  "items": [
+    {
+      "slug": "mixworld",
+      "problem": "Teach a video world model the consequences of missed grasps, retries and object contacts by co-training on real and simulated trajectories.",
+      "result": "Physical Best-of-N search: 63/120 successes versus 43/120 for Ctrl-World and 40/120 without search; policy-evaluation Spearman rho 0.196 to 0.475.",
+      "limitation": "Fixed Franka, two external cameras and one wrist camera; simulated training mainly rigid pick-and-place. No verified MixWorld code or weights.",
+      "open": "Domain mixing, latent dynamics consistency and a matched policy-ranking audit.",
+      "paper": {
+        "title": "MixWorld: Sim-and-Real Co-Training for Robotic World Models",
+        "short": "MixWorld",
+        "affiliation": "Princeton University, Columbia University, Toyota Research Institute",
+        "version": "v1",
+        "published": "2026-12-29",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.47093v1",
+        "topics": [
+          "World models",
+          "Real2sim",
+          "Sim2real",
+          "Policy evaluation"
+        ]
+      }
+    },
+    {
+      "slug": "chunkresume",
+      "problem": "Account for actuator tracking lag, not just inference delay, when switching action chunks.",
+      "result": "RTC plus ChunkResume reduces physical cube-packing last-release time from 28.0 to 25.9 s and turntable packing from 25.0 to 23.3 s in successful trials (30 trials per condition per task).",
+      "limitation": "Absolute joint-position actions; single-arm physical evidence. Success differences were not statistically significant; delta EE and contact transitions require new checks.",
+      "open": "Training-free chunk alignment and tracking-loss detection below a frozen policy.",
+      "paper": {
+        "title": "Resume, Don't Restart: Replanning without Progress Regression in Action-Chunked Robot Policies",
+        "short": "ChunkResume",
+        "affiliation": "Fudan University, Shanghai Key Laboratory of Multimodal Embodied AI, Moore Threads Academy",
+        "version": "v1",
+        "published": "2026-12-29",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.46317v1",
+        "topics": [
+          "Inference latency",
+          "Action chunks",
+          "Bimanual manipulation",
+          "Control"
+        ]
+      }
+    },
+    {
+      "slug": "alphabrain-2",
+      "problem": "Unify human and robot data with a masked 80-dimensional interface and fixed-size episodic fast weights.",
+      "result": "Mean physical success 77.50% versus 58.75% for pi0.5 and 53.75% for GR00T N1.7 across eight tasks, ten trials each; memory ablation 2.43x the memoryless baseline.",
+      "limitation": "Company-reported small physical task sample; coordinated mobile-base transfer and general safety not established. RoboCasa365 evaluation code exists; checkpoint access not verified.",
+      "open": "Camera-anchored action schema, quality gates, SynapMem and explicit spatial/subtask prompts.",
+      "paper": {
+        "title": "AlphaBrain 2.0: A Brain-Inspired Embodied Foundation Model with Ultra-Long Memory and Safe Control",
+        "short": "AlphaBrain 2.0",
+        "affiliation": "AI2 Robotics XLab",
+        "version": "v1",
+        "published": "2026-12-28",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.45040v1",
+        "topics": [
+          "Foundation models",
+          "UMI & retargeting",
+          "Pretraining",
+          "Scene memory",
+          "Whole-body control"
+        ]
+      }
+    }
+  ],
+  "method": "Compare real-only and real-plus-sim world-model adaptation using matched training budgets, with nominal and failure-rich synthetic trajectories. Audit policy ranking, selection regret, action-conditioned contact consistency and held-out physical success before scaling cloth or mobile-base transfer.",
+  "note": "Author-reported results; two arXiv preprints and one industry technical report. No main-conference acceptance is verified."
+}

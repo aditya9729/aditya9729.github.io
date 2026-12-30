@@ -1,0 +1,33 @@
+{
+  "slug": "mixworld",
+  "title": "MixWorld: Sim-and-Real Co-Training for Robotic World Models",
+  "short": "MixWorld",
+  "affiliation": "Princeton University, Columbia University, Toyota Research Institute",
+  "arxiv": "2612.47093",
+  "topics": [
+    "World models",
+    "Real2sim",
+    "Sim2real",
+    "Policy evaluation"
+  ],
+  "embodiments": [
+    "Fixed-base arm"
+  ],
+  "summary": "Mix real and simulated interactions to improve action-conditioned video prediction and test-time policy selection.",
+  "authors": [
+    "Lei Huang",
+    "Abhay Deshpande",
+    "Samuel M. Batema",
+    "Edison Zhu",
+    "Muhammad Zubair Irshad",
+    "Sergey Zakharov",
+    "Zhengbo Zou",
+    "Dhruv Shah"
+  ],
+  "venue": "arXiv v1 preprint; main-conference acceptance unverified",
+  "published": "2026-12-29",
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.47093v1",
+  "concepts": []
+}

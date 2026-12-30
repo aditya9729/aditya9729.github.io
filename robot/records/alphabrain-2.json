@@ -1,0 +1,29 @@
+{
+  "slug": "alphabrain-2",
+  "title": "AlphaBrain 2.0: A Brain-Inspired Embodied Foundation Model with Ultra-Long Memory and Safe Control",
+  "short": "AlphaBrain 2.0",
+  "affiliation": "AI2 Robotics XLab",
+  "arxiv": "2612.45040",
+  "topics": [
+    "Foundation models",
+    "UMI & retargeting",
+    "Pretraining",
+    "Scene memory",
+    "Whole-body control"
+  ],
+  "embodiments": [
+    "Cross-embodiment",
+    "Wheeled bimanual",
+    "Human demonstration"
+  ],
+  "summary": "Unify heterogeneous robot and human action interfaces with fixed-size fast-weight memory and spatial prompts.",
+  "authors": [
+    "AI2 Robotics XLab Team"
+  ],
+  "venue": "Industry technical report / arXiv v1; no verified conference acceptance",
+  "published": "2026-12-28",
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.45040v1",
+  "concepts": []
+}

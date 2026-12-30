@@ -1,0 +1,31 @@
+{
+  "slug": "chunkresume",
+  "title": "Resume, Don't Restart: Replanning without Progress Regression in Action-Chunked Robot Policies",
+  "short": "ChunkResume",
+  "affiliation": "Fudan University, Shanghai Key Laboratory of Multimodal Embodied AI, Moore Threads Academy",
+  "arxiv": "2612.46317",
+  "topics": [
+    "Inference latency",
+    "Action chunks",
+    "Bimanual manipulation",
+    "Control"
+  ],
+  "embodiments": [
+    "Fixed-base arm",
+    "Fixed-base bimanual"
+  ],
+  "summary": "Align new and active action chunks to avoid replaying commands caused by actuator tracking lag.",
+  "authors": [
+    "Weijue Bu",
+    "Jingfeng Zhang",
+    "Jilong Wang",
+    "Qiheng Lyu",
+    "Xingjun Ma"
+  ],
+  "venue": "arXiv v1 preprint; conference acceptance unverified",
+  "published": "2026-12-29",
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.46317v1",
+  "concepts": []
+}
