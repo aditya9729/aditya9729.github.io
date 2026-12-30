@@ -1,6 +1,135 @@
 {
-  "checked_at": "2026-12-30T04:15:32Z",
+  "checked_at": "2026-12-30T12:14:32Z",
   "entries": [
+    {
+      "arxiv_id": "2612.47170",
+      "date_note": "December 29 v1 preprint, listed December 30; retrospective analysis of recorded real-robot benchmarks, not new deployment trials.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-30T12:14:32Z",
+      "id": "selection-regret-2026-12-29",
+      "kind": "research",
+      "last_seen_at": "2026-12-30T12:14:32Z",
+      "organization": "Syracuse University",
+      "source_date": "2026-12-29",
+      "summary": "An audit of automatic robot evaluators measures how far their selected policy falls below the human-reference winner, with uncertainty and sensitivity to rater weighting. On ArmnetBench, evaluators with overlapping rank-correlation intervals selected the winner and a policy 12.5 success points worse, motivating a top-choice regret metric alongside correlations on physical bimanual evaluation sets.",
+      "title": "Selection Regret: measure the cost of choosing the wrong policy",
+      "topics": [
+        "deployment",
+        "Evaluation",
+        "policy evaluation",
+        "reward models"
+      ],
+      "updated_at": "2026-12-30T12:14:32Z",
+      "url": "https://arxiv.org/abs/2612.47170v1"
+    },
+    {
+      "arxiv_id": "2612.46234",
+      "date_note": "December 29 v1 preprint, listed December 30; author-reported stationary bimanual piano experiments with 20-DoF hands.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-30T12:14:32Z",
+      "id": "recursive-sim-to-real-2026-12-29",
+      "kind": "research",
+      "last_seen_at": "2026-12-30T12:14:32Z",
+      "organization": "Persim Labs · Carnegie Mellon University",
+      "source_date": "2026-12-29",
+      "summary": "RS2R alternates simulator-trained residual policies with physical-parameter fitting against fixed robot execution logs, then restarts from the best observed trajectory. A bimanual piano experiment reduced 93 note errors to zero on Fur Elise in five iterations; transfer to grippers requires a repeatable reset and similarly objective contact-event metric rather than MIDI feedback or dexterous hands.",
+      "title": "Recursive Sim-to-Real: alternate residual RL with physics identification",
+      "topics": [
+        "real2sim",
+        "residual RL",
+        "sim2real",
+        "system identification",
+        "trajectory replay"
+      ],
+      "updated_at": "2026-12-30T12:14:32Z",
+      "url": "https://arxiv.org/abs/2612.46234v1"
+    },
+    {
+      "arxiv_id": "2612.47093",
+      "date_note": "December 29 v1 preprint, listed December 30; author-reported experiments on fixed-base DROID hardware.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-30T12:14:32Z",
+      "id": "mixworld-2026-12-29",
+      "kind": "research",
+      "last_seen_at": "2026-12-30T12:14:32Z",
+      "organization": "Princeton University · Columbia University · Toyota Research Institute",
+      "source_date": "2026-12-29",
+      "summary": "MixWorld combines 95,000 real trajectories with 550,000 simulated trajectories to teach action-conditioned video prediction about missed grasps, object collisions and viewpoint changes. On three DROID tasks including towel folding, policy-ranking Spearman correlation rose from 0.196 to 0.475 across nine policy-task pairs; rigid-body simulation dominates the mixture, and bimanual deformable transfer remains untested.",
+      "title": "MixWorld: simulate missed grasps and retries, not just successful demonstrations",
+      "topics": [
+        "data mixtures",
+        "policy evaluation",
+        "recovery",
+        "sim2real",
+        "world models"
+      ],
+      "updated_at": "2026-12-30T12:14:32Z",
+      "url": "https://arxiv.org/abs/2612.47093v1"
+    },
+    {
+      "arxiv_id": "2612.46019",
+      "date_note": "December 29 v1 preprint, listed December 30; small author-reported UR12e pilot, no autonomous pouring success.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-30T12:14:32Z",
+      "id": "idle-frame-gripper-events-2026-12-29",
+      "kind": "research",
+      "last_seen_at": "2026-12-30T12:14:32Z",
+      "organization": "Northeastern University",
+      "source_date": "2026-12-29",
+      "summary": "Removing low-arm-motion frames also removed the approach pauses before gripper events; re-exporting without pause removal raised pi0.5 offline pouring-close prediction from 45% to 97% and stacking-release prediction from 53% to 95%. Small single-arm hardware trials support auditing both hands separately, while the proposed one-second protection window on either side of each event has not been tested in training.",
+      "title": "Idle-frame removal can silently erase grasp and release supervision",
+      "topics": [
+        "contact annotations",
+        "data quality",
+        "grasp annotations",
+        "post-training",
+        "UMI"
+      ],
+      "updated_at": "2026-12-30T12:14:32Z",
+      "url": "https://arxiv.org/abs/2612.46019v1"
+    },
+    {
+      "arxiv_id": "2612.46317",
+      "date_note": "December 29 v1 preprint, listed December 30; bimanual simulation and author-reported single-arm hardware trials, 30 per task and condition.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-30T12:14:32Z",
+      "id": "chunkresume-2026-12-29",
+      "kind": "research",
+      "last_seen_at": "2026-12-30T12:14:32Z",
+      "organization": "Fudan University · Moore Threads Academy",
+      "source_date": "2026-12-29",
+      "summary": "Actuator tracking lag makes freshly predicted action chunks repeat old commands even with zero inference latency, so ChunkResume estimates temporal overlap and resumes at the matching command. With RTC and pi0.5, successful fixed-arm cube and turntable trials finished 2.1 and 1.7 seconds earlier, respectively; success differences were not significant, and coordinated bimanual contact remains a hardware test.",
+      "title": "ChunkResume: compensate actuator lag as well as inference latency",
+      "topics": [
+        "action chunks",
+        "inference latency",
+        "trajectory tracking",
+        "WAM and VLA inference"
+      ],
+      "updated_at": "2026-12-30T12:14:32Z",
+      "url": "https://arxiv.org/abs/2612.46317v1"
+    },
+    {
+      "arxiv_id": "2612.43588",
+      "date_note": "December 27 v1 preprint, earlier reference recovered in the overlap review; synthetic scenes and real aerial panoramas, not wheeled navigation validation.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-30T12:14:32Z",
+      "id": "panogs-slam-2026-12-27",
+      "kind": "research",
+      "last_seen_at": "2026-12-30T12:14:32Z",
+      "organization": "Beihang University",
+      "source_date": "2026-12-27",
+      "summary": "Spherical bundle adjustment and global Sim(3) submap registration correct both camera poses and Gaussian geometry, reducing aligned trajectory error from 0.48 to 0.25 versus adjacent-window alignment on synthetic OB3D. The method motivates spherical-ray residuals for wide-angle mapping, but absolute metric scale, calibrated multi-fisheye rigs and real-time navigation remain unvalidated; processing took 0.94 seconds per indoor frame on RTX 5090.",
+      "title": "PanoGS-SLAM: correct panoramic Gaussian maps in spherical geometry",
+      "topics": [
+        "Gaussian splats",
+        "Localization",
+        "persistent scene state",
+        "SLAM"
+      ],
+      "updated_at": "2026-12-30T12:14:32Z",
+      "url": "https://arxiv.org/abs/2612.43588v1"
+    },
     {
       "arxiv_id": "2612.45018",
       "date_note": "December 28 v1 preprint, listed December 29; author-reported results, not an independently verified deployment or code release.",
