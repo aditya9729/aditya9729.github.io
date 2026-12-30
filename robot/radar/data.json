@@ -1,6 +1,90 @@
 {
-  "checked_at": "2026-12-30T12:14:32Z",
+  "checked_at": "2026-12-30T20:06:17Z",
   "entries": [
+    {
+      "arxiv_id": "2612.46896",
+      "date_note": "December 29 v1 preprint listed December 30; latency and view-coverage sweep uses ground-truth masks in simulation; real tests use online masks.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-30T20:06:17Z",
+      "id": "visual-instructions-timing-2026-12-29",
+      "kind": "research",
+      "last_seen_at": "2026-12-30T20:06:17Z",
+      "organization": "University of Warsaw · Nomagic · Mila",
+      "source_date": "2026-12-29",
+      "summary": "A controlled VLA study finds that continuously refreshed target overlays outperform first-frame marks, while simulated delays up to half a second cost at most three success points and wrist-only guidance nearly matches all-view guidance. Real single-arm tasks also benefit from SAM 3 masks; benchmark stale and incorrect masks separately before using them with moving fisheye wrist views.",
+      "title": "Visual instructions: refresh object masks instead of freezing first-frame prompts",
+      "topics": [
+        "annotations",
+        "inference latency",
+        "object tracking",
+        "VLA inference"
+      ],
+      "updated_at": "2026-12-30T20:06:17Z",
+      "url": "https://arxiv.org/abs/2612.46896v1"
+    },
+    {
+      "arxiv_id": "2612.46151",
+      "date_note": "December 29 v1 preprint listed December 30; articulated motion comparison uses oracle anchors and all experiments are simulated.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-30T20:06:17Z",
+      "id": "relational-contact-grounding-2026-12-29",
+      "kind": "research",
+      "last_seen_at": "2026-12-30T20:06:17Z",
+      "organization": "Heilbronn University · National University of Singapore",
+      "source_date": "2026-12-29",
+      "summary": "A controlled simulation study extracts contact locations from unstructured play and warps predicted trajectories to both contact anchors; doing so raises an ExtraTrees regressor from 29.3% to 84% on articulated tasks, closing the gap with neural flow. For demonstration retargeting, compare contact endpoint error before changing policy capacity; fixed yaw, oracle anchors and simple perception limit transfer.",
+      "title": "Relational contact grounding: constrain both interaction endpoints before scaling the generator",
+      "topics": [
+        "contact annotations",
+        "policy learning",
+        "retargeting",
+        "trajectory replay"
+      ],
+      "updated_at": "2026-12-30T20:06:17Z",
+      "url": "https://arxiv.org/abs/2612.46151v1"
+    },
+    {
+      "arxiv_id": "2612.46631",
+      "date_note": "December 29 v1 preprint listed December 30; physical G1 basketball and jumping demonstrations are qualitative, with dynamics and contact-force constraints left to future work.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-30T20:06:17Z",
+      "id": "ecoretarget-2026-12-29",
+      "kind": "research",
+      "last_seen_at": "2026-12-30T20:06:17Z",
+      "organization": "Shanghai Jiao Tong University",
+      "source_date": "2026-12-29",
+      "summary": "Retargeting directly penalizes relative displacement errors between interaction keypoints and optimizes overlapping time windows, rather than averaging errors through a Laplacian or solving each frame independently. On 4,421 OMOMO sequences, edge matching lowers wrist position and orientation errors by 8.7% and 17.7%; transfer the geometric objective to wheeled bimanual trajectories, not the G1 locomotion controller.",
+      "title": "ECoRetarget: preserve interaction edges across overlapping motion windows",
+      "topics": [
+        "bimanual manipulation",
+        "human demonstrations",
+        "retargeting",
+        "trajectory replay"
+      ],
+      "updated_at": "2026-12-30T20:06:17Z",
+      "url": "https://arxiv.org/abs/2612.46631v1"
+    },
+    {
+      "arxiv_id": "2612.46521",
+      "date_note": "December 29 v1 preprint listed December 30; author-reported single-arm experiments, not a moving-base deployment.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-30T20:06:17Z",
+      "id": "duoframe-2026-12-29",
+      "kind": "research",
+      "last_seen_at": "2026-12-30T20:06:17Z",
+      "organization": "Case Western Reserve University",
+      "source_date": "2026-12-29",
+      "summary": "A separate steering network estimates object poses in the robot frame and adjusts only the mean translation of a frozen VLA action chunk, retaining local motion, wrist orientation and gripper commands. On a stationary xArm6, camera-shift success rose from 1/15 to 12/15; mobile use needs moving-frame pose updates and uncertainty checks for objects that move during occlusion.",
+      "title": "DuoFrame: steer a frozen policy using persistent robot-frame geometry",
+      "topics": [
+        "action chunks",
+        "object tracking",
+        "persistent scene state",
+        "VLA inference"
+      ],
+      "updated_at": "2026-12-30T20:06:17Z",
+      "url": "https://arxiv.org/abs/2612.46521v1"
+    },
     {
       "arxiv_id": "2612.47170",
       "date_note": "December 29 v1 preprint, listed December 30; retrospective analysis of recorded real-robot benchmarks, not new deployment trials.",
