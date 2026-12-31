@@ -1,6 +1,135 @@
 {
-  "checked_at": "2026-12-30T20:06:17Z",
+  "checked_at": "2026-12-31T20:04:46Z",
   "entries": [
+    {
+      "arxiv_id": "2612.48606",
+      "date_note": "December 30 v1 preprint listed December 31; small author-reported physical manipulation study, not a mobile bimanual evaluation.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-31T20:04:46Z",
+      "id": "memi-2026-12-30",
+      "kind": "research",
+      "last_seen_at": "2026-12-31T20:04:46Z",
+      "organization": "Seoul National University · University of Michigan · Harvard University · Stanford University",
+      "source_date": "2026-12-30",
+      "summary": "MEMI iteratively revises separate memory-annotation and policy prompts using action prediction errors, retaining only information that is useful and reconstructible from observations. On two physical history-dependent tasks, success rose from 2/20 with full history and 11/20 with initial structured memory to 17/20; test explicit stage and object-location fields before increasing context length.",
+      "title": "MEMI: infer memory annotations from the actions they must explain",
+      "topics": [
+        "Memory",
+        "object tracking",
+        "policy learning",
+        "stage annotations"
+      ],
+      "updated_at": "2026-12-31T20:04:46Z",
+      "url": "https://arxiv.org/abs/2612.48606v1"
+    },
+    {
+      "arxiv_id": "2612.48815",
+      "date_note": "December 30 v1 preprint listed December 31; author-reported stationary bimanual hardware experiments.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-31T20:04:46Z",
+      "id": "dual-sim-2026-12-30",
+      "kind": "research",
+      "last_seen_at": "2026-12-31T20:04:46Z",
+      "organization": "National University of Singapore · Romoya Inc",
+      "source_date": "2026-12-30",
+      "summary": "A physics simulator seeds a joint video and proprioception generator with noisy inverted kinematic predictions, reducing the burden of learning robot motion from scratch. Across 15 policy-task pairs on a two-gripper YAM Ultra1, simulation-to-real success correlation reached 0.9168 with 13.3 percentage-point mean absolute error; separately validate moving-base kinematics and deformable contacts.",
+      "title": "Dual-Sim: seed a video world model with physics-simulated kinematics",
+      "topics": [
+        "bimanual manipulation",
+        "policy evaluation",
+        "sim2real",
+        "trajectory replay",
+        "world models"
+      ],
+      "updated_at": "2026-12-31T20:04:46Z",
+      "url": "https://arxiv.org/abs/2612.48815v1"
+    },
+    {
+      "arxiv_id": "2612.48262",
+      "date_note": "December 30 v1 preprint listed December 31; author-reported single-arm experiments with two H.265 streams, not independent deployment validation.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-31T20:04:46Z",
+      "id": "cr-vla-2026-12-30",
+      "kind": "research",
+      "last_seen_at": "2026-12-31T20:04:46Z",
+      "organization": "Xidian University · China Electronics Standardization Institute",
+      "source_date": "2026-12-30",
+      "summary": "Compression-aware visual adapters and action conditioning improve robustness to degraded remote camera streams rather than relying solely on image augmentation. Under matched fluctuating link traces, physical single-arm success improved by 32.5 percentage points over augmentation alone with 9 ms added P95 capture-to-action latency; repeat with synchronized fisheye views and measure actuator dispatch separately.",
+      "title": "CR-VLA: train action prediction to tolerate fluctuating video compression",
+      "topics": [
+        "deployment",
+        "inference latency",
+        "multi-camera",
+        "VLA inference"
+      ],
+      "updated_at": "2026-12-31T20:04:46Z",
+      "url": "https://arxiv.org/abs/2612.48262v1"
+    },
+    {
+      "arxiv_id": "2612.49133",
+      "date_note": "December 30 v1 preprint listed December 31; physical G1 examples are qualitative; promised code release not counted as available.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-31T20:04:46Z",
+      "id": "a2g-navigation-2026-12-30",
+      "kind": "research",
+      "last_seen_at": "2026-12-31T20:04:46Z",
+      "organization": "Xi’an Jiaotong University · University of Science and Technology of China",
+      "source_date": "2026-12-30",
+      "summary": "A2G uses offline agent collaboration to refine skill interfaces, completion checks and recovery branches in an executable graph, while keeping underlying models frozen. It reports 82.1% success on monocular R2R-CE Val-Unseen with no online planning-agent calls; test this graph pattern for wheeled navigation and manipulation handoffs, since physical examples use a walking G1.",
+      "title": "Agents to Graphs: compile navigation recovery logic offline",
+      "topics": [
+        "hierarchical planning",
+        "inference latency",
+        "navigation",
+        "recovery"
+      ],
+      "updated_at": "2026-12-31T20:04:46Z",
+      "url": "https://arxiv.org/abs/2612.49133v1"
+    },
+    {
+      "arxiv_id": "2612.47436",
+      "date_note": "December 29 v1 preprint listed December 31; author-reported single-arm simulation results, not physical validation.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-31T20:04:46Z",
+      "id": "world-model-action-replay-2026-12-29",
+      "kind": "research",
+      "last_seen_at": "2026-12-31T20:04:46Z",
+      "organization": "University College London · National University of Singapore · University of Manchester",
+      "source_date": "2026-12-29",
+      "summary": "A paired evaluation of 4,500 LIBERO trajectories found that 865 of 3,207 visually accepted world-model rollouts failed when their actions were replayed from identical initial states, while closed-loop simulator feedback rescued 617 of those 865 starts. Require a physics replay acceptance gate for generated demonstration trajectories; physical and bimanual transfer were not tested.",
+      "title": "World-model rollout success is not action-replay success",
+      "topics": [
+        "data quality",
+        "policy evaluation",
+        "sim2real",
+        "trajectory replay",
+        "world models"
+      ],
+      "updated_at": "2026-12-31T20:04:46Z",
+      "url": "https://arxiv.org/abs/2612.47436v1"
+    },
+    {
+      "arxiv_id": "2612.47340",
+      "date_note": "December 29 v1 preprint listed December 31; all empirical results are simulation-only, and the improvement is for the combined system.",
+      "evidence": "paper",
+      "first_seen_at": "2026-12-31T20:04:46Z",
+      "id": "hy-vla-geo-2026-12-29",
+      "kind": "research",
+      "last_seen_at": "2026-12-31T20:04:46Z",
+      "organization": "Shanghai Jiao Tong University · Tencent Robotics X · Futian Laboratory",
+      "source_date": "2026-12-29",
+      "summary": "Training on geometrically consistent tabletop edits and verified clutter, with trajectory distillation and contact-triggered horizon switching, improves RoboTwin Clean2Random success from 66.40% to 79.08% across 2,500 paired initial states. Distinguish appearance-only edits from support-height changes when generating cousins, and isolate the contribution of each component before transferring the simulation-only recipe to physical wrist cameras.",
+      "title": "HY-VLA-Geo: preserve action distributions across geometric and visual cousins",
+      "topics": [
+        "action chunks",
+        "bimanual manipulation",
+        "physical cousins",
+        "post-training",
+        "real2real"
+      ],
+      "updated_at": "2026-12-31T20:04:46Z",
+      "url": "https://arxiv.org/abs/2612.47340v1"
+    },
     {
       "arxiv_id": "2612.46896",
       "date_note": "December 29 v1 preprint listed December 30; latency and view-coverage sweep uses ground-truth masks in simulation; real tests use online masks.",
