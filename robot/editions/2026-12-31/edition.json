@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-31",
+  "reason": "TOWER provides a measurement-grounded real-to-sim evaluation recipe for contact-rich bimanual tasks.",
+  "items": [
+    {
+      "slug": "tower",
+      "problem": "Calibrate contact and control dynamics before using simulated progress to rank policies.",
+      "result": "Pearson r = 0.880 across 48 real/sim configuration pairs; 960 scored episodes.",
+      "limitation": "Separate domain-trained checkpoints; fixed-base rigid blocks, not cloth or moving-base transfer.",
+      "open": "Measured friction, actuator response fitting and operation-level scoring.",
+      "paper": {
+        "title": "TOWER: A Physically Grounded Benchmark for Contact-Rich, Long-Horizon Bimanual Manipulation",
+        "short": "TOWER",
+        "affiliation": "Peking University; HKUST; Muka Robotics",
+        "version": "v1",
+        "published": "2026-12-30",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.47800v1",
+        "topics": [
+          "Real2sim",
+          "Bimanual manipulation",
+          "Policy evaluation",
+          "Contact"
+        ]
+      }
+    },
+    {
+      "slug": "hy-vla-geo",
+      "problem": "Preserve action distributions under appearance shifts and adjust execution around contact events.",
+      "result": "RoboTwin Clean2Random: 66.40% to 79.08% on 2,500 matched states.",
+      "limitation": "Simulation only, one training seed per variant; calibrated stereo and 1.403x policy queries for adaptive horizon.",
+      "open": "Shared-noise counterfactual distillation and pre-contact horizon switching.",
+      "paper": {
+        "title": "What Clean Demonstrations Cannot Teach: Identifiability, Variance, and Contact Stability in Source-Only Bimanual Manipulation",
+        "short": "HY-VLA-Geo",
+        "affiliation": "Shanghai Jiao Tong University; Tencent Robotics X; Futian Laboratory",
+        "version": "v1",
+        "published": "2026-12-29",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.47340v1",
+        "topics": [
+          "Real2real",
+          "Bimanual manipulation",
+          "Action chunks",
+          "Policy learning"
+        ]
+      }
+    },
+    {
+      "slug": "world-model-action-replay",
+      "problem": "Verify generated demonstrations by fixed-action replay, separately from closed-loop policy evaluation.",
+      "result": "865 of 3,207 visually accepted sequences fail replay (27.0%); feedback policy succeeds on 617 of those 865 starts.",
+      "limitation": "LIBERO simulation; incomplete state resets and limited repeat replays prevent attributing every failure to the world model.",
+      "open": "Paired acceptance, fixed-action replay and feedback outcomes.",
+      "paper": {
+        "title": "Do Successful World Model Rollouts Survive Action Replay? A Paired Analysis of Vision-Language-Action Policies in LIBERO",
+        "short": "World model action replay",
+        "affiliation": "University College London; National University of Singapore; University of Manchester",
+        "version": "v1",
+        "published": "2026-12-29",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.47436v1",
+        "topics": [
+          "World models",
+          "Policy evaluation",
+          "Real2sim",
+          "Policy recovery"
+        ]
+      }
+    }
+  ],
+  "method": "Test matched bimanual checkpoints in a calibrated rigid-object twin and on hardware, reporting final success, planned-operation progress, non-target disturbance and fixed-action replay validity separately.",
+  "note": "Three arXiv v1 manuscripts listed December 31; author-reported evidence. TOWER acceptance is author-reported, not independently confirmed."
+}

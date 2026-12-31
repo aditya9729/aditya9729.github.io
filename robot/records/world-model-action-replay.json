@@ -1,0 +1,33 @@
+{
+  "slug": "world-model-action-replay",
+  "title": "Do Successful World Model Rollouts Survive Action Replay? A Paired Analysis of Vision-Language-Action Policies in LIBERO",
+  "short": "World model action replay",
+  "affiliation": "University College London; National University of Singapore; University of Manchester",
+  "arxiv": "2612.47436",
+  "topics": [
+    "World models",
+    "Policy evaluation",
+    "Real2sim",
+    "Policy recovery"
+  ],
+  "embodiments": [
+    "Fixed-base arm"
+  ],
+  "summary": "Verify generated demonstrations by fixed-action replay, separately from closed-loop policy evaluation.",
+  "authors": [
+    "Bojun Long",
+    "Zonghao Yan",
+    "Xuanlu Zhao",
+    "Zhonghao Sun",
+    "Hanbo Ma",
+    "Liuhaichen Yang",
+    "Ningwei Bai",
+    "Zezhi Tang"
+  ],
+  "venue": "arXiv v1 preprint; conference acceptance unverified",
+  "published": "2026-12-29",
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.47436v1",
+  "concepts": []
+}

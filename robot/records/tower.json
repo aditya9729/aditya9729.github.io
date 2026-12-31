@@ -1,0 +1,40 @@
+{
+  "slug": "tower",
+  "title": "TOWER: A Physically Grounded Benchmark for Contact-Rich, Long-Horizon Bimanual Manipulation",
+  "short": "TOWER",
+  "affiliation": "Peking University; HKUST; Muka Robotics",
+  "arxiv": "2612.47800",
+  "topics": [
+    "Real2sim",
+    "Bimanual manipulation",
+    "Policy evaluation",
+    "Contact"
+  ],
+  "embodiments": [
+    "Fixed-base bimanual"
+  ],
+  "summary": "Calibrate contact and control dynamics before using simulated progress to rank policies.",
+  "authors": [
+    "Chak-Wing Mak",
+    "Zewen Yang",
+    "Xiaojie Zhang",
+    "Guanyu Zhu",
+    "Yuhan Rui",
+    "Yu-Kai Wang",
+    "Yinyu Wu",
+    "Chuyao Fu",
+    "Kuangzhi Ge",
+    "Shengjie Gao",
+    "Kevin Zhang",
+    "Xiaowei Chi",
+    "Yike Guo",
+    "Sirui Han",
+    "Shanghang Zhang"
+  ],
+  "venue": "arXiv v1; authors report ICLR 2027 acceptance, independently unconfirmed",
+  "published": "2026-12-30",
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.47800v1",
+  "concepts": []
+}
