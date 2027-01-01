@@ -1,6 +1,93 @@
 {
-  "checked_at": "2026-12-31T20:04:46Z",
+  "checked_at": "2027-01-01T04:00:48Z",
   "entries": [
+    {
+      "arxiv_id": "2612.47800",
+      "date_note": "December 30 v1 preprint listed December 31; author-reported matched-domain experiments, not direct sim-to-real policy transfer.",
+      "evidence": "paper",
+      "first_seen_at": "2027-01-01T04:00:48Z",
+      "id": "tower-2026-12-30",
+      "kind": "research",
+      "last_seen_at": "2027-01-01T04:00:48Z",
+      "organization": "Peking University · HKUST · Muka Robotics",
+      "source_date": "2026-12-30",
+      "summary": "TOWER calibrates camera geometry, arm dynamics and friction for paired real and simulated Jenga manipulation, scoring completed operations and unintended block movement separately from binary success. Across 48 matched settings with independently trained real and simulated policies, progress correlation was 0.880; use these metrics for assembly and packing, while validating moving-base transfer separately.",
+      "title": "TOWER: measure partial progress and unintended disturbance in bimanual contact",
+      "topics": [
+        "Bimanual manipulation",
+        "contact",
+        "policy evaluation",
+        "Real2sim",
+        "stage annotations"
+      ],
+      "updated_at": "2027-01-01T04:00:48Z",
+      "url": "https://arxiv.org/abs/2612.47800v1"
+    },
+    {
+      "arxiv_id": "2612.47916",
+      "date_note": "December 30 v1 preprint listed December 31; simulated metrics and author-reported three-room robot feasibility demonstration, not independent deployment validation.",
+      "evidence": "paper",
+      "first_seen_at": "2027-01-01T04:00:48Z",
+      "id": "rasp-2026-12-30",
+      "kind": "research",
+      "last_seen_at": "2027-01-01T04:00:48Z",
+      "organization": "Sun Yat-sen University · NEOSEA Robotics",
+      "source_date": "2026-12-30",
+      "summary": "RASP uses a partial-order dependency graph and estimates travel, gripper occupancy and resumption costs before deciding when to interrupt a household task. Joint completion reached 94.85% over 233 simulated episodes with DeepSeek-V4.1-Flash; a wheeled dual-arm feasibility demonstration held at most one object, so validate simultaneous carrying and failed-skill recovery separately.",
+      "title": "RASP: preserve unfinished tasks when new requests interrupt a mobile robot",
+      "topics": [
+        "deployment",
+        "hierarchical planning",
+        "Navigation",
+        "persistent scene state",
+        "recovery"
+      ],
+      "updated_at": "2027-01-01T04:00:48Z",
+      "url": "https://arxiv.org/abs/2612.47916v1"
+    },
+    {
+      "arxiv_id": "2612.47872",
+      "date_note": "December 30 v1 preprint listed December 31; author-reported fixed-base physical results with oracle branch selection.",
+      "evidence": "paper",
+      "first_seen_at": "2027-01-01T04:00:48Z",
+      "id": "basismerge-2026-12-30",
+      "kind": "research",
+      "last_seen_at": "2027-01-01T04:00:48Z",
+      "organization": "Shanghai Jiao Tong University · Xiamen University · HKUST · HKUST Guangzhou",
+      "source_date": "2026-12-30",
+      "summary": "BasisMerge preserves dominant singular subspaces of previously merged updates and reconstructs expert-specific execution masks to reduce interference between fine-tuned skills. With the correct branch supplied on a stationary Franka, mean success was 75% versus 79.38% for separate experts across eight tasks; compare merging with independent adapters and test routing errors separately.",
+      "title": "BasisMerge: protect prior skill directions when combining VLA adapters",
+      "topics": [
+        "continual learning",
+        "policy learning",
+        "Post-training",
+        "VLA inference"
+      ],
+      "updated_at": "2027-01-01T04:00:48Z",
+      "url": "https://arxiv.org/abs/2612.47872v1"
+    },
+    {
+      "arxiv_id": "2612.47680",
+      "date_note": "December 30 v1 preprint listed December 31; kinematic evaluation across four embodiments, including R1 Pro, not physical execution validation.",
+      "evidence": "paper",
+      "first_seen_at": "2027-01-01T04:00:48Z",
+      "id": "arm2body-2026-12-30",
+      "kind": "research",
+      "last_seen_at": "2027-01-01T04:00:48Z",
+      "organization": "Beijing University of Posts and Telecommunications",
+      "source_date": "2026-12-30",
+      "summary": "Arm2Body predicts torso and shoulder motion from tool trajectories before temporally coupled inverse kinematics, but its average advantage over PyRoki shrinks from 26.14 to 10.75 percentage points when workstation geometry is adapted equally. Accurate wrist tracking still permits collisions and missed contacts; benchmark retargeting under matched layouts, with separate contact, smoothness and execution tests.",
+      "title": "Arm2Body: separate workstation adaptation from retargeting accuracy",
+      "topics": [
+        "contact",
+        "human demonstrations",
+        "Retargeting",
+        "trajectory replay",
+        "whole-body control"
+      ],
+      "updated_at": "2027-01-01T04:00:48Z",
+      "url": "https://arxiv.org/abs/2612.47680v1"
+    },
     {
       "arxiv_id": "2612.48606",
       "date_note": "December 30 v1 preprint listed December 31; small author-reported physical manipulation study, not a mobile bimanual evaluation.",
