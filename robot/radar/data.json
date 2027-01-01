@@ -1,6 +1,133 @@
 {
-  "checked_at": "2027-01-01T04:00:48Z",
+  "checked_at": "2027-01-01T12:14:08Z",
   "entries": [
+    {
+      "arxiv_id": "2612.51037",
+      "date_note": "December 31 v1 preprint listed January 1; author-reported results, not independent deployment evidence.",
+      "evidence": "paper",
+      "first_seen_at": "2027-01-01T12:14:08Z",
+      "id": "wam-language-path-2026-12-31",
+      "kind": "research",
+      "last_seen_at": "2027-01-01T12:14:08Z",
+      "organization": "CMU · Princeton · Google DeepMind · Stanford · UC Berkeley and collaborators",
+      "source_date": "2026-12-31",
+      "summary": "Interventions on Cosmos3-Nano found that blocking instruction access in video queries at layers 7–13 reduced RoboLab success to 11.2%, whereas masking action queries alone yielded 39.6% against a roughly 35% baseline. Similar pathways in FLUX 3 Action and Praxis-1 motivate testing language grounding before pruning video computation; physical closed-loop mobile manipulation remains untested.",
+      "title": "WAM language grounding: video tokens can carry the instruction to actions",
+      "topics": [
+        "language grounding",
+        "model interpretability",
+        "WAM and VLA inference"
+      ],
+      "updated_at": "2027-01-01T12:14:08Z",
+      "url": "https://arxiv.org/abs/2612.51037v1"
+    },
+    {
+      "arxiv_id": "2612.49708",
+      "date_note": "December 31 v1 preprint listed January 1; author-reported results, not independent deployment evidence.",
+      "evidence": "paper",
+      "first_seen_at": "2027-01-01T12:14:08Z",
+      "id": "roge-2026-12-31",
+      "kind": "research",
+      "last_seen_at": "2027-01-01T12:14:08Z",
+      "organization": "University of Surrey · Imperial College London · University of York",
+      "source_date": "2026-12-31",
+      "summary": "RoGE evaluates six continuations from a shared execution prefix, crossing original or revised goals with unchanged or perturbed kitchen scenes. Awomo-0.5I reached 25% success for environmental changes alone but 6.94% when combined with goal revisions; use paired perturbations to test persistent task state and replanning rather than relying on static simulation success.",
+      "title": "RoGE: branch the same task into changed goals and changed worlds",
+      "topics": [
+        "goal annotations",
+        "hierarchical planning",
+        "persistent scene state",
+        "policy evaluation",
+        "recovery"
+      ],
+      "updated_at": "2027-01-01T12:14:08Z",
+      "url": "https://arxiv.org/abs/2612.49708v1"
+    },
+    {
+      "arxiv_id": "2612.51119",
+      "date_note": "December 31 v1 preprint listed January 1; author-reported results, not independent deployment evidence.",
+      "evidence": "paper",
+      "first_seen_at": "2027-01-01T12:14:08Z",
+      "id": "roboitt-2026-12-31",
+      "kind": "research",
+      "last_seen_at": "2027-01-01T12:14:08Z",
+      "organization": "Nanjing University · Action Intelligence · Imperial College London · CAS",
+      "source_date": "2026-12-31",
+      "summary": "RoboITT restores recorded failure states and collects separate corrections before and at error onset, masking replayed prefixes and defective action spans rather than imitating the entire repaired trajectory. Across five physical dual-arm tasks, π0.5 success rose from 14% to 84% over two rounds of post-training; validate replay fidelity and recovery under base motion separately.",
+      "title": "RoboITT: replay failures twice to teach prevention and recovery",
+      "topics": [
+        "Bimanual manipulation",
+        "failure annotations",
+        "Post-training",
+        "recovery",
+        "trajectory replay"
+      ],
+      "updated_at": "2027-01-01T12:14:08Z",
+      "url": "https://arxiv.org/abs/2612.51119v1"
+    },
+    {
+      "arxiv_id": "2612.50580",
+      "date_note": "December 31 v1 preprint listed January 1; author-reported results, not independent deployment evidence.",
+      "evidence": "paper",
+      "first_seen_at": "2027-01-01T12:14:08Z",
+      "id": "ogam-vo-2026-12-31",
+      "kind": "research",
+      "last_seen_at": "2027-01-01T12:14:08Z",
+      "organization": "Middle East Technical University · Technical University of Munich",
+      "source_date": "2026-12-31",
+      "summary": "OGAM-VO adds a learned right-image correspondence to each sparse temporal patch and uses fixed-shape graphs to estimate metric camera motion efficiently. Reported EuRoC runtime on AGX Orin is 40.5 fps at 0.8 GB GPU memory; benchmark calibrated stereo on moving bases separately, since fisheye rectification and baseline errors can undermine scale.",
+      "title": "OGAM-VO: recover metric scale with one learned stereo edge per patch",
+      "topics": [
+        "localization",
+        "metric reconstruction",
+        "Navigation",
+        "on-device inference"
+      ],
+      "updated_at": "2027-01-01T12:14:08Z",
+      "url": "https://arxiv.org/abs/2612.50580v1"
+    },
+    {
+      "arxiv_id": "2612.51192",
+      "date_note": "December 31 v1 preprint listed January 1; author-reported results, not independent deployment evidence.",
+      "evidence": "paper",
+      "first_seen_at": "2027-01-01T12:14:08Z",
+      "id": "dreamone-2026-12-31",
+      "kind": "research",
+      "last_seen_at": "2027-01-01T12:14:08Z",
+      "organization": "University of Pennsylvania · Princeton · Amazon FAR · UIUC · Stanford",
+      "source_date": "2026-12-31",
+      "summary": "DreamOne generates and scores imagined task videos, then fine-tunes a unified WAM with video loss on those samples while retaining action supervision only on original demonstrations. Cosmos3-Nano LIBERO out-of-distribution success rose from 5.0% to 38.3% after two rounds; compare filtered dreams against real rollout videos, since physical evaluation used a stationary Franka.",
+      "title": "DreamOne: improve action prediction with filtered video-only dreams",
+      "topics": [
+        "Post-training",
+        "Real2real",
+        "synthetic data",
+        "world action models"
+      ],
+      "updated_at": "2027-01-01T12:14:08Z",
+      "url": "https://arxiv.org/abs/2612.51192v1"
+    },
+    {
+      "arxiv_id": "2612.49644",
+      "date_note": "December 31 v1 preprint listed January 1; author-reported results, not independent deployment evidence.",
+      "evidence": "paper",
+      "first_seen_at": "2027-01-01T12:14:08Z",
+      "id": "budget-adaptive-vla-2026-12-31",
+      "kind": "research",
+      "last_seen_at": "2027-01-01T12:14:08Z",
+      "organization": "ETRI · University of Science and Technology",
+      "source_date": "2026-12-31",
+      "summary": "Layerwise bit allocation prioritizes weights by their estimated influence on executed continuous actions, avoiding a universal precision rule for the action expert. On AGX Orin, π0.5 configurations used 716–1433 MB of weights with 167–173 ms inference; test gripper events and shared-memory pressure separately because the sensitivity measure excludes discrete gripper commands.",
+      "title": "Budget-adaptive VLA: allocate precision by executed-action sensitivity",
+      "topics": [
+        "deployment",
+        "on-device inference",
+        "quantization",
+        "WAM and VLA inference"
+      ],
+      "updated_at": "2027-01-01T12:14:08Z",
+      "url": "https://arxiv.org/abs/2612.49644v1"
+    },
     {
       "arxiv_id": "2612.47800",
       "date_note": "December 30 v1 preprint listed December 31; author-reported matched-domain experiments, not direct sim-to-real policy transfer.",
