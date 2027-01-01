@@ -1,6 +1,113 @@
 {
-  "checked_at": "2027-01-01T12:14:08Z",
+  "checked_at": "2027-01-01T20:03:07Z",
   "entries": [
+    {
+      "arxiv_id": "2612.51197",
+      "date_note": "December 31 v1 preprint listed January 1; author-reported results, not independent deployment evidence.",
+      "evidence": "paper",
+      "first_seen_at": "2027-01-01T20:03:07Z",
+      "id": "worldrw-2026-12-31",
+      "kind": "research",
+      "last_seen_at": "2027-01-01T20:03:07Z",
+      "organization": "University of Illinois Urbana-Champaign · Google",
+      "related_source": "https://worldrw.github.io/",
+      "source_date": "2026-12-31",
+      "summary": "WorldRW integrates new video segments into one Gaussian map, correcting overlapping earlier geometry and training the generator to repair imperfect scene conditioning; the distilled model produces 32 frames in 4.4 seconds on an H100. This is relevant to persistent visual cousins and revisit consistency, but the scene is static, depends on its initial depth prior and does not model manipulation dynamics.",
+      "title": "WorldRW: revise overlapping Gaussians instead of appending scene memory",
+      "topics": [
+        "persistent scene state",
+        "Real2real",
+        "Splatting and 3D reconstruction",
+        "world models"
+      ],
+      "updated_at": "2027-01-01T20:03:07Z",
+      "url": "https://arxiv.org/abs/2612.51197v1"
+    },
+    {
+      "arxiv_id": "2612.50648",
+      "date_note": "December 31 v1 preprint listed January 1; author-reported results, not independent deployment evidence.",
+      "evidence": "paper",
+      "first_seen_at": "2027-01-01T20:03:07Z",
+      "id": "taskjev-2026-12-31",
+      "kind": "research",
+      "last_seen_at": "2027-01-01T20:03:07Z",
+      "organization": "Hong Kong Polytechnic University · China Telecom Singapore Innovation Research Institute",
+      "source_date": "2026-12-31",
+      "summary": "TaskJev compresses older visual history and scores wait, success and failure locally, triggering the high-level VLM only when execution needs a decision. On a single AgileX Piper arm, pooled success increased from 12/90 to 19/90 and successful episodes averaged 4.58 rather than 7.58 VLM calls; test separately for synchronized bimanual subgoals and base-motion interruptions.",
+      "title": "TaskJev: stream local progress checks and call the planner only on events",
+      "topics": [
+        "hierarchical planning",
+        "recovery",
+        "stage annotations",
+        "WAM and VLA inference"
+      ],
+      "updated_at": "2027-01-01T20:03:07Z",
+      "url": "https://arxiv.org/abs/2612.50648v1"
+    },
+    {
+      "arxiv_id": "2612.51123",
+      "date_note": "December 31 v1 preprint listed January 1; author-reported results, not independent deployment evidence.",
+      "evidence": "paper",
+      "first_seen_at": "2027-01-01T20:03:07Z",
+      "id": "i-init-2026-12-31",
+      "kind": "research",
+      "last_seen_at": "2027-01-01T20:03:07Z",
+      "organization": "Carnegie Mellon University · Pennsylvania State University · Amazon FAR",
+      "source_date": "2026-12-31",
+      "summary": "I-Init combines learned body-frame velocity and roll/pitch estimates with inertial alignment to initialize gravity, velocity and gyro bias during motion, succeeding on 95% of EuRoC segments versus 51% for VINS-Mono. Consider a camera-dropout restart path, but the aerial and handheld evaluation distributions differ from slow wheeled bases, and initialization is not a substitute for global relocalization.",
+      "title": "I-Init: restart an inertial estimator without trusting degraded cameras",
+      "topics": [
+        "Exploration and navigation",
+        "IMU",
+        "localization",
+        "recovery"
+      ],
+      "updated_at": "2027-01-01T20:03:07Z",
+      "url": "https://arxiv.org/abs/2612.51123v1"
+    },
+    {
+      "arxiv_id": "2612.50692",
+      "date_note": "December 31 v1 preprint listed January 1; author-reported results, not independent deployment evidence.",
+      "evidence": "paper",
+      "first_seen_at": "2027-01-01T20:03:07Z",
+      "id": "graspprog-2026-12-31",
+      "kind": "research",
+      "last_seen_at": "2027-01-01T20:03:07Z",
+      "organization": "University of Minnesota Twin Cities · Independent researcher",
+      "source_date": "2026-12-31",
+      "summary": "An agent-tuned program fits superquadrics to point clouds and ranks antipodal grasps, reaching 58.0% versus GraspGen’s 53.4% in FetchBench and 18/25 versus 19/25 lifts on a physical UR5e with a Robotiq gripper. Use it as a geometry-based recovery baseline, with separate collision, reachability and dual-arm coordination checks; the small physical study used shared filtering.",
+      "title": "GraspProg: agent-tuned geometric grasp candidates rival a learned baseline",
+      "topics": [
+        "grasp planning",
+        "object geometry",
+        "policy evaluation",
+        "recovery"
+      ],
+      "updated_at": "2027-01-01T20:03:07Z",
+      "url": "https://arxiv.org/abs/2612.50692v1"
+    },
+    {
+      "arxiv_id": "2612.51199",
+      "date_note": "December 31 v1 preprint listed January 1; author-reported results, not independent deployment evidence.",
+      "evidence": "paper",
+      "first_seen_at": "2027-01-01T20:03:07Z",
+      "id": "first-real2sim-2026-12-31",
+      "kind": "research",
+      "last_seen_at": "2027-01-01T20:03:07Z",
+      "organization": "Seoul National University · KAIST",
+      "related_source": "https://first-real2sim.github.io/",
+      "source_date": "2026-12-31",
+      "summary": "FIRST uses object-level meshes, mesh-anchored Gaussians and a structure graph to complete hidden geometry while constraining observed surfaces and support contacts; after ten seconds of simulation, 88.1% of movable objects on eight ScanNet++ scenes remain within 5 cm and 5 degrees. Useful for offline twin construction, but default material properties and static settling do not establish manipulation replay fidelity.",
+      "title": "FIRST: preserve observed surfaces while completing physics-ready twins",
+      "topics": [
+        "contact",
+        "physical twins",
+        "Real2sim",
+        "Splatting and 3D reconstruction"
+      ],
+      "updated_at": "2027-01-01T20:03:07Z",
+      "url": "https://arxiv.org/abs/2612.51199v1"
+    },
     {
       "arxiv_id": "2612.51037",
       "date_note": "December 31 v1 preprint listed January 1; author-reported results, not independent deployment evidence.",
