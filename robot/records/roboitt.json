@@ -1,0 +1,35 @@
+{
+  "slug": "roboitt",
+  "title": "It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers",
+  "short": "RoboITT",
+  "affiliation": "Nanjing University; Action Intelligence; Imperial College London; Chinese Academy of Sciences",
+  "arxiv": "2612.51119",
+  "topics": [
+    "Bimanual manipulation",
+    "Post-training",
+    "Policy recovery"
+  ],
+  "embodiments": [
+    "Fixed-base bimanual"
+  ],
+  "summary": "Recover from failed demonstrations by collecting preventive and corrective continuations separately.",
+  "authors": [
+    "Zengyi Wo",
+    "Yukang Cao",
+    "Shiyu Zhang",
+    "Zeyu Lou",
+    "Chengjing Yuan",
+    "Wende Tan",
+    "ZY Cui",
+    "Jingkang Yang",
+    "Shiqi Yang",
+    "Liang Wang",
+    "Chenyang Si"
+  ],
+  "venue": "arXiv preprint · v1",
+  "published": "2026-12-31",
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.51119v1",
+  "concepts": []
+}

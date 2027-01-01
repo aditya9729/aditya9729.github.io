@@ -1,0 +1,38 @@
+{
+  "slug": "dual-sim",
+  "title": "Dual-Sim: Interlocked Physical-Generative World Simulator for Robotic Manipulation",
+  "short": "Dual-Sim",
+  "affiliation": "National University of Singapore; Romoya Inc",
+  "arxiv": "2612.48815",
+  "topics": [
+    "Real2sim",
+    "World models",
+    "Policy evaluation"
+  ],
+  "embodiments": [
+    "Fixed-base bimanual"
+  ],
+  "summary": "Seed video and state generation with simulated robot kinematics rather than starting from noise.",
+  "authors": [
+    "Chen Gao",
+    "Ke Jin",
+    "Yuhang Zheng",
+    "Xiangrun Meng",
+    "Tianye Zhou",
+    "Zekai Huang",
+    "Jiayi Luo",
+    "Jingxiang Guo",
+    "Weize Li",
+    "Yujie Zang",
+    "Wei Huang",
+    "Xiaobin Hu",
+    "Yue Liao",
+    "Shuicheng Yan"
+  ],
+  "venue": "arXiv preprint · v1",
+  "published": "2026-12-30",
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.48815v1",
+  "concepts": []
+}

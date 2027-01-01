@@ -1,0 +1,72 @@
+{
+  "date": "2027-01-01",
+  "reason": "RoboITT gives a direct route from bimanual policy failures to targeted prevention and recovery supervision.",
+  "items": [
+    {
+      "slug": "roboitt",
+      "problem": "Recover from failed demonstrations by collecting preventive and corrective continuations separately.",
+      "result": "Physical success across five tasks: 14% baseline, 67% after round one, 84% after round two (100 trials per policy).",
+      "limitation": "Verified state reset and replay are required; total intervention time and mobile-base transfer are unestablished.",
+      "open": "Dual-track replay, action-loss masks and quality control.",
+      "paper": {
+        "title": "It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers",
+        "short": "RoboITT",
+        "affiliation": "Nanjing University; Action Intelligence; Imperial College London; Chinese Academy of Sciences",
+        "version": "v1",
+        "published": "2026-12-31",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.51119v1",
+        "topics": [
+          "Bimanual manipulation",
+          "Post-training",
+          "Policy recovery"
+        ]
+      }
+    },
+    {
+      "slug": "weavewam",
+      "problem": "Bridge public ego video, UMI and robot logs with a common action interface and sparse visual goals.",
+      "result": "96.37% RoboTwin success; 85% mean physical success over 40 trials; 37.76 actions/s with periodic goal refresh on RTX 5090.",
+      "limitation": "31B model, platform-specific post-training and joint-space control; no isolated ego-pretraining ablation at full scale.",
+      "open": "Four-stage data curriculum and action-only runtime.",
+      "paper": {
+        "title": "WeaveWAM: Weaving Public Human and Robotic Data into a Causal World Action Model",
+        "short": "WeaveWAM",
+        "affiliation": "Riemann Dynamics; Shanghai Jiao Tong University; USTC; NTU; Tsinghua; Fudan; CUHK",
+        "version": "v1",
+        "published": "2026-12-30",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.48085v1",
+        "topics": [
+          "World models",
+          "Pretraining",
+          "UMI & retargeting",
+          "Inference"
+        ]
+      }
+    },
+    {
+      "slug": "dual-sim",
+      "problem": "Seed video and state generation with simulated robot kinematics rather than starting from noise.",
+      "result": "Physical mean success 37.7% real-only, 54.9% GE-Sim augmentation, 79.5% Dual-Sim augmentation across four tasks.",
+      "limitation": "The physics component anchors robot kinematics, not scene contact dynamics; no validated cloth or moving-base transfer.",
+      "open": "Mask-gated flow initialization and joint video-state prediction.",
+      "paper": {
+        "title": "Dual-Sim: Interlocked Physical-Generative World Simulator for Robotic Manipulation",
+        "short": "Dual-Sim",
+        "affiliation": "National University of Singapore; Romoya Inc",
+        "version": "v1",
+        "published": "2026-12-30",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.48815v1",
+        "topics": [
+          "Real2sim",
+          "World models",
+          "Policy evaluation"
+        ]
+      }
+    }
+  ],
+  "method": "On one bimanual task, compare proactive-only, reactive-only and combined corrective replay at matched correction counts and optimizer steps. Measure completion, recovery, verified reset error and intervention minutes.",
+  "note": "All selections are arXiv v1 preprints; conference acceptance not established. Results are author-reported."
+}
