@@ -1,87 +1,69 @@
 {
-  "asOf": "2026-12-31T08:17:35-05:00",
-  "headline": "Year-end caution: hawkish Fed minutes, oil shock and crypto rebound",
-  "summary": "Thursday premarket, before 8:30 a.m. ET jobless claims. December 30 S&P 500 close 7,331.44 (-0.8%); all 11 sectors declined. December 31 regular equity session 9:30 a.m.–4 p.m. ET; bond market recommended early close 2 p.m.; equities reopen Jan 4. Coinbase via ChartExchange BTC $50,929.29 at 7:58 a.m. ET and ETH $1,636.75 at 7:52 a.m. ET. Both rose on Dec 30 UTC but today's candle is incomplete. Farside Dec 30 ETF flows +$53.2M BTC and +$21.9M ETH. Fed minutes point toward further tightening; copper tariff and oil headlines raise event risk. No new speculative purchase recommended.",
+  "asOf": "2027-01-01T08:48:13-05:00",
+  "headline": "New year, same discipline: equity breadth weakens and crypto breakouts fail",
+  "summary": "US stock exchanges are closed January 1; next regular session January 4 at 9:30 a.m. ET. December 31 S&P 500 close 7,265.61 (-0.9%); 10-year Treasury official par yield 5.21%, VIX 17.69 at 4:15 p.m. ET. Coinbase via ChartExchange BTC $49,476.95 at 8:41 a.m. ET and ETH $1,622.18 at 8:36 a.m. ET January 1. Both failed their December 31 UTC closing breakout screens; today's candle is incomplete. Farside reports provisional BTC ETF outflows of $32.4M and ETH outflows of $19.4M for December 31. No new speculative entry is supported.",
   "ideas": [
     {
       "symbol": "SGOV",
       "action": "Conditional buy / hold",
-      "why": "Dec 30 close and NAV $100.40; 30-day SEC yield 4.04% as of Dec 29.",
-      "trigger": "During liquid hours, compare estimated NAV, spread and alternatives; avoid premium above 0.05%.",
-      "exit": "Reassess when cash needed or better net yield available.",
-      "risk": "Variable yield, settlement and price risk; not FDIC insured.",
+      "why": "December 31 closing price $100.46; NAV $100.45; 30-day SEC yield 4.05% dated December 30.",
+      "trigger": "After reopening, compare current estimated NAV, spread and competing cash yields; avoid premiums above 0.05%.",
+      "exit": "Reassess when cash is needed or better net yield is available.",
+      "risk": "Variable income, settlement and price risk; not FDIC insured.",
       "sources": [
         {
-          "label": "BlackRock fund",
-          "url": "https://www.blackrock.com/us/individual/products/overview-v3-ishares-fund-data?portfolioId=314116"
+          "label": "iShares fund",
+          "url": "https://www.ishares.com/us/products/314116/ishares-03-month-treasury-bond-etf"
         }
       ]
     },
     {
       "symbol": "XLV",
       "action": "Wait",
-      "why": "Dec 30 close $180.70, down 0.56%; issuer forward P/E 21.46. Healthcare is not cheap merely because it falls less than the market.",
-      "trigger": "Orderly pullback and completed close above $178.33; subsequent $178.50–178.87 entry only if support holds and costs allow 2:1 payoff; review Jan 8.",
-      "exit": "Abandon on close below $176.22 or deteriorating fundamentals; provisional target $185.",
+      "why": "December 31 close $179.66; low $178.94 entered the pullback watch zone, not a subsequent eligible purchase. Healthcare retains valuation risk.",
+      "trigger": "After completed pullback confirmation and stable support, consider $178.50–178.87 only with at least 2:1 modeled payoff before extra gap allowance. Review Jan 8.",
+      "exit": "Abandon on completed close below $176.22 or deteriorating earnings expectations; provisional target $185.",
       "risk": "Sector concentration, drug pricing, reimbursement and gap risk.",
       "sources": [
         {
           "label": "State Street fund",
-          "url": "https://www.ssga.com/us/en/institutional/etfs/state-street-health-care-select-sector-spdr-etf-xlv"
+          "url": "https://www.ssga.com/us/en/intermediary/etfs/state-street-health-care-select-sector-spdr-etf-xlv"
         },
         {
-          "label": "Price history",
+          "label": "Historical prices",
           "url": "https://stockanalysis.com/etf/xlv/history/"
         }
       ]
     },
     {
-      "symbol": "CCL",
-      "action": "Retire entry today",
-      "why": "Dec 30 close $30.23 restored the $29.96 screen, but Dec 31 8:07 a.m. ET premarket $29.63 and renewed oil risk weaken the setup.",
-      "trigger": "No new entry under the old $30–30.30 plan; reassess after Jan 4 with fresh demand and fuel assumptions.",
-      "exit": "Old watch expires Dec 31; prior closing invalidation $28.61 and targets $31.77/$34.03 remain historical references, not new orders.",
-      "risk": "Fuel, leverage, capital spending and holiday gaps.",
-      "sources": [
-        {
-          "label": "SEC earnings exhibit",
-          "url": "https://www.sec.gov/Archives/edgar/data/815097/000081509726000121/a20264qearningsrelease8-k.htm"
-        },
-        {
-          "label": "Price history",
-          "url": "https://stockanalysis.com/stocks/ccl/history/"
-        }
-      ]
-    },
-    {
       "symbol": "FCX",
-      "action": "Avoid chasing",
-      "why": "Issuer Dec 30 close $50.03; Yahoo Finance premarket $56.06 at 5:47 a.m. ET after refined-copper tariff announcement.",
-      "trigger": "Wait for normal-session price discovery and verified impact on domestic realized prices and costs.",
-      "exit": "Abandon watch if tariff premium fades or earnings sensitivity is unattractive; no numerical entry approved.",
-      "risk": "Copper prices, international operations, policy reversals and gap risk.",
+      "action": "Avoid chasing / watch",
+      "why": "December 31 close $56.30 (+12.53%) following refined copper tariff; higher volume confirms participation, not sustainable earnings gains.",
+      "trigger": "Wait for January price discovery and a stable retest of $55.50–55.47 support region; independently assess earnings exposure. Review Jan 8.",
+      "exit": "Abandon gap-hold thesis on a completed close below $55.50 or materially weaker tariff economics; no purchase target approved.",
+      "risk": "Global copper prices, international operations, policy reversal and gap risk.",
       "sources": [
         {
           "label": "White House proclamation",
           "url": "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/"
         },
         {
-          "label": "Freeport stock quote",
-          "url": "https://investors.fcx.com/investors/stock-and-dividend-information/stock-quote/default.aspx"
+          "label": "SEC earnings exhibit",
+          "url": "https://www.sec.gov/Archives/edgar/data/831259/000083125926000045/a3q2026exhibit991.htm"
         },
         {
-          "label": "SEC third-quarter earnings",
-          "url": "https://www.sec.gov/Archives/edgar/data/831259/000083125926000045/a3q2026exhibit991.htm"
+          "label": "Price history",
+          "url": "https://stockanalysis.com/stocks/fcx/history/"
         }
       ]
     },
     {
       "symbol": "BTC",
       "action": "Wait",
-      "why": "Dec 30 UTC close $49,948.58, up 4.0%; Dec 31 partial high $51,656.60 but no completed breakout. Dec 30 ETF inflows $53.2M.",
-      "trigger": "Completed UTC close above $51,134.41, then successful retest and fresh target/stop economics; review Jan 5.",
-      "exit": "Abandon failed retest or expired watch; no approved target.",
-      "risk": "High volatility, leverage and thin holiday liquidity.",
+      "why": "December 31 UTC high $51,656.60 but close $49,315.76, below $51,134.41 breakout screen.",
+      "trigger": "Completed UTC close above $51,134.41 then stable retest and improved payoff; review Jan 5.",
+      "exit": "Abandon failed retest or expired watch; no approved numerical entry.",
+      "risk": "Volatility, leverage and holiday liquidity.",
       "sources": [
         {
           "label": "Coinbase candle documentation",
@@ -89,7 +71,7 @@
         },
         {
           "label": "Coinbase prices via ChartExchange",
-          "url": "https://chartexchange.com/symbol/crypto-btcusd/historical/?exchange=coinbase"
+          "url": "https://chartexchange.com/symbol/crypto-btcusd/historical?exchange=coinbase"
         },
         {
           "label": "Farside flows",
@@ -100,18 +82,22 @@
     {
       "symbol": "ETH",
       "action": "Wait",
-      "why": "Dec 30 UTC close $1,594.43, up 3.81%; Dec 31 spot $1,636.75 at 7:52 a.m. ET is above breakout screen intraday only. Dec 30 ETF inflows $21.9M.",
-      "trigger": "Completed UTC close above $1,602.44 and stable retest with fresh payoff analysis; review Jan 5.",
-      "exit": "Abandon on completed Coinbase UTC close below $1,519.53 or failed retest.",
-      "risk": "Volatility, correlated BTC exposure, staking liquidity.",
+      "why": "December 31 UTC high $1,658.90 but close $1,597.38, below $1,602.44 screen.",
+      "trigger": "Completed UTC close above $1,602.44 followed by stable retest and fresh risk/reward; review Jan 5.",
+      "exit": "Abandon on completed close below $1,519.53 or failed retest.",
+      "risk": "Volatility, correlated BTC exposure and staking liquidity.",
       "sources": [
         {
-          "label": "Ethereum withdrawal documentation",
-          "url": "https://ethereum.org/staking/withdrawals/"
+          "label": "Coinbase candle documentation",
+          "url": "https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles"
         },
         {
           "label": "Coinbase prices via ChartExchange",
-          "url": "https://chartexchange.com/symbol/crypto-ethusd/historical/?exchange=coinbase"
+          "url": "https://chartexchange.com/symbol/crypto-ethusd/historical?exchange=coinbase"
+        },
+        {
+          "label": "Ethereum withdrawal documentation",
+          "url": "https://ethereum.org/staking/withdrawals/"
         },
         {
           "label": "Farside flows",
@@ -122,20 +108,28 @@
   ],
   "sources": [
     {
-      "label": "Federal Reserve December minutes",
-      "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm"
-    },
-    {
-      "label": "NYSE holidays",
+      "label": "NYSE holiday calendar",
       "url": "https://www.nyse.com/trade/hours-calendars"
     },
     {
-      "label": "Nasdaq market recap",
-      "url": "https://www.nasdaq.com/articles/stock-market-news-dec-31-2026"
+      "label": "US Treasury",
+      "url": "https://home.treasury.gov/"
     },
     {
-      "label": "Copper proclamation",
-      "url": "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/"
+      "label": "Cboe VIX",
+      "url": "https://www.cboe.com/data/quotes/vix/metrics/"
+    },
+    {
+      "label": "AP market close",
+      "url": "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-thursday-12312026-139288967"
+    },
+    {
+      "label": "BLS January release calendar",
+      "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+    },
+    {
+      "label": "Federal Reserve calendar",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
     },
     {
       "label": "Market breadth",
@@ -144,14 +138,14 @@
   ],
   "community": [
     {
-      "label": "r/BitcoinMarkets Dec 31",
-      "note": "Indexed discussion expresses long-term optimism after weak 2026; direct thread access failed. Not a representative sentiment measure.",
-      "url": "https://www.reddit.com/r/BitcoinMarkets/comments/1yxvitg/daily_discussion_thursday_december_31_2026/"
+      "label": "r/stocks December 31",
+      "note": "Debate over whether Micron is oversold and whether cybersecurity valuations are excessive. Anecdotal, not a trade signal.",
+      "url": "https://www.reddit.com/r/stocks/comments/1yy0zf0/rstocks_daily_discussion_options_trading_thursday/"
     },
     {
-      "label": "r/wallstreetbets Dec 31",
-      "note": "Debate about oil, rates and cybersecurity momentum; claims of crowding are anecdotal.",
-      "url": "https://www.reddit.com/r/wallstreetbets/comments/1yy1gnk/daily_discussion_thread_for_december_31_2026/"
+      "label": "r/wallstreetbets January 1",
+      "note": "Discussion includes concern about rising interest rates and hopes for a recovery; no validated edge.",
+      "url": "https://www.reddit.com/r/wallstreetbets/comments/1yyrynl/daily_discussion_thread_for_new_years_day_january/"
     }
   ]
 }
