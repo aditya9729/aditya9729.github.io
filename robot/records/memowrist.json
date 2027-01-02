@@ -1,0 +1,29 @@
+{
+  "slug": "memowrist",
+  "title": "MemoWrist: Spatial Memory for Real-Time Robot Manipulation with a Single Wrist Camera",
+  "short": "MemoWrist",
+  "affiliation": "NVIDIA; National University of Singapore",
+  "arxiv": "2612.49995",
+  "topics": [
+    "3D reconstruction",
+    "Scene memory",
+    "Inference latency"
+  ],
+  "embodiments": [
+    "Fixed-base arm",
+    "Camera system"
+  ],
+  "summary": "Render a metric workspace memory to supplement a live wrist camera during manipulation.",
+  "authors": [
+    "Hsuan-I Ho",
+    "Can Zhang",
+    "Yu-Chiang Frank Wang",
+    "GimHee Lee"
+  ],
+  "venue": "arXiv preprint · v1",
+  "published": "2026-12-31",
+  "revised": null,
+  "version": "v1",
+  "source": "https://arxiv.org/abs/2612.49995v1",
+  "concepts": []
+}

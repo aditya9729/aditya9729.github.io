@@ -1,0 +1,35 @@
+{
+  "slug": "silr-cloth",
+  "title": "Enabling Robust Cloth Manipulation via Inference-Time Simulator-in-the-Loop Refinement",
+  "short": "SILR Cloth",
+  "affiliation": "National University of Singapore; Shanghai Jiao Tong University",
+  "arxiv": "2606.24552",
+  "topics": [
+    "Deformable manipulation",
+    "Deformable simulation",
+    "Real2sim"
+  ],
+  "embodiments": [
+    "Fixed-base bimanual",
+    "Single arm"
+  ],
+  "summary": "Refine a nominal folding trajectory through physics rollouts initialized from RGB cloth state.",
+  "authors": [
+    "Xin Liu",
+    "Yulin Li",
+    "Ziming Li",
+    "Pengyu Jing",
+    "Zhenhao Huang",
+    "Bingyang Zhou",
+    "Ziqiu Zeng",
+    "Siyuan Luo",
+    "Chenkun Qi",
+    "Fan Shi"
+  ],
+  "venue": "CoRL 2026 · proceedings 2026-12-31; lesson based on June preprint and project",
+  "published": "2026-06-23",
+  "revised": null,
+  "version": "v1",
+  "source": "https://proceedings.mlr.press/v324/liu26b.html",
+  "concepts": []
+}

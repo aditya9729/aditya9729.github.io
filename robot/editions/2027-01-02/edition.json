@@ -1,0 +1,50 @@
+{
+  "date": "2027-01-02",
+  "reason": "SILR directly tests whether a physically grounded online correction loop improves bimanual cloth folding.",
+  "items": [
+    {
+      "slug": "silr-cloth",
+      "problem": "Use a cloth simulator at inference to correct a nominal folding trajectory.",
+      "result": "Physical symmetric dual-arm folding: 8/10 versus 1/10 with the base policy; single-arm 9/10 versus 3/10.",
+      "limitation": "Per-asset mesh and estimator, pinned grasps and roughly 1.075 s compute per towel planning step; no verified code release.",
+      "open": "New CoRL proceedings publication (December 31) of earlier June work; compare FLASH contact dynamics and policy-guided MPPI.",
+      "paper": {
+        "title": "Enabling Robust Cloth Manipulation via Inference-Time Simulator-in-the-Loop Refinement",
+        "short": "SILR Cloth",
+        "affiliation": "National University of Singapore; Shanghai Jiao Tong University",
+        "version": "v1",
+        "published": "2026-06-23",
+        "revised": null,
+        "source": "https://proceedings.mlr.press/v324/liu26b.html",
+        "topics": [
+          "Deformable manipulation",
+          "Deformable simulation",
+          "Real2sim"
+        ]
+      }
+    },
+    {
+      "slug": "memowrist",
+      "problem": "Replace a fixed external camera with metric workspace memory plus live wrist imagery.",
+      "result": "Real-to-real π0.5: 28/30 versus 17/30 successful layouts; 127 ms inference per chunk, 14.6 Hz measured commands.",
+      "limitation": "Fixed-base FR3, RGB-D pre-scan and static memory; code and data not verified as released.",
+      "open": "TSDF memory rendering and latency-aware chunk handoff.",
+      "paper": {
+        "title": "MemoWrist: Spatial Memory for Real-Time Robot Manipulation with a Single Wrist Camera",
+        "short": "MemoWrist",
+        "affiliation": "NVIDIA; National University of Singapore",
+        "version": "v1",
+        "published": "2026-12-31",
+        "revised": null,
+        "source": "https://arxiv.org/abs/2612.49995v1",
+        "topics": [
+          "3D reconstruction",
+          "Scene memory",
+          "Inference latency"
+        ]
+      }
+    }
+  ],
+  "method": "Compare prior-only, geometry-only correction and simulator-ranked correction on matched bimanual towel-fold starts. Score corner error, slip, recovery, success and p95 planning latency before enabling mobile-base motion.",
+  "note": "SILR: June 23 preprint, CoRL proceedings published December 31; technical review uses preprint and project figures because final PDF retrieval failed. MemoWrist: December 31 preprint, announced January 1; no verified conference acceptance. Author-reported results."
+}
