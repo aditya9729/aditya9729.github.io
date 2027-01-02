@@ -1,6 +1,132 @@
 {
-  "checked_at": "2027-01-01T20:03:07Z",
+  "checked_at": "2027-01-02T04:04:51Z",
   "entries": [
+    {
+      "arxiv_id": "2612.50975",
+      "date_note": "December 31 v1 preprint listed January 1; simulation benchmarks, not physical deployment evidence.",
+      "evidence": "paper",
+      "first_seen_at": "2027-01-02T04:04:51Z",
+      "id": "physical-rsi-gym-2026-12-31",
+      "kind": "research",
+      "last_seen_at": "2027-01-02T04:04:51Z",
+      "organization": "Shanghai Jiao Tong University · Shanghai AI Laboratory · UC Berkeley and collaborators",
+      "source_date": "2026-12-31",
+      "summary": "Physical RSI Gym evaluates isolated successive model snapshots on held-out tasks, separating initial capability from adaptation and skill retention while accounting for interaction steps and language-model tokens. The authors report regression in 66.7% of multi-update trajectories in simulation, motivating a fixed replay suite after every policy update rather than relying on final task success alone.",
+      "title": "Physical RSI Gym: audit successive policy updates for forgetting",
+      "topics": [
+        "policy evaluation",
+        "post-training",
+        "recovery",
+        "simulation"
+      ],
+      "updated_at": "2027-01-02T04:04:51Z",
+      "url": "https://arxiv.org/abs/2612.50975v1"
+    },
+    {
+      "arxiv_id": "2612.50029",
+      "date_note": "December 31 v1 preprint listed January 1; reported simulation and physical experiments; no moving-base validation.",
+      "evidence": "paper",
+      "first_seen_at": "2027-01-02T04:04:51Z",
+      "id": "occluafford-2026-12-31",
+      "kind": "research",
+      "last_seen_at": "2027-01-02T04:04:51Z",
+      "organization": "Hunan University · Changsha University of Science and Technology",
+      "source_date": "2026-12-31",
+      "summary": "OccluAfford distills cross-view geometry and scores downstream task outcomes, improving simulated second-grasp localization by 8.71 percentage points. Physical overhead-view G1-D experiments achieved only 8/20 first grasps and 2/20 complete two-grasp sequences, motivating active wrist observation and explicit stage-level scoring for basket collisions and multilayer grasps rather than assuming the simulated gain transfers.",
+      "title": "OccluAfford: evaluate the second grasp, not only the first",
+      "topics": [
+        "bimanual manipulation",
+        "contact",
+        "sim2real",
+        "stage annotations"
+      ],
+      "updated_at": "2027-01-02T04:04:51Z",
+      "url": "https://arxiv.org/abs/2612.50029v1"
+    },
+    {
+      "arxiv_id": "2612.49995",
+      "date_note": "December 31 v1 preprint listed January 1; physical single-arm results, not mobile bimanual validation.",
+      "evidence": "paper",
+      "first_seen_at": "2027-01-02T04:04:51Z",
+      "id": "memowrist-2026-12-31",
+      "kind": "research",
+      "last_seen_at": "2027-01-02T04:04:51Z",
+      "organization": "NVIDIA · National University of Singapore",
+      "source_date": "2026-12-31",
+      "summary": "MemoWrist integrates wrist RGB-D prescans into a robot-base-frame TSDF, supplying a geometric memory when the live view is occluded; author-reported physical success on unseen layouts was 28/30 versus 17/30 with the baseline policy. Transfer requires reanchoring after base motion and refreshing geometry after either arm displaces an object, rather than assuming a static prescan remains valid.",
+      "title": "MemoWrist: prescan metric geometry before wrist-view occlusion",
+      "topics": [
+        "3D reconstruction",
+        "bimanual manipulation",
+        "object tracking",
+        "persistent scene state"
+      ],
+      "updated_at": "2027-01-02T04:04:51Z",
+      "url": "https://arxiv.org/abs/2612.49995v1"
+    },
+    {
+      "arxiv_id": "2612.50302",
+      "date_note": "December 31 v1 preprint listed January 1; prototype design, not demonstrated comparative deployment performance.",
+      "evidence": "paper",
+      "first_seen_at": "2027-01-02T04:04:51Z",
+      "id": "duo-gripper-2026-12-31",
+      "kind": "research",
+      "last_seen_at": "2027-01-02T04:04:51Z",
+      "organization": "UC Berkeley · Gradient Robotics",
+      "source_date": "2026-12-31",
+      "summary": "DUO describes a two-actuator gripper with independently controllable closure and tangential shear, synchronized force, encoder and video signals, and virtual-target deflection as a force-command representation. This offers a useful low-DOF hardware and demonstration interface to compare against ordinary parallel jaws for cloth handling, but the proposed efficiency and stability advantages are not established deployment results.",
+      "title": "DUO: separate grasp closure from tangential shear",
+      "topics": [
+        "bimanual manipulation",
+        "contact",
+        "deformable manipulation",
+        "human demonstrations"
+      ],
+      "updated_at": "2027-01-02T04:04:51Z",
+      "url": "https://arxiv.org/abs/2612.50302v1"
+    },
+    {
+      "arxiv_id": "2612.51021",
+      "date_note": "December 31 v1 preprint listed January 1; author-reported physical experiments, not independent deployment evidence.",
+      "evidence": "paper",
+      "first_seen_at": "2027-01-02T04:04:51Z",
+      "id": "cfg-dagger-2026-12-31",
+      "kind": "research",
+      "last_seen_at": "2027-01-02T04:04:51Z",
+      "organization": "Meituan",
+      "source_date": "2026-12-31",
+      "summary": "CFG-DAgger marks a pre-failure branch and learns conditional flow predictions from negative failure segments and positive corrections, then uses guidance at inference. Physical dual-arm trials achieved 20/30 successes versus 16/30 for HG-DAgger; test whether negative segments improve recovery under a matched correction budget, while measuring added guidance latency and moving-base transfer separately.",
+      "title": "CFG-DAgger: contrast failed branches with corrected actions",
+      "topics": [
+        "bimanual manipulation",
+        "inference latency",
+        "post-training",
+        "recovery"
+      ],
+      "updated_at": "2027-01-02T04:04:51Z",
+      "url": "https://arxiv.org/abs/2612.51021v1"
+    },
+    {
+      "arxiv_id": "2607.11884",
+      "date_note": "Earlier July preprint; CoRL 2026 proceedings published December 31. Author-reported physical experiments.",
+      "evidence": "paper",
+      "first_seen_at": "2027-01-02T04:04:51Z",
+      "id": "mof-policy-2026-07-13",
+      "kind": "research",
+      "last_seen_at": "2027-01-02T04:04:51Z",
+      "organization": "Stanford University",
+      "related_source": "https://mofpo.github.io/",
+      "source_date": "2026-07-13",
+      "summary": "MoF transforms a shared noisy action into each reference frame during denoising and fuses the resulting predictions, avoiding independently inconsistent arm and base plans. On the wheeled RB-Y1, author-reported pouring success was 85% versus 70% for the best single frame, motivating frame-aware bimanual action heads and a separate whole-body controller transfer test.",
+      "title": "Mixture of Frames: fuse synchronized arm and base action predictions",
+      "topics": [
+        "action chunks",
+        "bimanual manipulation",
+        "whole-body control"
+      ],
+      "updated_at": "2027-01-02T04:04:51Z",
+      "url": "https://arxiv.org/abs/2607.11884"
+    },
     {
       "arxiv_id": "2612.51197",
       "date_note": "December 31 v1 preprint listed January 1; author-reported results, not independent deployment evidence.",
