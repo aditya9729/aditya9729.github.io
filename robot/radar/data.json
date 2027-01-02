@@ -1,6 +1,72 @@
 {
-  "checked_at": "2027-01-02T04:04:51Z",
+  "checked_at": "2027-01-02T12:04:00Z",
   "entries": [
+    {
+      "arxiv_id": "2612.51071",
+      "date_note": "Original arXiv preprint, announced January 1; author-reported physical experiments, not independent deployment evidence.",
+      "evidence": "paper",
+      "first_seen_at": "2027-01-02T12:04:00Z",
+      "id": "tandem-2026-12-31",
+      "kind": "research",
+      "last_seen_at": "2027-01-02T12:04:00Z",
+      "organization": "Tsinghua University · Shanghai Jiao Tong University · industry collaborators",
+      "source_date": "2026-12-31",
+      "summary": "TANDEM trains a tactile action policy to interpret noisy, confidence-conditioned end-effector goals and predict future contact alongside actions, reaching 58% average out-of-distribution success versus 32% for direct multimodal language-model control across five physical tasks. The dual fixed-base UR5e arms use parallel grippers with fingertip tactile sensors, so test planner confidence and contact feedback separately before transferring to moving-base execution.",
+      "title": "TANDEM: treat planner goals as uncertain guidance, not direct commands",
+      "topics": [
+        "bimanual manipulation",
+        "contact",
+        "hierarchical planning",
+        "recovery",
+        "tactile sensing"
+      ],
+      "updated_at": "2027-01-02T12:04:00Z",
+      "url": "https://arxiv.org/abs/2612.51071v1"
+    },
+    {
+      "arxiv_id": "2612.50598",
+      "date_note": "Original arXiv preprint, announced January 1; author-reported Intel Arc Pro B70 and simulated LIBERO evaluations, not sensor-to-actuator latency.",
+      "evidence": "paper",
+      "first_seen_at": "2027-01-02T12:04:00Z",
+      "id": "pi05-serving-normalization-2026-12-31",
+      "kind": "research",
+      "last_seen_at": "2027-01-02T12:04:00Z",
+      "organization": "Intel Corporation",
+      "source_date": "2026-12-31",
+      "summary": "In 480 paired dynamic LIBERO episodes, replacing mismatched checkpoint quantile statistics raised mean success from 61.8% to 76.9% at the same nominal 100 ms latency, while a separate hybrid quantization experiment reached 24 ms median inference. Audit normalization and action scaling before optimizing runtime, and repeat on moving-base bimanual tasks because these results are simulation-only and hardware-specific.",
+      "title": "Pi0.5 serving: checkpoint normalization can dominate kernel latency",
+      "topics": [
+        "action representation",
+        "inference latency",
+        "policy evaluation",
+        "quantization",
+        "VLA inference"
+      ],
+      "updated_at": "2027-01-02T12:04:00Z",
+      "url": "https://arxiv.org/abs/2612.50598v1"
+    },
+    {
+      "arxiv_id": "2612.51172",
+      "date_note": "Original arXiv preprint, announced January 1; verification concerns multibody model conversion, not physical robot trials.",
+      "evidence": "paper",
+      "first_seen_at": "2027-01-02T12:04:00Z",
+      "id": "cross-solver-contracts-2026-12-31",
+      "kind": "research",
+      "last_seen_at": "2027-01-02T12:04:00Z",
+      "organization": "Tsinghua University",
+      "source_date": "2026-12-31",
+      "summary": "A solver-neutral rigid-body representation separates agent-generated mechanism descriptions from deterministic conversion, initial kinematic closure checks and trajectory verification across five solvers. The authors report sub-micrometre median agreement for elementary laws with exact realization contracts, suggesting a useful regression gate for articulated twins and gripper linkages, but this does not establish deformable or frictional contact replay accuracy.",
+      "title": "Cross-solver modeling: verify physical contracts before accepting translated twins",
+      "topics": [
+        "physical twins",
+        "physical validation",
+        "Physics solvers",
+        "Real2sim",
+        "trajectory replay"
+      ],
+      "updated_at": "2027-01-02T12:04:00Z",
+      "url": "https://arxiv.org/abs/2612.51172v1"
+    },
     {
       "arxiv_id": "2612.50975",
       "date_note": "December 31 v1 preprint listed January 1; simulation benchmarks, not physical deployment evidence.",
